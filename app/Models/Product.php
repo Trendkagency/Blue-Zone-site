@@ -617,6 +617,12 @@ class Product extends Model implements HasMedia
                 'title_en' => 'Complementary Formulations',
                 'title_ar' => 'تركيبات متكاملة تعزز النتائج',
             ],
+            'footer' => [
+                'badge_en' => 'BLUE ZONE LONGEVITY SCIENCE ARCHIVE',
+                'badge_ar' => 'أرشيف علوم وطب إطالة العمر والشباب - بلو زون',
+                'title_en' => 'Clinical Community & Longevity Ecosystem',
+                'title_ar' => 'منظومة طول العمر والمجتمعات المعمرة سريرياً',
+            ],
         ];
 
         $globalEnabled = (bool) Setting::get("pdetail_{$key}_enabled", true);
@@ -746,15 +752,26 @@ class Product extends Model implements HasMedia
         $settings = is_array($this->section_settings) ? ($this->section_settings['hero_overlays'] ?? []) : [];
         $isRtl = app()->getLocale() === 'ar';
 
-        $enabledDesktop = $settings['enabled_desktop'] ?? true;
-        $enabledMobile = $settings['enabled_mobile'] ?? true;
-        $watermarkEnabled = $settings['watermark_enabled'] ?? true;
+        $enabledDesktop = array_key_exists('enabled_desktop', $settings) ? (bool) $settings['enabled_desktop'] : true;
+        $enabledMobile = array_key_exists('enabled_mobile', $settings) ? (bool) $settings['enabled_mobile'] : true;
+        $watermarkEnabled = array_key_exists('watermark_enabled', $settings) ? (bool) $settings['watermark_enabled'] : true;
         $watermarkEn = $settings['watermark_en'] ?? 'A Sharper You';
         $watermarkAr = $settings['watermark_ar'] ?? 'نسخة أكثر صفاءً وتركيزاً';
 
+        $isVisible = $enabledDesktop || $enabledMobile;
+        $responsiveClass = '';
+        if (!$enabledDesktop && !$enabledMobile) {
+            $responsiveClass = 'hidden';
+            $isVisible = false;
+        } elseif ($enabledDesktop && !$enabledMobile) {
+            $responsiveClass = 'hidden md:block';
+        } elseif (!$enabledDesktop && $enabledMobile) {
+            $responsiveClass = 'block md:hidden';
+        }
+
         $badges = $settings['badges'] ?? null;
-        if (!is_array($badges) || empty($badges)) {
-            // Smart Fallback from Product Benefits & HPLC
+        if ($badges === null) {
+            // Smart Fallback only when overlays configuration has never been initialized
             $rawBenefitsEn = is_array($this->benefits_en) ? $this->benefits_en : [];
             $rawBenefitsAr = is_array($this->benefits_ar) ? $this->benefits_ar : [];
 
@@ -815,13 +832,15 @@ class Product extends Model implements HasMedia
         }
 
         return [
+            'is_visible' => (bool) $isVisible,
+            'responsive_class' => $responsiveClass,
             'enabled_desktop' => (bool) $enabledDesktop,
             'enabled_mobile' => (bool) $enabledMobile,
             'watermark_enabled' => (bool) $watermarkEnabled,
             'watermark_en' => $watermarkEn,
             'watermark_ar' => $watermarkAr,
             'watermark' => $isRtl && !empty($watermarkAr) ? $watermarkAr : $watermarkEn,
-            'badges' => array_values($badges),
+            'badges' => is_array($badges) ? array_values($badges) : [],
         ];
     }
 
@@ -900,6 +919,20 @@ class Product extends Model implements HasMedia
         $settings = is_array($this->section_settings) ? ($this->section_settings['protocol_durations'] ?? []) : [];
         $isRtl = app()->getLocale() === 'ar';
 
+        $enabledDesktop = array_key_exists('enabled_desktop', $settings) ? (bool) $settings['enabled_desktop'] : true;
+        $enabledMobile = array_key_exists('enabled_mobile', $settings) ? (bool) $settings['enabled_mobile'] : true;
+
+        $isVisible = $enabledDesktop || $enabledMobile;
+        $responsiveClass = '';
+        if (!$enabledDesktop && !$enabledMobile) {
+            $responsiveClass = 'hidden';
+            $isVisible = false;
+        } elseif ($enabledDesktop && !$enabledMobile) {
+            $responsiveClass = 'hidden md:block';
+        } elseif (!$enabledDesktop && $enabledMobile) {
+            $responsiveClass = 'block md:hidden';
+        }
+
         $headingEn = !empty($settings['heading_en']) ? $settings['heading_en'] : 'SELECT PROTOCOL DURATION:';
         $headingAr = !empty($settings['heading_ar']) ? $settings['heading_ar'] : 'اختر خطة البروتوكول العلاجي:';
 
@@ -907,7 +940,8 @@ class Product extends Model implements HasMedia
         $subheadingAr = !empty($settings['subheading_ar']) ? $settings['subheading_ar'] : 'تسعير بروتوكولي مدروس';
 
         $tiers = $settings['tiers'] ?? null;
-        if (!is_array($tiers) || empty($tiers)) {
+        if ($tiers === null) {
+            // Smart Fallback only when duration tiers have never been initialized
             $tiers = [
                 [
                     'id' => 'tier_30',
@@ -943,39 +977,44 @@ class Product extends Model implements HasMedia
         $originalUnit = (float) ($this->price ?: $basePrice);
         $calculatedTiers = [];
 
-        foreach ($tiers as $tier) {
-            $multiplier = max(1, (int) ($tier['multiplier'] ?? 1));
-            $rawTotal = $basePrice * $multiplier;
-            $regularTotal = $originalUnit * $multiplier;
-            $discType = $tier['discount_type'] ?? 'percentage';
-            $discVal = (float) ($tier['discount_value'] ?? 0);
+        if (is_array($tiers)) {
+            foreach ($tiers as $tier) {
+                if (!is_array($tier) || empty($tier['multiplier'])) continue;
+                $multiplier = max(1, (int) ($tier['multiplier'] ?? 1));
+                $rawTotal = $basePrice * $multiplier;
+                $regularTotal = $originalUnit * $multiplier;
+                $discType = $tier['discount_type'] ?? 'percentage';
+                $discVal = (float) ($tier['discount_value'] ?? 0);
 
-            $discAmount = ($discType === 'percentage') ? ($rawTotal * $discVal / 100.0) : min($rawTotal, $discVal);
-            $finalPrice = max(0, $rawTotal - $discAmount);
-            $totalSavings = max(0, $regularTotal - $finalPrice);
-            $effectiveSavings = ($totalSavings > 0) ? $totalSavings : $discAmount;
-            $unitPrice = $multiplier > 0 ? round($finalPrice / $multiplier, 2) : $finalPrice;
-            $discPct = ($discType === 'percentage') ? round($discVal) : ($regularTotal > 0 ? round(($effectiveSavings / $regularTotal) * 100) : 0);
+                $discAmount = ($discType === 'percentage') ? ($rawTotal * $discVal / 100.0) : min($rawTotal, $discVal);
+                $finalPrice = max(0, $rawTotal - $discAmount);
+                $totalSavings = max(0, $regularTotal - $finalPrice);
+                $effectiveSavings = ($totalSavings > 0) ? $totalSavings : $discAmount;
+                $unitPrice = $multiplier > 0 ? round($finalPrice / $multiplier, 2) : $finalPrice;
+                $discPct = ($discType === 'percentage') ? round($discVal) : ($regularTotal > 0 ? round(($effectiveSavings / $regularTotal) * 100) : 0);
 
-            $calculatedTiers[] = array_merge($tier, [
-                'multiplier' => $multiplier,
-                'raw_total' => round($rawTotal, 2),
-                'regular_total' => round($regularTotal, 2),
-                'discount_amount' => round($discAmount, 2),
-                'total_savings' => round($effectiveSavings, 2),
-                'discount_percent' => $discPct,
-                'has_discount' => ($effectiveSavings > 0.01),
-                'final_price' => round($finalPrice, 2),
-                'unit_price' => $unitPrice,
-                'display_title' => $isRtl && !empty($tier['title_ar']) ? $tier['title_ar'] : ($tier['title_en'] ?? ''),
-                'display_badge' => $isRtl && !empty($tier['badge_ar']) ? $tier['badge_ar'] : ($tier['badge_en'] ?? ''),
-                'display_serving' => $isRtl && !empty($tier['serving_ar']) ? $tier['serving_ar'] : ($tier['serving_en'] ?? ''),
-            ]);
+                $calculatedTiers[] = array_merge($tier, [
+                    'multiplier' => $multiplier,
+                    'raw_total' => round($rawTotal, 2),
+                    'regular_total' => round($regularTotal, 2),
+                    'discount_amount' => round($discAmount, 2),
+                    'total_savings' => round($effectiveSavings, 2),
+                    'discount_percent' => $discPct,
+                    'has_discount' => ($effectiveSavings > 0.01),
+                    'final_price' => round($finalPrice, 2),
+                    'unit_price' => $unitPrice,
+                    'display_title' => $isRtl && !empty($tier['title_ar']) ? $tier['title_ar'] : ($tier['title_en'] ?? ''),
+                    'display_badge' => $isRtl && !empty($tier['badge_ar']) ? $tier['badge_ar'] : ($tier['badge_en'] ?? ''),
+                    'display_serving' => $isRtl && !empty($tier['serving_ar']) ? $tier['serving_ar'] : ($tier['serving_en'] ?? ''),
+                ]);
+            }
         }
 
         return [
-            'enabled_desktop' => (bool) ($settings['enabled_desktop'] ?? true),
-            'enabled_mobile' => (bool) ($settings['enabled_mobile'] ?? true),
+            'is_visible' => (bool) $isVisible,
+            'responsive_class' => $responsiveClass,
+            'enabled_desktop' => (bool) $enabledDesktop,
+            'enabled_mobile' => (bool) $enabledMobile,
             'heading' => $isRtl ? $headingAr : $headingEn,
             'heading_en' => $headingEn,
             'heading_ar' => $headingAr,
@@ -993,6 +1032,99 @@ class Product extends Model implements HasMedia
     {
         $blocks = is_array($this->section_settings) ? ($this->section_settings['custom_blocks'] ?? []) : [];
         return is_array($blocks) ? array_values($blocks) : [];
+    }
+
+    /**
+     * Get validated, responsive product detail footer and trust configuration.
+     *
+     * @return array
+     */
+    public function getFooterConfig(): array
+    {
+        $settings = is_array($this->section_settings) ? ($this->section_settings['footer'] ?? []) : [];
+        $isRtl = app()->getLocale() === 'ar';
+
+        $globalEnabled = (bool) Setting::get("pdetail_footer_enabled", true);
+
+        $enabledDesktop = array_key_exists('enabled_desktop', $settings)
+            ? (bool) $settings['enabled_desktop']
+            : $globalEnabled;
+
+        $enabledMobile = array_key_exists('enabled_mobile', $settings)
+            ? (bool) $settings['enabled_mobile']
+            : $globalEnabled;
+
+        $isVisible = $globalEnabled && ($enabledDesktop || $enabledMobile);
+
+        $responsiveClass = '';
+        if (!$enabledDesktop && !$enabledMobile) {
+            $responsiveClass = 'hidden';
+            $isVisible = false;
+        } elseif ($enabledDesktop && !$enabledMobile) {
+            $responsiveClass = 'hidden md:block';
+        } elseif (!$enabledDesktop && $enabledMobile) {
+            $responsiveClass = 'block md:hidden';
+        }
+
+        // Custom mission/tagline text
+        $taglineEn = trim($settings['tagline_en'] ?? '');
+        $taglineAr = trim($settings['tagline_ar'] ?? '');
+        $tagline = $isRtl && !empty($taglineAr) ? $taglineAr : ($taglineEn ?: $taglineAr);
+
+        // Custom Disclaimer (FDA/SFDA regulatory remark)
+        $disclaimerEn = trim($settings['disclaimer_en'] ?? '');
+        $disclaimerAr = trim($settings['disclaimer_ar'] ?? '');
+        $disclaimer = $isRtl && !empty($disclaimerAr) ? $disclaimerAr : ($disclaimerEn ?: $disclaimerAr);
+
+        // Custom CTA Banner (e.g. Longevity Consultation, Support Hotline, etc.)
+        $ctaEnabled = !empty($settings['cta_enabled']);
+        $ctaTitleEn = trim($settings['cta_title_en'] ?? '');
+        $ctaTitleAr = trim($settings['cta_title_ar'] ?? '');
+        $ctaTitle = $isRtl && !empty($ctaTitleAr) ? $ctaTitleAr : ($ctaTitleEn ?: $ctaTitleAr);
+        $ctaDescEn = trim($settings['cta_desc_en'] ?? '');
+        $ctaDescAr = trim($settings['cta_desc_ar'] ?? '');
+        $ctaDesc = $isRtl && !empty($ctaDescAr) ? $ctaDescAr : ($ctaDescEn ?: $ctaDescAr);
+        $ctaBtnTextEn = trim($settings['cta_btn_text_en'] ?? '');
+        $ctaBtnTextAr = trim($settings['cta_btn_text_ar'] ?? '');
+        $ctaBtnText = $isRtl && !empty($ctaBtnTextAr) ? $ctaBtnTextAr : ($ctaBtnTextEn ?: $ctaBtnTextAr);
+        $ctaBtnUrl = trim($settings['cta_btn_url'] ?? '');
+
+        // Toggles
+        $showSocialLinks = array_key_exists('show_social_links', $settings) ? (bool) $settings['show_social_links'] : true;
+        $showExploreLinks = array_key_exists('show_explore_links', $settings) ? (bool) $settings['show_explore_links'] : true;
+        $showSupportLinks = array_key_exists('show_support_links', $settings) ? (bool) $settings['show_support_links'] : true;
+        $showMapReplay = array_key_exists('show_map_replay', $settings) ? (bool) $settings['show_map_replay'] : true;
+        $showDisclaimer = array_key_exists('show_disclaimer', $settings) ? (bool) $settings['show_disclaimer'] : true;
+
+        return [
+            'is_visible' => $isVisible,
+            'enabled_desktop' => $enabledDesktop,
+            'enabled_mobile' => $enabledMobile,
+            'responsive_class' => $responsiveClass,
+            'tagline' => $tagline,
+            'tagline_en' => $taglineEn,
+            'tagline_ar' => $taglineAr,
+            'disclaimer' => $disclaimer,
+            'disclaimer_en' => $disclaimerEn,
+            'disclaimer_ar' => $disclaimerAr,
+            'cta_enabled' => $ctaEnabled,
+            'cta_title' => $ctaTitle,
+            'cta_title_en' => $ctaTitleEn,
+            'cta_title_ar' => $ctaTitleAr,
+            'cta_desc' => $ctaDesc,
+            'cta_desc_en' => $ctaDescEn,
+            'cta_desc_ar' => $ctaDescAr,
+            'cta_btn_text' => $ctaBtnText,
+            'cta_btn_text_en' => $ctaBtnTextEn,
+            'cta_btn_text_ar' => $ctaBtnTextAr,
+            'cta_btn_url' => $ctaBtnUrl,
+            'show_social_links' => $showSocialLinks,
+            'show_explore_links' => $showExploreLinks,
+            'show_support_links' => $showSupportLinks,
+            'show_map_replay' => $showMapReplay,
+            'show_disclaimer' => $showDisclaimer,
+            'theme' => in_array($settings['theme'] ?? '', ['default', 'dark', 'light'], true) ? $settings['theme'] : 'default',
+        ];
     }
 
     /**

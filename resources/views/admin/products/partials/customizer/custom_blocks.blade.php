@@ -45,7 +45,7 @@
 
             <button type="button" 
                     class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 flex items-center justify-center transition-all cursor-pointer shrink-0 mt-0.5"
-                    onclick="toggleSectionCardDrawer('custom_blocks')">
+                    onclick="event.stopPropagation(); toggleSectionCardDrawer('custom_blocks')">
                 <i class="fa-solid fa-chevron-down text-xs transition-transform duration-300" 
                    id="chevron-icon-custom_blocks"></i>
             </button>
@@ -55,6 +55,7 @@
     <!-- Card Body Drawer -->
     <div class="hidden p-5 sm:p-6 bg-slate-50/50 dark:bg-[#02131F]/50 border-t border-slate-100 dark:border-slate-800/80 space-y-5"
          id="drawer-body-custom_blocks">
+        <input type="hidden" name="section_settings[custom_blocks_present]" value="1">
         
         <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
             <div>
@@ -160,6 +161,16 @@
                     {{ $isAr ? 'لا توجد أقسام موديلر إضافية حالياً. اضغط "إضافة قسم أسئلة شائعة (FAQ)" لإنشاء قسم جديد.' : 'No additional modular blocks configured yet. Click "Add FAQ Block" to create one.' }}
                 </div>
             @endforelse
+        </div>
+
+        <!-- Drawer Footer Close Button -->
+        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end">
+            <button type="button" 
+                    onclick="toggleSectionCardDrawer('custom_blocks')" 
+                    class="px-4 py-2 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-bold transition-all flex items-center gap-2 cursor-pointer border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95">
+                <i class="fa-solid fa-chevron-up text-xs text-slate-400"></i>
+                <span>{{ $isAr ? 'إغلاق نافذة التعديل' : 'Close Section Editor' }}</span>
+            </button>
         </div>
     </div>
 </div>

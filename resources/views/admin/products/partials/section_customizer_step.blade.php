@@ -208,6 +208,24 @@
             'description_en' => 'Recommended complementary formulations that act synergistically with this bioceutical with controlled discounts.',
             'description_ar' => 'المستحضرات التكميلية الموصى بها وباقات الخصم المنسق لتعزيز النتائج الحيوية.',
         ],
+        'footer' => [
+            'num' => '09',
+            'icon' => 'fa-window-maximize',
+            'color' => '#0A4F78',
+            'color_light' => 'rgba(10, 79, 120, 0.12)',
+            'color_border' => 'rgba(10, 79, 120, 0.35)',
+            'name_en' => 'Storefront Footer & Regulatory Trust Studio',
+            'name_ar' => 'تذييل صفحة المنتج وشريط الاستشارة والإخلاء الطبي',
+            'tag' => 'PAGE FOOTER',
+            'has_open_state' => false,
+            'has_custom_content' => false,
+            'default_badge_en' => '',
+            'default_badge_ar' => '',
+            'default_title_en' => '',
+            'default_title_ar' => '',
+            'description_en' => 'Controls footer visibility on the product page, custom brand mission tagline, medical disclaimer, and optional consultation CTA banner.',
+            'description_ar' => 'التحكم في ظهور الفوتر بصفحة المنتج، صياغة رسالة العلامة التجارية المخصصة، إخلاء المسؤولية الطبية، وشريط الاستشارة السريرية.',
+        ],
     ];
 
     $allProductList = $allProducts ?? collect();
@@ -221,6 +239,7 @@
     $protocolDurationsData = $prodModel ? $prodModel->getProtocolDurationsConfig() : [];
     $buyBoxData = $prodModel ? $prodModel->getBuyBoxConfig() : [];
     $customBlocksData = $prodModel ? $prodModel->getCustomBlocksConfig() : [];
+    $footerData = $prodModel ? $prodModel->getFooterConfig() : [];
 @endphp
 
 <style>
@@ -463,6 +482,11 @@
                     <i class="fa-solid fa-check-double"></i>
                     <span>{{ $isAr ? 'تفعيل الكل' : 'Enable All' }}</span>
                 </button>
+                <button type="button" onclick="customizerApplyPreset('disable_all')" 
+                        class="px-3.5 sm:px-4 py-2 rounded-xl bg-rose-500/25 hover:bg-rose-500/35 text-rose-200 text-[11px] sm:text-xs font-black transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer border border-rose-500/30 shadow-md active:scale-95">
+                    <i class="fa-solid fa-eye-slash"></i>
+                    <span>{{ $isAr ? 'إخفاء الكل' : 'Hide All' }}</span>
+                </button>
                 <button type="button" onclick="triggerStickyPreviewSync()" 
                         class="px-3 sm:px-3.5 py-2 rounded-xl bg-[#2A8FC2] hover:bg-[#2277a3] text-white text-[11px] sm:text-xs font-black transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer shadow-md active:scale-95">
                     <i class="fa-solid fa-rotate"></i>
@@ -603,7 +627,7 @@
                             <!-- Expand / Collapse Drawer Chevron Button -->
                             <button type="button" 
                                     class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 flex items-center justify-center transition-all cursor-pointer shrink-0 mt-0.5"
-                                    onclick="toggleSectionCardDrawer('{{ $sKey }}')">
+                                    onclick="event.stopPropagation(); toggleSectionCardDrawer('{{ $sKey }}')">
                                 <i class="fa-solid fa-chevron-down text-xs transition-transform duration-300 {{ $isCardDrawerOpen ? 'rotate-180' : '' }}" 
                                    id="chevron-icon-{{ $sKey }}"></i>
                             </button>
@@ -613,8 +637,9 @@
                         <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5" 
                              onclick="event.stopPropagation()">
                             
-                            <!-- Status Chip (Left) -->
-                            <div class="flex items-center gap-2">
+                            <!-- Status Chip (Left) & Master Quick-Toggle -->
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <input type="hidden" name="section_settings[{{ $sKey }}][present]" value="1">
                                 <span class="bz-status-chip text-[10px] font-mono font-bold px-2.5 py-1 rounded-full {{ ($enDesktop && $enMobile) ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20' : (($enDesktop || $enMobile) ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20' : 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20') }}"
                                       id="status-chip-{{ $sKey }}">
                                     @if($enDesktop && $enMobile)
@@ -627,6 +652,15 @@
                                         <i class="fa-solid fa-eye-slash text-[9px] mr-1 ml-1"></i> {{ $isAr ? 'معطل بالكامل' : 'Hidden Everywhere' }}
                                     @endif
                                 </span>
+
+                                <button type="button" 
+                                        onclick="event.stopPropagation(); toggleSectionMasterVisibility('{{ $sKey }}')"
+                                        class="bz-master-toggle-btn px-2.5 py-1 rounded-full text-[10px] font-bold transition-all flex items-center gap-1.5 border shadow-xs cursor-pointer {{ ($enDesktop || $enMobile) ? 'bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-600 border-slate-200 hover:border-rose-300 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-rose-950/40 dark:hover:text-rose-400' : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20' }}"
+                                        id="master-toggle-btn-{{ $sKey }}"
+                                        title="{{ $isAr ? 'إخفاء أو إظهار هذا القسم بنقرة واحدة' : 'Quick toggle section on/off everywhere' }}">
+                                    <i class="fa-solid {{ ($enDesktop || $enMobile) ? 'fa-eye-slash text-slate-400 hover:text-rose-500' : 'fa-eye text-emerald-500' }}" id="master-toggle-icon-{{ $sKey }}"></i>
+                                    <span id="master-toggle-text-{{ $sKey }}">{{ ($enDesktop || $enMobile) ? ($isAr ? 'إخفاء' : 'Hide') : ($isAr ? 'إظهار' : 'Show') }}</span>
+                                </button>
                             </div>
 
                             <!-- Interactive Switches (Right) -->
@@ -869,6 +903,8 @@
                             @include('admin.products.partials.customizer.sec5_warnings')
                         @elseif($sKey === 'sec6')
                             @include('admin.products.partials.customizer.sec6_certifications')
+                        @elseif($sKey === 'footer')
+                            @include('admin.products.partials.customizer.footer')
                         @endif
 
                         <!-- ==========================================================
@@ -1099,6 +1135,24 @@
                             </div>
                         @endif
 
+                        <!-- Section Drawer Footer Dock: Quick Close & Visibility Controls -->
+                        <div class="mt-6 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-slate-100/70 dark:bg-[#02131F]/90 p-3 sm:p-4 rounded-2xl">
+                            <button type="button" 
+                                    onclick="toggleSectionMasterVisibility('{{ $sKey }}')" 
+                                    class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer shadow-sm border {{ ($enDesktop || $enMobile) ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20 hover:bg-rose-500/20' : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/20' }}"
+                                    id="drawer-toggle-btn-{{ $sKey }}">
+                                <i class="fa-solid {{ ($enDesktop || $enMobile) ? 'fa-eye-slash' : 'fa-eye' }}" id="drawer-toggle-icon-{{ $sKey }}"></i>
+                                <span id="drawer-toggle-text-{{ $sKey }}">{{ ($enDesktop || $enMobile) ? ($isAr ? 'إخفاء هذا القسم من المتجر' : 'Hide Section Everywhere') : ($isAr ? 'إظهار هذا القسم في المتجر' : 'Enable Section Everywhere') }}</span>
+                            </button>
+
+                            <button type="button" 
+                                    onclick="toggleSectionCardDrawer('{{ $sKey }}')" 
+                                    class="px-4 py-2 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-bold transition-all flex items-center gap-2 cursor-pointer border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95">
+                                <i class="fa-solid fa-chevron-up text-xs text-slate-400"></i>
+                                <span>{{ $isAr ? 'إغلاق نافذة التعديل' : 'Close Section Editor' }}</span>
+                            </button>
+                        </div>
+
                     </div>
                 </div>
             @endforeach
@@ -1309,7 +1363,7 @@
         reapplyCurrentScopeFilter();
     }
 
-    // Update Header Status Chip
+    // Update Header Status Chip & Visual Card Demarcation
     function updateCardStatusChip(secKey) {
         const card = document.getElementById('card-sec-' + secKey);
         const chip = document.getElementById('status-chip-' + secKey);
@@ -1318,6 +1372,7 @@
         const isDesktop = card.querySelector('.customizer-desktop-toggle')?.checked;
         const isMobile = card.querySelector('.customizer-mobile-toggle')?.checked;
         const isAr = {{ $isAr ? 'true' : 'false' }};
+        const isAnyEnabled = isDesktop || isMobile;
 
         chip.className = 'bz-status-chip text-[10px] font-mono font-bold px-2 py-0.5 rounded-full transition-all';
         if (isDesktop && isMobile) {
@@ -1332,6 +1387,68 @@
         } else {
             chip.classList.add('bg-rose-500/10', 'text-rose-600', 'dark:text-rose-400', 'border', 'border-rose-500/20');
             chip.innerHTML = '<i class="fa-solid fa-eye-slash text-[9px] mr-1 ml-1"></i> ' + (isAr ? 'معطل بالكامل' : 'Hidden Everywhere');
+        }
+
+        // Tactile Visual Feedback on Card: Dim when completely hidden
+        if (!isAnyEnabled) {
+            card.classList.add('opacity-75', 'bg-slate-50/60', 'dark:bg-slate-900/40');
+        } else {
+            card.classList.remove('opacity-75', 'bg-slate-50/60', 'dark:bg-slate-900/40');
+        }
+
+        // Sync 1-Click Header Master Button
+        const masterBtn = document.getElementById('master-toggle-btn-' + secKey);
+        const masterIcon = document.getElementById('master-toggle-icon-' + secKey);
+        const masterText = document.getElementById('master-toggle-text-' + secKey);
+        if (masterBtn && masterIcon && masterText) {
+            if (isAnyEnabled) {
+                masterBtn.className = 'bz-master-toggle-btn px-2.5 py-1 rounded-full text-[10px] font-bold transition-all flex items-center gap-1.5 border shadow-xs cursor-pointer bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-600 border-slate-200 hover:border-rose-300 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-rose-950/40 dark:hover:text-rose-400';
+                masterIcon.className = 'fa-solid fa-eye-slash text-slate-400 hover:text-rose-500';
+                masterText.textContent = isAr ? 'إخفاء' : 'Hide';
+            } else {
+                masterBtn.className = 'bz-master-toggle-btn px-2.5 py-1 rounded-full text-[10px] font-bold transition-all flex items-center gap-1.5 border shadow-xs cursor-pointer bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20';
+                masterIcon.className = 'fa-solid fa-eye text-emerald-500';
+                masterText.textContent = isAr ? 'إظهار' : 'Show';
+            }
+        }
+
+        // Sync 1-Click Drawer Footer Button
+        const drawerBtn = document.getElementById('drawer-toggle-btn-' + secKey);
+        const drawerIcon = document.getElementById('drawer-toggle-icon-' + secKey);
+        const drawerText = document.getElementById('drawer-toggle-text-' + secKey);
+        if (drawerBtn && drawerIcon && drawerText) {
+            if (isAnyEnabled) {
+                drawerBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer shadow-sm border bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20 hover:bg-rose-500/20';
+                drawerIcon.className = 'fa-solid fa-eye-slash';
+                drawerText.textContent = isAr ? 'إخفاء هذا القسم من المتجر' : 'Hide Section Everywhere';
+            } else {
+                drawerBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer shadow-sm border bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/20';
+                drawerIcon.className = 'fa-solid fa-eye';
+                drawerText.textContent = isAr ? 'إظهار هذا القسم في المتجر' : 'Enable Section Everywhere';
+            }
+        }
+    }
+
+    // 1-Click Master Visibility Switcher
+    function toggleSectionMasterVisibility(secKey) {
+        const card = document.getElementById('card-sec-' + secKey);
+        if (!card) return;
+
+        const desktopInput = card.querySelector('.customizer-desktop-toggle');
+        const mobileInput = card.querySelector('.customizer-mobile-toggle');
+        if (!desktopInput || !mobileInput) return;
+
+        const currentlyVisible = desktopInput.checked || mobileInput.checked;
+        const targetState = !currentlyVisible;
+
+        desktopInput.checked = targetState;
+        mobileInput.checked = targetState;
+
+        handleSwitchChange(desktopInput, 'desktop', secKey);
+        handleSwitchChange(mobileInput, 'mobile', secKey);
+
+        if (typeof triggerStickyPreviewSync === 'function') {
+            triggerStickyPreviewSync();
         }
     }
 
@@ -1426,6 +1543,21 @@
             document.querySelectorAll('.customizer-mobile-toggle').forEach(el => {
                 if (!el.checked) {
                     el.checked = true;
+                    const secKey = el.closest('.bz-customizer-card')?.dataset.sectionKey;
+                    handleSwitchChange(el, 'mobile', secKey);
+                }
+            });
+        } else if (preset === 'disable_all') {
+            document.querySelectorAll('.customizer-desktop-toggle').forEach(el => {
+                if (el.checked) {
+                    el.checked = false;
+                    const secKey = el.closest('.bz-customizer-card')?.dataset.sectionKey;
+                    handleSwitchChange(el, 'desktop', secKey);
+                }
+            });
+            document.querySelectorAll('.customizer-mobile-toggle').forEach(el => {
+                if (el.checked) {
+                    el.checked = false;
                     const secKey = el.closest('.bz-customizer-card')?.dataset.sectionKey;
                     handleSwitchChange(el, 'mobile', secKey);
                 }

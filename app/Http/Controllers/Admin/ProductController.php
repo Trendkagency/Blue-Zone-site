@@ -804,7 +804,7 @@ class ProductController extends Controller
         if ($request->has('section_settings') || isset($data['section_settings'])) {
             $raw = $request->input('section_settings', $data['section_settings'] ?? []);
             $clean = is_array($existing) ? $existing : [];
-            $allKeys = ['dossier', 'sec1', 'sec2', 'sec3', 'sec4', 'sec5', 'sec6', 'buy_box', 'related'];
+            $allKeys = ['dossier', 'sec1', 'sec2', 'sec3', 'sec4', 'sec5', 'sec6', 'buy_box', 'related', 'footer'];
 
             // 1. Process Core Dossier & Monograph Sections
             foreach ($allKeys as $key) {
@@ -846,6 +846,8 @@ class ProductController extends Controller
                     $clean[$key]['items'] = array_values(array_filter($sec['items'], function ($item) {
                         return is_array($item) && !empty(array_filter($item));
                     }));
+                } elseif (isset($raw[$key])) {
+                    $clean[$key]['items'] = [];
                 } elseif (isset($existSec['items'])) {
                     $clean[$key]['items'] = $existSec['items'];
                 }
@@ -856,6 +858,8 @@ class ProductController extends Controller
                         $clean[$key]['quality_badges'] = array_values(array_filter($sec['quality_badges'], function ($b) {
                             return is_array($b) && (!empty($b['text_en']) || !empty($b['text_ar']));
                         }));
+                    } elseif (isset($raw[$key])) {
+                        $clean[$key]['quality_badges'] = [];
                     } elseif (isset($existSec['quality_badges'])) {
                         $clean[$key]['quality_badges'] = $existSec['quality_badges'];
                     }
@@ -872,6 +876,8 @@ class ProductController extends Controller
                             }
                             return !empty(trim($b));
                         }));
+                    } elseif (isset($raw[$key])) {
+                        $clean[$key]['benefits'] = [];
                     } elseif (isset($existSec['benefits'])) {
                         $clean[$key]['benefits'] = $existSec['benefits'];
                     }
@@ -879,6 +885,8 @@ class ProductController extends Controller
                         $clean[$key]['phases'] = array_values(array_filter($sec['phases'], function ($p) {
                             return is_array($p) && (!empty($p['title_en']) || !empty($p['title_ar']) || !empty($p['phase_label']));
                         }));
+                    } elseif (isset($raw[$key])) {
+                        $clean[$key]['phases'] = [];
                     } elseif (isset($existSec['phases'])) {
                         $clean[$key]['phases'] = $existSec['phases'];
                     }
@@ -894,6 +902,8 @@ class ProductController extends Controller
                         $clean[$key]['cards'] = array_values(array_filter($sec['cards'], function ($c) {
                             return is_array($c) && (!empty($c['title_en']) || !empty($c['title_ar']));
                         }));
+                    } elseif (isset($raw[$key])) {
+                        $clean[$key]['cards'] = [];
                     } elseif (isset($existSec['cards'])) {
                         $clean[$key]['cards'] = $existSec['cards'];
                     }
@@ -911,6 +921,8 @@ class ProductController extends Controller
                         $clean[$key]['pathways'] = array_values(array_filter($sec['pathways'], function ($p) {
                             return is_array($p) && (!empty($p['title_en']) || !empty($p['title_ar']));
                         }));
+                    } elseif (isset($raw[$key])) {
+                        $clean[$key]['pathways'] = [];
                     } elseif (isset($existSec['pathways'])) {
                         $clean[$key]['pathways'] = $existSec['pathways'];
                     }
@@ -926,6 +938,8 @@ class ProductController extends Controller
                         $clean[$key]['purity_badges'] = array_values(array_filter($sec['purity_badges'], function ($pb) {
                             return is_array($pb) && (!empty($pb['text_en']) || !empty($pb['text_ar']));
                         }));
+                    } elseif (isset($raw[$key])) {
+                        $clean[$key]['purity_badges'] = [];
                     } elseif (isset($existSec['purity_badges'])) {
                         $clean[$key]['purity_badges'] = $existSec['purity_badges'];
                     }
@@ -937,11 +951,15 @@ class ProductController extends Controller
                         $clean[$key]['certificates'] = array_values(array_filter($sec['certificates'], function ($cert) {
                             return is_array($cert) && (!empty($cert['name_en']) || !empty($cert['name_ar']));
                         }));
+                    } elseif (isset($raw[$key])) {
+                        $clean[$key]['certificates'] = [];
                     } elseif (isset($existSec['certificates'])) {
                         $clean[$key]['certificates'] = $existSec['certificates'];
                     }
                     if (isset($sec['specs']) && is_array($sec['specs'])) {
                         $clean[$key]['specs'] = $sec['specs'];
+                    } elseif (isset($raw[$key])) {
+                        $clean[$key]['specs'] = [];
                     } elseif (isset($existSec['specs'])) {
                         $clean[$key]['specs'] = $existSec['specs'];
                     }
@@ -969,6 +987,8 @@ class ProductController extends Controller
                         $clean[$key]['trust_badges'] = array_values(array_filter($sec['trust_badges'], function ($tb) {
                             return is_array($tb) && (!empty($tb['text_en']) || !empty($tb['text_ar']));
                         }));
+                    } elseif (isset($raw[$key])) {
+                        $clean[$key]['trust_badges'] = [];
                     } elseif (isset($existSec['trust_badges'])) {
                         $clean[$key]['trust_badges'] = $existSec['trust_badges'];
                     }
@@ -998,9 +1018,15 @@ class ProductController extends Controller
                 $hoRaw = $raw['hero_overlays'];
                 $hoExist = $clean['hero_overlays'] ?? [];
                 $clean['hero_overlays'] = [
-                    'enabled_desktop' => isset($hoRaw['enabled_desktop']) ? (bool) $hoRaw['enabled_desktop'] : ($hoExist['enabled_desktop'] ?? true),
-                    'enabled_mobile' => isset($hoRaw['enabled_mobile']) ? (bool) $hoRaw['enabled_mobile'] : ($hoExist['enabled_mobile'] ?? true),
-                    'watermark_enabled' => isset($hoRaw['watermark_enabled']) ? (bool) $hoRaw['watermark_enabled'] : ($hoExist['watermark_enabled'] ?? true),
+                    'enabled_desktop' => isset($hoRaw['enabled_desktop']) 
+                        ? ($hoRaw['enabled_desktop'] === '1' || $hoRaw['enabled_desktop'] === 1 || $hoRaw['enabled_desktop'] === true) 
+                        : ($hoExist['enabled_desktop'] ?? true),
+                    'enabled_mobile' => isset($hoRaw['enabled_mobile']) 
+                        ? ($hoRaw['enabled_mobile'] === '1' || $hoRaw['enabled_mobile'] === 1 || $hoRaw['enabled_mobile'] === true) 
+                        : ($hoExist['enabled_mobile'] ?? true),
+                    'watermark_enabled' => isset($hoRaw['watermark_enabled']) 
+                        ? ($hoRaw['watermark_enabled'] === '1' || $hoRaw['watermark_enabled'] === 1 || $hoRaw['watermark_enabled'] === true) 
+                        : ($hoExist['watermark_enabled'] ?? true),
                     'watermark_en' => trim($hoRaw['watermark_en'] ?? ($hoExist['watermark_en'] ?? 'A Sharper You')),
                     'watermark_ar' => trim($hoRaw['watermark_ar'] ?? ($hoExist['watermark_ar'] ?? 'نسخة أكثر صفاءً وتركيزاً')),
                     'badges' => [],
@@ -1021,8 +1047,6 @@ class ProductController extends Controller
                             ];
                         }
                     }
-                } elseif (isset($hoExist['badges'])) {
-                    $clean['hero_overlays']['badges'] = $hoExist['badges'];
                 }
             }
 
@@ -1031,8 +1055,12 @@ class ProductController extends Controller
                 $pdRaw = $raw['protocol_durations'];
                 $pdExist = $clean['protocol_durations'] ?? [];
                 $clean['protocol_durations'] = [
-                    'enabled_desktop' => isset($pdRaw['enabled_desktop']) ? (bool) $pdRaw['enabled_desktop'] : ($pdExist['enabled_desktop'] ?? true),
-                    'enabled_mobile' => isset($pdRaw['enabled_mobile']) ? (bool) $pdRaw['enabled_mobile'] : ($pdExist['enabled_mobile'] ?? true),
+                    'enabled_desktop' => isset($pdRaw['enabled_desktop']) 
+                        ? ($pdRaw['enabled_desktop'] === '1' || $pdRaw['enabled_desktop'] === 1 || $pdRaw['enabled_desktop'] === true) 
+                        : ($pdExist['enabled_desktop'] ?? true),
+                    'enabled_mobile' => isset($pdRaw['enabled_mobile']) 
+                        ? ($pdRaw['enabled_mobile'] === '1' || $pdRaw['enabled_mobile'] === 1 || $pdRaw['enabled_mobile'] === true) 
+                        : ($pdExist['enabled_mobile'] ?? true),
                     'heading_en' => trim($pdRaw['heading_en'] ?? ($pdExist['heading_en'] ?? 'SELECT PROTOCOL DURATION:')),
                     'heading_ar' => trim($pdRaw['heading_ar'] ?? ($pdExist['heading_ar'] ?? 'اختر خطة البروتوكول العلاجي:')),
                     'subheading_en' => trim($pdRaw['subheading_en'] ?? ($pdExist['subheading_en'] ?? 'Controlled Protocol Pricing')),
@@ -1059,8 +1087,6 @@ class ProductController extends Controller
                             ];
                         }
                     }
-                } elseif (isset($pdExist['tiers'])) {
-                    $clean['protocol_durations']['tiers'] = $pdExist['tiers'];
                 }
             }
 
@@ -1075,17 +1101,51 @@ class ProductController extends Controller
                             'type' => in_array($cbType, ['faq', 'rich_text', 'features_grid'], true) ? $cbType : 'faq',
                             'title_en' => trim($cb['title_en'] ?? ''),
                             'title_ar' => trim($cb['title_ar'] ?? ''),
-                            'enabled_desktop' => !isset($cb['enabled_desktop']) || (bool) $cb['enabled_desktop'],
-                            'enabled_mobile' => !isset($cb['enabled_mobile']) || (bool) $cb['enabled_mobile'],
+                            'enabled_desktop' => !isset($cb['enabled_desktop']) || ($cb['enabled_desktop'] === '1' || $cb['enabled_desktop'] === 1 || $cb['enabled_desktop'] === true),
+                            'enabled_mobile' => !isset($cb['enabled_mobile']) || ($cb['enabled_mobile'] === '1' || $cb['enabled_mobile'] === 1 || $cb['enabled_mobile'] === true),
                             'content_en' => $cb['content_en'] ?? '',
                             'content_ar' => $cb['content_ar'] ?? '',
                             'items' => is_array($cb['items'] ?? null) ? array_values(array_filter($cb['items'])) : [],
                         ];
                     }
                 }
+            } elseif (isset($raw['custom_blocks_present']) || isset($raw['section_order']) || isset($raw['dossier'])) {
+                $clean['custom_blocks'] = [];
             }
 
-            // 5. Section Order
+            // 5. Process Storefront Footer Section Customization
+            if (isset($raw['footer']) && is_array($raw['footer'])) {
+                $fRaw = $raw['footer'];
+                $fExist = $clean['footer'] ?? [];
+                $clean['footer'] = [
+                    'enabled_desktop' => isset($fRaw['enabled_desktop']) 
+                        ? ($fRaw['enabled_desktop'] === '1' || $fRaw['enabled_desktop'] === 1 || $fRaw['enabled_desktop'] === true)
+                        : ($fExist['enabled_desktop'] ?? true),
+                    'enabled_mobile' => isset($fRaw['enabled_mobile']) 
+                        ? ($fRaw['enabled_mobile'] === '1' || $fRaw['enabled_mobile'] === 1 || $fRaw['enabled_mobile'] === true)
+                        : ($fExist['enabled_mobile'] ?? true),
+                    'tagline_en' => trim($fRaw['tagline_en'] ?? ($fExist['tagline_en'] ?? '')),
+                    'tagline_ar' => trim($fRaw['tagline_ar'] ?? ($fExist['tagline_ar'] ?? '')),
+                    'disclaimer_en' => trim($fRaw['disclaimer_en'] ?? ($fExist['disclaimer_en'] ?? '')),
+                    'disclaimer_ar' => trim($fRaw['disclaimer_ar'] ?? ($fExist['disclaimer_ar'] ?? '')),
+                    'cta_enabled' => !empty($fRaw['cta_enabled']),
+                    'cta_title_en' => trim($fRaw['cta_title_en'] ?? ($fExist['cta_title_en'] ?? '')),
+                    'cta_title_ar' => trim($fRaw['cta_title_ar'] ?? ($fExist['cta_title_ar'] ?? '')),
+                    'cta_desc_en' => trim($fRaw['cta_desc_en'] ?? ($fExist['cta_desc_en'] ?? '')),
+                    'cta_desc_ar' => trim($fRaw['cta_desc_ar'] ?? ($fExist['cta_desc_ar'] ?? '')),
+                    'cta_btn_text_en' => trim($fRaw['cta_btn_text_en'] ?? ($fExist['cta_btn_text_en'] ?? '')),
+                    'cta_btn_text_ar' => trim($fRaw['cta_btn_text_ar'] ?? ($fExist['cta_btn_text_ar'] ?? '')),
+                    'cta_btn_url' => trim($fRaw['cta_btn_url'] ?? ($fExist['cta_btn_url'] ?? '')),
+                    'show_social_links' => isset($fRaw['show_social_links']) ? !empty($fRaw['show_social_links']) : ($fExist['show_social_links'] ?? true),
+                    'show_explore_links' => isset($fRaw['show_explore_links']) ? !empty($fRaw['show_explore_links']) : ($fExist['show_explore_links'] ?? true),
+                    'show_support_links' => isset($fRaw['show_support_links']) ? !empty($fRaw['show_support_links']) : ($fExist['show_support_links'] ?? true),
+                    'show_map_replay' => isset($fRaw['show_map_replay']) ? !empty($fRaw['show_map_replay']) : ($fExist['show_map_replay'] ?? true),
+                    'show_disclaimer' => isset($fRaw['show_disclaimer']) ? !empty($fRaw['show_disclaimer']) : ($fExist['show_disclaimer'] ?? true),
+                    'theme' => in_array($fRaw['theme'] ?? '', ['default', 'dark', 'light'], true) ? $fRaw['theme'] : ($fExist['theme'] ?? 'default'),
+                ];
+            }
+
+            // 6. Section Order
             if (isset($raw['section_order']) && is_array($raw['section_order'])) {
                 $clean['section_order'] = array_values(array_intersect($raw['section_order'], $allKeys));
             }

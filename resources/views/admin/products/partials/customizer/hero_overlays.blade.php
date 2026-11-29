@@ -87,6 +87,7 @@
         </div>
 
         <div class="space-y-3" id="heroOverlayBadgesList">
+            <input type="hidden" name="section_settings[hero_overlays][badges_present]" value="1">
             @forelse($badges as $idx => $b)
                 <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 flex flex-col md:flex-row items-stretch md:items-center gap-3 overlay-badge-row" data-index="{{ $idx }}">
                     <input type="hidden" name="section_settings[hero_overlays][badges][{{ $idx }}][id]" value="{{ $b['id'] ?? ('b_'.$idx) }}">

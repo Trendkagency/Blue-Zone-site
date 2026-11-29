@@ -2,6 +2,8 @@
     'title' => null,
     'description' => null,
     'showLoader' => true,
+    'showFooter' => true,
+    'footerConfig' => [],
 ])
 
 @php
@@ -488,8 +490,20 @@
     </main>
 
     <!-- BLUE ZONE Footer Component -->
+    @php
+        $footerVisible = $showFooter && ($footerConfig['is_visible'] ?? true);
+        $footerResponsiveClass = $footerConfig['responsive_class'] ?? '';
+        $footerTheme = $footerConfig['theme'] ?? 'default';
+        $footerThemeClasses = match($footerTheme) {
+            'dark' => 'bg-[#031827] text-[#F6F5EF] border-t border-[#0A4F78]/30',
+            'light' => 'bg-[#F6F5EF] text-[#031827] border-t border-[#0A4F78]/15',
+            default => 'bg-[#F6F5EF] dark:bg-[#031827] text-[#031827] dark:text-[#F6F5EF] border-t border-[#0A4F78]/15 dark:border-[#0A4F78]/30',
+        };
+    @endphp
+
+    @if ($footerVisible)
     <footer role="contentinfo"
-        class="bg-[#F6F5EF] dark:bg-[#031827] text-[#031827] dark:text-[#F6F5EF] pt-16 pb-12 border-t border-[#0A4F78]/15 dark:border-[#0A4F78]/30 transition-colors duration-300">
+        class="{{ $footerThemeClasses }} pt-16 pb-12 transition-colors duration-300 {{ $footerResponsiveClass }}">
         <style>
             /* Bulletproof High-Contrast Footer Typography (Immune to External/Stale CSS Caches) */
             footer[role="contentinfo"] p {
@@ -537,6 +551,33 @@
             }
         </style>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Optional Clinical Consultation & Protocol Support Banner -->
+            @if(!empty($footerConfig['cta_enabled']))
+                <div class="mb-12 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#0A4F78] via-[#062B49] to-[#031827] text-white shadow-xl border border-sky-400/20 relative overflow-hidden">
+                    <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div class="space-y-2 text-center md:text-start">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-black uppercase tracking-wider border border-emerald-500/30">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span>{{ app()->getLocale() === 'ar' ? 'استشارة طبية وصيدلانية معتمدة' : 'VERIFIED CLINICAL CONSULTATION' }}</span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-black text-white tracking-wide">
+                                {{ $footerConfig['cta_title'] ?? (app()->getLocale() === 'ar' ? 'استشارة صيدلانية متخصصة وتوجيه البروتوكول العلاجي' : 'Longevity Medical Consultation & Protocol Guidance') }}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-200/90 max-w-2xl font-medium">
+                                {{ $footerConfig['cta_desc'] ?? (app()->getLocale() === 'ar' ? 'تواصل مباشرة مع الصيادلة السريريين المعتمدين لمناقشة تداخلات الجرعات وحفظ سلسلة التبريد وبروتوكولك الخاص.' : 'Speak with our clinical pharmacists regarding synergistic dosing, cold-chain handling, and personalized biomarker protocols.') }}
+                            </p>
+                        </div>
+                        <div class="shrink-0">
+                            <a href="{{ !empty($footerConfig['cta_btn_url']) ? $footerConfig['cta_btn_url'] : route('customer.pages.contact') }}"
+                               class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#67B34A] hover:bg-[#589c3f] text-[#031827] font-black text-xs uppercase tracking-widest shadow-lg hover:shadow-emerald-500/25 transition-all transform hover:-translate-y-0.5">
+                                <i class="fa-solid fa-calendar-check"></i>
+                                <span>{{ $footerConfig['cta_btn_text'] ?? (app()->getLocale() === 'ar' ? 'حجز استشارة صيدلانية' : 'SCHEDULE CLINICAL CONSULT') }}</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            @endif
+
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-12 border-b border-[#0A4F78]/15 dark:border-[#0A4F78]/20">
                 <!-- Brand Summary -->
                 <div class="lg:col-span-4 space-y-6">
@@ -558,9 +599,14 @@
                     </a>
 
                     <p class="text-xs text-[#1E293B] dark:text-[#E2E8F0] leading-relaxed font-medium max-w-sm">
-                        {{ app()->getLocale() === 'ar' ? 'تبتكر بلو زون تركيبات غذائية مدعومة بالأبحاث السريرية مستوحاة من نمط الحياة والمرونة البيولوجية لأطول المجتمعات عمراً في العالم.' : 'BLUE ZONE formulates science-backed dietary supplements inspired by the lifestyle, diet, and biological resilience of the world’s longest-lived communities.' }}
+                        @if(!empty($footerConfig['tagline']))
+                            {{ $footerConfig['tagline'] }}
+                        @else
+                            {{ app()->getLocale() === 'ar' ? 'تبتكر بلو زون تركيبات غذائية مدعومة بالأبحاث السريرية مستوحاة من نمط الحياة والمرونة البيولوجية لأطول المجتمعات عمراً في العالم.' : 'BLUE ZONE formulates science-backed dietary supplements inspired by the lifestyle, diet, and biological resilience of the world’s longest-lived communities.' }}
+                        @endif
                     </p>
 
+                    @if(!isset($footerConfig['show_map_replay']) || !empty($footerConfig['show_map_replay']))
                     <button onclick="if(window.BLUEZONE_MAP){window.BLUEZONE_MAP.replay();}"
                         class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#0A4F78]/30 dark:border-[#0A4F78] text-xs uppercase font-bold tracking-widest text-[#0A4F78] dark:text-[#2A8FC2] bg-white/70 dark:bg-transparent hover:bg-[#0A4F78]/10 dark:hover:bg-[#0A4F78]/30 transition-colors cursor-pointer min-h-[44px]">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -571,12 +617,13 @@
                         </svg>
                         {{ app()->getLocale() === 'ar' ? 'إعادة عرض خريطة العالم' : 'REPLAY WORLD MAP INTRO' }}
                     </button>
+                    @endif
 
                     <!-- Dynamic Admin-Controlled Social Media Channels -->
                     @php
                         $footerSocialLinks = \App\Models\Setting::getSocialLinks();
                     @endphp
-                    @if(!empty($footerSocialLinks))
+                    @if((!isset($footerConfig['show_social_links']) || !empty($footerConfig['show_social_links'])) && !empty($footerSocialLinks))
                         <div class="pt-3">
                             <h4 class="text-[10px] uppercase font-extrabold tracking-[0.25em] text-[#0A4F78] dark:text-[#2A8FC2] mb-3.5 flex items-center gap-2">
                                 <span class="w-2 h-2 rounded-full bg-[#67B34A] animate-pulse"></span>
@@ -600,6 +647,7 @@
                 </div>
 
                 <!-- Quick Links -->
+                @if(!isset($footerConfig['show_explore_links']) || !empty($footerConfig['show_explore_links']))
                 <div class="lg:col-span-2 space-y-4">
                     <h3 class="text-xs uppercase font-bold tracking-[0.2em] text-[#0A4F78] dark:text-[#2A8FC2]">
                         {{ app()->getLocale() === 'ar' ? 'استكشف' : 'EXPLORE' }}
@@ -610,29 +658,10 @@
                                 {{ __('app.nav.home') ?? 'Home' }}
                             </a>
                         </li>
-                        {{-- [HIDDEN MODULE: OUR SCIENCE] - Can be re-enabled anytime by un-commenting --}}
-                        {{--
-                        <li><a href="{{ route('customer.pages.science') }}"
-                                class="text-[#031827] hover:text-[#0A4F78] dark:text-[#F6F5EF] dark:hover:text-[#2A8FC2] transition-colors py-1.5 inline-block">
-                                {{ __('app.nav.science') ?? 'Our Science' }}
-                            </a></li>
-                        --}}
                         <li><a href="{{ route('customer.products') }}"
                                 class="text-[#031827] hover:text-[#0A4F78] dark:text-[#F6F5EF] dark:hover:text-[#2A8FC2] transition-colors py-1.5 inline-block">
                                 {{ __('app.nav.products') ?? 'Products Overview' }}
                             </a></li>
-                        {{--
-                        <li><a href="{{ route('customer.pages.team') }}"
-                                class="text-[#031827] hover:text-[#0A4F78] dark:text-[#F6F5EF] dark:hover:text-[#2A8FC2] transition-colors py-1.5 inline-block">
-                                {{ __('app.nav.team') ?? 'Meet the Team' }}
-                            </a></li>
-                        --}}
-                        {{--
-                        <li><a href="{{ route('customer.shop') }}"
-                                class="text-[#031827] hover:text-[#0A4F78] dark:text-[#F6F5EF] dark:hover:text-[#2A8FC2] transition-colors py-1.5 inline-block">
-                                {{ __('app.nav.shop') ?? 'Shop Catalog' }}
-                            </a></li>
-                        --}}
                         <li><a href="{{ route('customer.pages.blog') }}"
                                 class="text-[#031827] hover:text-[#0A4F78] dark:text-[#F6F5EF] dark:hover:text-[#2A8FC2] transition-colors py-1.5 inline-block">
                                 {{ __('app.nav.blog') ?? 'Longevity Journal' }}
@@ -643,8 +672,10 @@
                             </a></li>
                     </ul>
                 </div>
+                @endif
 
                 <!-- Support & Legal -->
+                @if(!isset($footerConfig['show_support_links']) || !empty($footerConfig['show_support_links']))
                 <div class="lg:col-span-2 space-y-4">
                     <h3 class="text-xs uppercase font-bold tracking-[0.2em] text-[#0A4F78] dark:text-[#2A8FC2]">
                         {{ app()->getLocale() === 'ar' ? 'الدعم والشروط' : 'SUPPORT & LEGAL' }}
@@ -664,6 +695,7 @@
                             </a></li>
                     </ul>
                 </div>
+                @endif
 
                 <!-- Newsletter Box -->
                 <div class="lg:col-span-4 space-y-4">
@@ -708,7 +740,7 @@
                 px-6 py-3
                 rounded-xl
                 sm:ltr:rounded-l-none
-                sm:rtl:rounded-r-none
+                sm:rtl:rounded-l-none
                 text-xs
                 font-extrabold
                 uppercase
@@ -732,14 +764,21 @@
                 class="pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-[#475569] dark:text-[#94A3B8] gap-4">
                 <p class="font-medium">© {{ date('Y') }} BLUE ZONE Longevity Inc. {{ app()->getLocale() === 'ar' ? 'جميع الحقوق محفوظة.' : 'All rights reserved.' }}</p>
 
+                @if(!isset($footerConfig['show_disclaimer']) || !empty($footerConfig['show_disclaimer']))
                 <p class="max-w-xl text-center md:text-right rtl:md:text-left text-[11px] leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
-                    {{ app()->getLocale() === 'ar' 
-                        ? '*هذه البيانات لم تخضع لتقييم إدارة الغذاء والدواء الأمريكية (FDA). المنتجات غير مخصصة لتشخيص أو علاج أو شفاء أو منع أي مرض.' 
-                        : '*These statements have not been evaluated by the FDA. Products are not intended to diagnose, treat, cure, or prevent any disease.' }}
+                    @if(!empty($footerConfig['disclaimer']))
+                        *{{ $footerConfig['disclaimer'] }}
+                    @else
+                        {{ app()->getLocale() === 'ar' 
+                            ? '*هذه البيانات لم تخضع لتقييم إدارة الغذاء والدواء الأمريكية (FDA). المنتجات غير مخصصة لتشخيص أو علاج أو شفاء أو منع أي مرض.' 
+                            : '*These statements have not been evaluated by the FDA. Products are not intended to diagnose, treat, cure, or prevent any disease.' }}
+                    @endif
                 </p>
+                @endif
             </div>
         </div>
     </footer>
+    @endif
 
     <!-- Cart Drawer -->
     <div id="cart-drawer"

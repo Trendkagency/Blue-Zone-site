@@ -308,4 +308,214 @@ class ProductSectionCustomizerTest extends TestCase
         // sec1 should be hidden or not seen
         $response->assertDontSee('Unchecked Ingredients Section');
     }
+
+    public function test_hiding_hero_overlays_and_protocol_durations_completely_removes_them_from_storefront(): void
+    {
+        $product = Product::create([
+            'sku' => 'TEST-HERO-DUR-001',
+            'category_id' => $this->category->id,
+            'brand' => 'Blue Zone',
+            'name_en' => 'Hero and Duration Visibility Test',
+            'name_ar' => 'اختبار إخفاء الشارات والمدد',
+            'slug' => 'hero-duration-visibility-test',
+            'price' => 140.00,
+            'cost_price' => 50.00,
+            'stock_online' => 30,
+            'stock_offline' => 10,
+            'low_stock_threshold' => 5,
+            'status' => 'active',
+            'section_settings' => [
+                'hero_overlays' => [
+                    'enabled_desktop' => '0',
+                    'enabled_mobile' => '0',
+                    'watermark_enabled' => '0',
+                    'badges' => [
+                        ['id' => 'b1', 'position' => 'top_right', 'text_en' => 'SHOULD_NOT_BE_SEEN_OVERLAY'],
+                    ],
+                ],
+                'protocol_durations' => [
+                    'enabled_desktop' => '0',
+                    'enabled_mobile' => '0',
+                    'heading_en' => 'CUSTOM_PROTOCOL_DURATION_HEADING',
+                    'tiers' => [
+                        ['id' => 't1', 'multiplier' => 2, 'title_en' => 'SHOULD_NOT_BE_SEEN_TIER', 'discount_type' => 'percentage', 'discount_value' => 10],
+                    ],
+                ],
+            ],
+        ]);
+
+        // 1. Verify model configs report is_visible = false
+        $hoConfig = $product->getHeroOverlaysConfig();
+        $this->assertFalse($hoConfig['is_visible']);
+        $this->assertFalse($hoConfig['enabled_desktop']);
+        $this->assertFalse($hoConfig['enabled_mobile']);
+        $this->assertEquals('hidden', $hoConfig['responsive_class']);
+
+        $pdConfig = $product->getProtocolDurationsConfig();
+        $this->assertFalse($pdConfig['is_visible']);
+        $this->assertFalse($pdConfig['enabled_desktop']);
+        $this->assertFalse($pdConfig['enabled_mobile']);
+        $this->assertEquals('hidden', $pdConfig['responsive_class']);
+
+        // 2. Verify storefront renders clean without overlays, pills, or duration headings
+        $response = $this->get(route('customer.product.show', $product->slug));
+        $response->assertStatus(200);
+        $response->assertDontSee('SHOULD_NOT_BE_SEEN_OVERLAY');
+        $response->assertDontSee('CUSTOM_PROTOCOL_DURATION_HEADING');
+        $response->assertDontSee('SHOULD_NOT_BE_SEEN_TIER');
+        $response->assertDontSee('HPLC TRIPLE-ASSAYED');
+    }
+
+    public function test_removing_all_badges_and_tiers_persists_as_empty_without_fallback_resurrection(): void
+    {
+        $product = Product::create([
+            'sku' => 'TEST-EMPTY-REPEATER-001',
+            'category_id' => $this->category->id,
+            'brand' => 'Blue Zone',
+            'name_en' => 'Empty Repeater Test Product',
+            'name_ar' => 'منتج اختبار مسح الشارات',
+            'slug' => 'empty-repeater-test-product',
+            'price' => 88.00,
+            'cost_price' => 30.00,
+            'stock_online' => 20,
+            'stock_offline' => 5,
+            'low_stock_threshold' => 3,
+            'status' => 'active',
+            'section_settings' => [
+                'hero_overlays' => [
+                    'enabled_desktop' => 1,
+                    'enabled_mobile' => 1,
+                    'badges' => [
+                        ['id' => 'b1', 'position' => 'top_right', 'text_en' => 'OLD_BADGE_TO_DELETE'],
+                    ],
+                ],
+                'protocol_durations' => [
+                    'enabled_desktop' => 1,
+                    'enabled_mobile' => 1,
+                    'tiers' => [
+                        ['id' => 't1', 'multiplier' => 2, 'title_en' => 'OLD_TIER_TO_DELETE'],
+                    ],
+                ],
+            ],
+        ]);
+
+        // Submit update with empty badges and empty tiers (or badges omitted with badges_present)
+        $updatePayload = [
+            'sku' => 'TEST-EMPTY-REPEATER-001',
+            'category_id' => $this->category->id,
+            'brand' => 'Blue Zone',
+            'name_en' => 'Empty Repeater Test Product',
+            'name_ar' => 'منتج اختبار مسح الشارات',
+            'slug' => 'empty-repeater-test-product',
+            'price' => 88.00,
+            'cost_price' => 30.00,
+            'low_stock_threshold' => 3,
+            'status' => 'active',
+            'section_settings' => [
+                'hero_overlays' => [
+                    'enabled_desktop' => '1',
+                    'enabled_mobile' => '1',
+                    'badges_present' => '1', // Empty badges submitted
+                ],
+                'protocol_durations' => [
+                    'enabled_desktop' => '1',
+                    'enabled_mobile' => '1',
+                    'tiers_present' => '1', // Empty tiers submitted
+                ],
+            ],
+        ];
+
+        $res = $this->actingAs($this->admin, 'web')->put(route('admin.products.update', $product), $updatePayload);
+        $res->assertRedirect(route('admin.products.index'));
+
+        $product->refresh();
+
+        // Ensure database section settings have empty arrays
+        $this->assertIsArray($product->section_settings['hero_overlays']['badges']);
+        $this->assertEmpty($product->section_settings['hero_overlays']['badges']);
+
+        $this->assertIsArray($product->section_settings['protocol_durations']['tiers']);
+        $this->assertEmpty($product->section_settings['protocol_durations']['tiers']);
+
+        // Model getters should not resurrect default mock badges or tiers
+        $hoConfig = $product->getHeroOverlaysConfig();
+        $this->assertEmpty($hoConfig['badges']);
+
+        $pdConfig = $product->getProtocolDurationsConfig();
+        $this->assertEmpty($pdConfig['tiers']);
+    }
+
+    public function test_customizing_and_hiding_footer_in_product_customizer(): void
+    {
+        $product = Product::create([
+            'sku' => 'TEST-FOOTER-001',
+            'category_id' => $this->category->id,
+            'brand' => 'Blue Zone',
+            'name_en' => 'Footer Customizer Test Formulation',
+            'name_ar' => 'تركيبة اختبار تخصيص الفوتر',
+            'slug' => 'footer-customizer-test-formulation',
+            'price' => 120.00,
+            'cost_price' => 50.00,
+            'stock_online' => 20,
+            'stock_offline' => 5,
+            'low_stock_threshold' => 3,
+            'status' => 'active',
+            'section_settings' => [
+                'footer' => [
+                    'enabled_desktop' => '1',
+                    'enabled_mobile' => '1',
+                    'tagline_en' => 'Bespoke Longevity Mission: Formulated exclusively with pharmaceutical purity.',
+                    'tagline_ar' => 'رسالة مخصصة لإطالة العمر: مركبة حصرياً بنقاء دوائي سريري.',
+                    'cta_enabled' => '1',
+                    'cta_title_en' => 'Specialized Cellular Pharmacist Hotline',
+                    'cta_desc_en' => 'Connect 24/7 with our clinical pharmacologists.',
+                    'cta_btn_text_en' => 'START TELE-HEALTH SESSION',
+                    'cta_btn_url' => 'https://blue-zone.test/telehealth',
+                    'show_disclaimer' => '1',
+                    'disclaimer_en' => 'Bespoke SFDA Batch Release Monograph Verification #883921.',
+                ],
+            ],
+        ]);
+
+        // 1. Verify custom footer content renders on storefront
+        $response = $this->get(route('customer.product.show', $product->slug));
+        $response->assertStatus(200);
+        $response->assertSee('Bespoke Longevity Mission: Formulated exclusively with pharmaceutical purity.');
+        $response->assertSee('Specialized Cellular Pharmacist Hotline');
+        $response->assertSee('START TELE-HEALTH SESSION');
+        $response->assertSee('Bespoke SFDA Batch Release Monograph Verification #883921.');
+
+        // 2. Hide footer on both desktop and mobile via admin update
+        $updatePayload = [
+            'sku' => 'TEST-FOOTER-001',
+            'category_id' => $this->category->id,
+            'brand' => 'Blue Zone',
+            'name_en' => 'Footer Customizer Test Formulation',
+            'name_ar' => 'تركيبة اختبار تخصيص الفوتر',
+            'slug' => 'footer-customizer-test-formulation',
+            'price' => 120.00,
+            'cost_price' => 50.00,
+            'low_stock_threshold' => 3,
+            'status' => 'active',
+            'section_settings' => [
+                'footer' => [
+                    'enabled_desktop' => '0',
+                    'enabled_mobile' => '0',
+                ],
+            ],
+        ];
+
+        $res = $this->actingAs($this->admin, 'web')->put(route('admin.products.update', $product), $updatePayload);
+        $res->assertRedirect(route('admin.products.index'));
+
+        $product->refresh();
+        $footerConf = $product->getFooterConfig();
+        $this->assertFalse($footerConf['is_visible']);
+        $this->assertEquals('hidden', $footerConf['responsive_class']);
+
+        // 3. Verify footer is completely excluded on storefront
+        $responseHidden = $this->get(route('customer.product.show', $product->slug));
+        $responseHidden->assertStatus(200);
+        $responseHidden->assertDontSee('<footer role="contentinfo"', false);
+    }
 }

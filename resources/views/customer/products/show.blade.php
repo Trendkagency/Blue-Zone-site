@@ -275,9 +275,17 @@
             ? 'يُحفظ بعيداً عن متناول الأطفال في مكان جاف وبارد تحت 25 درجة مئوية بعيداً عن أشعة الشمس المباشرة. يُنصح باستشارة الطبيب المعالج لمن يتناولون مسيلات الدم أو الحوامل والمرضعات.'
             : 'Keep out of reach of children. Store in a cool, dry, dark environment below 25°C. Individuals on anticoagulants (blood thinners) or under specialized clinical supervision should consult their physician prior to use.';
     }
+
+    // 09. Storefront Footer & Regulatory Trust Studio Config
+    $secFooter = ($product instanceof \App\Models\Product) 
+        ? $product->getFooterConfig() 
+        : (isset($product->id) ? \App\Models\Product::find($product->id)?->getFooterConfig() : []);
+    if (empty($secFooter)) {
+        $secFooter = ['is_visible' => true, 'responsive_class' => ''];
+    }
 @endphp
 
-<x-layouts.customer :title="$pName . ' — ' . __('app.brand_name')" :description="$pShortDesc">
+<x-layouts.customer :title="$pName . ' — ' . __('app.brand_name')" :description="$pShortDesc" :showFooter="!empty($secFooter['is_visible'])" :footerConfig="$secFooter">
     <!-- Inline Scoped CSS for Ultra-Smooth Collapsible Accordion Grid Animations -->
     <style>
         .bz-collapsible-grid {
@@ -364,14 +372,14 @@
               </span>
 
               <!-- Dynamic Floating Badges & Overlays (Refined Glassmorphic Margins) -->
-              @if(!empty($heroOverlays['badges']))
+              @if(!empty($heroOverlays['is_visible']) && !empty($heroOverlays['badges']))
                 @php
                   $groupedBadges = collect($heroOverlays['badges'])->groupBy('position');
                 @endphp
 
                 <!-- Top Right Badges (Constrained Stack in Outer Corner, Never Obstructing Bottle) -->
                 @if(!empty($groupedBadges['top_right']))
-                  <div class="absolute top-4 right-4 rtl:right-auto rtl:left-4 z-20 flex flex-col items-end rtl:items-start gap-1.5 max-w-[48%] pointer-events-auto">
+                  <div class="absolute top-4 right-4 rtl:right-auto rtl:left-4 z-20 flex flex-col items-end rtl:items-start gap-1.5 max-w-[48%] pointer-events-auto {{ $heroOverlays['responsive_class'] ?? '' }}">
                     @foreach($groupedBadges['top_right'] as $bdg)
                       @php
                         $bText = $isRtl && !empty($bdg['text_ar']) ? $bdg['text_ar'] : ($bdg['text_en'] ?? '');
@@ -391,7 +399,7 @@
 
                 <!-- Bottom Left Badges (e.g. HPLC TRIPLE-ASSAYED) -->
                 @if(!empty($groupedBadges['bottom_left']))
-                  <div class="absolute bottom-4 left-4 rtl:left-auto rtl:right-4 z-20 flex flex-col items-start rtl:items-end gap-1.5 max-w-[48%] pointer-events-auto">
+                  <div class="absolute bottom-4 left-4 rtl:left-auto rtl:right-4 z-20 flex flex-col items-start rtl:items-end gap-1.5 max-w-[48%] pointer-events-auto {{ $heroOverlays['responsive_class'] ?? '' }}">
                     @foreach($groupedBadges['bottom_left'] as $bdg)
                       @php
                         $bText = $isRtl && !empty($bdg['text_ar']) ? $bdg['text_ar'] : ($bdg['text_en'] ?? '');
@@ -413,13 +421,13 @@
 
                 <!-- Bottom Right Watermark -->
                 @if(!empty($heroOverlays['watermark_enabled']) && !empty($heroOverlays['watermark']))
-                  <div class="absolute bottom-4 right-4 rtl:right-auto rtl:left-4 z-10 text-[10px] sm:text-[11px] font-bold text-white/40 tracking-widest font-mono pointer-events-none uppercase">
+                  <div class="absolute bottom-4 right-4 rtl:right-auto rtl:left-4 z-10 text-[10px] sm:text-[11px] font-bold text-white/40 tracking-widest font-mono pointer-events-none uppercase {{ $heroOverlays['responsive_class'] ?? '' }}">
                     {{ $heroOverlays['watermark'] }}
                   </div>
                 @endif
-              @else
-                <!-- Fallback Live Verification Pill -->
-                <div class="absolute bottom-4 left-4 rtl:left-auto rtl:right-4 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#031827]/85 backdrop-blur-md border border-white/20 text-[10px] sm:text-[11px] text-white font-mono">
+              @elseif(!empty($heroOverlays['is_visible']))
+                <!-- Fallback Live Verification Pill only when Hero Overlays is enabled -->
+                <div class="absolute bottom-4 left-4 rtl:left-auto rtl:right-4 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#031827]/85 backdrop-blur-md border border-white/20 text-[10px] sm:text-[11px] text-white font-mono {{ $heroOverlays['responsive_class'] ?? '' }}">
                   <span class="w-2 h-2 rounded-full bg-[#67B34A] bz-pulse-dot"></span>
                   <span>HPLC TRIPLE-ASSAYED</span>
                 </div>
@@ -427,8 +435,8 @@
             </div>
 
             <!-- Clinical Highlights Rail Beneath Primary Image -->
-            @if(!empty($heroOverlays['badges']))
-              <div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none pt-1">
+            @if(!empty($heroOverlays['is_visible']) && !empty($heroOverlays['badges']))
+              <div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none pt-1 {{ $heroOverlays['responsive_class'] ?? '' }}">
                 @foreach($heroOverlays['badges'] as $bdg)
                   @php
                     $bText = $isRtl && !empty($bdg['text_ar']) ? $bdg['text_ar'] : ($bdg['text_en'] ?? '');
@@ -520,8 +528,8 @@
             </p>
 
             <!-- Dynamic Protocol Duration Tiers -->
-            @if(!empty($protocolDurations['tiers']))
-            <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/15 space-y-3 shadow-sm">
+            @if(!empty($protocolDurations['is_visible']) && !empty($protocolDurations['tiers']))
+            <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/15 space-y-3 shadow-sm {{ $protocolDurations['responsive_class'] ?? '' }}">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-black uppercase tracking-wider text-[#031827] dark:text-[#F6F5EF] flex items-center gap-1.5">
                   <i class="fa-solid fa-layer-group text-primary"></i> 
@@ -1363,11 +1371,17 @@
           <div class="space-y-8 pt-4">
             @foreach($customBlocks as $cb)
               @php
-                $cbVisible = ($cb['enabled_desktop'] ?? true) || ($cb['enabled_mobile'] ?? true);
+                $cbDesktop = !isset($cb['enabled_desktop']) || (bool) $cb['enabled_desktop'];
+                $cbMobile = !isset($cb['enabled_mobile']) || (bool) $cb['enabled_mobile'];
+                $cbVisible = $cbDesktop || $cbMobile;
+                $cbResp = '';
+                if (!$cbDesktop && !$cbMobile) { $cbVisible = false; }
+                elseif ($cbDesktop && !$cbMobile) { $cbResp = 'hidden md:block'; }
+                elseif (!$cbDesktop && $cbMobile) { $cbResp = 'block md:hidden'; }
                 $cbTitle = $isRtl && !empty($cb['title_ar']) ? $cb['title_ar'] : ($cb['title_en'] ?? '');
               @endphp
               @if($cbVisible && !empty($cbTitle))
-                <div class="rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 p-6 sm:p-8 space-y-4 shadow-sm">
+                <div class="rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 p-6 sm:p-8 space-y-4 shadow-sm {{ $cbResp }}">
                   <div class="flex items-center gap-3 pb-3 border-b border-[#0A4F78]/15">
                     <span class="w-10 h-10 rounded-2xl bg-[#0A4F78]/10 text-[#0A4F78] dark:bg-[#2A8FC2]/15 dark:text-[#2A8FC2] flex items-center justify-center text-lg">
                       <i class="fa-solid {{ ($cb['type'] ?? 'faq') === 'faq' ? 'fa-circle-question' : 'fa-layer-group' }}"></i>
@@ -1811,7 +1825,7 @@
     <!-- Product Detail Script with Real-Time Protocol Duration Pricing Sync -->
     <script>
       let currentDetailQty = 1;
-      let selectedProtocolTier = @json(!empty($protocolDurations['tiers']) ? $protocolDurations['tiers'][0] : null);
+      let selectedProtocolTier = @json((!empty($protocolDurations['is_visible']) && !empty($protocolDurations['tiers'])) ? $protocolDurations['tiers'][0] : null);
 
       function syncBuyBoxPrices() {
         const baseUnitPrice = selectedProtocolTier ? parseFloat(selectedProtocolTier.final_price) : parseFloat({{ (float) $displayPrice }});
