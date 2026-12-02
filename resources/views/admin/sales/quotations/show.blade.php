@@ -190,8 +190,14 @@
                                 <span class="font-mono font-semibold">-{{ number_format($quotation->discount, 2) }} SAR</span>
                             </div>
                         @endif
+                        @php
+                            $qNet = max(0, (float) $quotation->subtotal - (float) $quotation->discount);
+                            $qRate = ($qNet > 0 && (float) $quotation->tax > 0)
+                                ? \App\Services\TaxService::formatRate(round(((float) $quotation->tax / $qNet) * 100, 2))
+                                : ((float) $quotation->tax == 0 ? '0' : \App\Services\TaxService::formatRate());
+                        @endphp
                         <div class="flex justify-between text-slate-600 dark:text-slate-400">
-                            <span>{{ app()->getLocale() == 'ar' ? 'ضريبة القيمة المضافة (15%):' : 'VAT (15%):' }}</span>
+                            <span>{{ \App\Services\TaxService::getVatLabel((float) $qRate) }}:</span>
                             <span class="font-mono font-semibold text-slate-900 dark:text-white">{{ number_format($quotation->tax, 2) }} SAR</span>
                         </div>
                         <div class="border-t border-slate-200 dark:border-slate-800 pt-3 flex justify-between items-center">
@@ -210,7 +216,7 @@
                         {{ app()->getLocale() == 'ar' ? 'الشروط والأحكام' : 'Terms & Conditions' }}
                     </h4>
                     <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line m-0">
-                        {{ $quotation->terms_conditions ?? (app()->getLocale() == 'ar' ? 'يسري هذا العرض لمدة 30 يوماً من تاريخ إصداره. الأسعار تشمل ضريبة القيمة المضافة 15%. يتم تأكيد الطلب فور سداد الدفعة أو إصدار أمر شراء رسمي.' : 'This quotation is valid for 30 days from the date of issue. Prices include 15% VAT. Order confirmed upon issuance of official PO or initial payment.') }}
+                        {{ $quotation->terms_conditions ?? (app()->getLocale() == 'ar' ? "يسري هذا العرض لمدة 30 يوماً من تاريخ إصداره. الأسعار تشمل ضريبة القيمة المضافة {$qRate}%. يتم تأكيد الطلب فور سداد الدفعة أو إصدار أمر شراء رسمي." : "This quotation is valid for 30 days from the date of issue. Prices include {$qRate}% VAT. Order confirmed upon issuance of official PO or initial payment.") }}
                     </p>
                 </div>
 

@@ -364,15 +364,9 @@ class CartService
      */
     public static function getTax(): float
     {
-        $enableTax = (bool) Setting::get('enable_tax', true);
-        if (!$enableTax) {
-            return 0.0;
-        }
-
-        $taxRate = (float) Setting::get('tax_percentage', 15.00);
         $taxable = max(0, self::getSubtotal() - self::getDiscount());
 
-        return round(($taxable * $taxRate) / 100, 2);
+        return TaxService::calculateTax($taxable);
     }
 
     /**
@@ -437,7 +431,7 @@ class CartService
             'coupon' => self::getCoupon(),
             'shipping' => self::getShipping(),
             'tax' => self::getTax(),
-            'tax_percentage' => (float) Setting::get('tax_percentage', 15.00),
+            'tax_percentage' => TaxService::getTaxRate(),
             'total' => self::getTotal(),
             'free_shipping_threshold' => $freeShippingThreshold,
             'needed_for_free_shipping' => $neededForFreeShipping,

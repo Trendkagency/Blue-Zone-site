@@ -64,7 +64,7 @@ return [
     'invoice_date' => 'Invoice Date',
     'due_date' => 'Due Date',
     'subtotal' => 'Subtotal',
-    'tax' => 'VAT (15%)',
+    'tax' => 'VAT',
     'total' => 'Grand Total',
     'paid_amount' => 'Paid Amount',
     'due_amount' => 'Due Balance',

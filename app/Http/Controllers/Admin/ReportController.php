@@ -669,7 +669,8 @@ class ReportController extends Controller
         echo '   <Column ss:Width="90"/>' . "\n";
         echo '   <Column ss:Width="120"/>' . "\n";
 
-        echo '   <Row ss:Height="24"><Cell ss:MergeAcross="10" ss:StyleID="TitleStyle"><Data ss:Type="String">' . ($isAr ? 'كشف الامتثال والتسوية الضريبية (VAT 15%)' : 'ZATCA COMPLIANCE & VAT SETTLEMENT SCHEDULE') . '</Data></Cell></Row>' . "\n";
+        $activeRatePct = \App\Services\TaxService::formatRate();
+        echo '   <Row ss:Height="24"><Cell ss:MergeAcross="10" ss:StyleID="TitleStyle"><Data ss:Type="String">' . ($isAr ? "كشف الامتثال والتسوية الضريبية (VAT {$activeRatePct}%)" : "ZATCA COMPLIANCE & VAT ({$activeRatePct}%) SETTLEMENT SCHEDULE") . '</Data></Cell></Row>' . "\n";
         echo '   <Row ss:Height="22">' . "\n";
         echo '    <Cell ss:StyleID="HeaderStyle"><Data ss:Type="String">' . ($isAr ? 'رقم الفاتورة' : 'Invoice #') . '</Data></Cell>' . "\n";
         echo '    <Cell ss:StyleID="HeaderStyle"><Data ss:Type="String">' . ($isAr ? 'التاريخ' : 'Date') . '</Data></Cell>' . "\n";
@@ -679,7 +680,7 @@ class ReportController extends Controller
         echo '    <Cell ss:StyleID="HeaderStyle"><Data ss:Type="String">' . ($isAr ? 'الخصم' : 'Discount') . '</Data></Cell>' . "\n";
         echo '    <Cell ss:StyleID="HeaderStyle"><Data ss:Type="String">' . ($isAr ? 'الوعاء الضريبي' : 'Taxable Base') . '</Data></Cell>' . "\n";
         echo '    <Cell ss:StyleID="HeaderStyle"><Data ss:Type="String">' . ($isAr ? 'النسبة' : 'Rate') . '</Data></Cell>' . "\n";
-        echo '    <Cell ss:StyleID="HeaderStyle"><Data ss:Type="String">' . ($isAr ? 'الضريبة 15%' : 'VAT 15%') . '</Data></Cell>' . "\n";
+        echo '    <Cell ss:StyleID="HeaderStyle"><Data ss:Type="String">' . ($isAr ? 'ضريبة القيمة المضافة' : 'VAT Amount') . '</Data></Cell>' . "\n";
         echo '    <Cell ss:StyleID="HeaderStyle"><Data ss:Type="String">' . ($isAr ? 'الشحن' : 'Shipping') . '</Data></Cell>' . "\n";
         echo '    <Cell ss:StyleID="HeaderStyle"><Data ss:Type="String">' . ($isAr ? 'الإجمالي' : 'Gross Total') . '</Data></Cell>' . "\n";
         echo '   </Row>' . "\n";
@@ -705,8 +706,11 @@ class ReportController extends Controller
             echo '    <Cell><Data ss:Type="String">' . ($o->channel === 'online' ? 'Online' : 'POS') . '</Data></Cell>' . "\n";
             echo '    <Cell ss:StyleID="Currency"><Data ss:Type="Number">' . $o->subtotal . '</Data></Cell>' . "\n";
             echo '    <Cell ss:StyleID="Currency"><Data ss:Type="Number">' . $o->discount . '</Data></Cell>' . "\n";
+            $rowRate = ($taxable > 0 && (float) $o->tax > 0)
+                ? \App\Services\TaxService::formatRate(round(((float) $o->tax / $taxable) * 100, 2))
+                : ((float) $o->tax == 0 ? '0' : $activeRatePct);
             echo '    <Cell ss:StyleID="Currency"><Data ss:Type="Number">' . $taxable . '</Data></Cell>' . "\n";
-            echo '    <Cell ss:StyleID="Bold"><Data ss:Type="String">15%</Data></Cell>' . "\n";
+            echo '    <Cell ss:StyleID="Bold"><Data ss:Type="String">' . $rowRate . '%</Data></Cell>' . "\n";
             echo '    <Cell ss:StyleID="Currency"><Data ss:Type="Number">' . $o->tax . '</Data></Cell>' . "\n";
             echo '    <Cell ss:StyleID="Currency"><Data ss:Type="Number">' . $o->shipping . '</Data></Cell>' . "\n";
             echo '    <Cell ss:StyleID="Currency"><Data ss:Type="Number">' . $o->total . '</Data></Cell>' . "\n";
@@ -718,7 +722,10 @@ class ReportController extends Controller
         echo '    <Cell ss:StyleID="CurrencyBold"><Data ss:Type="Number">' . $sumSub . '</Data></Cell>' . "\n";
         echo '    <Cell ss:StyleID="CurrencyBold"><Data ss:Type="Number">' . $sumDisc . '</Data></Cell>' . "\n";
         echo '    <Cell ss:StyleID="CurrencyBold"><Data ss:Type="Number">' . $sumTaxable . '</Data></Cell>' . "\n";
-        echo '    <Cell ss:StyleID="CurrencyBold"><Data ss:Type="String">15%</Data></Cell>' . "\n";
+        $overallEffectiveRate = ($sumTaxable > 0 && $sumVat > 0)
+            ? \App\Services\TaxService::formatRate(round(($sumVat / $sumTaxable) * 100, 2))
+            : $activeRatePct;
+        echo '    <Cell ss:StyleID="CurrencyBold"><Data ss:Type="String">' . $overallEffectiveRate . '%</Data></Cell>' . "\n";
         echo '    <Cell ss:StyleID="CurrencyBold"><Data ss:Type="Number">' . $sumVat . '</Data></Cell>' . "\n";
         echo '    <Cell ss:StyleID="CurrencyBold"><Data ss:Type="Number">' . $sumShip . '</Data></Cell>' . "\n";
         echo '    <Cell ss:StyleID="CurrencyBold"><Data ss:Type="Number">' . $sumTot . '</Data></Cell>' . "\n";

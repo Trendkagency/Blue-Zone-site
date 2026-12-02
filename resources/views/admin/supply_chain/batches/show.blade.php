@@ -193,15 +193,19 @@
             <div class="space-y-2 text-xs">
                 <div class="flex justify-between">
                     <span class="text-gray-500">{{ __('suppliers.title') }}:</span>
-                    <a href="{{ route('admin.suppliers.show', $batch->supplier) }}" class="font-bold text-sky-600 hover:underline">
-                        {{ $batch->supplier?->name }}
-                    </a>
+                    @if($batch->supplier)
+                        <a href="{{ route('admin.suppliers.show', $batch->supplier) }}" class="font-bold text-sky-600 hover:underline">
+                            {{ $batch->supplier->name }}
+                        </a>
+                    @else
+                        <span class="text-gray-400">—</span>
+                    @endif
                 </div>
                 <div class="flex justify-between">
                     <span class="text-gray-500">{{ __('goods_receipts.grn_number') }}:</span>
-                    @if($batch->goodsReceiptItem?->goodsReceipt)
-                        <a href="{{ route('admin.goods-receipts.show', $batch->goodsReceiptItem->goodsReceipt) }}" class="font-mono text-indigo-600 hover:underline">
-                            {{ $batch->goodsReceiptItem->goodsReceipt->grn_number }}
+                    @if($batch->goodsReceipt)
+                        <a href="{{ route('admin.goods-receipts.show', $batch->goodsReceipt) }}" class="font-mono text-indigo-600 hover:underline">
+                            {{ $batch->goodsReceipt->grn_number }}
                         </a>
                     @else
                         <span class="text-gray-400">—</span>
@@ -209,9 +213,10 @@
                 </div>
                 <div class="flex justify-between">
                     <span class="text-gray-500">{{ __('purchase_orders.po_number') }}:</span>
-                    @if($batch->goodsReceiptItem?->goodsReceipt?->purchaseOrder)
-                        <a href="{{ route('admin.purchase-orders.show', $batch->goodsReceiptItem->goodsReceipt->purchaseOrder) }}" class="font-mono text-indigo-600 hover:underline">
-                            {{ $batch->goodsReceiptItem->goodsReceipt->purchaseOrder->po_number }}
+                    @php $resolvedPo = $batch->purchaseOrder ?? $batch->goodsReceipt?->purchaseOrder; @endphp
+                    @if($resolvedPo)
+                        <a href="{{ route('admin.purchase-orders.show', $resolvedPo) }}" class="font-mono text-indigo-600 hover:underline">
+                            {{ $resolvedPo->po_number }}
                         </a>
                     @else
                         <span class="text-gray-400">—</span>
@@ -225,8 +230,8 @@
             <h4 class="text-xs font-black uppercase text-gray-500 tracking-wider border-b border-gray-100 dark:border-gray-800 pb-2">
                 {{ app()->getLocale() === 'ar' ? 'فحص الجودة واعتماد الإفراج QC' : 'QC Verdict & COA Sign-off' }}
             </h4>
-            @if($batch->qcInspections->isNotEmpty())
-                @php $qc = $batch->qcInspections->last(); @endphp
+            @if($batch->inspections?->isNotEmpty())
+                @php $qc = $batch->inspections->last(); @endphp
                 <div class="space-y-2 text-xs">
                     <div class="flex justify-between">
                         <span class="text-gray-500">{{ app()->getLocale() === 'ar' ? 'القرار النهائي' : 'Verdict' }}:</span>
@@ -287,10 +292,10 @@
                             <td class="font-mono font-bold {{ $mov->quantity >= 0 ? 'text-emerald-600' : 'text-rose-600' }}">
                                 {{ $mov->quantity >= 0 ? '+' : '' }}{{ number_format($mov->quantity, 4) }}
                             </td>
-                            <td class="font-mono text-gray-500">{{ number_format($mov->balance_before, 4) }}</td>
-                            <td class="font-mono font-bold text-slate-800 dark:text-white">{{ number_format($mov->balance_after, 4) }}</td>
-                            <td class="font-mono">{{ $mov->to_location_id ?? $mov->from_location_id }}</td>
-                            <td>{{ $mov->creator?->name ?? 'System' }}</td>
+                            <td class="font-mono text-gray-500">{{ number_format((float) $mov->previous_qty, 4) }}</td>
+                            <td class="font-mono font-bold text-slate-800 dark:text-white">{{ number_format((float) $mov->new_qty, 4) }}</td>
+                            <td class="font-mono">{{ $mov->to_location ?? $mov->from_location ?? '—' }}</td>
+                            <td>{{ $mov->user?->name ?? 'System' }}</td>
                             <td class="text-gray-500">{{ $mov->notes ?? '—' }}</td>
                         </tr>
                     @empty

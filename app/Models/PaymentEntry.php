@@ -63,13 +63,15 @@ class PaymentEntry extends Model
 
     public static function getCategories(): array
     {
+        $defaultTaxRate = \App\Services\TaxService::getTaxRate();
+
         return [
             self::CATEGORY_PURCHASE => [
                 'name_en' => 'Purchase & Raw Materials',
                 'name_ar' => 'مشتريات بضائع ومواد خام',
                 'badge_color' => '#d97706',
                 'bg_color' => 'rgba(217, 119, 6, 0.12)',
-                'default_vat' => 15.00,
+                'default_vat' => $defaultTaxRate,
                 'icon' => 'fa-truck-ramp-box',
             ],
             self::CATEGORY_TRANSPORTATION => [
@@ -77,7 +79,7 @@ class PaymentEntry extends Model
                 'name_ar' => 'نقل وشحن وتخليص',
                 'badge_color' => '#0284c7',
                 'bg_color' => 'rgba(2, 132, 199, 0.12)',
-                'default_vat' => 15.00,
+                'default_vat' => $defaultTaxRate,
                 'icon' => 'fa-truck-fast',
             ],
             self::CATEGORY_OPERATING_EXPENSES => [
@@ -85,7 +87,7 @@ class PaymentEntry extends Model
                 'name_ar' => 'مصاريف تشغيلية ومرافق',
                 'badge_color' => '#8b5cf6',
                 'bg_color' => 'rgba(139, 92, 246, 0.12)',
-                'default_vat' => 15.00,
+                'default_vat' => $defaultTaxRate,
                 'icon' => 'fa-bolt',
             ],
             self::CATEGORY_SUPPLIER_ADVANCE => [
@@ -93,7 +95,7 @@ class PaymentEntry extends Model
                 'name_ar' => 'دفعة مقدمة لمورد',
                 'badge_color' => '#ea580c',
                 'bg_color' => 'rgba(234, 88, 12, 0.12)',
-                'default_vat' => 15.00,
+                'default_vat' => $defaultTaxRate,
                 'icon' => 'fa-money-bill-transfer',
             ],
             self::CATEGORY_ASSETS => [
@@ -101,7 +103,7 @@ class PaymentEntry extends Model
                 'name_ar' => 'شراء أصول ومعدات',
                 'badge_color' => '#059669',
                 'bg_color' => 'rgba(5, 150, 105, 0.12)',
-                'default_vat' => 15.00,
+                'default_vat' => $defaultTaxRate,
                 'icon' => 'fa-landmark',
             ],
             self::CATEGORY_PAYROLL => [
@@ -125,7 +127,7 @@ class PaymentEntry extends Model
                 'name_ar' => 'مدفوعات ومصروفات أخرى',
                 'badge_color' => '#64748b',
                 'bg_color' => 'rgba(100, 116, 139, 0.12)',
-                'default_vat' => 15.00,
+                'default_vat' => $defaultTaxRate,
                 'icon' => 'fa-receipt',
             ],
         ];

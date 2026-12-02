@@ -435,7 +435,9 @@ class GoodsReceiptController extends Controller
         DB::transaction(function () use ($goodsReceipt) {
             $po = $goodsReceipt->purchaseOrder()->with('items')->first();
 
-            foreach ($goodsReceipt->items as $item) {
+            $defaultTaxRate = \App\Services\TaxService::getTaxRate();
+
+        foreach ($goodsReceipt->items as $item) {
                 $qty = (float) $item->received_qty;
 
                 if ($item->item_type === 'product' || !empty($item->product_id)) {
@@ -541,6 +543,8 @@ class GoodsReceiptController extends Controller
         // Build invoice data from received items
         $items = [];
         $subtotal = 0.0;
+        $defaultTaxRate = \App\Services\TaxService::getTaxRate();
+
         foreach ($goodsReceipt->items as $item) {
             $poItem = $item->purchaseOrderItem;
             $unitPrice = $poItem ? (float) $poItem->unit_price : 0.0;
@@ -585,11 +589,11 @@ class GoodsReceiptController extends Controller
                 'item_name' => $item->item_name . ($item->supplier_lot ? " (Lot: {$item->supplier_lot})" : ''),
                 'quantity' => $qty,
                 'unit_price' => $unitPrice,
-                'tax_rate' => 5.0,
+                'tax_rate' => $defaultTaxRate,
             ];
         }
 
-        $taxAmount = round($subtotal * 0.05, 2);
+        $taxAmount = \App\Services\TaxService::calculateTax($subtotal, $defaultTaxRate);
         $grandTotal = $subtotal + $taxAmount;
 
         $supplierId = $goodsReceipt->supplier_id ?? $goodsReceipt->purchaseOrder?->supplier_id;

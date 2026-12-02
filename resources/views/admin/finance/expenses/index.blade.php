@@ -64,7 +64,7 @@
                 <div class="flex items-center justify-between">
                     <div>
                         <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
-                            {{ __('finance.tax_amount') }} (VAT 15%)
+                            {{ __('finance.tax_amount') }} ({{ \App\Services\TaxService::getVatLabel() }})
                         </span>
                         <div class="text-2xl font-black text-amber-500 dark:text-amber-400 mt-1 font-mono">
                             {{ number_format($totalVat, 2) }} <span class="text-xs font-sans text-slate-400">SAR</span>
@@ -423,7 +423,7 @@
 
                             <div>
                                 <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                                    {{ __('finance.tax_amount') }} (15%)
+                                    {{ __('finance.tax_amount') }} ({{ \App\Services\TaxService::formatRate() }}%)
                                 </label>
                                 <input 
                                     type="number" 
@@ -694,7 +694,7 @@
                 },
                 calcTotals() {
                     const amt = Number(this.amount) || 0;
-                    const tax = Math.round(amt * 0.15 * 100) / 100;
+                    const tax = Math.round(amt * {{ json_encode(\App\Services\TaxService::getMultiplier()) }} * 100) / 100;
                     this.taxAmount = tax;
                 },
                 calcManualTax() {

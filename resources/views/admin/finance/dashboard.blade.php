@@ -458,9 +458,10 @@
     <!-- Chart.js Engine -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
+        const defaultVatMultiplier = {{ json_encode(\App\Services\TaxService::getMultiplier()) }};
         function calculateExpenseTotal() {
             const amt = parseFloat(document.getElementById('modal-exp-amount').value) || 0;
-            const tax = Math.round(amt * 0.15 * 100) / 100;
+            const tax = Math.round(amt * defaultVatMultiplier * 100) / 100;
             document.getElementById('modal-exp-tax').value = tax;
             document.getElementById('modal-exp-total').value = (amt + tax).toFixed(2);
         }

@@ -764,9 +764,15 @@
                         </span>
                     </div>
 
-                    <!-- 15% VAT -->
+                    <!-- Dynamic VAT -->
+                    @php
+                        $verifyBase = max(0, (float) ($subtotal ?? 0) - (float) ($discount ?? 0));
+                        $verifyRate = ($verifyBase > 0 && (float) $tax > 0)
+                            ? \App\Services\TaxService::formatRate(round(((float) $tax / $verifyBase) * 100, 2))
+                            : ((float) $tax == 0 ? '0' : \App\Services\TaxService::formatRate());
+                    @endphp
                     <div class="flex items-center justify-between text-slate-600 dark:text-slate-400">
-                        <span>{{ $isAr ? 'ضريبة القيمة المضافة (15% ZATCA):' : 'Value Added Tax (15% VAT):' }}</span>
+                        <span>{{ $isAr ? "ضريبة القيمة المضافة ({$verifyRate}% ZATCA):" : "Value Added Tax ({$verifyRate}% VAT):" }}</span>
                         <span class="font-mono text-slate-900 dark:text-slate-200 font-bold">
                             @currency((float)$tax)
                         </span>
@@ -779,7 +785,7 @@
                                 {{ $isAr ? 'المبلغ الإجمالي المستحق:' : 'Grand Total Amount:' }}
                             </span>
                             <span class="text-[10px] text-slate-500 block">
-                                {{ $isAr ? 'شامل ضريبة القيمة المضافة والشحن' : 'Inclusive of 15% VAT & Delivery' }}
+                                {{ $isAr ? 'شامل ضريبة القيمة المضافة والشحن' : "Inclusive of {$verifyRate}% VAT & Delivery" }}
                             </span>
                         </div>
                         <div class="font-mono text-2xl font-black text-sky-600 dark:text-cyan-400 tracking-tight">

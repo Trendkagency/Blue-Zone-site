@@ -211,7 +211,7 @@
                             <span class="font-bold font-mono text-rose-600 dark:text-rose-400" id="summaryDiscount">-0.00 SAR</span>
                         </div>
                         <div class="flex justify-between items-center text-slate-600 dark:text-slate-400">
-                            <span>{{ app()->getLocale() === 'ar' ? 'ضريبة القيمة المضافة (15%):' : 'VAT (15%):' }}</span>
+                            <span>{{ \App\Services\TaxService::getVatLabel() }}:</span>
                             <span class="font-bold font-mono text-slate-900 dark:text-white" id="summaryTax">0.00 SAR</span>
                         </div>
                         <div class="flex justify-between items-center text-sm font-black border-t border-slate-200 dark:border-slate-700 pt-2 text-slate-900 dark:text-white">
@@ -234,7 +234,7 @@
                         <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                             {{ app()->getLocale() === 'ar' ? 'شروط وأحكام العرض (تظهر في العرض المطبوع)' : 'Terms & Conditions (Visible to Client)' }}
                         </label>
-                        <textarea name="terms_conditions" rows="3" class="form-control text-xs w-full bg-slate-50 dark:bg-[#041E34] border-slate-200 dark:border-[#0E4A7A] text-slate-900 dark:text-white rounded-xl">{{ old('terms_conditions', '1. الأسعار سارية لمدة 30 يوماً من تاريخ الإصدار.\n2. تشمل الأسعار ضريبة القيمة المضافة 15%.\n3. التسليم مجاني للمراكز والعيادات في مدينة الرياض.') }}</textarea>
+                        <textarea name="terms_conditions" rows="3" class="form-control text-xs w-full bg-slate-50 dark:bg-[#041E34] border-slate-200 dark:border-[#0E4A7A] text-slate-900 dark:text-white rounded-xl">{{ old('terms_conditions', "1. الأسعار سارية لمدة 30 يوماً من تاريخ الإصدار.\n2. تشمل الأسعار ضريبة القيمة المضافة " . \App\Services\TaxService::formatRate() . "%.\n3. التسليم مجاني للمراكز والعيادات في مدينة الرياض.") }}</textarea>
                     </div>
 
                     <div>
@@ -314,7 +314,7 @@
             });
 
             const taxable = Math.max(0, subtotal - discountTotal);
-            const tax = taxable * 0.15;
+            const tax = Math.round(taxable * {{ json_encode(\App\Services\TaxService::getMultiplier()) }} * 100) / 100;
             const grandTotal = taxable + tax;
 
             document.getElementById('summarySubtotal').innerText = subtotal.toFixed(2) + ' SAR';

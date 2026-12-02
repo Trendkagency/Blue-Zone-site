@@ -44,7 +44,7 @@
                         <i class="fa-solid fa-receipt text-primary mr-1 ml-1"></i>
                         {{ app()->getLocale() === 'ar' ? 'الفواتير الضريبية الرسمية المعتمدة' : 'Tax Invoices & Official Receipts' }}
                     </h3>
-                    <span class="text-xs text-muted font-bold">15% VAT Compliant</span>
+                    <span class="text-xs text-muted font-bold">{{ \App\Services\TaxService::formatRate() }}% VAT Compliant</span>
                 </div>
 
                 <div class="table-responsive" style="border: none; border-radius: 0;">
@@ -77,7 +77,7 @@
                                         </a>
                                     </td>
                                     <td class="text-xs text-muted">{{ $oDate }}</td>
-                                    <td class="text-xs font-semibold">15% VAT</td>
+                                    <td class="text-xs font-semibold">{{ \App\Services\TaxService::formatRate() }}% VAT</td>
                                     <td class="font-bold">@currency((float)$oTotal)</td>
                                     <td>
                                         <span class="badge badge-success text-xs font-bold">{{ $oPayStatus }}</span>

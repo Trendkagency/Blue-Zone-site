@@ -42,6 +42,11 @@
     $tax = (float) ($isModel ? ($order->tax ?? 0) : ($order['tax'] ?? 0));
     $total = (float) ($isModel ? ($order->total ?? 0) : ($order['total'] ?? 0));
 
+    $effectiveNetBase = max(0.0, $subtotal - $discount);
+    $invoiceVatMultiplier = ($isModel && $order->tax !== null && $effectiveNetBase > 0)
+        ? round($tax / $effectiveNetBase, 4)
+        : \App\Services\TaxService::getMultiplier();
+
     $calcSubtotal = 0;
     $calcTax = 0;
     $calcTotal = 0;
@@ -56,7 +61,7 @@
             $gross = $q * $p;
             $discAmount = $gross * ($d1 / 100) + ($gross * (1 - $d1 / 100)) * ($d2 / 100);
             $lineExc = max(0, $gross - $discAmount);
-            $lineTax = $lineExc * 0.15;
+            $lineTax = $lineExc * $invoiceVatMultiplier;
             $calcSubtotal += $lineExc;
             $calcTax += $lineTax;
             $calcTotal += ($lineExc + $lineTax);
@@ -67,7 +72,7 @@
     $finalSubtotal = $calcSubtotal > 0 ? $calcSubtotal : $subtotal;
     $netBeforeVat = max(0, $finalSubtotal - $discount);
     if ($calcSubtotal > 0) {
-        $finalTax = $discount > 0.0001 ? round($netBeforeVat * 0.15, 2) : round($calcTax, 2);
+        $finalTax = $discount > 0.0001 ? round($netBeforeVat * $invoiceVatMultiplier, 2) : round($calcTax, 2);
         $finalTotal = $discount > 0.0001 ? round($netBeforeVat + $finalTax + $shipping, 2) : round($calcTotal + $shipping, 2);
     } else {
         $finalTax = $tax;
@@ -987,7 +992,7 @@
                                                  $gross = $qty * $unitPrice;
                                                  $discAmount = $gross * ($disc1 / 100) + ($gross * (1 - $disc1 / 100)) * ($disc2 / 100);
                                                  $lineExcVat = max(0, $gross - $discAmount);
-                                                 $lineVat = $lineExcVat * 0.15;
+                                                 $lineVat = $lineExcVat * $invoiceVatMultiplier;
                                                  $lineIncVat = $lineExcVat + $lineVat;
  
                                                  $calcSubtotal += $lineExcVat;
@@ -1515,7 +1520,7 @@
             const paidInp = parseFloat(document.getElementById('inp-paid').value) || 0;
 
             const netBeforeVat = Math.max(0, subtotalBase - discountInp);
-            const vatAmount = netBeforeVat * 0.15;
+            const vatAmount = netBeforeVat * {{ json_encode(\App\Services\TaxService::getMultiplier()) }};
             const grandTotal = netBeforeVat + vatAmount;
             const dueBalance = Math.max(0, grandTotal - paidInp);
 

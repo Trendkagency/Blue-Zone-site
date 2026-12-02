@@ -44,7 +44,7 @@
             </div>
             <div class="text-xs text-slate-500 dark:text-slate-400 mt-2 flex items-center gap-1.5">
                 <span class="text-emerald-500 font-bold"><i class="fa-solid fa-shield-check"></i> 100%</span>
-                <span>{{ app()->getLocale() == 'ar' ? 'شامل ضريبة القيمة المضافة 15%' : 'Includes 15% VAT' }}</span>
+                <span>{{ app()->getLocale() == 'ar' ? 'شامل ضريبة القيمة المضافة ' . \App\Services\TaxService::formatRate() . '%' : 'Includes ' . \App\Services\TaxService::formatRate() . '% VAT' }}</span>
             </div>
         </div>
 

@@ -7,7 +7,11 @@
         __('finance.create_purchase_invoice') => route('admin.finance.purchase-invoices.create')
     ]"
 >
-    <div class="max-w-5xl mx-auto space-y-6">
+    @php
+        $defaultTaxRate = \App\Services\TaxService::getTaxRate();
+        $defaultTaxLabel = \App\Services\TaxService::getVatLabel($defaultTaxRate);
+    @endphp
+    <div class="w-full max-w-[1440px] mx-auto space-y-5 px-1 sm:px-2">
         @if ($errors->any())
             <div id="bzInvoiceValidationCard" class="card p-5 border border-rose-400 bg-rose-50/50 dark:bg-rose-950/20 rounded-2xl shadow-sm">
                 <div class="flex items-center justify-between flex-wrap gap-3 mb-3 border-b border-rose-200 dark:border-rose-900/40 pb-3">
@@ -37,13 +41,20 @@
             @csrf
 
             <!-- Header Info Card -->
-            <div class="card p-6 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] shadow-sm">
-                <h3 class="text-base font-black text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-                    <i class="fa-solid fa-file-invoice text-amber-500"></i>
-                    Vendor Bill Information
-                </h3>
+            <div class="card p-4 sm:p-6 border border-slate-200/90 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] shadow-sm">
+                <div class="flex items-center justify-between flex-wrap gap-2 pb-4 mb-5 border-b border-slate-100 dark:border-slate-800">
+                    <h3 class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2.5 m-0">
+                        <span class="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-500 flex items-center justify-center border border-amber-200/60 dark:border-amber-800/40">
+                            <i class="fa-solid fa-file-invoice text-sm"></i>
+                        </span>
+                        <span>{{ app()->getLocale() === 'ar' ? 'بيانات فاتورة المورد' : 'Vendor Bill Information' }}</span>
+                    </h3>
+                    <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500">
+                        {{ app()->getLocale() === 'ar' ? 'الحقول المميزة بـ * إلزامية' : 'Fields marked with * are required' }}
+                    </span>
+                </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">{{ __('finance.supplier') }} <span class="text-rose-500">*</span></label>
                         <select name="supplier_id" id="supplier_select" onchange="onSupplierChange(this)" required class="form-select text-xs w-full rounded-xl">
@@ -165,40 +176,44 @@
             </div>
 
             <!-- Items Table Card: Control between Raw Materials and Finished Products -->
-            <div class="card p-6 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] shadow-sm">
-                <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
-                    <div>
-                        <h3 class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2 m-0">
-                            <i class="fa-solid fa-boxes-stacked text-sky-500"></i>
-                            Invoice Procurement Items (Raw Materials & Finished Products)
-                        </h3>
-                        <p class="text-xs text-slate-400 mt-0.5">
-                            Dynamically add raw materials or finished products with batch numbers and expiry dates
-                        </p>
+            <div class="card p-4 sm:p-6 border border-slate-200/90 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] shadow-sm">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-4 mb-4 border-b border-slate-100 dark:border-slate-800">
+                    <div class="flex items-start gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-sky-50 dark:bg-sky-950/40 text-sky-500 flex items-center justify-center border border-sky-200/60 dark:border-sky-800/40 shrink-0 mt-0.5">
+                            <i class="fa-solid fa-boxes-stacked text-sm"></i>
+                        </span>
+                        <div>
+                            <h3 class="text-base font-black text-slate-900 dark:text-white m-0">
+                                Invoice Procurement Items (Raw Materials & Finished Products)
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-0.5 m-0">
+                                Dynamically add raw materials or finished products with batch numbers and expiry dates
+                            </p>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <button type="button" onclick="addItemRow('raw_material')" class="btn btn-sm btn-outline border-emerald-500 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 font-bold rounded-xl">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="addItemRow('raw_material')" class="btn btn-sm btn-outline border-emerald-500 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 font-bold rounded-xl text-xs px-3 py-2 flex-1 sm:flex-none justify-center">
                             <i class="fa-solid fa-flask mr-1 ml-1"></i> + Add Raw Material
                         </button>
-                        <button type="button" onclick="addItemRow('product')" class="btn btn-sm btn-outline border-sky-500 text-sky-600 dark:text-sky-400 hover:bg-sky-50 font-bold rounded-xl">
+                        <button type="button" onclick="addItemRow('product')" class="btn btn-sm btn-outline border-sky-500 text-sky-600 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/40 font-bold rounded-xl text-xs px-3 py-2 flex-1 sm:flex-none justify-center">
                             <i class="fa-solid fa-prescription-bottle mr-1 ml-1"></i> + Add Finished Product
                         </button>
                     </div>
                 </div>
 
-                <div class="table-responsive overflow-x-auto">
-                    <table class="table w-full" id="itemsTable">
+                <div class="table-responsive overflow-x-auto rounded-xl border border-slate-200/80 dark:border-slate-800">
+                    <table class="table w-full bz-pi-table" id="itemsTable">
                         <thead>
-                            <tr class="bg-slate-50 dark:bg-slate-900 text-xs uppercase text-slate-400 font-bold">
-                                <th class="w-32">Type</th>
-                                <th class="min-w-[200px]">Item & Description</th>
-                                <th class="w-32">Batch #</th>
-                                <th class="w-36">Expiry Date</th>
-                                <th class="w-24 text-center">Qty</th>
-                                <th class="w-28 text-right">Unit Price</th>
-                                <th class="w-24 text-right">Tax (15%)</th>
-                                <th class="w-28 text-right">Total</th>
-                                <th class="w-10 text-center"></th>
+                            <tr class="bg-slate-50/90 dark:bg-slate-900/80 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold border-b border-slate-200 dark:border-slate-800">
+                                <th class="min-w-[130px] py-3 px-3">Type</th>
+                                <th class="min-w-[220px] py-3 px-3">Item & Description</th>
+                                <th class="min-w-[125px] py-3 px-2.5">Batch #</th>
+                                <th class="min-w-[175px] py-3 px-2.5">Expiry Date</th>
+                                <th class="min-w-[88px] py-3 px-2 text-center">Qty</th>
+                                <th class="min-w-[108px] py-3 px-2 text-right">Unit Price</th>
+                                <th class="min-w-[96px] py-3 px-2 text-right">{{ app()->getLocale() === 'ar' ? 'الضريبة (%)' : 'Tax (%)' }}</th>
+                                <th class="min-w-[105px] py-3 px-3 text-right">Total</th>
+                                <th class="w-10 py-3 px-2 text-center"></th>
                             </tr>
                         </thead>
                         <tbody id="itemsBody" class="divide-y divide-slate-100 dark:divide-slate-800">
@@ -237,7 +252,12 @@
                                         <td>
                                             <input type="number" step="0.01" name="items[{{ $idx }}][unit_price]" value="{{ $pItem->unit_price }}" required oninput="calculateTotals()" class="item-price form-control text-xs text-right rounded-xl font-mono font-bold">
                                         </td>
-                                        <td class="text-right font-mono text-xs text-slate-500 item-tax">0.00</td>
+                                        <td>
+                                            <div class="flex flex-col items-end gap-1">
+                                                <input type="number" step="0.01" min="0" max="100" name="items[{{ $idx }}][tax_rate]" value="{{ $defaultTaxRate }}" oninput="calculateTotals()" class="item-tax-rate form-control text-[11px] text-right rounded-lg font-mono w-20 py-1 px-2">
+                                                <span class="font-mono text-[11px] text-slate-500 item-tax">0.00</span>
+                                            </div>
+                                        </td>
                                         <td class="text-right font-mono font-bold text-xs text-slate-900 dark:text-white item-row-total">0.00</td>
                                         <td class="text-center">
                                             <button type="button" onclick="removeItemRow(this)" class="text-rose-500 hover:text-rose-700 text-sm">
@@ -282,7 +302,12 @@
                                     <td>
                                         <input type="number" step="0.01" name="items[0][unit_price]" value="100.00" required oninput="calculateTotals()" class="item-price form-control text-xs text-right rounded-xl font-mono font-bold">
                                     </td>
-                                    <td class="text-right font-mono text-xs text-slate-500 item-tax">150.00</td>
+                                    <td>
+                                        <div class="flex flex-col items-end gap-1">
+                                            <input type="number" step="0.01" min="0" max="100" name="items[0][tax_rate]" value="{{ $defaultTaxRate }}" oninput="calculateTotals()" class="item-tax-rate form-control text-[11px] text-right rounded-lg font-mono w-20 py-1 px-2">
+                                            <span class="font-mono text-[11px] text-slate-500 item-tax">0.00</span>
+                                        </div>
+                                    </td>
                                     <td class="text-right font-mono font-bold text-xs text-slate-900 dark:text-white item-row-total">1150.00</td>
                                     <td class="text-center">
                                         <button type="button" onclick="removeItemRow(this)" class="text-rose-500 hover:text-rose-700 text-sm">
@@ -296,21 +321,21 @@
                 </div>
 
                 <!-- Totals Breakdown -->
-                <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-end">
-                    <div class="w-72 space-y-2 text-sm">
-                        <div class="flex justify-between text-slate-500">
-                            <span>{{ __('finance.subtotal') }}:</span>
-                            <span class="font-mono font-bold text-slate-900 dark:text-white" id="displaySubtotal">0.00 SAR</span>
+                <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+                    <div class="w-full sm:w-96 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 space-y-2.5 text-sm shadow-xs">
+                        <div class="flex justify-between items-center text-slate-600 dark:text-slate-400">
+                            <span class="font-medium">{{ __('finance.subtotal') }}:</span>
+                            <span class="font-mono font-bold tabular-nums text-slate-900 dark:text-white" id="displaySubtotal">0.00 SAR</span>
                             <input type="hidden" name="subtotal" id="inputSubtotal" value="0">
                         </div>
-                        <div class="flex justify-between text-slate-500">
-                            <span>{{ __('finance.tax') }} (15%):</span>
-                            <span class="font-mono font-bold text-slate-900 dark:text-white" id="displayTax">0.00 SAR</span>
+                        <div class="flex justify-between items-center text-slate-600 dark:text-slate-400">
+                            <span class="font-medium">{{ $defaultTaxLabel }}:</span>
+                            <span class="font-mono font-bold tabular-nums text-slate-900 dark:text-white" id="displayTax">0.00 SAR</span>
                             <input type="hidden" name="tax_amount" id="inputTax" value="0">
                         </div>
-                        <div class="flex justify-between text-base font-black text-slate-900 dark:text-white pt-2 border-t border-slate-200 dark:border-slate-700">
+                        <div class="flex justify-between items-center text-base font-black text-slate-900 dark:text-white pt-3 mt-1 border-t border-slate-200 dark:border-slate-700">
                             <span>{{ __('finance.total') }}:</span>
-                            <span class="font-mono text-amber-500 text-lg" id="displayGrandTotal">0.00 SAR</span>
+                            <span class="font-mono tabular-nums text-amber-500 text-lg sm:text-xl" id="displayGrandTotal">0.00 SAR</span>
                             <input type="hidden" name="grand_total" id="inputGrandTotal" value="0">
                         </div>
                     </div>
@@ -318,16 +343,75 @@
             </div>
 
             <!-- Action Buttons -->
-            <div class="flex items-center justify-end gap-3">
-                <a href="{{ route('admin.finance.purchase-invoices.index') }}" class="btn btn-secondary font-bold rounded-xl px-5">
+            <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3 pb-4">
+                <a href="{{ route('admin.finance.purchase-invoices.index') }}" class="btn btn-secondary font-bold rounded-xl px-5 py-2.5 text-center justify-center">
                     {{ __('finance.cancel') }}
                 </a>
-                <button type="submit" class="btn btn-primary font-bold rounded-xl px-6 shadow-md">
+                <button type="submit" class="btn btn-primary font-bold rounded-xl px-6 py-2.5 shadow-md justify-center">
                     <i class="fa-solid fa-check mr-1.5 ml-1.5"></i> {{ __('finance.save') }}
                 </button>
             </div>
         </form>
     </div>
+
+    <style>
+        .bz-pi-table td {
+            vertical-align: middle;
+            padding: 0.65rem 0.5rem;
+        }
+        .bz-pi-table .item-qty {
+            min-width: 72px;
+        }
+        .bz-pi-table .item-price {
+            min-width: 96px;
+        }
+        @media (max-width: 1023px) {
+            .bz-pi-table thead {
+                display: none;
+            }
+            .bz-pi-table tbody,
+            .bz-pi-table tr.item-row {
+                display: block;
+                width: 100%;
+            }
+            .bz-pi-table tr.item-row {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.65rem;
+                padding: 0.9rem;
+                border-bottom: 2px solid rgba(148, 163, 184, 0.25);
+            }
+            .bz-pi-table tr.item-row td {
+                display: block;
+                padding: 0;
+                border: 0;
+                width: 100%;
+                text-align: start !important;
+            }
+            .bz-pi-table tr.item-row td:nth-child(1),
+            .bz-pi-table tr.item-row td:nth-child(2),
+            .bz-pi-table tr.item-row td:nth-child(4) {
+                grid-column: span 2 / span 2;
+            }
+            .bz-pi-table tr.item-row td:nth-child(8) {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding-top: 0.35rem;
+            }
+            .bz-pi-table tr.item-row td:nth-child(8)::before {
+                content: "Total:";
+                font-size: 0.7rem;
+                font-weight: 700;
+                color: #64748b;
+            }
+            .bz-pi-table tr.item-row td:nth-child(9) {
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+            }
+        }
+    </style>
 
     @php
         $rawMaterialsJson = $rawMaterials->map(fn($r) => [
@@ -347,6 +431,7 @@
         const rawMaterialsList = @json($rawMaterialsJson);
         const productsList = @json($productsJson);
 
+        const defaultTaxRate = {{ json_encode((float) $defaultTaxRate) }};
         let rowCount = {{ $po && $po->items->isNotEmpty() ? $po->items->count() : 1 }};
 
         function getMinExpiryDate() {
@@ -403,7 +488,12 @@
                 <td>
                     <input type="number" step="0.01" name="items[${rowCount}][unit_price]" value="0.00" required oninput="calculateTotals()" class="item-price form-control text-xs text-right rounded-xl font-mono font-bold">
                 </td>
-                <td class="text-right font-mono text-xs text-slate-500 item-tax">0.00</td>
+                <td>
+                    <div class="flex flex-col items-end gap-1">
+                        <input type="number" step="0.01" min="0" max="100" name="items[${rowCount}][tax_rate]" value="${defaultTaxRate}" oninput="calculateTotals()" class="item-tax-rate form-control text-[11px] text-right rounded-lg font-mono w-20 py-1 px-2">
+                        <span class="font-mono text-[11px] text-slate-500 item-tax">0.00</span>
+                    </div>
+                </td>
                 <td class="text-right font-mono font-bold text-xs text-slate-900 dark:text-white item-row-total">0.00</td>
                 <td class="text-center">
                     <button type="button" onclick="removeItemRow(this)" class="text-rose-500 hover:text-rose-700 text-sm">
@@ -494,8 +584,10 @@
 
                 const qty = parseFloat(qtyInput.value) || 0;
                 const price = parseFloat(priceInput.value) || 0;
+                const taxRateInput = tr.querySelector('.item-tax-rate');
+                const taxRate = taxRateInput ? (parseFloat(taxRateInput.value) || 0) : defaultTaxRate;
                 const rowSub = qty * price;
-                const rowTax = Math.round(rowSub * 0.15 * 100) / 100;
+                const rowTax = Math.round(rowSub * (taxRate / 100) * 100) / 100;
                 const rowTotal = rowSub + rowTax;
 
                 const taxEl = tr.querySelector('.item-tax');

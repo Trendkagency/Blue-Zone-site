@@ -885,10 +885,14 @@
                             $batchExpiryText = ($batch !== '—' || $expiry !== '—') ? ('Exp: ' . $expiry . ' / ' . $batch) : '—';
 
                             // Calculations
+                            $effectiveNetBase = max(0.0, ($subtotal ?? 0) - ($discount ?? 0));
+                            $invoiceVatMultiplier = ($isModel && $order->tax !== null && $effectiveNetBase > 0)
+                                ? round(((float) $order->tax) / $effectiveNetBase, 4)
+                                : \App\Services\TaxService::getMultiplier();
                             $gross = $qty * $unitPrice;
                             $discAmount = $gross * ($disc1 / 100) + ($gross * (1 - $disc1 / 100)) * ($disc2 / 100);
                             $lineExcVat = max(0, $gross - $discAmount);
-                            $lineVat = $lineExcVat * 0.15;
+                            $lineVat = $lineExcVat * $invoiceVatMultiplier;
                             $lineIncVat = $lineExcVat + $lineVat;
 
                             $calcSubtotal += $lineExcVat;
@@ -963,7 +967,11 @@
             $finalSubtotal = $calcSubtotal > 0 ? $calcSubtotal : $subtotal;
             $netBeforeVat = max(0, $finalSubtotal - $discount);
             if ($calcSubtotal > 0) {
-                $finalTax = $discount > 0.0001 ? round($netBeforeVat * 0.15, 2) : round($calcTax, 2);
+                $effectiveNetBase = max(0.0, ($subtotal ?? 0) - ($discount ?? 0));
+                $invoiceVatMultiplier = ($isModel && $order->tax !== null && $effectiveNetBase > 0)
+                    ? round(((float) $order->tax) / $effectiveNetBase, 4)
+                    : \App\Services\TaxService::getMultiplier();
+                $finalTax = $discount > 0.0001 ? round($netBeforeVat * $invoiceVatMultiplier, 2) : round($calcTax, 2);
                 $finalTotal = $discount > 0.0001 ? round($netBeforeVat + $finalTax + $shipping, 2) : round($calcTotal + $shipping, 2);
             } else {
                 $finalTax = $tax;

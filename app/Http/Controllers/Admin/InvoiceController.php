@@ -178,7 +178,7 @@ class InvoiceController extends Controller
 
             if ($request->has('discount')) {
                 $netBeforeVat = max(0, (float) $order->subtotal - (float) $order->discount);
-                $order->tax = round($netBeforeVat * 0.15, 2);
+                $order->tax = \App\Services\TaxService::calculateTax($netBeforeVat);
                 $order->total = round($netBeforeVat + (float) $order->tax + (float) ($order->shipping ?? 0), 2);
                 $order->save();
             }

@@ -423,8 +423,14 @@
                         <td>-{{ number_format($quotation->discount, 2) }} SAR</td>
                     </tr>
                 @endif
+                @php
+                    $qNet = max(0, (float) $quotation->subtotal - (float) $quotation->discount);
+                    $qRate = ($qNet > 0 && (float) $quotation->tax > 0)
+                        ? \App\Services\TaxService::formatRate(round(((float) $quotation->tax / $qNet) * 100, 2))
+                        : ((float) $quotation->tax == 0 ? '0' : \App\Services\TaxService::formatRate());
+                @endphp
                 <tr>
-                    <td>{{ app()->getLocale() == 'ar' ? 'ضريبة القيمة المضافة (15%):' : 'VAT (15%):' }}</td>
+                    <td>{{ \App\Services\TaxService::getVatLabel((float) $qRate) }}:</td>
                     <td>{{ number_format($quotation->tax, 2) }} SAR</td>
                 </tr>
                 <tr class="grand-total">
@@ -437,7 +443,7 @@
         <!-- Terms -->
         <div class="terms-box">
             <strong>{{ app()->getLocale() == 'ar' ? 'الشروط والأحكام التجارية:' : 'Commercial Terms & Conditions:' }}</strong>
-            <p>{{ $quotation->terms_conditions ?? (app()->getLocale() == 'ar' ? 'يسري هذا العرض لمدة 30 يوماً من تاريخ الإصدار. الأسعار تشمل ضريبة القيمة المضافة 15%. يُعتبر العرض معتمداً فور التوقيع أدناه أو استلام أمر الشراء الرسمي.' : 'This quotation is valid for 30 days from the issue date. All prices are inclusive of 15% VAT. Terms become binding upon signature or receipt of an authorized Purchase Order.') }}</p>
+            <p>{{ $quotation->terms_conditions ?? (app()->getLocale() == 'ar' ? "يسري هذا العرض لمدة 30 يوماً من تاريخ الإصدار. الأسعار تشمل ضريبة القيمة المضافة {$qRate}%. يُعتبر العرض معتمداً فور التوقيع أدناه أو استلام أمر الشراء الرسمي." : "This quotation is valid for 30 days from the issue date. All prices are inclusive of {$qRate}% VAT. Terms become binding upon signature or receipt of an authorized Purchase Order.") }}</p>
         </div>
 
         <!-- Signatures -->

@@ -300,8 +300,8 @@ class FinanceService
                     $qty = (float) ($item['quantity'] ?? 1);
                     $price = (float) ($item['unit_price'] ?? 0);
                     $sub = $qty * $price;
-                    $taxRate = (float) ($item['tax_rate'] ?? 15.0);
-                    $tax = round($sub * ($taxRate / 100), 2);
+                    $taxRate = isset($item['tax_rate']) && $item['tax_rate'] !== '' ? (float) $item['tax_rate'] : TaxService::getTaxRate();
+                    $tax = TaxService::calculateTax($sub, $taxRate);
 
                     $itemType = $item['item_type'] ?? (!empty($item['product_id']) ? 'product' : 'raw_material');
                     $rawMaterialId = $item['raw_material_id'] ?? null;

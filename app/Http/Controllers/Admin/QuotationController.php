@@ -111,6 +111,8 @@ class QuotationController extends Controller
             $discountTotal = 0.0;
             $itemsData = [];
 
+            $defaultTaxRate = \App\Services\TaxService::getTaxRate();
+
             foreach ($validated['items'] as $raw) {
                 $qty = (int) $raw['quantity'];
                 $price = (float) $raw['unit_price'];
@@ -131,13 +133,13 @@ class QuotationController extends Controller
                     'quantity' => $qty,
                     'unit_price' => $price,
                     'discount' => $itemDiscount,
-                    'tax_rate' => 15.00,
+                    'tax_rate' => $defaultTaxRate,
                     'total' => $lineSub,
                 ];
             }
 
             $taxable = max(0, $subtotal - $discountTotal);
-            $tax = $taxable * 0.15;
+            $tax = \App\Services\TaxService::calculateTax($taxable, $defaultTaxRate);
             $grandTotal = $taxable + $tax;
 
             $quotation = Quotation::create([

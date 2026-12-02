@@ -89,7 +89,7 @@
             <div class="card p-3.5 border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm relative overflow-hidden">
                 <div class="absolute top-0 inset-x-0 h-1 bg-amber-500"></div>
                 <div class="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300 mb-1 font-bold">
-                    <span>{{ app()->getLocale() === 'ar' ? 'إجمالي ضريبة القيمة المضافة' : 'VAT Amount (15%)' }}</span>
+                    <span>{{ app()->getLocale() === 'ar' ? 'إجمالي ضريبة القيمة المضافة (' . \App\Services\TaxService::formatRate() . '%)' : 'VAT Amount (' . \App\Services\TaxService::formatRate() . '%)' }}</span>
                     <span class="w-7 h-7 rounded-lg bg-amber-50 dark:bg-amber-950/40 flex items-center justify-center text-amber-600 dark:text-amber-400">
                         <i class="fa-solid fa-receipt text-xs"></i>
                     </span>
@@ -352,7 +352,7 @@
                                 class="py-3.5 px-3 text-right font-bold transition-colors cursor-pointer hover:bg-slate-200/70 dark:hover:bg-slate-700/60 group {{ $sortBy === 'vat_amount' ? 'bg-sky-100 dark:bg-sky-950/60 text-[#0A4F78] dark:text-sky-300 font-black border-b-2 border-sky-600 dark:border-sky-400' : '' }}" style="width: 110px;"
                                 title="{{ app()->getLocale() === 'ar' ? 'انقر للترتيب حسب الضريبة' : 'Click to sort by VAT amount' }}">
                                 <div class="inline-flex items-center gap-1.5 justify-end">
-                                    <span>{{ app()->getLocale() === 'ar' ? 'الضريبة (15%)' : 'VAT (15%)' }}</span>
+                                    <span>{{ app()->getLocale() === 'ar' ? 'الضريبة (' . \App\Services\TaxService::formatRate() . '%)' : 'VAT (' . \App\Services\TaxService::formatRate() . '%)' }}</span>
                                     @if($sortBy === 'vat_amount')
                                         <i class="fa-solid fa-arrow-{{ $sortDir === 'asc' ? 'up-short-wide' : 'down-wide-short' }} text-sky-600 dark:text-sky-400"></i>
                                     @else
