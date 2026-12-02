@@ -1565,10 +1565,19 @@ class ProductController extends Controller
                     break;
 
                 case 3:
-                    // Pricing & Taxes
+                    // Pricing, Taxes & BOM Overhead
                     if (isset($data['cost_price'])) $product->cost_price = (float) $data['cost_price'];
                     if (isset($data['price'])) $product->price = (float) $data['price'];
                     $product->sale_price = (!empty($data['sale_price']) && (float) $data['sale_price'] > 0) ? (float) $data['sale_price'] : null;
+                    if (!empty($data['cost_calculation_mode']) && in_array($data['cost_calculation_mode'], ['manual_locked', 'auto_bom'], true)) {
+                        $product->cost_calculation_mode = $data['cost_calculation_mode'];
+                    }
+                    if (isset($data['packaging_overhead_cost'])) {
+                        $product->packaging_overhead_cost = max(0, (float) $data['packaging_overhead_cost']);
+                    }
+                    if (isset($data['labor_overhead_cost'])) {
+                        $product->labor_overhead_cost = max(0, (float) $data['labor_overhead_cost']);
+                    }
                     break;
 
                 case 4:
@@ -1698,6 +1707,11 @@ class ProductController extends Controller
             }
 
             $product->save();
+
+            if ($step === 3) {
+                $this->syncRecipeItemsFromRequest($request, $product);
+                $product->refresh();
+            }
 
             $taxInfo = null;
             if ($step === 3) {

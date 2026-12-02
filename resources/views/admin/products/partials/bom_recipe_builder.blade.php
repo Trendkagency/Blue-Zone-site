@@ -173,9 +173,13 @@
     };
 
     window.bomBuilderRemoveRow = function(btn) {
+        const tbody = document.getElementById('bomBuilderTableBody');
         const tr = btn.closest('tr');
         if (tr) tr.remove();
         bomBuilderRecalc();
+        if (tbody) {
+            tbody.dispatchEvent(new Event('input', { bubbles: true }));
+        }
     };
 
     window.bomBuilderRecalc = function() {
@@ -238,11 +242,27 @@
         }
         const totalText = document.getElementById('bomBuilderTotalCost')?.textContent || '0';
         const total = parseFloat(totalText) || 0;
-        const costInput = document.getElementById('inputCostPrice');
+        const costInput = document.getElementById('inputCostPrice') || document.querySelector('input[name="cost_price"]');
         if (costInput) {
             costInput.value = total.toFixed(2);
+            costInput.dispatchEvent(new Event('input', { bubbles: true }));
+            costInput.dispatchEvent(new Event('change', { bubbles: true }));
             if (typeof window.recalculateTaxAndMargin === 'function') {
                 window.recalculateTaxAndMargin();
+            }
+            const origBorder = costInput.style.borderColor;
+            const origShadow = costInput.style.boxShadow;
+            costInput.style.borderColor = '#10b981';
+            costInput.style.boxShadow = '0 0 0 3px rgba(16, 185, 129, 0.25)';
+            setTimeout(() => {
+                costInput.style.borderColor = origBorder;
+                costInput.style.boxShadow = origShadow;
+            }, 1500);
+            if (typeof window.showFloatingToast === 'function') {
+                window.showFloatingToast(
+                    bomIsAr ? 'تم اعتماد التكلفة' : 'Cost Price Updated',
+                    (bomIsAr ? 'تم تحديث تكلفة الوحدة إلى ' : 'Unit Cost set to ') + total.toFixed(2) + ' ' + bomCurrency
+                );
             }
         }
     };

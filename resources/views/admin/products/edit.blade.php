@@ -1797,11 +1797,30 @@
             const pkg = parseFloat(document.getElementById('inputPackagingCost')?.value) || 0;
             const labor = parseFloat(document.getElementById('inputLaborCost')?.value) || 0;
             const total = bomMaterialCostBase + pkg + labor;
-            
-            const costInput = document.getElementById('inputCostPrice');
+
+            const costInput = document.getElementById('inputCostPrice') || document.querySelector('input[name="cost_price"]');
             if (costInput) {
                 costInput.value = total.toFixed(2);
+                costInput.dispatchEvent(new Event('input', { bubbles: true }));
+                costInput.dispatchEvent(new Event('change', { bubbles: true }));
                 recalculateTaxAndMargin();
+
+                const origBorder = costInput.style.borderColor;
+                const origShadow = costInput.style.boxShadow;
+                costInput.style.borderColor = '#10b981';
+                costInput.style.boxShadow = '0 0 0 3px rgba(16, 185, 129, 0.25)';
+                setTimeout(() => {
+                    costInput.style.borderColor = origBorder;
+                    costInput.style.boxShadow = origShadow;
+                }, 1500);
+
+                if (typeof window.showFloatingToast === 'function') {
+                    const isAr = @json(app()->getLocale() === 'ar');
+                    window.showFloatingToast(
+                        isAr ? 'تم اعتماد التكلفة' : 'Cost Price Updated',
+                        (isAr ? 'تم تحديث تكلفة الوحدة إلى ' : 'Unit Cost set to ') + total.toFixed(2) + ' ' + @json(currency_symbol())
+                    );
+                }
             }
         }
 
