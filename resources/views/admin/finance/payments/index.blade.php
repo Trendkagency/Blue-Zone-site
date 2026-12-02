@@ -829,7 +829,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
                             <label class="text-[11px] font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                                {{ app()->getLocale() === 'ar' ? 'المبلغ بدون الضريبة ({{ currency_code() }})' : 'Amount Excl. VAT ({{ currency_code() }})' }}
+                                {{ app()->getLocale() === 'ar' ? 'المبلغ بدون الضريبة (' . currency_code() . ')' : 'Amount Excl. VAT (' . currency_code() . ')' }}
                             </label>
                             <input type="number" step="0.01" min="0" name="amount_excl_vat" id="modalAmountExcl" oninput="calculateFromNet()" placeholder="0.00" class="form-control text-xs font-bold font-mono text-slate-900 dark:text-white bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700">
                         </div>
@@ -849,7 +849,7 @@
 
                         <div>
                             <label class="text-[11px] font-black text-rose-700 dark:text-rose-400 block mb-1">
-                                {{ app()->getLocale() === 'ar' ? 'الإجمالي النهائي شامل الضريبة *' : 'Gross Total ({{ currency_code() }}) *' }}
+                                {{ app()->getLocale() === 'ar' ? 'الإجمالي النهائي شامل الضريبة *' : 'Gross Total (' . currency_code() . ') *' }}
                             </label>
                             <input type="number" step="0.01" min="0.01" name="gross_amount" id="modalGrossAmount" oninput="calculateFromGross()" placeholder="0.00" class="form-control text-xs font-black font-mono text-rose-700 dark:text-rose-400 bg-rose-50/60 dark:bg-rose-950/30 border-rose-300 dark:border-rose-900" required>
                         </div>

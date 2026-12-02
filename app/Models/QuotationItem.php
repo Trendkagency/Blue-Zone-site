@@ -15,6 +15,8 @@ class QuotationItem extends Model
         'sku',
         'quantity',
         'unit_price',
+        'discount_type',
+        'discount_value',
         'discount',
         'tax_rate',
         'total',
@@ -26,6 +28,7 @@ class QuotationItem extends Model
         return [
             'quantity' => 'integer',
             'unit_price' => 'decimal:2',
+            'discount_value' => 'decimal:2',
             'discount' => 'decimal:2',
             'tax_rate' => 'decimal:2',
             'total' => 'decimal:2',

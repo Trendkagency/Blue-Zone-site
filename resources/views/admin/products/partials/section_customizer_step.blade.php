@@ -982,7 +982,7 @@
                                                                onchange="setBundleDiscountType('fixed')" 
                                                                class="sr-only">
                                                         <i class="fa-solid fa-coins"></i>
-                                                        <span>{{ $isAr ? 'مبلغ ثابت ({{ currency_symbol() }})' : 'Fixed ({{ currency_code() }})' }}</span>
+                                                        <span>{{ $isAr ? 'مبلغ ثابت (' . currency_symbol() . ')' : 'Fixed (' . currency_code() . ')' }}</span>
                                                     </label>
                                                 </div>
                                             </div>

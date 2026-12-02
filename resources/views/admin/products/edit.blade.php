@@ -415,7 +415,7 @@
                         <!-- Packaging Overhead -->
                         <div>
                             <label class="form-label text-xs font-bold block mb-1">
-                                📦 {{ app()->getLocale() === 'ar' ? 'تكلفة التعبئة والتغليف (لكل وحدة)' : 'Packaging Overhead ({{ currency_code() }})' }}
+                                📦 {{ app()->getLocale() === 'ar' ? 'تكلفة التعبئة والتغليف (لكل وحدة)' : 'Packaging Overhead (' . currency_code() . ')' }}
                             </label>
                             <input 
                                 type="number" 
@@ -432,7 +432,7 @@
                         <!-- Labor Overhead -->
                         <div>
                             <label class="form-label text-xs font-bold block mb-1">
-                                ⚙️ {{ app()->getLocale() === 'ar' ? 'مصاريف التشغيل والعمالة (لكل وحدة)' : 'Labor & Overhead ({{ currency_code() }})' }}
+                                ⚙️ {{ app()->getLocale() === 'ar' ? 'مصاريف التشغيل والعمالة (لكل وحدة)' : 'Labor & Overhead (' . currency_code() . ')' }}
                             </label>
                             <input 
                                 type="number" 

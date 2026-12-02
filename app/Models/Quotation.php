@@ -23,6 +23,9 @@ class Quotation extends Model
         'status',
         'subtotal',
         'discount',
+        'extra_discount_type',
+        'extra_discount_value',
+        'extra_discount_amount',
         'tax',
         'total',
         'currency',
@@ -39,6 +42,8 @@ class Quotation extends Model
             'valid_until' => 'date',
             'subtotal' => 'decimal:2',
             'discount' => 'decimal:2',
+            'extra_discount_value' => 'decimal:2',
+            'extra_discount_amount' => 'decimal:2',
             'tax' => 'decimal:2',
             'total' => 'decimal:2',
         ];
