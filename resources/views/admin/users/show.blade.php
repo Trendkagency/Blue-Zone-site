@@ -190,7 +190,7 @@
                         <span class="text-xl font-black text-emerald-600 dark:text-emerald-400 mt-0.5 block">
                             {{ $roleData['won_opportunities'] ?? 0 }}
                         </span>
-                        <span class="text-[10px] text-slate-400 block">{{ number_format($roleData['won_revenue'] ?? 0) }} SAR</span>
+                        <span class="text-[10px] text-slate-400 block">{{ format_currency($roleData['won_revenue'] ?? 0) }}</span>
                     </div>
                 @elseif($roleType === 'inventory')
                     <div class="p-3 rounded-xl bg-slate-50/80 dark:bg-[#031827]/70 border border-slate-200/80 dark:border-[#15456E]/80 text-center transition-colors">
@@ -518,7 +518,7 @@
                         {{ app()->getLocale() === 'ar' ? 'قيمة الصفقات المغلقة' : 'Won Deals Revenue' }}
                     </span>
                     <div class="flex items-baseline justify-between">
-                        <span class="text-xl font-black text-amber-600 dark:text-amber-400">{{ number_format($roleData['won_revenue']) }} SAR</span>
+                        <span class="text-xl font-black text-amber-600 dark:text-amber-400">{{ format_currency($roleData['won_revenue']) }}</span>
                         <i class="fa-solid fa-money-bill-trend-up text-amber-500 text-xl"></i>
                     </div>
                     <span class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 block">{{ app()->getLocale() === 'ar' ? 'إجمالي المبيعات' : 'Confirmed sales' }}</span>
@@ -1015,17 +1015,17 @@
                         <div class="space-y-3 text-xs">
                             <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50/80 dark:bg-[#031827]/70 border border-slate-200/60 dark:border-[#15456E]/60">
                                 <span class="text-slate-500 dark:text-slate-400">{{ app()->getLocale() === 'ar' ? 'الراتب الأساسي' : 'Basic Salary' }}</span>
-                                <span class="font-mono font-bold text-slate-900 dark:text-white">{{ number_format((float)($employee->basic_salary ?: 6500), 2) }} SAR</span>
+                                <span class="font-mono font-bold text-slate-900 dark:text-white">{{ format_currency((float)($employee->basic_salary ?: 6500)) }}</span>
                             </div>
 
                             <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50/80 dark:bg-[#031827]/70 border border-slate-200/60 dark:border-[#15456E]/60">
                                 <span class="text-slate-500 dark:text-slate-400">{{ app()->getLocale() === 'ar' ? 'بدل سكن' : 'Housing Allowance' }}</span>
-                                <span class="font-mono font-bold text-slate-900 dark:text-white">{{ number_format((float)($employee->housing_allowance ?: 1500), 2) }} SAR</span>
+                                <span class="font-mono font-bold text-slate-900 dark:text-white">{{ format_currency((float)($employee->housing_allowance ?: 1500)) }}</span>
                             </div>
 
                             <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50/80 dark:bg-[#031827]/70 border border-slate-200/60 dark:border-[#15456E]/60">
                                 <span class="text-slate-500 dark:text-slate-400">{{ app()->getLocale() === 'ar' ? 'بدل انتقال' : 'Transport Allowance' }}</span>
-                                <span class="font-mono font-bold text-slate-900 dark:text-white">{{ number_format((float)($employee->transportation_allowance ?: 800), 2) }} SAR</span>
+                                <span class="font-mono font-bold text-slate-900 dark:text-white">{{ format_currency((float)($employee->transportation_allowance ?: 800)) }}</span>
                             </div>
 
                             @php
@@ -1033,7 +1033,7 @@
                             @endphp
                             <div class="flex items-center justify-between p-3 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60">
                                 <span class="font-bold text-emerald-800 dark:text-emerald-300">{{ app()->getLocale() === 'ar' ? 'إجمالي الأجر الشهري' : 'Total Gross Compensation' }}</span>
-                                <span class="font-mono font-black text-sm text-emerald-700 dark:text-emerald-400">{{ number_format($totalComp, 2) }} SAR</span>
+                                <span class="font-mono font-black text-sm text-emerald-700 dark:text-emerald-400">{{ format_currency($totalComp) }}</span>
                             </div>
                         </div>
                     </div>

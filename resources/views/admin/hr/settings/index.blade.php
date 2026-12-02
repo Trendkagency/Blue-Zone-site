@@ -153,7 +153,7 @@
                         <label style="font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 0.35rem; color: #334155;">
                             {{ app()->getLocale() === 'ar' ? 'عملة النظام المعتمدة' : 'System Default Currency' }}
                         </label>
-                        <input type="text" name="currency_code" value="{{ $settings['currency_code'] ?? 'SAR' }}" class="form-control" style="width: 100%; padding: 0.5rem; border: 1px solid #CBD5E1; border-radius: 0.375rem;">
+                        <input type="text" name="currency_code" value="{{ $settings['currency_code'] ?? currency_code() }}" class="form-control" style="width: 100%; padding: 0.5rem; border: 1px solid #CBD5E1; border-radius: 0.375rem;">
                     </div>
                 </div>
             </div>

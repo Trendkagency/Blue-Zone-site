@@ -233,15 +233,15 @@
                 </div>
                 <div class="bg-gray-50 dark:bg-slate-800/50 p-2.5 rounded-lg border border-gray-200 dark:border-gray-700 text-center min-w-[110px]">
                     <span class="text-gray-400 block text-[10px] uppercase font-bold">{{ app()->getLocale() === 'ar' ? 'تكلفة الخامات' : 'Raw Materials' }}</span>
-                    <span class="font-mono font-bold text-indigo-600 dark:text-indigo-400 text-sm">{{ number_format($workOrder->total_material_cost ?? 0, 2) }} <span class="text-[9px]">EGP</span></span>
+                    <span class="font-mono font-bold text-indigo-600 dark:text-indigo-400 text-sm">{{ number_format($workOrder->total_material_cost ?? 0, 2) }} <span class="text-[9px]">{{ currency_symbol() }}</span></span>
                 </div>
                 <div class="bg-gray-50 dark:bg-slate-800/50 p-2.5 rounded-lg border border-gray-200 dark:border-gray-700 text-center min-w-[110px]">
                     <span class="text-gray-400 block text-[10px] uppercase font-bold">{{ app()->getLocale() === 'ar' ? 'مصاريف Landed Cost' : 'Landed Overheads' }}</span>
-                    <span class="font-mono font-bold text-amber-600 dark:text-amber-400 text-sm">{{ number_format($workOrder->total_landed_cost ?? 0, 2) }} <span class="text-[9px]">EGP</span></span>
+                    <span class="font-mono font-bold text-amber-600 dark:text-amber-400 text-sm">{{ number_format($workOrder->total_landed_cost ?? 0, 2) }} <span class="text-[9px]">{{ currency_symbol() }}</span></span>
                 </div>
                 <div class="bg-emerald-50 dark:bg-emerald-950/40 p-2.5 rounded-lg border border-emerald-200 dark:border-emerald-800 text-center min-w-[120px]">
                     <span class="text-emerald-700 dark:text-emerald-400 block text-[10px] uppercase font-extrabold">{{ __('production.unit_cost') }}</span>
-                    <span class="font-mono font-black text-emerald-600 dark:text-emerald-300 text-sm">{{ number_format($workOrder->unit_cost ?? 0, 4) }} <span class="text-[9px]">EGP/u</span></span>
+                    <span class="font-mono font-black text-emerald-600 dark:text-emerald-300 text-sm">{{ number_format($workOrder->unit_cost ?? 0, 4) }} <span class="text-[9px]">{{ currency_symbol() }}/u</span></span>
                 </div>
             </div>
         </div>
@@ -402,7 +402,7 @@
                 {{ app()->getLocale() === 'ar' ? 'تفاصيل تكاليف التصنيع الإضافية (Landed Cost & Overhead Breakdown)' : 'Manufacturing Landed Costs & Overhead Breakdown' }}
             </span>
             <span class="badge text-xs font-mono font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300">
-                {{ app()->getLocale() === 'ar' ? 'الإجمالي: ' : 'Total: ' }}{{ number_format($workOrder->total_landed_cost ?? 0, 2) }} EGP
+                {{ app()->getLocale() === 'ar' ? 'الإجمالي: ' : 'Total: ' }}{{ number_format($workOrder->total_landed_cost ?? 0, 2) }} {{ currency_symbol() }}
             </span>
         </h4>
 
@@ -433,10 +433,10 @@
                                     {{ $lc['category'] ?? 'Overhead' }}
                                 </td>
                                 <td class="font-mono font-bold text-amber-600 dark:text-amber-400" style="text-align: right;">
-                                    {{ number_format($lcAmount, 2) }} EGP
+                                    {{ number_format($lcAmount, 2) }} {{ currency_symbol() }}
                                 </td>
                                 <td class="font-mono font-bold text-emerald-600 dark:text-emerald-400" style="text-align: right;">
-                                    {{ number_format($lcAmount / $prodCount, 4) }} EGP
+                                    {{ number_format($lcAmount / $prodCount, 4) }} {{ currency_symbol() }}
                                 </td>
                                 <td class="text-gray-500">{{ $lc['note'] ?? '—' }}</td>
                             </tr>

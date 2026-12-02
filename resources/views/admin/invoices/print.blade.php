@@ -1000,7 +1000,7 @@
                     <tbody>
                         <tr>
                             <td class="font-bold">{{ $tpl['totals_box']['label_subtotal_ar'] }}</td>
-                            <td class="text-center font-mono font-bold" style="white-space: nowrap;">SAR {{ number_format($finalSubtotal, 2) }}</td>
+                            <td class="text-center font-mono font-bold" style="white-space: nowrap;">{{ currency_symbol($isModel ? ($order->currency ?? null) : ($order['currency'] ?? null)) }} {{ number_format($finalSubtotal, 2) }}</td>
                         </tr>
                         <tr>
                             <td>{{ $tpl['totals_box']['label_extra_disc_pct_ar'] }}</td>
@@ -1008,20 +1008,20 @@
                         </tr>
                         <tr>
                             <td>{{ $tpl['totals_box']['label_extra_disc_val_ar'] }}</td>
-                            <td class="text-center font-mono" style="white-space: nowrap;">SAR {{ number_format($discount, 2) }}</td>
+                            <td class="text-center font-mono" style="white-space: nowrap;">{{ currency_symbol($isModel ? ($order->currency ?? null) : ($order['currency'] ?? null)) }} {{ number_format($discount, 2) }}</td>
                         </tr>
                         <tr>
                             <td class="font-bold">{{ $tpl['totals_box']['label_net_before_vat_ar'] }}</td>
-                            <td class="text-center font-mono font-bold" style="white-space: nowrap;">SAR {{ number_format(max(0, $finalSubtotal - $discount), 2) }}</td>
+                            <td class="text-center font-mono font-bold" style="white-space: nowrap;">{{ currency_symbol($isModel ? ($order->currency ?? null) : ($order['currency'] ?? null)) }} {{ number_format(max(0, $finalSubtotal - $discount), 2) }}</td>
                         </tr>
                         <tr>
                             <td class="font-bold">{{ $tpl['totals_box']['label_vat_ar'] }}</td>
-                            <td class="text-center font-mono font-bold" style="white-space: nowrap;">SAR {{ number_format($finalTax, 2) }}</td>
+                            <td class="text-center font-mono font-bold" style="white-space: nowrap;">{{ currency_symbol($isModel ? ($order->currency ?? null) : ($order['currency'] ?? null)) }} {{ number_format($finalTax, 2) }}</td>
                         </tr>
                         <tr style="background-color: var(--inv-th-bg);">
                             <td class="font-bold" style="font-size: 0.82rem;">{{ $tpl['totals_box']['label_grand_total_ar'] }}</td>
                             <td class="text-center font-mono font-bold" style="font-size: 0.88rem; white-space: nowrap;">
-                                SAR {{ number_format($finalTotal, 2) }}
+                                {{ currency_symbol($isModel ? ($order->currency ?? null) : ($order['currency'] ?? null)) }} {{ number_format($finalTotal, 2) }}
                             </td>
                         </tr>
                     </tbody>
@@ -1063,12 +1063,12 @@
                         </tr>
                         <tr>
                             <td class="font-bold">المبلغ المدفوع:</td>
-                            <td class="font-mono font-bold" style="white-space: nowrap;">SAR {{ number_format($paidAmount, 2) }}</td>
+                            <td class="font-mono font-bold" style="white-space: nowrap;">{{ currency_symbol($isModel ? ($order->currency ?? null) : ($order['currency'] ?? null)) }} {{ number_format($paidAmount, 2) }}</td>
                         </tr>
                         <tr>
                             <td class="font-bold">المبلغ المتبقي:</td>
                             <td class="font-mono font-bold" style="white-space: nowrap; color: {{ $finalDue > 0 ? '#b91c1c' : '#047857' }};">
-                                SAR {{ number_format($finalDue, 2) }}
+                                {{ currency_symbol($isModel ? ($order->currency ?? null) : ($order['currency'] ?? null)) }} {{ number_format($finalDue, 2) }}
                             </td>
                         </tr>
                         <tr>

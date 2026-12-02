@@ -982,7 +982,7 @@
                                                                onchange="setBundleDiscountType('fixed')" 
                                                                class="sr-only">
                                                         <i class="fa-solid fa-coins"></i>
-                                                        <span>{{ $isAr ? 'مبلغ ثابت (ج.م)' : 'Fixed (EGP)' }}</span>
+                                                        <span>{{ $isAr ? 'مبلغ ثابت ({{ currency_symbol() }})' : 'Fixed ({{ currency_code() }})' }}</span>
                                                     </label>
                                                 </div>
                                             </div>
@@ -1008,7 +1008,7 @@
                                                            oninput="recalculateBundleHUD()"
                                                            class="w-full px-4 py-2.5 text-sm font-mono font-bold rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-[#031827] dark:text-white focus:ring-2 focus:ring-pink-500/20 focus:border-pink-500">
                                                     <span class="absolute inset-y-0 end-4 flex items-center text-xs font-black text-pink-600 dark:text-pink-400 font-mono" id="bundleDiscountUnitLabel">
-                                                        {{ $bundleDiscType === 'percentage' ? '%' : 'EGP' }}
+                                                        {{ $bundleDiscType === 'percentage' ? '%' : currency_symbol() }}
                                                     </span>
                                                 </div>
                                             </div>
@@ -1112,19 +1112,19 @@
                                             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
                                                 <div class="bg-white/5 p-2 rounded-xl">
                                                     <div class="text-[10px] text-white/60 uppercase font-mono">{{ $isAr ? 'المنتج الحالي' : 'Primary Product' }}</div>
-                                                    <div class="text-xs font-mono font-bold text-white mt-0.5">EGP <span id="hudPrimaryPrice">{{ number_format($currentProductPrice, 2) }}</span></div>
+                                                    <div class="text-xs font-mono font-bold text-white mt-0.5">{{ currency_symbol() }} <span id="hudPrimaryPrice">{{ number_format($currentProductPrice, 2) }}</span></div>
                                                 </div>
                                                 <div class="bg-white/5 p-2 rounded-xl">
                                                     <div class="text-[10px] text-white/60 uppercase font-mono">{{ $isAr ? 'المجموع الأصلي' : 'Original Total' }}</div>
-                                                    <div class="text-xs font-mono font-bold text-slate-300 mt-0.5 line-through">EGP <span id="hudOriginalTotal">{{ number_format($currentProductPrice, 2) }}</span></div>
+                                                    <div class="text-xs font-mono font-bold text-slate-300 mt-0.5 line-through">{{ currency_symbol() }} <span id="hudOriginalTotal">{{ number_format($currentProductPrice, 2) }}</span></div>
                                                 </div>
                                                 <div class="bg-pink-500/15 p-2 rounded-xl border border-pink-500/30">
                                                     <div class="text-[10px] text-pink-300 uppercase font-mono">{{ $isAr ? 'قيمة الخصم' : 'Savings' }}</div>
-                                                    <div class="text-xs font-mono font-black text-pink-400 mt-0.5">-EGP <span id="hudDiscountAmount">0.00</span></div>
+                                                    <div class="text-xs font-mono font-black text-pink-400 mt-0.5">-{{ currency_symbol() }} <span id="hudDiscountAmount">0.00</span></div>
                                                 </div>
                                                 <div class="bg-emerald-500/20 p-2 rounded-xl border border-emerald-500/40">
                                                     <div class="text-[10px] text-[#B8D98A] uppercase font-mono">{{ $isAr ? 'السعر النهائي للباقة' : 'Bundle Price' }}</div>
-                                                    <div class="text-sm font-mono font-black text-[#67B34A] mt-0.5">EGP <span id="hudFinalPrice">{{ number_format($currentProductPrice, 2) }}</span></div>
+                                                    <div class="text-sm font-mono font-black text-[#67B34A] mt-0.5">{{ currency_symbol() }} <span id="hudFinalPrice">{{ number_format($currentProductPrice, 2) }}</span></div>
                                                 </div>
                                             </div>
                                         </div>
@@ -1634,7 +1634,7 @@
         } else {
             btnFix.className = 'flex items-center justify-center gap-2 p-2.5 rounded-xl border cursor-pointer font-bold text-xs transition-all bg-pink-500 text-white border-pink-600 shadow-md';
             btnPct.className = 'flex items-center justify-center gap-2 p-2.5 rounded-xl border cursor-pointer font-bold text-xs transition-all bg-white dark:bg-[#031827] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
-            if (unitLbl) unitLbl.textContent = 'EGP';
+            if (unitLbl) unitLbl.textContent = @json(currency_symbol());
         }
 
         recalculateBundleHUD();
@@ -1721,7 +1721,7 @@
         if (simSaveBadge) {
             simSaveBadge.textContent = currentDiscountType === 'percentage' 
                 ? `SAVE ${discountVal}%` 
-                : `SAVE EGP ${discountVal.toFixed(0)}`;
+                : `SAVE ${@json(currency_symbol())} ${discountVal.toFixed(0)}`;
         }
     }
 

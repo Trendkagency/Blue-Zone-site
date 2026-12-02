@@ -32,7 +32,7 @@
             Total Supplier Disbursements Paid
         </span>
         <div class="text-2xl font-black text-rose-500 font-mono">
-            {{ number_format($totalDisbursed, 2) }} <span class="text-xs font-sans text-slate-400">SAR</span>
+            {{ number_format($totalDisbursed, 2) }} <span class="text-xs font-sans text-slate-400">{{ currency_symbol() }}</span>
         </div>
     </div>
 
@@ -105,7 +105,7 @@
 
                             <!-- Amount -->
                             <td class="p-4 text-right rtl:text-left font-mono font-black text-rose-600 dark:text-rose-400">
-                                -{{ number_format($pay->amount, 2) }} SAR
+                                -{{ number_format($pay->amount, 2) }} {{ currency_symbol() }}
                             </td>
 
                             <!-- Print Official Voucher -->
@@ -148,7 +148,7 @@
                         <option value="">Select Vendor Bill</option>
                         @foreach($unpaidBills as $b)
                             <option value="{{ $b->id }}">
-                                {{ $b->invoice_number }} — {{ $b->supplier?->name_en }} (Due: {{ number_format($b->due_balance, 2) }} SAR)
+                                {{ $b->invoice_number }} — {{ $b->supplier?->name_en }} (Due: {{ number_format($b->due_balance, 2) }} {{ currency_symbol() }})
                             </option>
                         @endforeach
                     </select>
@@ -157,12 +157,12 @@
                     <label class="block text-xs font-bold text-slate-500 mb-1">{{ __('finance.paid_from') }} *</label>
                     <select name="financial_account_id" required class="form-select text-xs w-full rounded-xl">
                         @foreach($accounts as $acc)
-                            <option value="{{ $acc->id }}">{{ $acc->localized_name }} ({{ number_format($acc->current_balance, 2) }} SAR)</option>
+                            <option value="{{ $acc->id }}">{{ $acc->localized_name }} ({{ number_format($acc->current_balance, 2) }} {{ currency_symbol() }})</option>
                         @endforeach
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-500 mb-1">{{ __('finance.amount') }} (SAR) *</label>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">{{ __('finance.amount') }} ({{ currency_code() }}) *</label>
                     <input type="number" step="0.01" name="amount" required min="0.01" class="form-control text-xs w-full rounded-xl font-bold font-mono">
                 </div>
                 <div class="grid grid-cols-2 gap-3">

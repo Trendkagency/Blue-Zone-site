@@ -161,7 +161,7 @@
 
         <div class="p-4 rounded-2xl bg-white dark:bg-[#071F33] border border-slate-200 dark:border-[#133957] shadow-xs">
             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1">
-                {{ $isAr ? 'قيمة خط المبيعات (SAR)' : 'Pipeline Forecast' }}
+                {{ $isAr ? 'قيمة خط المبيعات ({{ currency_code() }})' : 'Pipeline Forecast' }}
             </span>
             <div class="text-2xl font-black font-mono text-sky-600 dark:text-cyan-400">
                 @currency($stats['pipeline_value'])
@@ -359,7 +359,7 @@
                             <th class="min-w-[140px] py-3 px-3 text-start">{{ $isAr ? 'رقم الجوال *' : 'Phone *' }}</th>
                             <th class="min-w-[160px] py-3 px-3 text-start">{{ $isAr ? 'البريد الإلكتروني' : 'Email' }}</th>
                             <th class="min-w-[110px] py-3 px-3 text-start">{{ $isAr ? 'المدينة' : 'City' }}</th>
-                            <th class="min-w-[120px] py-3 px-3 text-end">{{ $isAr ? 'قيمة الصفقة (SAR)' : 'Value (SAR)' }}</th>
+                            <th class="min-w-[120px] py-3 px-3 text-end">{{ $isAr ? 'قيمة الصفقة ({{ currency_code() }})' : 'Value ({{ currency_code() }})' }}</th>
                             <th class="min-w-[120px] py-3 px-3 text-start">{{ $isAr ? 'حالة العميل' : 'Lead Status' }}</th>
                             <th class="min-w-[110px] py-3 px-3 text-start">{{ $isAr ? 'الأولوية' : 'Priority' }}</th>
                             <th class="min-w-[180px] py-3 px-3 text-start">{{ $isAr ? 'مهمة المتابعة' : 'Follow-up Task' }}</th>
@@ -391,7 +391,7 @@
                         {{ $isAr ? 'إجمالي قيمة الصفقات بالجدول:' : 'Grid Total Deal Value:' }}
                     </span>
                     <span id="grid-total-value" class="font-mono text-base font-black text-emerald-600 dark:text-emerald-400">
-                        0.00 SAR
+                        0.00 {{ currency_symbol() }}
                     </span>
                 </div>
             </div>
@@ -723,7 +723,7 @@
 
                     <!-- Minimum Deal Value -->
                     <div>
-                        <label class="block font-bold text-slate-600 dark:text-slate-400 mb-1">{{ $isAr ? 'الحد الأدنى للصفقة (SAR):' : 'Min Deal Value (SAR):' }}</label>
+                        <label class="block font-bold text-slate-600 dark:text-slate-400 mb-1">{{ $isAr ? 'الحد الأدنى للصفقة ({{ currency_code() }}):' : 'Min Deal Value ({{ currency_code() }}):' }}</label>
                         <input type="number" name="min_value" placeholder="0.00" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0A2942] border border-slate-300 dark:border-[#1E4E73] text-slate-900 dark:text-white">
                     </div>
 
@@ -996,7 +996,7 @@
             });
 
             document.getElementById('grid-row-count').textContent = manualGridRows.length;
-            document.getElementById('grid-total-value').textContent = totalVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' SAR';
+            document.getElementById('grid-total-value').textContent = totalVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + @json(currency_symbol());
         }
 
         function updateRowField(idx, field, value) {
@@ -1005,7 +1005,7 @@
                 if (field === 'value') {
                     // recompute total
                     let totalVal = manualGridRows.reduce((acc, r) => acc + (parseFloat(r.value) || 0), 0);
-                    document.getElementById('grid-total-value').textContent = totalVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' SAR';
+                    document.getElementById('grid-total-value').textContent = totalVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + @json(currency_symbol());
                 }
             }
         }

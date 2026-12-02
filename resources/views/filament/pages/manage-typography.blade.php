@@ -953,17 +953,17 @@
                                 </div>
                                 <div style="text-align: right;">
                                     <div style="font-size: 0.95rem; font-weight: 900; color: #0A4F78;">
-                                        350.00 ر.س
+                                        {{ format_currency(350) }}
                                     </div>
                                     <div style="font-size: 0.7rem; color: #94A3B8; text-decoration: line-through;">
-                                        420.00 ر.س
+                                        {{ format_currency(420) }}
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Numbers & Monospace Sample -->
                             <div style="background: rgba(0, 0, 0, 0.03); border-radius: 0.5rem; padding: 0.5rem; text-align: center; font-size: 0.75rem; font-weight: 700; color: #475569;">
-                                الأرقام والرموز: 0123456789 • SAR 1,299.00 • VAT 15% (31004829100003)
+                                الأرقام والرموز: 0123456789 • {{ format_currency(1299) }} • VAT {{ \App\Services\TaxService::formatRate() }}% ({{ \App\Services\TaxService::getTaxNumber() }})
                             </div>
                         </div>
 

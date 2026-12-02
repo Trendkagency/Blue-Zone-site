@@ -1620,9 +1620,12 @@
                   const discEl = document.getElementById('storefrontBundleDiscount');
                   const finalEl = document.getElementById('storefrontBundleFinal');
 
-                  if (origEl) origEl.textContent = 'EGP ' + originalTotal.toFixed(2);
-                  if (discEl) discEl.textContent = '-EGP ' + discountAmount.toFixed(2);
-                  if (finalEl) finalEl.textContent = 'EGP ' + finalPrice.toFixed(2);
+                  const fmtBundlePrice = (window.BLUEZONE_CURRENCY && typeof window.BLUEZONE_CURRENCY.format === 'function')
+                    ? (v) => window.BLUEZONE_CURRENCY.format(v)
+                    : (v) => @json(currency_symbol()) + ' ' + parseFloat(v || 0).toFixed(2);
+                  if (origEl) origEl.textContent = fmtBundlePrice(originalTotal);
+                  if (discEl) discEl.textContent = '-' + fmtBundlePrice(discountAmount);
+                  if (finalEl) finalEl.textContent = fmtBundlePrice(finalPrice);
                 }
 
                 async function addCompleteBundleToCart() {
@@ -1844,7 +1847,7 @@
           ? window.BLUEZONE_CART.formatCurrency
           : (window.BLUEZONE_CURRENCY && typeof window.BLUEZONE_CURRENCY.format === 'function')
             ? window.BLUEZONE_CURRENCY.format
-            : (val => parseFloat(val || 0).toFixed(2) + ' EGP');
+            : (val => parseFloat(val || 0).toFixed(2) + ' ' + @json(currency_symbol()));
 
         if (priceEl) {
           priceEl.textContent = formatter(totalFinalPrice);

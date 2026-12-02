@@ -156,7 +156,7 @@ class QuotationController extends Controller
                 'discount' => $discountTotal,
                 'tax' => $tax,
                 'total' => $grandTotal,
-                'currency' => 'SAR',
+                'currency' => $validated['currency'] ?? \App\Services\CurrencyService::code(),
                 'terms_conditions' => $validated['terms_conditions'] ?? null,
                 'notes' => $validated['notes'] ?? null,
                 'created_by' => auth()->id(),

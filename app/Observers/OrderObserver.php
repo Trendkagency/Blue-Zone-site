@@ -31,8 +31,9 @@ class OrderObserver
         $customer = $order->customer_name ?: 'Valued Customer';
         $channel = ucfirst($order->channel ?: 'online');
 
+        $currency = strtoupper(trim((string) ($order->currency ?? \App\Services\CurrencyService::code())));
         $title = "🛒 New {$channel} Order Placed: #{$orderNum}";
-        $body = "Order total: {$total} SAR by {$customer}. Channel: {$channel}.";
+        $body = "Order total: {$total} {$currency} by {$customer}. Channel: {$channel}.";
         $actionUrl = "/admin/orders/{$order->id}";
         $icon = 'fa-solid fa-cart-shopping text-emerald-500';
 

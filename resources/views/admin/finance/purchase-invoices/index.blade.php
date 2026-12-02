@@ -33,7 +33,7 @@
                 {{ __('finance.total_purchases_invoiced') }}
             </span>
             <div class="text-2xl font-black text-slate-900 dark:text-white font-mono">
-                {{ number_format($totalBilled, 2) }} <span class="text-xs font-sans text-slate-400">SAR</span>
+                {{ number_format($totalBilled, 2) }} <span class="text-xs font-sans text-slate-400">{{ currency_symbol() }}</span>
             </div>
         </div>
 
@@ -42,7 +42,7 @@
                 {{ __('finance.paid_amount') }}
             </span>
             <div class="text-2xl font-black text-emerald-600 dark:text-emerald-400 font-mono">
-                {{ number_format($totalPaid, 2) }} <span class="text-xs font-sans text-slate-400">SAR</span>
+                {{ number_format($totalPaid, 2) }} <span class="text-xs font-sans text-slate-400">{{ currency_symbol() }}</span>
             </div>
         </div>
 
@@ -51,7 +51,7 @@
                 {{ __('finance.supplier_payables') }} ({{ __('finance.due_amount') }})
             </span>
             <div class="text-2xl font-black text-amber-500 font-mono">
-                {{ number_format($totalDue, 2) }} <span class="text-xs font-sans text-slate-400">SAR</span>
+                {{ number_format($totalDue, 2) }} <span class="text-xs font-sans text-slate-400">{{ currency_symbol() }}</span>
             </div>
         </div>
     </div>
@@ -152,12 +152,12 @@
 
                             <!-- Total -->
                             <td class="p-4 text-right rtl:text-left font-mono font-black text-slate-900 dark:text-white">
-                                {{ number_format($inv->grand_total, 2) }} SAR
+                                {{ number_format($inv->grand_total, 2) }} {{ currency_symbol() }}
                             </td>
 
                             <!-- Due Amount -->
                             <td class="p-4 text-right rtl:text-left font-mono font-bold {{ $dueBal > 0 ? 'text-amber-500' : 'text-slate-400' }}">
-                                {{ number_format($dueBal, 2) }} SAR
+                                {{ number_format($dueBal, 2) }} {{ currency_symbol() }}
                             </td>
 
                             <!-- Actions -->
@@ -208,12 +208,12 @@
                     <label class="block text-xs font-bold text-slate-500 mb-1">{{ __('finance.paid_from') }} *</label>
                     <select name="financial_account_id" required class="form-select text-xs w-full rounded-xl">
                         @foreach($accounts as $acc)
-                            <option value="{{ $acc->id }}">{{ $acc->localized_name }} ({{ number_format($acc->current_balance, 2) }} SAR)</option>
+                            <option value="{{ $acc->id }}">{{ $acc->localized_name }} ({{ number_format($acc->current_balance, 2) }} {{ currency_symbol() }})</option>
                         @endforeach
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-500 mb-1">{{ __('finance.amount') }} (SAR) *</label>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">{{ __('finance.amount') }} ({{ currency_code() }}) *</label>
                     <input type="number" step="0.01" name="amount" id="modal-pay-supp-amount" required min="0.01" class="form-control text-xs w-full rounded-xl font-bold font-mono">
                 </div>
                 <div class="grid grid-cols-2 gap-3">

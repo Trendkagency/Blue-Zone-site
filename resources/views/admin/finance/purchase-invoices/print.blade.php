@@ -790,11 +790,11 @@
                         </div>
                         <div class="settlement-row">
                             <span class="settlement-label">المبلغ المدفوع:</span>
-                            <span class="settlement-value">{{ number_format($paidAmount, 2) }} AED/SAR</span>
+                            <span class="settlement-value">{{ number_format($paidAmount, 2) }} {{ currency_symbol() }}</span>
                         </div>
                         <div class="settlement-row">
                             <span class="settlement-label">المبلغ المتبقي:</span>
-                            <span class="settlement-value" style="color: {{ $dueBalance > 0 ? '#e11d48' : '#059669' }};">{{ number_format($dueBalance, 2) }} AED/SAR</span>
+                            <span class="settlement-value" style="color: {{ $dueBalance > 0 ? '#e11d48' : '#059669' }};">{{ number_format($dueBalance, 2) }} {{ currency_symbol() }}</span>
                         </div>
                         <div class="settlement-row">
                             <span class="settlement-label">تاريخ الاستحقاق:</span>

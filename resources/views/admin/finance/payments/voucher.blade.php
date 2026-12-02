@@ -83,7 +83,7 @@
                 <span class="font-black text-slate-600 uppercase">{{ app()->getLocale() === 'ar' ? 'المبلغ الإجمالي:' : 'Gross Amount:' }}</span>
                 <div class="sm:col-span-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <span class="text-xl sm:text-2xl font-black font-mono text-rose-700">
-                        {{ number_format($entry->gross_amount, 2) }} <span class="text-xs font-sans text-slate-600">SAR / ريال سعودي</span>
+                        {{ number_format($entry->gross_amount, 2) }} <span class="text-xs font-sans text-slate-600">{{ currency_symbol() }}</span>
                     </span>
                     <span class="text-xs font-bold text-slate-600 italic">
                         {{ app()->getLocale() === 'ar' ? 'فقط وقدره ' . number_format($entry->gross_amount, 2) . ' ريال سعودي لا غير' : 'Total of ' . number_format($entry->gross_amount, 2) . ' Saudi Riyals only' }}
@@ -115,15 +115,15 @@
             <div class="grid grid-cols-3 gap-3 p-3.5 bg-slate-100 rounded-xl border border-slate-200 text-center font-mono">
                 <div>
                     <span class="block text-[11px] font-sans font-bold text-slate-500 uppercase">{{ app()->getLocale() === 'ar' ? 'بدون ضريبة' : 'Amount Excl. VAT' }}</span>
-                    <span class="text-sm sm:text-base font-black text-slate-900">{{ number_format($entry->amount_excl_vat, 2) }} SAR</span>
+                    <span class="text-sm sm:text-base font-black text-slate-900">{{ number_format($entry->amount_excl_vat, 2) }} {{ currency_symbol() }}</span>
                 </div>
                 <div class="border-x border-slate-300">
                     <span class="block text-[11px] font-sans font-bold text-slate-500 uppercase">{{ app()->getLocale() === 'ar' ? 'ضريبة القيمة المضافة (' . $entry->vat_rate . '%)' : 'VAT (' . $entry->vat_rate . '%)' }}</span>
-                    <span class="text-sm sm:text-base font-black text-amber-700">{{ number_format($entry->vat_amount, 2) }} SAR</span>
+                    <span class="text-sm sm:text-base font-black text-amber-700">{{ number_format($entry->vat_amount, 2) }} {{ currency_symbol() }}</span>
                 </div>
                 <div>
                     <span class="block text-[11px] font-sans font-bold text-slate-500 uppercase">{{ app()->getLocale() === 'ar' ? 'الإجمالي النهائي' : 'Gross Total' }}</span>
-                    <span class="text-sm sm:text-base font-black text-rose-700">{{ number_format($entry->gross_amount, 2) }} SAR</span>
+                    <span class="text-sm sm:text-base font-black text-rose-700">{{ number_format($entry->gross_amount, 2) }} {{ currency_symbol() }}</span>
                 </div>
             </div>
 

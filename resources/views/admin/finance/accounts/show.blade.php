@@ -43,10 +43,10 @@
                     {{ __('finance.current_balance') }}
                 </span>
                 <div class="text-3xl sm:text-4xl font-black text-emerald-600 dark:text-emerald-400 font-mono tracking-tight">
-                    {{ number_format($account->current_balance, 2) }} <span class="text-sm font-bold text-slate-500 dark:text-slate-400">SAR</span>
+                    {{ number_format($account->current_balance, 2) }} <span class="text-sm font-bold text-slate-500 dark:text-slate-400">{{ currency_symbol() }}</span>
                 </div>
                 <div class="mt-3 text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800/80">
-                    Initial Balance: <span class="font-mono font-bold text-slate-800 dark:text-slate-200">{{ number_format($account->initial_balance, 2) }} SAR</span>
+                    Initial Balance: <span class="font-mono font-bold text-slate-800 dark:text-slate-200">{{ number_format($account->initial_balance, 2) }} {{ currency_symbol() }}</span>
                 </div>
             </div>
 
@@ -56,7 +56,7 @@
                     Total Inflow (Credits)
                 </span>
                 <div class="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 font-mono tracking-tight">
-                    +{{ number_format($transactions->where('direction', 'credit')->sum('amount'), 2) }} <span class="text-xs font-bold text-slate-500 dark:text-slate-400">SAR</span>
+                    +{{ number_format($transactions->where('direction', 'credit')->sum('amount'), 2) }} <span class="text-xs font-bold text-slate-500 dark:text-slate-400">{{ currency_symbol() }}</span>
                 </div>
                 <div class="mt-3 text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800/80">
                     Collections & Transferred In
@@ -69,7 +69,7 @@
                     Total Outflow (Debits)
                 </span>
                 <div class="text-2xl sm:text-3xl font-black text-rose-600 dark:text-rose-400 font-mono tracking-tight">
-                    -{{ number_format($transactions->where('direction', 'debit')->sum('amount'), 2) }} <span class="text-xs font-bold text-slate-500 dark:text-slate-400">SAR</span>
+                    -{{ number_format($transactions->where('direction', 'debit')->sum('amount'), 2) }} <span class="text-xs font-bold text-slate-500 dark:text-slate-400">{{ currency_symbol() }}</span>
                 </div>
                 <div class="mt-3 text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800/80">
                     Disbursements, Expenses & Transfers
@@ -136,10 +136,10 @@
                                 </td>
                                 <td class="py-3.5 px-4 font-mono uppercase text-slate-600 dark:text-slate-400 whitespace-nowrap">{{ $trx->payment_method }}</td>
                                 <td class="py-3.5 px-4 text-right rtl:text-left font-mono font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
-                                    {{ $trx->direction === 'credit' ? '+' . number_format($trx->amount, 2) . ' SAR' : '—' }}
+                                    {{ $trx->direction === 'credit' ? '+' . number_format($trx->amount, 2) . ' ' . currency_symbol() : '—' }}
                                 </td>
                                 <td class="py-3.5 px-4 text-right rtl:text-left font-mono font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap">
-                                    {{ $trx->direction === 'debit' ? '-' . number_format($trx->amount, 2) . ' SAR' : '—' }}
+                                    {{ $trx->direction === 'debit' ? '-' . number_format($trx->amount, 2) . ' ' . currency_symbol() : '—' }}
                                 </td>
                                 <td class="py-3.5 px-4 text-center whitespace-nowrap">
                                     @if($trx->type === 'customer_payment')

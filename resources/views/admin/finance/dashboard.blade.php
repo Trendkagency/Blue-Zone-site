@@ -152,7 +152,7 @@
                     <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-baseline justify-between">
                         <span class="text-xs text-slate-400">{{ __('finance.current_balance') }}:</span>
                         <span class="text-base font-black font-mono text-emerald-600 dark:text-emerald-400">
-                            {{ number_format($acc->current_balance, 2) }} SAR
+                            {{ number_format($acc->current_balance, 2) }} {{ currency_symbol() }}
                         </span>
                     </div>
                 </div>
@@ -209,7 +209,7 @@
                                 <span class="text-slate-700 dark:text-slate-300 truncate" title="{{ $cat?->localized_name }}">
                                     {{ $cat?->localized_name ?? 'General' }}
                                 </span>
-                                <span class="font-mono text-slate-900 dark:text-white">{{ number_format($expCat->total, 2) }} SAR</span>
+                                <span class="font-mono text-slate-900 dark:text-white">{{ number_format($expCat->total, 2) }} {{ currency_symbol() }}</span>
                             </div>
                             <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
                                 <div class="h-2 rounded-full" style="width: {{ $pct }}%; background-color: {{ $cat?->color ?? '#0A4F78' }};"></div>
@@ -226,7 +226,7 @@
 
             <div class="pt-4 border-t border-slate-100 dark:border-slate-800 mt-4 flex items-center justify-between">
                 <span class="text-xs font-bold text-slate-500">{{ __('finance.total_operating_expenses') }}:</span>
-                <span class="font-mono font-black text-base text-slate-900 dark:text-white">{{ number_format($totalExpenses, 2) }} SAR</span>
+                <span class="font-mono font-black text-base text-slate-900 dark:text-white">{{ number_format($totalExpenses, 2) }} {{ currency_symbol() }}</span>
             </div>
         </div>
 
@@ -298,7 +298,7 @@
 
                             <!-- Amount with Inflow / Outflow Color -->
                             <td class="p-4 text-right rtl:text-left font-mono font-black text-sm {{ $isCredit ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400' }}">
-                                {{ $isCredit ? '+' : '-' }}{{ number_format($tx->amount, 2) }} SAR
+                                {{ $isCredit ? '+' : '-' }}{{ number_format($tx->amount, 2) }} {{ currency_symbol() }}
                             </td>
 
                             <!-- Action Voucher -->
@@ -349,7 +349,7 @@
                     <label class="block text-xs font-bold text-slate-500 mb-1">{{ __('finance.paid_from') }} *</label>
                     <select name="financial_account_id" required class="form-select text-xs w-full rounded-xl">
                         @foreach($accounts as $acc)
-                            <option value="{{ $acc->id }}">{{ $acc->localized_name }} ({{ number_format($acc->current_balance, 2) }} SAR)</option>
+                            <option value="{{ $acc->id }}">{{ $acc->localized_name }} ({{ number_format($acc->current_balance, 2) }} {{ currency_symbol() }})</option>
                         @endforeach
                     </select>
                 </div>
@@ -365,11 +365,11 @@
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-slate-500 mb-1">{{ __('finance.amount_before_tax') }} (SAR) *</label>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">{{ __('finance.amount_before_tax') }} ({{ currency_code() }}) *</label>
                         <input type="number" step="0.01" name="amount" id="modal-exp-amount" required oninput="calculateExpenseTotal()" class="form-control text-xs w-full rounded-xl">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-500 mb-1">{{ __('finance.total_expense_amount') }} (SAR) *</label>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">{{ __('finance.total_expense_amount') }} ({{ currency_code() }}) *</label>
                         <input type="number" step="0.01" name="total_amount" id="modal-exp-total" required class="form-control text-xs w-full rounded-xl font-bold font-mono">
                     </div>
                 </div>
@@ -417,7 +417,7 @@
                     <label class="block text-xs font-bold text-slate-500 mb-1">{{ __('finance.from_account') }} *</label>
                     <select name="from_account_id" required class="form-select text-xs w-full rounded-xl">
                         @foreach($accounts as $acc)
-                            <option value="{{ $acc->id }}">{{ $acc->localized_name }} ({{ number_format($acc->current_balance, 2) }} SAR)</option>
+                            <option value="{{ $acc->id }}">{{ $acc->localized_name }} ({{ number_format($acc->current_balance, 2) }} {{ currency_symbol() }})</option>
                         @endforeach
                     </select>
                 </div>
@@ -431,7 +431,7 @@
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-slate-500 mb-1">{{ __('finance.transfer_amount') }} (SAR) *</label>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">{{ __('finance.transfer_amount') }} ({{ currency_code() }}) *</label>
                         <input type="number" step="0.01" name="amount" required min="1" class="form-control text-xs w-full rounded-xl font-mono">
                     </div>
                     <div>
@@ -514,7 +514,7 @@
                             grid: { color: 'rgba(150, 150, 150, 0.1)' },
                             ticks: {
                                 font: { size: 10 },
-                                callback: function(val) { return val.toLocaleString() + ' SAR'; }
+                                callback: function(val) { return val.toLocaleString() + ' ' + @json(currency_symbol()); }
                             }
                         }
                     }

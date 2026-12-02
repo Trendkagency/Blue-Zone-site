@@ -22,7 +22,7 @@
     // Auto-detect unit if not explicitly provided
     if ($isNumeric && !$unit) {
         if (str_contains($name, 'price') || str_contains($name, 'cost') || str_contains($name, 'overhead')) {
-            $unit = $isAr ? 'ر.س' : 'SAR';
+            $unit = currency_symbol();
         } elseif (str_contains($name, 'discount')) {
             $unit = '%';
         } elseif (str_contains($name, 'stock') || str_contains($name, 'qty') || str_contains($name, 'threshold')) {

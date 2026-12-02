@@ -22,7 +22,7 @@
             @if($invoice->due_balance > 0)
                 <button type="button" onclick="document.getElementById('modal-pay-supplier').showModal()" class="btn btn-primary font-bold text-sm shadow-sm flex items-center gap-2">
                     <i class="fa-solid fa-money-bill-transfer text-emerald-300"></i>
-                    <span>{{ __('finance.pay_supplier') }} ({{ number_format($invoice->due_balance, 2) }} AED/SAR)</span>
+                    <span>{{ __('finance.pay_supplier') }} ({{ number_format($invoice->due_balance, 2) }} {{ currency_symbol() }})</span>
                 </button>
             @endif
 
@@ -377,11 +377,11 @@
                             </div>
                             <div class="pi-settlement-row">
                                 <span class="pi-settlement-label">المبلغ المدفوع:</span>
-                                <span class="pi-settlement-val text-emerald-600 font-mono">{{ number_format($paidAmount, 2) }} AED/SAR</span>
+                                <span class="pi-settlement-val text-emerald-600 font-mono">{{ number_format($paidAmount, 2) }} {{ currency_symbol() }}</span>
                             </div>
                             <div class="pi-settlement-row">
                                 <span class="pi-settlement-label">المبلغ المتبقي:</span>
-                                <span class="pi-settlement-val {{ $dueBalance > 0 ? 'text-rose-600' : 'text-emerald-600' }} font-mono font-bold">{{ number_format($dueBalance, 2) }} AED/SAR</span>
+                                <span class="pi-settlement-val {{ $dueBalance > 0 ? 'text-rose-600' : 'text-emerald-600' }} font-mono font-bold">{{ number_format($dueBalance, 2) }} {{ currency_symbol() }}</span>
                             </div>
                             <div class="pi-settlement-row">
                                 <span class="pi-settlement-label">تاريخ الاستحقاق:</span>
@@ -477,7 +477,7 @@
                                 <td class="font-mono text-gray-500">{{ $pay->transaction_date ? $pay->transaction_date->format('Y-m-d') : '—' }}</td>
                                 <td class="font-bold text-slate-800 dark:text-white">{{ $pay->account?->localized_name ?? 'Cash Account' }}</td>
                                 <td class="uppercase font-mono">{{ $pay->payment_method }}</td>
-                                <td class="text-right font-mono font-bold text-emerald-600">{{ number_format($pay->amount, 2) }} AED/SAR</td>
+                                <td class="text-right font-mono font-bold text-emerald-600">{{ number_format($pay->amount, 2) }} {{ currency_symbol() }}</td>
                                 <td class="text-center">
                                     <a href="{{ route('admin.finance.supplier-payments.voucher', $pay->id) }}" target="_blank" class="btn btn-secondary btn-xs" title="Print Voucher">
                                         <i class="fa-solid fa-print text-amber-500"></i>

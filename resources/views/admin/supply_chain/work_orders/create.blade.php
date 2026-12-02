@@ -316,7 +316,7 @@
                             <!-- Cost Amount -->
                             <div class="w-full md:w-1/4">
                                 <label class="block text-[11px] font-bold text-gray-500 dark:text-gray-400 mb-1">
-                                    {{ app()->getLocale() === 'ar' ? 'القيمة (ج.م / EGP)' : 'Amount (EGP)' }}
+                                    {{ app()->getLocale() === 'ar' ? 'القيمة (' . currency_symbol() . ')' : 'Amount (' . currency_code() . ')' }}
                                 </label>
                                 <div class="relative">
                                     <input 
@@ -329,7 +329,7 @@
                                         class="form-control text-xs font-mono font-bold text-right rounded-lg w-full pr-12"
                                     >
                                     <span class="absolute inset-y-0 right-2 flex items-center text-[10px] text-gray-400 font-bold pointer-events-none">
-                                        EGP
+                                        {{ currency_symbol() }}
                                     </span>
                                 </div>
                             </div>
@@ -380,14 +380,14 @@
                             <span class="text-[10px] text-gray-500 block uppercase font-bold tracking-wider">
                                 {{ app()->getLocale() === 'ar' ? 'إجمالي الـ Landed Cost' : 'Total Landed Cost' }}
                             </span>
-                            <span class="font-mono font-black text-amber-600 dark:text-amber-400 text-sm" x-text="totalLanded().toFixed(2) + ' EGP'"></span>
+                            <span class="font-mono font-black text-amber-600 dark:text-amber-400 text-sm" x-text="totalLanded().toFixed(2) + ' ' + @js(currency_symbol())"></span>
                         </div>
                         <div class="h-6 w-px bg-gray-200 dark:bg-gray-700"></div>
                         <div class="text-right">
                             <span class="text-[10px] text-gray-500 block uppercase font-bold tracking-wider">
                                 {{ app()->getLocale() === 'ar' ? 'مساهمة القطعة الواحدة' : 'Per Finished Unit' }}
                             </span>
-                            <span class="font-mono font-black text-emerald-600 dark:text-emerald-400 text-sm" x-text="(targetQty > 0 ? (totalLanded() / targetQty).toFixed(4) : '0.0000') + ' EGP / unit'"></span>
+                            <span class="font-mono font-black text-emerald-600 dark:text-emerald-400 text-sm" x-text="(targetQty > 0 ? (totalLanded() / targetQty).toFixed(4) : '0.0000') + ' ' + @js(currency_symbol()) + ' / unit'"></span>
                         </div>
                     </div>
                 </div>

@@ -73,7 +73,7 @@
                             <option value="">{{ __('finance.select_po') }}</option>
                             @foreach($purchaseOrders as $order)
                                 <option value="{{ $order->id }}" {{ $po && $po->id == $order->id ? 'selected' : '' }}>
-                                    {{ $order->po_number }} — {{ number_format($order->grand_total, 2) }} SAR
+                                    {{ $order->po_number }} — {{ number_format($order->grand_total, 2) }} {{ $order->currency ?? currency_symbol() }}
                                 </option>
                             @endforeach
                         </select>
@@ -325,17 +325,17 @@
                     <div class="w-full sm:w-96 rounded-2xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 space-y-2.5 text-sm shadow-xs">
                         <div class="flex justify-between items-center text-slate-600 dark:text-slate-400">
                             <span class="font-medium">{{ __('finance.subtotal') }}:</span>
-                            <span class="font-mono font-bold tabular-nums text-slate-900 dark:text-white" id="displaySubtotal">0.00 SAR</span>
+                            <span class="font-mono font-bold tabular-nums text-slate-900 dark:text-white" id="displaySubtotal">0.00 {{ currency_symbol() }}</span>
                             <input type="hidden" name="subtotal" id="inputSubtotal" value="0">
                         </div>
                         <div class="flex justify-between items-center text-slate-600 dark:text-slate-400">
                             <span class="font-medium">{{ $defaultTaxLabel }}:</span>
-                            <span class="font-mono font-bold tabular-nums text-slate-900 dark:text-white" id="displayTax">0.00 SAR</span>
+                            <span class="font-mono font-bold tabular-nums text-slate-900 dark:text-white" id="displayTax">0.00 {{ currency_symbol() }}</span>
                             <input type="hidden" name="tax_amount" id="inputTax" value="0">
                         </div>
                         <div class="flex justify-between items-center text-base font-black text-slate-900 dark:text-white pt-3 mt-1 border-t border-slate-200 dark:border-slate-700">
                             <span>{{ __('finance.total') }}:</span>
-                            <span class="font-mono tabular-nums text-amber-500 text-lg sm:text-xl" id="displayGrandTotal">0.00 SAR</span>
+                            <span class="font-mono tabular-nums text-amber-500 text-lg sm:text-xl" id="displayGrandTotal">0.00 {{ currency_symbol() }}</span>
                             <input type="hidden" name="grand_total" id="inputGrandTotal" value="0">
                         </div>
                     </div>
@@ -431,6 +431,7 @@
         const rawMaterialsList = @json($rawMaterialsJson);
         const productsList = @json($productsJson);
 
+        const activeCurrencySymbol = @json(currency_symbol());
         const defaultTaxRate = {{ json_encode((float) $defaultTaxRate) }};
         let rowCount = {{ $po && $po->items->isNotEmpty() ? $po->items->count() : 1 }};
 
@@ -601,13 +602,13 @@
 
             const grand = subtotal + tax;
 
-            document.getElementById('displaySubtotal').innerText = subtotal.toFixed(2) + ' SAR';
+            document.getElementById('displaySubtotal').innerText = subtotal.toFixed(2) + ' ' + activeCurrencySymbol;
             document.getElementById('inputSubtotal').value = subtotal.toFixed(2);
 
-            document.getElementById('displayTax').innerText = tax.toFixed(2) + ' SAR';
+            document.getElementById('displayTax').innerText = tax.toFixed(2) + ' ' + activeCurrencySymbol;
             document.getElementById('inputTax').value = tax.toFixed(2);
 
-            document.getElementById('displayGrandTotal').innerText = grand.toFixed(2) + ' SAR';
+            document.getElementById('displayGrandTotal').innerText = grand.toFixed(2) + ' ' + activeCurrencySymbol;
             document.getElementById('inputGrandTotal').value = grand.toFixed(2);
         }
 

@@ -386,7 +386,7 @@
                     <th style="text-align: center; width: 80px;">{{ app()->getLocale() == 'ar' ? 'الكمية' : 'Qty' }}</th>
                     <th style="text-align: right; width: 120px;">{{ app()->getLocale() == 'ar' ? 'سعر الوحدة' : 'Unit Price' }}</th>
                     <th style="text-align: right; width: 100px;">{{ app()->getLocale() == 'ar' ? 'الخصم' : 'Discount' }}</th>
-                    <th style="text-align: right; width: 130px;">{{ app()->getLocale() == 'ar' ? 'الإجمالي' : 'Total (SAR)' }}</th>
+                    <th style="text-align: right; width: 130px;">{{ app()->getLocale() == 'ar' ? 'الإجمالي' : 'Total ({{ $quotation->currency ?? currency_code() }})' }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -415,12 +415,12 @@
             <table class="totals-table">
                 <tr>
                     <td>{{ app()->getLocale() == 'ar' ? 'المجموع الفرعي:' : 'Subtotal:' }}</td>
-                    <td>{{ number_format($quotation->subtotal, 2) }} SAR</td>
+                    <td>{{ number_format($quotation->subtotal, 2) }} {{ currency_symbol($quotation->currency ?? null) }}</td>
                 </tr>
                 @if($quotation->discount > 0)
                     <tr style="color: #e11d48;">
                         <td>{{ app()->getLocale() == 'ar' ? 'إجمالي الخصم:' : 'Discount Total:' }}</td>
-                        <td>-{{ number_format($quotation->discount, 2) }} SAR</td>
+                        <td>-{{ number_format($quotation->discount, 2) }} {{ currency_symbol($quotation->currency ?? null) }}</td>
                     </tr>
                 @endif
                 @php
@@ -431,11 +431,11 @@
                 @endphp
                 <tr>
                     <td>{{ \App\Services\TaxService::getVatLabel((float) $qRate) }}:</td>
-                    <td>{{ number_format($quotation->tax, 2) }} SAR</td>
+                    <td>{{ number_format($quotation->tax, 2) }} {{ currency_symbol($quotation->currency ?? null) }}</td>
                 </tr>
                 <tr class="grand-total">
                     <td>{{ app()->getLocale() == 'ar' ? 'المجموع الإجمالي:' : 'Grand Total:' }}</td>
-                    <td>{{ number_format($quotation->total, 2) }} SAR</td>
+                    <td>{{ number_format($quotation->total, 2) }} {{ currency_symbol($quotation->currency ?? null) }}</td>
                 </tr>
             </table>
         </div>

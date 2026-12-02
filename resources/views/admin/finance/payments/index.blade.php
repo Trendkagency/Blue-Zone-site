@@ -53,7 +53,7 @@
                     </span>
                 </div>
                 <div class="text-xl sm:text-2xl font-black tabular-nums tracking-tight text-rose-700 dark:text-rose-400">
-                    {{ number_format($totalGross, 2) }} <span class="text-xs font-bold text-slate-500 dark:text-slate-400">SAR</span>
+                    {{ number_format($totalGross, 2) }} <span class="text-xs font-bold text-slate-500 dark:text-slate-400">{{ currency_symbol() }}</span>
                 </div>
                 <div class="text-[11px] font-bold text-rose-700 dark:text-rose-400 mt-1 flex items-center gap-1">
                     <i class="fa-solid fa-receipt"></i> {{ $totalEntries }} {{ app()->getLocale() === 'ar' ? 'سند مسجل' : 'Entries' }}
@@ -70,7 +70,7 @@
                     </span>
                 </div>
                 <div class="text-xl sm:text-2xl font-black tabular-nums text-slate-900 dark:text-white">
-                    {{ number_format($totalNet, 2) }} <span class="text-xs font-bold text-slate-500 dark:text-slate-400">SAR</span>
+                    {{ number_format($totalNet, 2) }} <span class="text-xs font-bold text-slate-500 dark:text-slate-400">{{ currency_symbol() }}</span>
                 </div>
                 <div class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 mt-1 flex items-center gap-1">
                     <i class="fa-solid fa-check"></i> {{ app()->getLocale() === 'ar' ? 'صافي تكلفة المشتريات والمصروفات' : 'Net Recognized Costs' }}
@@ -87,7 +87,7 @@
                     </span>
                 </div>
                 <div class="text-xl sm:text-2xl font-black tabular-nums text-slate-900 dark:text-white">
-                    {{ number_format($totalVat, 2) }} <span class="text-xs font-bold text-slate-500 dark:text-slate-400">SAR</span>
+                    {{ number_format($totalVat, 2) }} <span class="text-xs font-bold text-slate-500 dark:text-slate-400">{{ currency_symbol() }}</span>
                 </div>
                 <div class="text-[11px] font-bold text-amber-700 dark:text-amber-400 mt-1 flex items-center gap-1">
                     <i class="fa-solid fa-scale-balanced"></i> {{ app()->getLocale() === 'ar' ? 'ضريبة مدخلات قابلة للاسترداد من الزكاة' : 'Deductible Input Tax' }}
@@ -104,7 +104,7 @@
                     </span>
                 </div>
                 <div class="text-xl sm:text-2xl font-black tabular-nums text-purple-700 dark:text-purple-300">
-                    {{ number_format($totalPendingCheques, 2) }} <span class="text-xs font-bold text-slate-500 dark:text-slate-400">SAR</span>
+                    {{ number_format($totalPendingCheques, 2) }} <span class="text-xs font-bold text-slate-500 dark:text-slate-400">{{ currency_symbol() }}</span>
                 </div>
                 <div class="text-[11px] font-bold text-purple-700 dark:text-purple-400 mt-1 flex items-center gap-1">
                     <span class="w-1.5 h-1.5 rounded-full bg-purple-500 animate-pulse"></span>
@@ -417,20 +417,20 @@
                             <!-- Dynamic Sum Amount Excl -->
                             <td class="py-3.5 px-3.5 text-right tabular-nums font-bold text-slate-900 dark:text-white whitespace-nowrap">
                                 <span id="footerExclTotal">{{ number_format($payments->sum('amount_excl_vat'), 2) }}</span>
-                                <span class="text-[10px] text-slate-500 font-semibold ml-0.5">SAR</span>
+                                <span class="text-[10px] text-slate-500 font-semibold ml-0.5">{{ currency_symbol() }}</span>
                             </td>
 
                             <!-- Dynamic Sum VAT -->
                             <td class="py-3.5 px-3.5 text-right tabular-nums font-bold text-amber-700 dark:text-amber-400 whitespace-nowrap">
                                 <span id="footerVatTotal">{{ number_format($payments->sum('vat_amount'), 2) }}</span>
-                                <span class="text-[10px] text-amber-600/70 font-semibold ml-0.5">SAR</span>
+                                <span class="text-[10px] text-amber-600/70 font-semibold ml-0.5">{{ currency_symbol() }}</span>
                             </td>
 
                             <!-- Dynamic Sum Gross (Highlighted Card) -->
                             <td class="py-3.5 px-3.5 text-right tabular-nums whitespace-nowrap">
                                 <span class="inline-flex items-center gap-1 font-black text-slate-950 dark:text-white bg-rose-100/90 dark:bg-slate-700 px-2.5 py-1 rounded-md border border-rose-300/60 dark:border-slate-600 shadow-2xs">
                                     <span id="footerGrossTotal" class="text-xs sm:text-[13px] font-black text-rose-700 dark:text-rose-300">{{ number_format($payments->sum('gross_amount'), 2) }}</span>
-                                    <span class="text-[10px] font-bold text-rose-700 dark:text-rose-300">SAR</span>
+                                    <span class="text-[10px] font-bold text-rose-700 dark:text-rose-300">{{ currency_symbol() }}</span>
                                 </span>
                             </td>
 
@@ -655,7 +655,7 @@
                                             data-due="{{ (float) $inv->due_balance }}"
                                             data-total="{{ (float) $inv->total_amount }}"
                                             data-num="{{ $inv->invoice_number }}">
-                                        {{ $inv->invoice_number }} &bull; {{ $inv->supplier?->name_en }} ({{ number_format($inv->due_balance, 2) }} SAR Due)
+                                        {{ $inv->invoice_number }} &bull; {{ $inv->supplier?->name_en }} ({{ number_format($inv->due_balance, 2) }} {{ currency_symbol() }} Due)
                                     </option>
                                 @endforeach
                             </select>
@@ -698,7 +698,7 @@
                                         <i class="fa-solid fa-check text-rose-600 dark:text-rose-400 text-xs hidden bz-option-check"></i>
                                     </div>
                                     @foreach($unpaidInvoices as $inv)
-                                        <div onclick="BzDropdown.select('modalInvoiceSelect', '{{ $inv->id }}', '#{{ $inv->invoice_number }} &bull; {{ number_format($inv->due_balance, 2) }} SAR')"
+                                        <div onclick="BzDropdown.select('modalInvoiceSelect', '{{ $inv->id }}', '#{{ $inv->invoice_number }} &bull; {{ number_format($inv->due_balance, 2) }} {{ currency_symbol() }}')"
                                              data-value="{{ $inv->id }}"
                                              data-supplier-id="{{ $inv->supplier_id }}"
                                              data-search="{{ strtolower($inv->invoice_number . ' ' . ($inv->supplier?->name_en ?? '') . ' ' . ($inv->supplier?->name_ar ?? '')) }}"
@@ -716,7 +716,7 @@
                                             </div>
                                             <div class="flex items-center gap-2 shrink-0">
                                                 <span class="px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/50 text-[10px] font-mono font-bold text-amber-700 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60">
-                                                    {{ number_format($inv->due_balance, 2) }} SAR Due
+                                                    {{ number_format($inv->due_balance, 2) }} {{ currency_symbol() }} Due
                                                 </span>
                                                 <i class="fa-solid fa-check text-rose-600 dark:text-rose-400 text-xs hidden bz-option-check"></i>
                                             </div>
@@ -829,7 +829,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
                             <label class="text-[11px] font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                                {{ app()->getLocale() === 'ar' ? 'المبلغ بدون الضريبة (SAR)' : 'Amount Excl. VAT (SAR)' }}
+                                {{ app()->getLocale() === 'ar' ? 'المبلغ بدون الضريبة ({{ currency_code() }})' : 'Amount Excl. VAT ({{ currency_code() }})' }}
                             </label>
                             <input type="number" step="0.01" min="0" name="amount_excl_vat" id="modalAmountExcl" oninput="calculateFromNet()" placeholder="0.00" class="form-control text-xs font-bold font-mono text-slate-900 dark:text-white bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700">
                         </div>
@@ -843,13 +843,13 @@
                                 <span class="text-xs font-bold text-slate-500">%</span>
                             </div>
                             <span id="displayVatAmount" class="block text-[11px] font-mono font-bold text-amber-600 dark:text-amber-400 mt-1">
-                                VAT: 0.00 SAR
+                                VAT: 0.00 {{ currency_symbol() }}
                             </span>
                         </div>
 
                         <div>
                             <label class="text-[11px] font-black text-rose-700 dark:text-rose-400 block mb-1">
-                                {{ app()->getLocale() === 'ar' ? 'الإجمالي النهائي شامل الضريبة *' : 'Gross Total (SAR) *' }}
+                                {{ app()->getLocale() === 'ar' ? 'الإجمالي النهائي شامل الضريبة *' : 'Gross Total ({{ currency_code() }}) *' }}
                             </label>
                             <input type="number" step="0.01" min="0.01" name="gross_amount" id="modalGrossAmount" oninput="calculateFromGross()" placeholder="0.00" class="form-control text-xs font-black font-mono text-rose-700 dark:text-rose-400 bg-rose-50/60 dark:bg-rose-950/30 border-rose-300 dark:border-rose-900" required>
                         </div>
@@ -940,7 +940,7 @@
                                 <option value="">-- {{ app()->getLocale() === 'ar' ? 'اختر حساب الصرف' : 'Select Bank / Cash Account' }} --</option>
                                 @foreach($accounts as $acc)
                                     <option value="{{ $acc->id }}">
-                                        {{ $acc->name_en }} / {{ $acc->name_ar }} &bull; (Balance: {{ number_format($acc->current_balance, 2) }} SAR)
+                                        {{ $acc->name_en }} / {{ $acc->name_ar }} &bull; (Balance: {{ number_format($acc->current_balance, 2) }} {{ currency_symbol() }})
                                     </option>
                                 @endforeach
                             </select>
@@ -976,7 +976,7 @@
                                 </div>
                                 <div id="bzOptions_modalFinancialAccount" class="max-h-56 overflow-y-auto p-1.5 space-y-1 bz-select-scroll">
                                     @foreach($accounts as $acc)
-                                        <div onclick="BzDropdown.select('modalFinancialAccount', '{{ $acc->id }}', '{{ addslashes($acc->name_en) }} ({{ number_format($acc->current_balance, 2) }} SAR)')"
+                                        <div onclick="BzDropdown.select('modalFinancialAccount', '{{ $acc->id }}', '{{ addslashes($acc->name_en) }} ({{ number_format($acc->current_balance, 2) }} {{ currency_symbol() }})')"
                                              data-value="{{ $acc->id }}"
                                              data-search="{{ strtolower($acc->name_en . ' ' . $acc->name_ar . ' ' . $acc->type) }}"
                                              class="bz-option-item flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl text-xs cursor-pointer text-slate-700 dark:text-slate-200 hover:bg-rose-50/70 dark:hover:bg-rose-950/40 hover:text-rose-900 dark:hover:text-rose-200 transition-colors">
@@ -990,7 +990,7 @@
                                             </div>
                                             <div class="flex items-center gap-2 shrink-0">
                                                 <span class="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/50 text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60">
-                                                    {{ number_format($acc->current_balance, 2) }} SAR
+                                                    {{ number_format($acc->current_balance, 2) }} {{ currency_symbol() }}
                                                 </span>
                                                 <i class="fa-solid fa-check text-rose-600 dark:text-rose-400 text-xs hidden bz-option-check"></i>
                                             </div>
@@ -1328,7 +1328,7 @@
             const vatAmount = Math.round((excl * (vatRate / 100)) * 100) / 100;
             const gross = Math.round((excl + vatAmount) * 100) / 100;
 
-            document.getElementById('displayVatAmount').innerText = 'VAT: ' + vatAmount.toFixed(2) + ' SAR';
+            document.getElementById('displayVatAmount').innerText = 'VAT: ' + vatAmount.toFixed(2) + ' ' + @json(currency_symbol());
             document.getElementById('modalGrossAmount').value = gross > 0 ? gross.toFixed(2) : '';
         }
 
@@ -1344,7 +1344,7 @@
             }
 
             document.getElementById('modalAmountExcl').value = excl > 0 ? excl.toFixed(2) : '';
-            document.getElementById('displayVatAmount').innerText = 'VAT: ' + vatAmount.toFixed(2) + ' SAR';
+            document.getElementById('displayVatAmount').innerText = 'VAT: ' + vatAmount.toFixed(2) + ' ' + @json(currency_symbol());
         }
 
         function recalculateVAT() {

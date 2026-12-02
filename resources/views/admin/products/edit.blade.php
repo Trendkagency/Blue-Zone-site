@@ -405,7 +405,7 @@
                                 🧪 {{ app()->getLocale() === 'ar' ? 'تكلفة المواد الخام المباشرة' : 'Raw Materials Cost (BOM)' }}
                             </span>
                             <div class="font-mono font-black text-lg text-emerald-600" id="displayBomMaterialCost">
-                                {{ number_format($product['bom_material_cost'] ?? 0, 4) }} SAR
+                                {{ number_format($product['bom_material_cost'] ?? 0, 4) }} {{ currency_symbol() }}
                             </div>
                             <span class="text-[11px] text-muted block mt-0.5">
                                 {{ $recipeItems->count() }} {{ app()->getLocale() === 'ar' ? 'مواد خام مدخلة' : 'recipe components' }}
@@ -415,7 +415,7 @@
                         <!-- Packaging Overhead -->
                         <div>
                             <label class="form-label text-xs font-bold block mb-1">
-                                📦 {{ app()->getLocale() === 'ar' ? 'تكلفة التعبئة والتغليف (لكل وحدة)' : 'Packaging Overhead (SAR)' }}
+                                📦 {{ app()->getLocale() === 'ar' ? 'تكلفة التعبئة والتغليف (لكل وحدة)' : 'Packaging Overhead ({{ currency_code() }})' }}
                             </label>
                             <input 
                                 type="number" 
@@ -432,7 +432,7 @@
                         <!-- Labor Overhead -->
                         <div>
                             <label class="form-label text-xs font-bold block mb-1">
-                                ⚙️ {{ app()->getLocale() === 'ar' ? 'مصاريف التشغيل والعمالة (لكل وحدة)' : 'Labor & Overhead (SAR)' }}
+                                ⚙️ {{ app()->getLocale() === 'ar' ? 'مصاريف التشغيل والعمالة (لكل وحدة)' : 'Labor & Overhead ({{ currency_code() }})' }}
                             </label>
                             <input 
                                 type="number" 
@@ -453,7 +453,7 @@
                                     {{ app()->getLocale() === 'ar' ? 'إجمالي التكلفة المحسوبة' : 'Total Calculated Cost' }}
                                 </span>
                                 <div class="font-mono font-black text-xl text-emerald-600" id="displayTotalBomCost">
-                                    {{ number_format($product['bom_total_cost'] ?? 0, 4) }} SAR
+                                    {{ number_format($product['bom_total_cost'] ?? 0, 4) }} {{ currency_symbol() }}
                                 </div>
                             </div>
                             <button type="button" onclick="applyBomCostToCostPrice()" class="btn btn-sm btn-outline border-emerald-500 text-emerald-600 hover:bg-emerald-600 hover:text-white rounded-xl text-xs font-bold shadow-sm">
@@ -1752,7 +1752,7 @@
             
             const displayEl = document.getElementById('displayTotalBomCost');
             if (displayEl) {
-                displayEl.innerText = total.toFixed(4) + ' SAR';
+                displayEl.innerText = total.toFixed(4) + ' ' + @json(currency_symbol());
             }
 
             const mode = document.getElementById('selectCostCalculationMode')?.value;

@@ -149,7 +149,7 @@ class EmployeeService
                 'type' => 'salary',
                 'title' => 'Salary Revision',
                 'date' => $sal->effective_date?->format('Y-m-d') ?? $sal->created_at->format('Y-m-d'),
-                'description' => number_format((float)$sal->old_salary, 2) . ' SAR → ' . number_format((float)$sal->new_salary, 2) . ' SAR (' . ($sal->reason ?: 'Adjustment') . ')',
+                'description' => \App\Services\CurrencyService::format((float)$sal->old_salary) . ' → ' . \App\Services\CurrencyService::format((float)$sal->new_salary) . ' (' . ($sal->reason ?: 'Adjustment') . ')',
                 'icon' => 'fa-solid fa-money-bill-wave',
                 'badge_class' => 'bg-amber-500/10 text-amber-400 border border-amber-500/20',
             ];
