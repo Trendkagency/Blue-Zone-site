@@ -418,6 +418,11 @@
                     </div>
                 </div>
 
+                @include('admin.products.partials.bom_recipe_builder', [
+                    'rawMaterials' => $rawMaterials ?? collect(),
+                    'recipeItems' => collect(),
+                ])
+
                 <!-- Dynamic Promotional Discount Module -->
                 <div style="margin-top: 1.5rem; background: var(--color-bg-subtle, #f8fafc); border: 1px solid var(--color-border); border-radius: var(--radius-lg, 16px); padding: 1.5rem; transition: all 0.3s ease;">
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">

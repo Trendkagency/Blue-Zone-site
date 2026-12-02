@@ -246,6 +246,12 @@
                 <p class="text-slate-600 dark:text-gray-400">
                     {{ app()->getLocale() === 'ar' ? 'يمكنك إنشاء أمر التشغيل كمسودة، لكن لن يتم حجز أي مواد تلقائياً حتى يتم إدخال تركيبة المنتج (BOM).' : 'You can still draft this work order, but no raw materials can be auto-reserved until a formulation recipe (BOM) is linked to this product.' }}
                 </p>
+                <div>
+                    <a :href="'{{ url('admin/product-recipes') }}/' + (getCurrentProduct()?.id || '') + '/edit'" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-[11px] transition">
+                        <i class="fa-solid fa-diagram-project"></i>
+                        <span>{{ app()->getLocale() === 'ar' ? 'ربط الخامات بالمنتج الآن' : 'Link Raw Materials (BOM) Now' }}</span>
+                    </a>
+                </div>
             </div>
 
             <!-- BOM Auto-Reservation Notice & Toggle -->

@@ -23,6 +23,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GuideController;
 use App\Http\Controllers\Admin\HeroSlideController;
 use App\Http\Controllers\Admin\InventoryController;
+use App\Http\Controllers\Admin\ProductRecipeController;
 use App\Http\Controllers\Admin\InvoiceController;
 use App\Http\Controllers\Admin\Finance\FinanceDashboardController;
 use App\Http\Controllers\Admin\Finance\SalesInvoiceController;
@@ -842,6 +843,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('/{rawMaterial}/edit', [RawMaterialController::class, 'edit'])->middleware('permission:raw_materials.edit')->name('edit');
             Route::put('/{rawMaterial}', [RawMaterialController::class, 'update'])->middleware('permission:raw_materials.edit')->name('update');
             Route::delete('/{rawMaterial}', [RawMaterialController::class, 'destroy'])->middleware('permission:raw_materials.delete')->name('destroy');
+        });
+
+        // Product Recipes / BOM (Link Products to Raw Materials)
+        Route::prefix('product-recipes')->name('product-recipes.')->group(function () {
+            Route::get('/', [ProductRecipeController::class, 'index'])->middleware('permission:raw_materials.view')->name('index');
+            Route::get('/{product}/edit', [ProductRecipeController::class, 'edit'])->middleware('permission:raw_materials.edit')->name('edit');
+            Route::put('/{product}', [ProductRecipeController::class, 'update'])->middleware('permission:raw_materials.edit')->name('update');
         });
 
         // Purchase Orders

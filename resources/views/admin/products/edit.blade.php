@@ -410,6 +410,10 @@
                             <span class="text-[11px] text-muted block mt-0.5">
                                 {{ $recipeItems->count() }} {{ app()->getLocale() === 'ar' ? 'مواد خام مدخلة' : 'recipe components' }}
                             </span>
+                            <a href="{{ route('admin.product-recipes.edit', $product['id']) }}" class="inline-flex items-center gap-1 mt-2 text-[11px] font-bold text-sky-600 dark:text-sky-400 hover:underline">
+                                <i class="fa-solid fa-diagram-project"></i>
+                                <span>{{ app()->getLocale() === 'ar' ? 'إدارة / ربط الخامات بالمنتج' : 'Manage BOM Raw Materials' }}</span>
+                            </a>
                         </div>
 
                         <!-- Packaging Overhead -->
@@ -461,6 +465,11 @@
                             </button>
                         </div>
                     </div>
+
+                    @include('admin.products.partials.bom_recipe_builder', [
+                        'rawMaterials' => $rawMaterials ?? collect(),
+                        'recipeItems' => $recipeItems ?? collect(),
+                    ])
                 </div>
 
                 <!-- Dynamic Promotional Discount Module -->
@@ -1743,7 +1752,12 @@
             }
         }
 
-        const bomMaterialCostBase = {{ (float) ($product['bom_material_cost'] ?? 0) }};
+        let bomMaterialCostBase = {{ (float) ($product['bom_material_cost'] ?? 0) }};
+
+        window.setBomMaterialCostBase = function(val) {
+            bomMaterialCostBase = parseFloat(val) || 0;
+            recalcTotalBomCost();
+        };
 
         function recalcTotalBomCost() {
             const pkg = parseFloat(document.getElementById('inputPackagingCost')?.value) || 0;
