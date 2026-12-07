@@ -99,7 +99,7 @@
                     {{ app()->getLocale() == 'ar' ? 'إجمالي العرض (شامل الضريبة)' : 'Total Amount (Inc. VAT)' }}
                 </span>
                 <span class="text-2xl sm:text-3xl font-black text-emerald-400 font-mono">
-                    {{ number_format($quotation->total, 2) }} <span class="text-sm font-sans text-emerald-200">SAR</span>
+                    {{ number_format($quotation->total, 2) }} <span class="text-sm font-sans text-emerald-200">{{ $quotation->currency ?: \App\Services\CurrencyService::code() }}</span>
                 </span>
             </div>
         </div>
@@ -138,12 +138,27 @@
                                 <th class="p-4 text-center">{{ app()->getLocale() == 'ar' ? 'النوع' : 'Type' }}</th>
                                 <th class="p-4 text-center">{{ app()->getLocale() == 'ar' ? 'الكمية' : 'Qty' }}</th>
                                 <th class="p-4 text-right rtl:text-left">{{ app()->getLocale() == 'ar' ? 'سعر الوحدة' : 'Unit Price' }}</th>
-                                <th class="p-4 text-right rtl:text-left">{{ app()->getLocale() == 'ar' ? 'الخصم' : 'Discount' }}</th>
+                                <th class="p-4 text-center">{{ app()->getLocale() == 'ar' ? 'خصم 1' : 'Disc. 1' }}</th>
+                                <th class="p-4 text-center">{{ app()->getLocale() == 'ar' ? 'خصم 2' : 'Disc. 2' }}</th>
+                                <th class="p-4 text-right rtl:text-left">{{ app()->getLocale() == 'ar' ? 'قيمة الخصم' : 'Discount' }}</th>
                                 <th class="p-4 text-right rtl:text-left">{{ app()->getLocale() == 'ar' ? 'الإجمالي' : 'Total' }}</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100 dark:divide-slate-800/60 text-sm">
+                            @php
+                                $qCurrency = $quotation->currency ?: \App\Services\CurrencyService::code();
+                                $qTaxRate = $quotation->items->first()?->tax_rate ?? \App\Services\TaxService::getTaxRate();
+                            @endphp
                             @foreach($quotation->items as $idx => $item)
+                                @php
+                                    $itemLine = \App\Services\DiscountCalculationService::getInstance()->calculateLine(
+                                        (float) $item->quantity,
+                                        (float) $item->unit_price,
+                                        (float) ($item->disc_1 ?? 0),
+                                        (float) ($item->disc_2 ?? 0),
+                                        (float) ($item->discount ?? 0)
+                                    );
+                                @endphp
                                 <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
                                     <td class="p-4 text-center text-slate-400 font-mono text-xs">{{ $idx + 1 }}</td>
                                     <td class="p-4">
@@ -163,13 +178,19 @@
                                         {{ $item->quantity }}
                                     </td>
                                     <td class="p-4 text-right rtl:text-left font-mono text-slate-700 dark:text-slate-300">
-                                        {{ number_format($item->unit_price, 2) }} SAR
+                                        {{ number_format($item->unit_price, 2) }} {{ $qCurrency }}
+                                    </td>
+                                    <td class="p-4 text-center font-mono text-slate-700 dark:text-slate-300">
+                                        {{ $itemLine['disc_1'] > 0 ? $itemLine['disc_1'] . '%' : '0%' }}
+                                    </td>
+                                    <td class="p-4 text-center font-mono text-slate-700 dark:text-slate-300">
+                                        {{ $itemLine['disc_2'] > 0 ? $itemLine['disc_2'] . '%' : '0%' }}
                                     </td>
                                     <td class="p-4 text-right rtl:text-left font-mono text-rose-500">
-                                        {{ $item->discount > 0 ? '-' . number_format($item->discount, 2) . ' SAR' : '—' }}
+                                        {{ $itemLine['discount'] > 0 ? '-' . number_format($itemLine['discount'], 2) . ' ' . $qCurrency : '—' }}
                                     </td>
                                     <td class="p-4 text-right rtl:text-left font-mono font-bold text-slate-900 dark:text-white">
-                                        {{ number_format($item->total, 2) }} SAR
+                                        {{ number_format($item->total, 2) }} {{ $qCurrency }}
                                     </td>
                                 </tr>
                             @endforeach
@@ -181,22 +202,28 @@
                 <div class="p-6 bg-slate-50/50 dark:bg-slate-900/30 border-t border-slate-200 dark:border-slate-800 flex justify-end">
                     <div class="w-full sm:w-80 space-y-2.5 text-sm">
                         <div class="flex justify-between text-slate-600 dark:text-slate-400">
-                            <span>{{ app()->getLocale() == 'ar' ? 'المجموع الفرعي:' : 'Subtotal:' }}</span>
-                            <span class="font-mono font-semibold text-slate-900 dark:text-white">{{ number_format($quotation->subtotal, 2) }} SAR</span>
+                            <span>{{ app()->getLocale() == 'ar' ? 'المجموع بعد خصم الأصناف:' : 'Subtotal After Items:' }}</span>
+                            <span class="font-mono font-semibold text-slate-900 dark:text-white">{{ number_format($quotation->subtotal, 2) }} {{ $qCurrency }}</span>
                         </div>
                         @if($quotation->discount > 0)
                             <div class="flex justify-between text-rose-600 dark:text-rose-400">
-                                <span>{{ app()->getLocale() == 'ar' ? 'إجمالي الخصم التجاري:' : 'Commercial Discount:' }}</span>
-                                <span class="font-mono font-semibold">-{{ number_format($quotation->discount, 2) }} SAR</span>
+                                <span>{{ app()->getLocale() == 'ar' ? 'خصم الأصناف:' : 'Item Discounts:' }}</span>
+                                <span class="font-mono font-semibold">-{{ number_format($quotation->discount, 2) }} {{ $qCurrency }}</span>
+                            </div>
+                        @endif
+                        @if((float)($quotation->extra_discount ?? 0) > 0)
+                            <div class="flex justify-between text-rose-600 dark:text-rose-400">
+                                <span>{{ app()->getLocale() == 'ar' ? 'خصم إضافي:' : 'Additional Discount:' }}</span>
+                                <span class="font-mono font-semibold">-{{ number_format($quotation->extra_discount, 2) }} {{ $qCurrency }}</span>
                             </div>
                         @endif
                         <div class="flex justify-between text-slate-600 dark:text-slate-400">
-                            <span>{{ app()->getLocale() == 'ar' ? 'ضريبة القيمة المضافة (15%):' : 'VAT (15%):' }}</span>
-                            <span class="font-mono font-semibold text-slate-900 dark:text-white">{{ number_format($quotation->tax, 2) }} SAR</span>
+                            <span>{{ app()->getLocale() == 'ar' ? "ضريبة القيمة المضافة ({$qTaxRate}%):" : "VAT ({$qTaxRate}%):" }}</span>
+                            <span class="font-mono font-semibold text-slate-900 dark:text-white">{{ number_format($quotation->tax, 2) }} {{ $qCurrency }}</span>
                         </div>
                         <div class="border-t border-slate-200 dark:border-slate-800 pt-3 flex justify-between items-center">
                             <span class="font-bold text-base text-slate-900 dark:text-white">{{ app()->getLocale() == 'ar' ? 'المجموع النهائي:' : 'Net Quotation Total:' }}</span>
-                            <span class="font-mono text-xl font-black text-emerald-600 dark:text-emerald-400">{{ number_format($quotation->total, 2) }} SAR</span>
+                            <span class="font-mono text-xl font-black text-emerald-600 dark:text-emerald-400">{{ number_format($quotation->total, 2) }} {{ $qCurrency }}</span>
                         </div>
                     </div>
                 </div>

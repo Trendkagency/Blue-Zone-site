@@ -23,6 +23,9 @@ class OrderItem extends Model
         'variant_ar',
         'sku',
         'unit_price',
+        'disc_1',
+        'disc_2',
+        'discount',
         'price', // legacy alias for unit_price
         'quantity',
         'total',
@@ -33,6 +36,9 @@ class OrderItem extends Model
     {
         return [
             'unit_price' => 'decimal:2',
+            'disc_1' => 'decimal:2',
+            'disc_2' => 'decimal:2',
+            'discount' => 'decimal:2',
             'total' => 'decimal:2',
         ];
     }

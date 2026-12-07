@@ -1,3 +1,8 @@
+@php
+    $activeTaxRate = isset($taxRate) ? (float) $taxRate : \App\Services\TaxService::getTaxRate();
+    $activeCurrency = $currencyCode ?? \App\Services\CurrencyService::code();
+@endphp
+
 <x-layouts.admin 
     :pageTitle="app()->getLocale() === 'ar' ? 'إنشاء عرض سعر جديد' : 'Create New Quotation'" 
     :pageSubtitle="app()->getLocale() === 'ar' ? 'إعداد عرض تسعير مخصص للعملاء أو العيادات مع احتساب ضريبة القيمة المضافة والشروط التعاقدية.' : 'Prepare customized longevity formulation & protocol pricing with real-time VAT and terms.'"
@@ -146,9 +151,10 @@
                                 <th class="py-3 px-3 text-start min-w-[240px]">{{ app()->getLocale() === 'ar' ? 'المنتج أو الخدمة' : 'Product / Service' }}</th>
                                 <th class="py-3 px-3 text-start w-[120px]">{{ app()->getLocale() === 'ar' ? 'النوع' : 'Type' }}</th>
                                 <th class="py-3 px-3 text-center w-[100px]">{{ app()->getLocale() === 'ar' ? 'الكمية' : 'Qty' }}</th>
-                                <th class="py-3 px-3 text-end w-[130px]">{{ app()->getLocale() === 'ar' ? 'سعر الوحدة' : 'Unit Price' }}</th>
-                                <th class="py-3 px-3 text-end w-[120px]">{{ app()->getLocale() === 'ar' ? 'الخصم (ر.س)' : 'Discount' }}</th>
-                                <th class="py-3 px-3 text-end w-[140px]">{{ app()->getLocale() === 'ar' ? 'المجموع' : 'Line Total' }}</th>
+                                <th class="py-3 px-3 text-end w-[120px]">{{ app()->getLocale() === 'ar' ? 'سعر الوحدة' : 'Unit Price' }}</th>
+                                <th class="py-3 px-3 text-center w-[95px]">{{ app()->getLocale() === 'ar' ? 'خصم 1 (%)' : 'Disc. 1 (%)' }}</th>
+                                <th class="py-3 px-3 text-center w-[95px]">{{ app()->getLocale() === 'ar' ? 'خصم 2 (%)' : 'Disc. 2 (%)' }}</th>
+                                <th class="py-3 px-3 text-end w-[135px]">{{ app()->getLocale() === 'ar' ? 'المجموع' : 'Line Total' }}</th>
                                 <th class="py-3 px-3 text-center w-[50px]"></th>
                             </tr>
                         </thead>
@@ -178,11 +184,14 @@
                                 <td class="py-2.5 px-3 text-end">
                                     <input type="number" step="0.01" name="items[0][unit_price]" min="0" value="0.00" class="form-control text-xs text-end w-full bg-slate-50 dark:bg-[#041E34] border-slate-200 dark:border-[#0E4A7A] text-slate-900 dark:text-white rounded-lg font-mono font-bold item-price-input" oninput="recalcRow(this)" required>
                                 </td>
-                                <td class="py-2.5 px-3 text-end">
-                                    <input type="number" step="0.01" name="items[0][discount]" min="0" value="0.00" class="form-control text-xs text-end w-full bg-slate-50 dark:bg-[#041E34] border-slate-200 dark:border-[#0E4A7A] text-slate-900 dark:text-white rounded-lg font-mono item-discount-input" oninput="recalcRow(this)">
+                                <td class="py-2.5 px-3 text-center">
+                                    <input type="number" step="0.01" name="items[0][disc_1]" min="0" max="100" value="0" class="form-control text-xs text-center w-full bg-slate-50 dark:bg-[#041E34] border-slate-200 dark:border-[#0E4A7A] text-slate-900 dark:text-white rounded-lg font-mono item-disc1-input" oninput="recalcRow(this)">
+                                </td>
+                                <td class="py-2.5 px-3 text-center">
+                                    <input type="number" step="0.01" name="items[0][disc_2]" min="0" max="100" value="0" class="form-control text-xs text-center w-full bg-slate-50 dark:bg-[#041E34] border-slate-200 dark:border-[#0E4A7A] text-slate-900 dark:text-white rounded-lg font-mono item-disc2-input" oninput="recalcRow(this)">
                                 </td>
                                 <td class="py-2.5 px-3 text-end font-mono font-black text-sm text-slate-900 dark:text-white line-total-display">
-                                    0.00 SAR
+                                    0.00 {{ $activeCurrency }}
                                 </td>
                                 <td class="py-2.5 px-3 text-center">
                                     <button type="button" onclick="removeLineItem(this)" class="text-rose-500 hover:text-rose-700 p-1 text-sm" title="Remove">
@@ -201,22 +210,30 @@
                         {{ app()->getLocale() === 'ar' ? 'إضافة بند جديد' : 'Add Another Item' }}
                     </button>
 
-                    <div class="w-full sm:w-72 space-y-2 bg-slate-50 dark:bg-slate-900/40 p-4 rounded-xl border border-slate-200 dark:border-slate-800 text-xs">
+                    <div class="w-full sm:w-80 space-y-2 bg-slate-50 dark:bg-slate-900/40 p-4 rounded-xl border border-slate-200 dark:border-slate-800 text-xs">
                         <div class="flex justify-between items-center text-slate-600 dark:text-slate-400">
-                            <span>{{ app()->getLocale() === 'ar' ? 'المجموع الفرعي:' : 'Subtotal:' }}</span>
-                            <span class="font-bold font-mono text-slate-900 dark:text-white" id="summarySubtotal">0.00 SAR</span>
+                            <span>{{ app()->getLocale() === 'ar' ? 'الإجمالي قبل الخصم:' : 'Gross Total:' }}</span>
+                            <span class="font-bold font-mono text-slate-900 dark:text-white" id="summaryGross">0.00 {{ $activeCurrency }}</span>
                         </div>
                         <div class="flex justify-between items-center text-slate-600 dark:text-slate-400">
-                            <span>{{ app()->getLocale() === 'ar' ? 'إجمالي الخصم:' : 'Discount Total:' }}</span>
-                            <span class="font-bold font-mono text-rose-600 dark:text-rose-400" id="summaryDiscount">-0.00 SAR</span>
+                            <span>{{ app()->getLocale() === 'ar' ? 'خصم الأصناف (1+2):' : 'Item Discounts (1+2):' }}</span>
+                            <span class="font-bold font-mono text-rose-600 dark:text-rose-400" id="summaryItemDiscount">-0.00 {{ $activeCurrency }}</span>
                         </div>
                         <div class="flex justify-between items-center text-slate-600 dark:text-slate-400">
-                            <span>{{ app()->getLocale() === 'ar' ? 'ضريبة القيمة المضافة (15%):' : 'VAT (15%):' }}</span>
-                            <span class="font-bold font-mono text-slate-900 dark:text-white" id="summaryTax">0.00 SAR</span>
+                            <span>{{ app()->getLocale() === 'ar' ? 'المجموع بعد خصم الأصناف:' : 'Subtotal After Items:' }}</span>
+                            <span class="font-bold font-mono text-slate-900 dark:text-white" id="summarySubtotal">0.00 {{ $activeCurrency }}</span>
+                        </div>
+                        <div class="flex justify-between items-center gap-2 text-slate-600 dark:text-slate-400">
+                            <label for="extraDiscountInput" class="whitespace-nowrap">{{ app()->getLocale() === 'ar' ? 'خصم إضافي:' : 'Additional Discount:' }}</label>
+                            <input type="number" step="0.01" min="0" name="extra_discount" id="extraDiscountInput" value="{{ old('extra_discount', 0) }}" oninput="recalcGrandTotals()" class="form-control text-xs text-end w-28 bg-white dark:bg-[#041E34] border-slate-200 dark:border-[#0E4A7A] text-slate-900 dark:text-white rounded-lg font-mono">
+                        </div>
+                        <div class="flex justify-between items-center text-slate-600 dark:text-slate-400">
+                            <span>{{ app()->getLocale() === 'ar' ? "ضريبة القيمة المضافة ({$activeTaxRate}%):" : "VAT ({$activeTaxRate}%):" }}</span>
+                            <span class="font-bold font-mono text-slate-900 dark:text-white" id="summaryTax">0.00 {{ $activeCurrency }}</span>
                         </div>
                         <div class="flex justify-between items-center text-sm font-black border-t border-slate-200 dark:border-slate-700 pt-2 text-slate-900 dark:text-white">
                             <span>{{ app()->getLocale() === 'ar' ? 'الإجمالي النهائي:' : 'Grand Total:' }}</span>
-                            <span class="text-base text-primary font-mono" id="summaryGrandTotal">0.00 SAR</span>
+                            <span class="text-base text-primary font-mono" id="summaryGrandTotal">0.00 {{ $activeCurrency }}</span>
                         </div>
                     </div>
                 </div>
@@ -263,6 +280,8 @@
     <!-- Interactive Line Items Calculation Script -->
     <script>
         let rowIndex = 1;
+        const quoteTaxRate = {{ $activeTaxRate }};
+        const quoteCurrency = "{{ $activeCurrency }}";
 
         function autofillCustomerData(select) {
             const opt = select.options[select.selectedIndex];
@@ -288,39 +307,51 @@
             recalcRow(priceInput);
         }
 
+        function computeLine(row) {
+            const qty = Math.max(0, parseFloat(row.querySelector('.item-qty-input').value) || 0);
+            const price = Math.max(0, parseFloat(row.querySelector('.item-price-input').value) || 0);
+            const d1 = Math.min(100, Math.max(0, parseFloat(row.querySelector('.item-disc1-input')?.value) || 0));
+            const d2 = Math.min(100, Math.max(0, parseFloat(row.querySelector('.item-disc2-input')?.value) || 0));
+
+            const gross = qty * price;
+            const afterD1 = gross * (1 - d1 / 100);
+            const net = Math.max(0, afterD1 * (1 - d2 / 100));
+            const itemDiscount = Math.max(0, gross - net);
+
+            return { gross, itemDiscount, net };
+        }
+
         function recalcRow(el) {
             const row = el.closest('.line-item-row');
-            const qty = parseFloat(row.querySelector('.item-qty-input').value) || 0;
-            const price = parseFloat(row.querySelector('.item-price-input').value) || 0;
-            const discount = parseFloat(row.querySelector('.item-discount-input').value) || 0;
+            const { net } = computeLine(row);
 
-            const lineTotal = Math.max(0, (qty * price) - discount);
-            row.querySelector('.line-total-display').innerText = lineTotal.toFixed(2) + ' SAR';
+            row.querySelector('.line-total-display').innerText = net.toFixed(2) + ' ' + quoteCurrency;
 
             recalcGrandTotals();
         }
 
         function recalcGrandTotals() {
-            let subtotal = 0;
-            let discountTotal = 0;
+            let grossTotal = 0;
+            let itemDiscountTotal = 0;
+            let itemsSubtotal = 0;
 
             document.querySelectorAll('.line-item-row').forEach(row => {
-                const qty = parseFloat(row.querySelector('.item-qty-input').value) || 0;
-                const price = parseFloat(row.querySelector('.item-price-input').value) || 0;
-                const discount = parseFloat(row.querySelector('.item-discount-input').value) || 0;
-
-                subtotal += (qty * price);
-                discountTotal += discount;
+                const { gross, itemDiscount, net } = computeLine(row);
+                grossTotal += gross;
+                itemDiscountTotal += itemDiscount;
+                itemsSubtotal += net;
             });
 
-            const taxable = Math.max(0, subtotal - discountTotal);
-            const tax = taxable * 0.15;
+            const extraDisc = Math.min(itemsSubtotal, Math.max(0, parseFloat(document.getElementById('extraDiscountInput')?.value) || 0));
+            const taxable = Math.max(0, itemsSubtotal - extraDisc);
+            const tax = taxable * (quoteTaxRate / 100);
             const grandTotal = taxable + tax;
 
-            document.getElementById('summarySubtotal').innerText = subtotal.toFixed(2) + ' SAR';
-            document.getElementById('summaryDiscount').innerText = '-' + discountTotal.toFixed(2) + ' SAR';
-            document.getElementById('summaryTax').innerText = tax.toFixed(2) + ' SAR';
-            document.getElementById('summaryGrandTotal').innerText = grandTotal.toFixed(2) + ' SAR';
+            document.getElementById('summaryGross').innerText = grossTotal.toFixed(2) + ' ' + quoteCurrency;
+            document.getElementById('summaryItemDiscount').innerText = '-' + itemDiscountTotal.toFixed(2) + ' ' + quoteCurrency;
+            document.getElementById('summarySubtotal').innerText = itemsSubtotal.toFixed(2) + ' ' + quoteCurrency;
+            document.getElementById('summaryTax').innerText = tax.toFixed(2) + ' ' + quoteCurrency;
+            document.getElementById('summaryGrandTotal').innerText = grandTotal.toFixed(2) + ' ' + quoteCurrency;
         }
 
         function addNewLineItem() {
@@ -353,11 +384,14 @@
                 <td class="py-2.5 px-3 text-end">
                     <input type="number" step="0.01" name="items[${rowIndex}][unit_price]" min="0" value="0.00" class="form-control text-xs text-end w-full bg-slate-50 dark:bg-[#041E34] border-slate-200 dark:border-[#0E4A7A] text-slate-900 dark:text-white rounded-lg font-mono font-bold item-price-input" oninput="recalcRow(this)" required>
                 </td>
-                <td class="py-2.5 px-3 text-end">
-                    <input type="number" step="0.01" name="items[${rowIndex}][discount]" min="0" value="0.00" class="form-control text-xs text-end w-full bg-slate-50 dark:bg-[#041E34] border-slate-200 dark:border-[#0E4A7A] text-slate-900 dark:text-white rounded-lg font-mono item-discount-input" oninput="recalcRow(this)">
+                <td class="py-2.5 px-3 text-center">
+                    <input type="number" step="0.01" name="items[${rowIndex}][disc_1]" min="0" max="100" value="0" class="form-control text-xs text-center w-full bg-slate-50 dark:bg-[#041E34] border-slate-200 dark:border-[#0E4A7A] text-slate-900 dark:text-white rounded-lg font-mono item-disc1-input" oninput="recalcRow(this)">
+                </td>
+                <td class="py-2.5 px-3 text-center">
+                    <input type="number" step="0.01" name="items[${rowIndex}][disc_2]" min="0" max="100" value="0" class="form-control text-xs text-center w-full bg-slate-50 dark:bg-[#041E34] border-slate-200 dark:border-[#0E4A7A] text-slate-900 dark:text-white rounded-lg font-mono item-disc2-input" oninput="recalcRow(this)">
                 </td>
                 <td class="py-2.5 px-3 text-end font-mono font-black text-sm text-slate-900 dark:text-white line-total-display">
-                    0.00 SAR
+                    0.00 ${quoteCurrency}
                 </td>
                 <td class="py-2.5 px-3 text-center">
                     <button type="button" onclick="removeLineItem(this)" class="text-rose-500 hover:text-rose-700 p-1 text-sm" title="Remove">

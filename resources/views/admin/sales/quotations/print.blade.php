@@ -378,19 +378,34 @@
         </div>
 
         <!-- Items Table -->
+        @php
+            $qCurrency = $quotation->currency ?: \App\Services\CurrencyService::code();
+            $qTaxRate = $quotation->items->first()?->tax_rate ?? \App\Services\TaxService::getTaxRate();
+        @endphp
         <table class="quote-table">
             <thead>
                 <tr>
                     <th style="width: 40px; text-align: center;">#</th>
                     <th>{{ app()->getLocale() == 'ar' ? 'الوصف / البند' : 'Item Description' }}</th>
-                    <th style="text-align: center; width: 80px;">{{ app()->getLocale() == 'ar' ? 'الكمية' : 'Qty' }}</th>
-                    <th style="text-align: right; width: 120px;">{{ app()->getLocale() == 'ar' ? 'سعر الوحدة' : 'Unit Price' }}</th>
-                    <th style="text-align: right; width: 100px;">{{ app()->getLocale() == 'ar' ? 'الخصم' : 'Discount' }}</th>
-                    <th style="text-align: right; width: 130px;">{{ app()->getLocale() == 'ar' ? 'الإجمالي' : 'Total (SAR)' }}</th>
+                    <th style="text-align: center; width: 70px;">{{ app()->getLocale() == 'ar' ? 'الكمية' : 'Qty' }}</th>
+                    <th style="text-align: right; width: 105px;">{{ app()->getLocale() == 'ar' ? 'سعر الوحدة' : 'Unit Price' }}</th>
+                    <th style="text-align: center; width: 75px;">{{ app()->getLocale() == 'ar' ? 'خصم 1' : 'Disc. 1' }}</th>
+                    <th style="text-align: center; width: 75px;">{{ app()->getLocale() == 'ar' ? 'خصم 2' : 'Disc. 2' }}</th>
+                    <th style="text-align: right; width: 95px;">{{ app()->getLocale() == 'ar' ? 'الخصم' : 'Discount' }}</th>
+                    <th style="text-align: right; width: 120px;">{{ app()->getLocale() == 'ar' ? 'الإجمالي' : "Total ({$qCurrency})" }}</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach($quotation->items as $idx => $item)
+                    @php
+                        $itemLine = \App\Services\DiscountCalculationService::getInstance()->calculateLine(
+                            (float) $item->quantity,
+                            (float) $item->unit_price,
+                            (float) ($item->disc_1 ?? 0),
+                            (float) ($item->disc_2 ?? 0),
+                            (float) ($item->discount ?? 0)
+                        );
+                    @endphp
                     <tr>
                         <td style="text-align: center; color: #94A3B8;">{{ $idx + 1 }}</td>
                         <td>
@@ -399,8 +414,10 @@
                         </td>
                         <td style="text-align: center; font-weight: 700;">{{ $item->quantity }}</td>
                         <td style="text-align: right; font-family: monospace;">{{ number_format($item->unit_price, 2) }}</td>
+                        <td style="text-align: center; font-family: monospace;">{{ $itemLine['disc_1'] > 0 ? $itemLine['disc_1'] . '%' : '0%' }}</td>
+                        <td style="text-align: center; font-family: monospace;">{{ $itemLine['disc_2'] > 0 ? $itemLine['disc_2'] . '%' : '0%' }}</td>
                         <td style="text-align: right; font-family: monospace; color: #e11d48;">
-                            {{ $item->discount > 0 ? '-' . number_format($item->discount, 2) : '0.00' }}
+                            {{ $itemLine['discount'] > 0 ? '-' . number_format($itemLine['discount'], 2) : '0.00' }}
                         </td>
                         <td style="text-align: right; font-family: monospace; font-weight: 700; color: #031827;">
                             {{ number_format($item->total, 2) }}
@@ -414,22 +431,28 @@
         <div class="totals-section">
             <table class="totals-table">
                 <tr>
-                    <td>{{ app()->getLocale() == 'ar' ? 'المجموع الفرعي:' : 'Subtotal:' }}</td>
-                    <td>{{ number_format($quotation->subtotal, 2) }} SAR</td>
+                    <td>{{ app()->getLocale() == 'ar' ? 'المجموع بعد خصم الأصناف:' : 'Subtotal After Items:' }}</td>
+                    <td>{{ number_format($quotation->subtotal, 2) }} {{ $qCurrency }}</td>
                 </tr>
                 @if($quotation->discount > 0)
                     <tr style="color: #e11d48;">
-                        <td>{{ app()->getLocale() == 'ar' ? 'إجمالي الخصم:' : 'Discount Total:' }}</td>
-                        <td>-{{ number_format($quotation->discount, 2) }} SAR</td>
+                        <td>{{ app()->getLocale() == 'ar' ? 'خصم الأصناف:' : 'Item Discounts:' }}</td>
+                        <td>-{{ number_format($quotation->discount, 2) }} {{ $qCurrency }}</td>
+                    </tr>
+                @endif
+                @if((float)($quotation->extra_discount ?? 0) > 0)
+                    <tr style="color: #e11d48;">
+                        <td>{{ app()->getLocale() == 'ar' ? 'خصم إضافي:' : 'Additional Discount:' }}</td>
+                        <td>-{{ number_format($quotation->extra_discount, 2) }} {{ $qCurrency }}</td>
                     </tr>
                 @endif
                 <tr>
-                    <td>{{ app()->getLocale() == 'ar' ? 'ضريبة القيمة المضافة (15%):' : 'VAT (15%):' }}</td>
-                    <td>{{ number_format($quotation->tax, 2) }} SAR</td>
+                    <td>{{ app()->getLocale() == 'ar' ? "ضريبة القيمة المضافة ({$qTaxRate}%):" : "VAT ({$qTaxRate}%):" }}</td>
+                    <td>{{ number_format($quotation->tax, 2) }} {{ $qCurrency }}</td>
                 </tr>
                 <tr class="grand-total">
                     <td>{{ app()->getLocale() == 'ar' ? 'المجموع الإجمالي:' : 'Grand Total:' }}</td>
-                    <td>{{ number_format($quotation->total, 2) }} SAR</td>
+                    <td>{{ number_format($quotation->total, 2) }} {{ $qCurrency }}</td>
                 </tr>
             </table>
         </div>

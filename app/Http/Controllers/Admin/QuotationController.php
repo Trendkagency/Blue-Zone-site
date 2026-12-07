@@ -9,7 +9,10 @@ use App\Models\OrderItem;
 use App\Models\Product;
 use App\Models\Quotation;
 use App\Models\QuotationItem;
+use App\Services\CurrencyService;
+use App\Services\DiscountCalculationService;
 use App\Services\FifoAllocationEngine;
+use App\Services\TaxService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -78,6 +81,8 @@ class QuotationController extends Controller
             'customers' => $customers,
             'products' => $products,
             'nextQuoteNumber' => $nextQuoteNumber,
+            'taxRate' => TaxService::getTaxRate(),
+            'currencyCode' => CurrencyService::code(),
         ]);
     }
 
@@ -96,30 +101,39 @@ class QuotationController extends Controller
             'valid_until' => 'nullable|date|after_or_equal:date',
             'terms_conditions' => 'nullable|string',
             'notes' => 'nullable|string',
+            'extra_discount' => 'nullable|numeric|min:0',
             'items' => 'required|array|min:1',
             'items.*.product_id' => 'nullable|exists:products,id',
             'items.*.item_name' => 'required|string|max:255',
             'items.*.item_type' => 'nullable|string|in:product,service',
             'items.*.quantity' => 'required|integer|min:1',
             'items.*.unit_price' => 'required|numeric|min:0',
+            'items.*.disc_1' => 'nullable|numeric|min:0|max:100',
+            'items.*.disc_2' => 'nullable|numeric|min:0|max:100',
             'items.*.discount' => 'nullable|numeric|min:0',
         ]);
 
         DB::beginTransaction();
         try {
-            $subtotal = 0.0;
-            $discountTotal = 0.0;
+            $discountCalc = DiscountCalculationService::getInstance();
+            $taxRate = TaxService::getTaxRate();
+            $currencyCode = CurrencyService::code();
+
+            $itemsNetSubtotal = 0.0;
+            $itemDiscountTotal = 0.0;
             $itemsData = [];
 
             foreach ($validated['items'] as $raw) {
                 $qty = (int) $raw['quantity'];
                 $price = (float) $raw['unit_price'];
-                $itemDiscount = (float) ($raw['discount'] ?? 0);
-                $lineSub = ($qty * $price) - $itemDiscount;
-                if ($lineSub < 0) $lineSub = 0;
+                $disc1 = (float) ($raw['disc_1'] ?? 0);
+                $disc2 = (float) ($raw['disc_2'] ?? 0);
+                $flatDiscount = (float) ($raw['discount'] ?? 0);
 
-                $subtotal += ($qty * $price);
-                $discountTotal += $itemDiscount;
+                $line = $discountCalc->calculateLine($qty, $price, $disc1, $disc2, $flatDiscount);
+
+                $itemsNetSubtotal += $line['net'];
+                $itemDiscountTotal += $line['discount'];
 
                 $product = !empty($raw['product_id']) ? Product::find($raw['product_id']) : null;
 
@@ -130,15 +144,16 @@ class QuotationController extends Controller
                     'sku' => $product?->sku ?? 'CUSTOM-SKU',
                     'quantity' => $qty,
                     'unit_price' => $price,
-                    'discount' => $itemDiscount,
-                    'tax_rate' => 15.00,
-                    'total' => $lineSub,
+                    'disc_1' => $line['disc_1'],
+                    'disc_2' => $line['disc_2'],
+                    'discount' => $line['discount'],
+                    'tax_rate' => $taxRate,
+                    'total' => $line['net'],
                 ];
             }
 
-            $taxable = max(0, $subtotal - $discountTotal);
-            $tax = $taxable * 0.15;
-            $grandTotal = $taxable + $tax;
+            $extraDiscount = (float) ($validated['extra_discount'] ?? 0);
+            $summary = $discountCalc->calculateSummary($itemsNetSubtotal, $extraDiscount, $taxRate);
 
             $quotation = Quotation::create([
                 'quotation_number' => Quotation::generateNumber(),
@@ -150,11 +165,12 @@ class QuotationController extends Controller
                 'date' => $validated['date'],
                 'valid_until' => $validated['valid_until'] ?? now()->addDays(30)->toDateString(),
                 'status' => 'Draft',
-                'subtotal' => $subtotal,
-                'discount' => $discountTotal,
-                'tax' => $tax,
-                'total' => $grandTotal,
-                'currency' => 'SAR',
+                'subtotal' => $summary['subtotal'],
+                'discount' => round($itemDiscountTotal, 2),
+                'extra_discount' => $summary['extra_discount'],
+                'tax' => $summary['tax'],
+                'total' => $summary['total'],
+                'currency' => $currencyCode,
                 'terms_conditions' => $validated['terms_conditions'] ?? null,
                 'notes' => $validated['notes'] ?? null,
                 'created_by' => auth()->id(),
@@ -214,6 +230,34 @@ class QuotationController extends Controller
 
         DB::beginTransaction();
         try {
+            $discountCalc = DiscountCalculationService::getInstance();
+            $computedItems = [];
+            $itemsNetSubtotal = 0.0;
+            $sumItemDiscounts = 0.0;
+
+            foreach ($quotation->items as $qItem) {
+                $qty = (int) $qItem->quantity;
+                $unitPrice = (float) $qItem->unit_price;
+                $line = $discountCalc->calculateLine(
+                    $qty,
+                    $unitPrice,
+                    (float) ($qItem->disc_1 ?? 0),
+                    (float) ($qItem->disc_2 ?? 0),
+                    (float) ($qItem->discount ?? 0)
+                );
+
+                $itemsNetSubtotal += $line['net'];
+                $sumItemDiscounts += $line['discount'];
+                $computedItems[] = ['qItem' => $qItem, 'line' => $line];
+            }
+
+            $orderSubtotal = count($computedItems) > 0 ? round($itemsNetSubtotal, 2) : (float) $quotation->subtotal;
+            $extraDiscount = (float) ($quotation->extra_discount ?? 0);
+            if ($extraDiscount <= 0 && (float) $quotation->discount > $sumItemDiscounts) {
+                // Preserve any header-only commercial discount not already accounted for in line items
+                $extraDiscount = round((float) $quotation->discount - $sumItemDiscounts, 2);
+            }
+
             $orderYear = now()->format('Y');
             $orderCount = Order::whereYear('created_at', $orderYear)->count() + 1;
             $orderNumber = sprintf('ORD-%s-%05d', $orderYear, $orderCount);
@@ -230,21 +274,23 @@ class QuotationController extends Controller
                 'status' => 'Confirmed',
                 'payment_method' => 'Bank Transfer / Invoice',
                 'payment_status' => 'Pending',
-                'subtotal' => $quotation->subtotal,
-                'discount' => $quotation->discount,
+                'subtotal' => $orderSubtotal,
+                'discount' => $extraDiscount,
                 'shipping' => 0.00,
                 'tax' => $quotation->tax,
                 'total' => $quotation->total,
                 'notes' => "Converted from Quotation #{$quotation->quotation_number}. Notes: " . ($quotation->notes ?? 'None'),
             ]);
 
-            foreach ($quotation->items as $qItem) {
+            foreach ($computedItems as $entry) {
+                $qItem = $entry['qItem'];
+                $line = $entry['line'];
                 $product = $qItem->product;
                 $nameEn = $product?->name_en ?? $qItem->item_name;
                 $nameAr = $product?->name_ar ?? $qItem->item_name;
                 $sku = $qItem->sku ?? ($product?->sku ?? 'CUSTOM-SKU');
                 $unitPrice = (float) $qItem->unit_price;
-                $total = (float) $qItem->total;
+                $total = $line['net'];
                 $image = $product?->primary_image_url ?? $product?->image ?? 'assets/products/blue-mind.jpg';
 
                 $qty = (int) $qItem->quantity;
@@ -283,6 +329,9 @@ class QuotationController extends Controller
                     'variant_ar' => 'العبوة القياسية',
                     'sku' => $sku,
                     'unit_price' => $unitPrice,
+                    'disc_1' => $line['disc_1'],
+                    'disc_2' => $line['disc_2'],
+                    'discount' => $line['discount'],
                     'quantity' => $qty,
                     'total' => $total,
                     'image' => $image,

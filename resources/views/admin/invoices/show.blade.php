@@ -36,6 +36,11 @@
 
     $items = $isModel ? $order->items : ($order['items'] ?? []);
     
+    $activeTaxRate = \App\Services\TaxService::getTaxRate();
+    $activeTaxFactor = $activeTaxRate / 100;
+    $activeCurrency = \App\Services\CurrencyService::code();
+    $discountCalc = \App\Services\DiscountCalculationService::getInstance();
+
     // Financials Pre-Calculation
     $subtotal = (float) ($isModel ? ($order->subtotal ?? 0) : ($order['subtotal'] ?? 0));
     $discount = (float) ($isModel ? ($order->discount ?? 0) : ($order['discount'] ?? 0));
@@ -51,15 +56,15 @@
             $isObj = is_object($it);
             $q = (float) ($isObj ? $it->quantity : ($it['quantity'] ?? 1));
             $p = (float) ($isObj ? ($it->unit_price ?? $it->price) : ($it['unit_price'] ?? ($it['price'] ?? 0)));
-            $d1 = (float) ($isObj ? ($it->disc_1 ?? ($it->discount ?? 0)) : ($it['disc_1'] ?? ($it['discount'] ?? 0)));
+            $d1 = (float) ($isObj ? ($it->disc_1 ?? 0) : ($it['disc_1'] ?? 0));
             $d2 = (float) ($isObj ? ($it->disc_2 ?? 0) : ($it['disc_2'] ?? 0));
-            $gross = $q * $p;
-            $discAmount = $gross * ($d1 / 100) + ($gross * (1 - $d1 / 100)) * ($d2 / 100);
-            $lineExc = max(0, $gross - $discAmount);
-            $lineTax = $lineExc * 0.15;
+            $flatDisc = (float) ($isObj ? ($it->discount ?? 0) : ($it['discount'] ?? 0));
+            $lineCalc = $discountCalc->calculateLine($q, $p, $d1, $d2, $flatDisc);
+            $lineExc = $lineCalc['net'];
+            $lineTax = round($lineExc * $activeTaxFactor, 2);
             $calcSubtotal += $lineExc;
             $calcTax += $lineTax;
-            $calcTotal += ($lineExc + $lineTax);
+            $calcTotal += round($lineExc + $lineTax, 2);
         }
     }
 
@@ -67,7 +72,7 @@
     $finalSubtotal = $calcSubtotal > 0 ? $calcSubtotal : $subtotal;
     $netBeforeVat = max(0, $finalSubtotal - $discount);
     if ($calcSubtotal > 0) {
-        $finalTax = $discount > 0.0001 ? round($netBeforeVat * 0.15, 2) : round($calcTax, 2);
+        $finalTax = $discount > 0.0001 ? round($netBeforeVat * $activeTaxFactor, 2) : round($calcTax, 2);
         $finalTotal = $discount > 0.0001 ? round($netBeforeVat + $finalTax + $shipping, 2) : round($calcTotal + $shipping, 2);
     } else {
         $finalTax = $tax;
@@ -942,8 +947,12 @@
                                                  $qty = (float) ($isItemObj ? $item->quantity : ($item['quantity'] ?? 1));
                                                  $unitPrice = (float) ($isItemObj ? ($item->unit_price ?? $item->price) : ($item['unit_price'] ?? ($item['price'] ?? 0)));
                                                  
-                                                 $disc1 = (float) ($isItemObj ? ($item->disc_1 ?? ($item->discount ?? 0)) : ($item['disc_1'] ?? ($item['discount'] ?? 0)));
-                                                 $disc2 = (float) ($isItemObj ? ($item->disc_2 ?? 0) : ($item['disc_2'] ?? 0));
+                                                 $rawDisc1 = (float) ($isItemObj ? ($item->disc_1 ?? 0) : ($item['disc_1'] ?? 0));
+                                                 $rawDisc2 = (float) ($isItemObj ? ($item->disc_2 ?? 0) : ($item['disc_2'] ?? 0));
+                                                 $rawFlatDiscount = (float) ($isItemObj ? ($item->discount ?? 0) : ($item['discount'] ?? 0));
+                                                 $lineCalc = $discountCalc->calculateLine($qty, $unitPrice, $rawDisc1, $rawDisc2, $rawFlatDiscount);
+                                                 $disc1 = $lineCalc['disc_1'];
+                                                 $disc2 = $lineCalc['disc_2'];
                                                  
                                                  $linkedBatch = $isItemObj ? ($item->productBatch ?? $item->rawMaterialBatch) : null;
                                                  if ($isItemObj && !$linkedBatch && !empty($item->product_id) && (empty($item->batch_number) || empty($item->expiry_date))) {
@@ -984,11 +993,9 @@
                                                  }
                                                  $batchExpiryText = ($batch !== '—' || $expiry !== '—') ? ('Exp: ' . $expiry . ' / ' . $batch) : '—';
  
-                                                 $gross = $qty * $unitPrice;
-                                                 $discAmount = $gross * ($disc1 / 100) + ($gross * (1 - $disc1 / 100)) * ($disc2 / 100);
-                                                 $lineExcVat = max(0, $gross - $discAmount);
-                                                 $lineVat = $lineExcVat * 0.15;
-                                                 $lineIncVat = $lineExcVat + $lineVat;
+                                                 $lineExcVat = $lineCalc['net'];
+                                                 $lineVat = round($lineExcVat * $activeTaxFactor, 2);
+                                                 $lineIncVat = round($lineExcVat + $lineVat, 2);
  
                                                  $calcSubtotal += $lineExcVat;
                                                  $calcTax += $lineVat;
@@ -1078,7 +1085,7 @@
                                         <tbody>
                                             <tr>
                                                 <td class="font-bold">{{ $tpl['totals_box']['label_subtotal_ar'] }}</td>
-                                                <td class="text-center font-mono font-bold" id="disp-calc-subtotal" style="white-space: nowrap;">SAR {{ number_format($finalSubtotal, 2) }}</td>
+                                                <td class="text-center font-mono font-bold" id="disp-calc-subtotal" style="white-space: nowrap;">{{ $activeCurrency }} {{ number_format($finalSubtotal, 2) }}</td>
                                             </tr>
                                             <tr>
                                                 <td>{{ $tpl['totals_box']['label_extra_disc_pct_ar'] }}</td>
@@ -1086,20 +1093,20 @@
                                             </tr>
                                             <tr>
                                                 <td>{{ $tpl['totals_box']['label_extra_disc_val_ar'] }}</td>
-                                                <td class="text-center font-mono" id="disp-calc-discount" style="white-space: nowrap;">SAR {{ number_format($discount, 2) }}</td>
+                                                <td class="text-center font-mono" id="disp-calc-discount" style="white-space: nowrap;">{{ $activeCurrency }} {{ number_format($discount, 2) }}</td>
                                             </tr>
                                             <tr>
                                                 <td class="font-bold">{{ $tpl['totals_box']['label_net_before_vat_ar'] }}</td>
-                                                <td class="text-center font-mono font-bold" id="disp-calc-net" style="white-space: nowrap;">SAR {{ number_format(max(0, $finalSubtotal - $discount), 2) }}</td>
+                                                <td class="text-center font-mono font-bold" id="disp-calc-net" style="white-space: nowrap;">{{ $activeCurrency }} {{ number_format(max(0, $finalSubtotal - $discount), 2) }}</td>
                                             </tr>
                                             <tr>
                                                 <td class="font-bold">{{ $tpl['totals_box']['label_vat_ar'] }}</td>
-                                                <td class="text-center font-mono font-bold" id="disp-calc-tax" style="white-space: nowrap;">SAR {{ number_format($finalTax, 2) }}</td>
+                                                <td class="text-center font-mono font-bold" id="disp-calc-tax" style="white-space: nowrap;">{{ $activeCurrency }} {{ number_format($finalTax, 2) }}</td>
                                             </tr>
                                             <tr style="background-color: var(--inv-th-bg);">
                                                 <td class="font-bold" style="font-size: 0.82rem;">{{ $tpl['totals_box']['label_grand_total_ar'] }}</td>
                                                 <td class="text-center font-mono font-bold" id="disp-calc-grand-total" style="font-size: 0.88rem; white-space: nowrap;">
-                                                    SAR {{ number_format($finalTotal, 2) }}
+                                                    {{ $activeCurrency }} {{ number_format($finalTotal, 2) }}
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -1154,12 +1161,12 @@
                                             </tr>
                                             <tr>
                                                 <td class="font-bold">المبلغ المدفوع:</td>
-                                                <td class="font-mono font-bold" id="disp-paid-amount" style="white-space: nowrap;">SAR {{ number_format($paidAmount, 2) }}</td>
+                                                <td class="font-mono font-bold" id="disp-paid-amount" style="white-space: nowrap;">{{ $activeCurrency }} {{ number_format($paidAmount, 2) }}</td>
                                             </tr>
                                             <tr>
                                                 <td class="font-bold">المبلغ المتبقي:</td>
                                                 <td class="font-mono font-bold" id="disp-due-balance" style="white-space: nowrap; color: {{ $finalDue > 0 ? '#b91c1c' : '#047857' }};">
-                                                    SAR {{ number_format($finalDue, 2) }}
+                                                    {{ $activeCurrency }} {{ number_format($finalDue, 2) }}
                                                 </td>
                                             </tr>
                                             <tr>
@@ -1276,11 +1283,11 @@
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
                     <div>
-                        <label style="font-size: 0.75rem; font-weight: 800; color: #334155; display: block; margin-bottom: 0.2rem;">الخصم الإضافي (SAR):</label>
+                        <label style="font-size: 0.75rem; font-weight: 800; color: #334155; display: block; margin-bottom: 0.2rem;">الخصم الإضافي ({{ $activeCurrency }}):</label>
                         <input type="number" step="0.01" id="inp-discount" value="{{ $discount }}" oninput="updateFinancialsLive()" class="form-control text-xs font-mono font-bold" style="width: 100%; padding: 0.4rem; border-radius: 6px; border: 1px solid #cbd5e1;">
                     </div>
                     <div>
-                        <label style="font-size: 0.75rem; font-weight: 800; color: #334155; display: block; margin-bottom: 0.2rem;">المبلغ المدفوع (SAR):</label>
+                        <label style="font-size: 0.75rem; font-weight: 800; color: #334155; display: block; margin-bottom: 0.2rem;">المبلغ المدفوع ({{ $activeCurrency }}):</label>
                         <input type="number" step="0.01" id="inp-paid" value="{{ $paidAmount }}" oninput="updateFinancialsLive()" class="form-control text-xs font-mono font-bold" style="width: 100%; padding: 0.4rem; border-radius: 6px; border: 1px solid #cbd5e1;">
                     </div>
                 </div>
@@ -1337,6 +1344,8 @@
         const csrfToken = "{{ csrf_token() }}";
         
         let subtotalBase = {{ (float)$finalSubtotal }};
+        const invoiceTaxFactor = {{ (float) $activeTaxFactor }};
+        const invoiceCurrency = "{{ $activeCurrency }}";
         let isStudioActive = false;
         let isTiltActive = false;
         let draggedBlock = null;
@@ -1515,19 +1524,19 @@
             const paidInp = parseFloat(document.getElementById('inp-paid').value) || 0;
 
             const netBeforeVat = Math.max(0, subtotalBase - discountInp);
-            const vatAmount = netBeforeVat * 0.15;
+            const vatAmount = netBeforeVat * invoiceTaxFactor;
             const grandTotal = netBeforeVat + vatAmount;
             const dueBalance = Math.max(0, grandTotal - paidInp);
 
-            document.getElementById('disp-calc-discount').innerText = 'SAR ' + discountInp.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            document.getElementById('disp-calc-net').innerText = 'SAR ' + netBeforeVat.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            document.getElementById('disp-calc-tax').innerText = 'SAR ' + vatAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            document.getElementById('disp-calc-grand-total').innerText = 'SAR ' + grandTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('disp-calc-discount').innerText = invoiceCurrency + ' ' + discountInp.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('disp-calc-net').innerText = invoiceCurrency + ' ' + netBeforeVat.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('disp-calc-tax').innerText = invoiceCurrency + ' ' + vatAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('disp-calc-grand-total').innerText = invoiceCurrency + ' ' + grandTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             
-            document.getElementById('disp-paid-amount').innerText = 'SAR ' + paidInp.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('disp-paid-amount').innerText = invoiceCurrency + ' ' + paidInp.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             
             const dueEl = document.getElementById('disp-due-balance');
-            dueEl.innerText = 'SAR ' + dueBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            dueEl.innerText = invoiceCurrency + ' ' + dueBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             dueEl.style.color = dueBalance > 0 ? '#b91c1c' : '#047857';
 
             if (dueBalance <= 0) {

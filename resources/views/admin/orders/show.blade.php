@@ -131,6 +131,7 @@
                                 <th class="py-3.5 px-4 text-start">{{ __('admin.products.fields.sku') }}</th>
                                 <th class="py-3.5 px-4 text-start">{{ app()->getLocale() == 'ar' ? 'سعر الوحدة' : 'Unit Price' }}</th>
                                 <th class="py-3.5 px-4 text-center">{{ app()->getLocale() == 'ar' ? 'الكمية' : 'Qty' }}</th>
+                                <th class="py-3.5 px-4 text-center">{{ app()->getLocale() == 'ar' ? 'الخصم' : 'Disc.' }}</th>
                                 <th class="py-3.5 px-4 text-end">{{ app()->getLocale() == 'ar' ? 'المجموع' : 'Line Total' }}</th>
                             </tr>
                         </thead>
@@ -144,6 +145,9 @@
                                     $iSku = is_array($item) ? ($item['sku'] ?? 'BZ-SKU') : ($item->sku ?? 'BZ-SKU');
                                     $iPrice = is_array($item) ? ($item['unit_price'] ?? 0) : ($item->unit_price ?? 0);
                                     $iQty = is_array($item) ? ($item['quantity'] ?? 1) : ($item->quantity ?? 1);
+                                    $iDisc1 = is_array($item) ? ($item['disc_1'] ?? 0) : ($item->disc_1 ?? 0);
+                                    $iDisc2 = is_array($item) ? ($item['disc_2'] ?? 0) : ($item->disc_2 ?? 0);
+                                    $iDiscAmt = is_array($item) ? ($item['discount'] ?? 0) : ($item->discount ?? 0);
                                     $iTot = is_array($item) ? ($item['total'] ?? ($iPrice * $iQty)) : ($item->total ?? ($iPrice * $iQty));
                                     $iImg = is_array($item) ? ($item['image'] ?? 'image.jpg') : ($item->image ?? 'image.jpg');
                                     $batchNum = is_array($item) ? ($item['batch_number'] ?? null) : ($item->batch_number ?? $item->productBatch?->batch_number ?? null);
@@ -193,11 +197,20 @@
                                             {{ $iQty }}
                                         </span>
                                     </td>
+                                    <td class="py-4 px-4 text-center font-mono text-xs text-rose-600 dark:text-rose-400 font-semibold">
+                                        @if((float)$iDisc1 > 0 || (float)$iDisc2 > 0)
+                                            {{ (float)$iDisc1 }}%{{ (float)$iDisc2 > 0 ? ' + ' . (float)$iDisc2 . '%' : '' }}
+                                        @elseif((float)$iDiscAmt > 0)
+                                            -@currency((float)$iDiscAmt)
+                                        @else
+                                            <span class="text-slate-400">0%</span>
+                                        @endif
+                                    </td>
                                     <td class="py-4 px-4 text-end font-black text-slate-900 dark:text-white text-base">@currency((float)$iTot)</td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5" class="py-8 text-center text-slate-400">
+                                    <td colspan="6" class="py-8 text-center text-slate-400">
                                         <i class="fa-solid fa-box-open text-3xl mb-2 opacity-50 block"></i>
                                         {{ __('app.empty.description') }}
                                     </td>
@@ -364,7 +377,7 @@
                     </div>
 
                     <div class="flex justify-between text-slate-600 dark:text-slate-400">
-                        <span>{{ __('admin.invoices.vat_breakdown') }} (15%):</span>
+                        <span>{{ __('admin.invoices.vat_breakdown') }} ({{ \App\Services\TaxService::getTaxRate() }}%):</span>
                         <span class="font-semibold">@currency((float)$tax)</span>
                     </div>
 
