@@ -19,7 +19,7 @@ class PaymentService
         return DB::transaction(function () use ($data) {
             $category = $data['category'] ?? PaymentEntry::CATEGORY_PURCHASE;
             $cats = PaymentEntry::getCategories();
-            $defaultVat = $cats[$category]['default_vat'] ?? 15.00;
+            $defaultVat = $cats[$category]['default_vat'] ?? TaxService::getTaxRate();
             $vatRate = isset($data['vat_rate']) && $data['vat_rate'] !== '' ? (float) $data['vat_rate'] : $defaultVat;
 
             // Two-way dynamic calculation

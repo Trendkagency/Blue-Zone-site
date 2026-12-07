@@ -18,7 +18,9 @@ class CollectionService
     {
         return DB::transaction(function () use ($data) {
             $category = $data['category'] ?? CollectionEntry::CATEGORY_SALES;
-            $vatRate = isset($data['vat_rate']) ? (float) $data['vat_rate'] : ($category === CollectionEntry::CATEGORY_EQUITIES ? 0.00 : 15.00);
+            $cats = CollectionEntry::getCategories();
+            $defaultVat = $cats[$category]['default_vat'] ?? TaxService::getTaxRate();
+            $vatRate = isset($data['vat_rate']) && $data['vat_rate'] !== '' ? (float) $data['vat_rate'] : $defaultVat;
 
             // Calculate amounts dynamically
             if (isset($data['gross_amount']) && (!isset($data['amount_excl_vat']) || $data['amount_excl_vat'] === '')) {
@@ -139,9 +141,13 @@ class CollectionService
         $total = (float) $order->total;
 
         if ($subtotal <= 0 && $total > 0) {
-            $subtotal = round($total / 1.15, 2);
+            $subtotal = TaxService::extractNetFromGross($total);
             $tax = round($total - $subtotal, 2);
         }
+
+        $effectiveVatRate = ($subtotal > 0 && $tax > 0)
+            ? round(($tax / $subtotal) * 100, 2)
+            : ($tax > 0 ? TaxService::getTaxRate() : ($order->tax === null ? TaxService::getTaxRate() : 0.0));
 
         return $this->recordEntry([
             'collection_number' => CollectionEntry::generateCollectionNumber(),
@@ -152,7 +158,7 @@ class CollectionService
             'customer_code' => $order->customer_id ? ('CUST-' . $order->customer_id) : 'ONLINE-GUEST',
             'customer_source' => $order->customer_name ?? 'Online Store Customer',
             'amount_excl_vat' => $subtotal,
-            'vat_rate' => 15.00,
+            'vat_rate' => $effectiveVatRate,
             'vat_amount' => $tax,
             'gross_amount' => $total,
             'financial_account_id' => $account?->id,

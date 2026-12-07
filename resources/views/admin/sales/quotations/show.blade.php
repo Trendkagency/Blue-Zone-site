@@ -19,30 +19,33 @@
                     default => 'bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20',
                 };
             @endphp
-            <span class="inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-bold border {{ $statusColor }}">
+            <span class="inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-bold border {{ $statusColor }}">
                 <span class="w-1.5 h-1.5 rounded-full bg-current mr-1.5 ml-1.5"></span>
                 {{ $quotation->status }}
             </span>
 
-            <a href="{{ route('admin.sales.quotations.print', $quotation->id) }}" target="_blank" class="btn btn-outline font-bold shadow-sm">
-                <i class="fa-solid fa-print mr-1.5 ml-1.5 text-sky-500"></i> {{ app()->getLocale() == 'ar' ? 'طباعة العرض' : 'Print Quote' }}
+            <a href="{{ route('admin.sales.quotations.print', $quotation->id) }}" target="_blank" class="btn btn-outline btn-sm text-xs font-bold shadow-xs rounded-xl px-3 py-2">
+                <i class="fa-solid fa-print mr-1 ml-1 text-sky-500"></i> {{ app()->getLocale() == 'ar' ? 'طباعة' : 'Print' }}
             </a>
 
             @if($quotation->status !== 'Converted')
+                <a href="{{ route('admin.sales.quotations.edit', $quotation->id) }}" class="btn btn-outline btn-sm text-xs font-bold shadow-xs rounded-xl px-3 py-2 border-amber-300 text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/30">
+                    <i class="fa-solid fa-pen-to-square mr-1 ml-1"></i> {{ app()->getLocale() == 'ar' ? 'تعديل' : 'Edit' }}
+                </a>
                 <form action="{{ route('admin.sales.quotations.convert', $quotation->id) }}" method="POST" class="inline" onsubmit="return confirm('{{ app()->getLocale() == 'ar' ? 'هل أنت متأكد من تحويل هذا العرض إلى أمر بيع رسمي؟' : 'Convert this quotation into an official Sales Order?' }}')">
                     @csrf
-                    <button type="submit" class="btn btn-primary font-bold shadow-sm bg-emerald-600 hover:bg-emerald-500 text-white border-0">
-                        <i class="fa-solid fa-cart-arrow-down mr-1.5 ml-1.5"></i> {{ app()->getLocale() == 'ar' ? 'تحويل لأمر بيع' : 'Convert to Order' }}
+                    <button type="submit" class="btn btn-primary btn-sm text-xs font-bold shadow-xs rounded-xl px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white border-0">
+                        <i class="fa-solid fa-cart-arrow-down mr-1 ml-1"></i> {{ app()->getLocale() == 'ar' ? 'تحويل لأمر بيع' : 'Convert to Order' }}
                     </button>
                 </form>
             @else
-                <a href="{{ route('admin.orders.show', $quotation->converted_order_id) }}" class="btn btn-primary font-bold shadow-sm bg-indigo-600 hover:bg-indigo-500 text-white border-0">
-                    <i class="fa-solid fa-receipt mr-1.5 ml-1.5"></i> {{ app()->getLocale() == 'ar' ? 'عرض أمر البيع المحوّل' : 'View Converted Order' }}
+                <a href="{{ route('admin.orders.show', $quotation->converted_order_id) }}" class="btn btn-primary btn-sm text-xs font-bold shadow-xs rounded-xl px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white border-0">
+                    <i class="fa-solid fa-receipt mr-1 ml-1"></i> {{ app()->getLocale() == 'ar' ? 'أمر البيع' : 'View Order' }}
                 </a>
             @endif
 
-            <a href="{{ route('admin.sales.quotations.index') }}" class="btn btn-secondary font-bold">
-                <i class="fa-solid fa-arrow-left rtl:rotate-180 mr-1.5 ml-1.5"></i> {{ app()->getLocale() == 'ar' ? 'قائمة العروض' : 'All Quotations' }}
+            <a href="{{ route('admin.sales.quotations.index') }}" class="btn btn-secondary btn-sm text-xs font-bold rounded-xl px-3 py-2">
+                <i class="fa-solid fa-arrow-left rtl:rotate-180 mr-1 ml-1"></i> {{ app()->getLocale() == 'ar' ? 'القائمة' : 'All' }}
             </a>
         </div>
     </x-slot>
@@ -65,42 +68,43 @@
     @endif
 
     <!-- Highlight Banner -->
-    <div class="card mb-6 p-5 sm:p-6 bg-gradient-to-r from-slate-900 via-slate-800 to-sky-950 text-white border-0 shadow-lg relative overflow-hidden rounded-2xl">
-        <div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-sky-500/10 blur-2xl pointer-events-none"></div>
-        <div class="absolute -bottom-12 -left-12 w-48 h-48 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none"></div>
+    <div class="mb-6 p-5 sm:p-6 text-white border border-[#0E4A7A]/70 shadow-lg relative overflow-hidden rounded-2xl" style="background: linear-gradient(135deg, #031827 0%, #062B49 55%, #0A4F78 100%);">
+        <div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-sky-400/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-12 -left-12 w-48 h-48 rounded-full bg-emerald-400/10 blur-2xl pointer-events-none"></div>
 
         <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 relative z-10">
             <div class="flex items-center gap-4">
-                <div class="w-14 h-14 rounded-2xl bg-sky-500/20 border border-sky-400/30 text-sky-400 flex items-center justify-center flex-shrink-0 shadow-inner">
+                <div class="w-14 h-14 rounded-2xl bg-sky-500/20 border border-sky-400/30 text-sky-300 flex items-center justify-center flex-shrink-0 shadow-inner">
                     <i class="fa-solid fa-file-invoice text-2xl"></i>
                 </div>
                 <div>
                     <div class="flex items-center gap-2.5 flex-wrap">
-                        <span class="text-xs font-black uppercase tracking-wider text-sky-400 bg-sky-950/80 px-2.5 py-0.5 rounded-full border border-sky-500/30">
+                        <span class="text-xs font-black uppercase tracking-wider text-sky-300 bg-sky-950/90 px-2.5 py-0.5 rounded-full border border-sky-400/30">
                             {{ app()->getLocale() == 'ar' ? 'عرض سعر تجاري معتمد' : 'Commercial Clinical Quotation' }}
                         </span>
-                        <span class="text-xs text-slate-300 font-mono">{{ $quotation->quotation_number }}</span>
+                        <span class="text-xs text-slate-200 font-mono font-bold">{{ $quotation->quotation_number }}</span>
                     </div>
-                    <h3 class="text-lg sm:text-xl font-black text-white mt-1 mb-0.5">
+                    <h3 class="text-lg sm:text-xl font-black text-white mt-1.5 mb-0.5">
                         {{ $quotation->customer_name }}
                         @if($quotation->company_name)
                             <span class="text-sm font-normal text-slate-300">({{ $quotation->company_name }})</span>
                         @endif
                     </h3>
-                    <p class="text-xs text-slate-300/80 m-0">
-                        {{ app()->getLocale() == 'ar' ? 'تاريخ الإصدار:' : 'Issued Date:' }} {{ $quotation->date?->format('Y-m-d') ?? $quotation->created_at->format('Y-m-d') }}
-                        • {{ app()->getLocale() == 'ar' ? 'صالح حتى:' : 'Valid Until:' }} <span class="text-amber-300 font-semibold">{{ $quotation->valid_until?->format('Y-m-d') ?? 'N/A' }}</span>
+                    <p class="text-xs text-slate-300 m-0">
+                        {{ app()->getLocale() == 'ar' ? 'تاريخ الإصدار:' : 'Issued Date:' }} <span class="font-mono">{{ $quotation->date?->format('Y-m-d') ?? $quotation->created_at->format('Y-m-d') }}</span>
+                        • {{ app()->getLocale() == 'ar' ? 'صالح حتى:' : 'Valid Until:' }} <span class="text-amber-300 font-mono font-semibold">{{ $quotation->valid_until?->format('Y-m-d') ?? 'N/A' }}</span>
                     </p>
                 </div>
             </div>
 
-            <div class="text-right rtl:text-left">
-                <span class="text-xs uppercase font-bold text-slate-400 tracking-wider block">
+            <div class="w-full md:w-auto md:text-end pt-3 md:pt-0 border-t md:border-t-0 border-white/10">
+                <span class="text-xs uppercase font-bold text-slate-300 tracking-wider block mb-0.5">
                     {{ app()->getLocale() == 'ar' ? 'إجمالي العرض (شامل الضريبة)' : 'Total Amount (Inc. VAT)' }}
                 </span>
-                <span class="text-2xl sm:text-3xl font-black text-emerald-400 font-mono">
-                    {{ number_format($quotation->total, 2) }} <span class="text-sm font-sans text-emerald-200">{{ $quotation->currency ?: \App\Services\CurrencyService::code() }}</span>
-                </span>
+                <div class="text-2xl sm:text-3xl font-black text-emerald-400 font-mono tabular-nums inline-flex items-baseline gap-1.5" dir="ltr">
+                    <span>{{ number_format($quotation->total, 2) }}</span>
+                    <span class="text-sm font-sans font-bold text-emerald-200">{{ currency_symbol($quotation->currency ?? null) }}</span>
+                </div>
             </div>
         </div>
     </div>
@@ -129,8 +133,8 @@
                     </span>
                 </div>
 
-                <div class="table-responsive">
-                    <table class="table">
+                <div class="table-responsive overflow-x-auto">
+                    <table class="table w-full min-w-[660px]">
                         <thead>
                             <tr class="bg-slate-50 dark:bg-slate-900/80 text-xs uppercase text-slate-500 dark:text-slate-400 font-bold border-b border-slate-200 dark:border-slate-800">
                                 <th class="p-4 text-center w-12">#</th>
@@ -178,7 +182,7 @@
                                         {{ $item->quantity }}
                                     </td>
                                     <td class="p-4 text-right rtl:text-left font-mono text-slate-700 dark:text-slate-300">
-                                        {{ number_format($item->unit_price, 2) }} {{ $qCurrency }}
+                                        <span dir="ltr" class="inline-block tabular-nums">{{ number_format($item->unit_price, 2) }} {{ currency_symbol($quotation->currency ?? null) }}</span>
                                     </td>
                                     <td class="p-4 text-center font-mono text-slate-700 dark:text-slate-300">
                                         {{ $itemLine['disc_1'] > 0 ? $itemLine['disc_1'] . '%' : '0%' }}
@@ -187,10 +191,17 @@
                                         {{ $itemLine['disc_2'] > 0 ? $itemLine['disc_2'] . '%' : '0%' }}
                                     </td>
                                     <td class="p-4 text-right rtl:text-left font-mono text-rose-500">
-                                        {{ $itemLine['discount'] > 0 ? '-' . number_format($itemLine['discount'], 2) . ' ' . $qCurrency : '—' }}
+                                        @if($itemLine['discount'] > 0)
+                                            <span dir="ltr" class="inline-block tabular-nums">-{{ number_format($itemLine['discount'], 2) }} {{ currency_symbol($quotation->currency ?? null) }}</span>
+                                            @if(($item->discount_type ?? 'fixed') === 'percentage' && ($item->discount_value ?? 0) > 0 && (float) ($item->disc_2 ?? 0) == 0)
+                                                <span class="block text-[10px] font-bold text-rose-400">({{ rtrim(rtrim(number_format((float) $item->discount_value, 2), '0'), '.') }}%)</span>
+                                            @endif
+                                        @else
+                                            —
+                                        @endif
                                     </td>
                                     <td class="p-4 text-right rtl:text-left font-mono font-bold text-slate-900 dark:text-white">
-                                        {{ number_format($item->total, 2) }} {{ $qCurrency }}
+                                        <span dir="ltr" class="inline-block tabular-nums">{{ number_format($item->total, 2) }} {{ currency_symbol($quotation->currency ?? null) }}</span>
                                     </td>
                                 </tr>
                             @endforeach
@@ -199,31 +210,52 @@
                 </div>
 
                 <!-- Financial Calculation Breakdown -->
-                <div class="p-6 bg-slate-50/50 dark:bg-slate-900/30 border-t border-slate-200 dark:border-slate-800 flex justify-end">
-                    <div class="w-full sm:w-80 space-y-2.5 text-sm">
-                        <div class="flex justify-between text-slate-600 dark:text-slate-400">
-                            <span>{{ app()->getLocale() == 'ar' ? 'المجموع بعد خصم الأصناف:' : 'Subtotal After Items:' }}</span>
-                            <span class="font-mono font-semibold text-slate-900 dark:text-white">{{ number_format($quotation->subtotal, 2) }} {{ $qCurrency }}</span>
+                <div class="p-5 sm:p-6 bg-slate-50/70 dark:bg-slate-900/30 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+                    <div class="w-full sm:w-96 rounded-2xl bg-white dark:bg-[#041E34]/80 border border-slate-200/90 dark:border-slate-700/80 p-4 sm:p-5 space-y-2.5 text-sm shadow-xs">
+                        <div class="flex justify-between items-center text-slate-600 dark:text-slate-400">
+                            <span>{{ app()->getLocale() == 'ar' ? 'المجموع الفرعي:' : 'Subtotal:' }}</span>
+                            <span dir="ltr" class="font-mono font-semibold tabular-nums text-slate-900 dark:text-white">{{ number_format($quotation->subtotal, 2) }} {{ currency_symbol($quotation->currency ?? null) }}</span>
                         </div>
                         @if($quotation->discount > 0)
-                            <div class="flex justify-between text-rose-600 dark:text-rose-400">
-                                <span>{{ app()->getLocale() == 'ar' ? 'خصم الأصناف:' : 'Item Discounts:' }}</span>
-                                <span class="font-mono font-semibold">-{{ number_format($quotation->discount, 2) }} {{ $qCurrency }}</span>
+                            @php
+                                $extraDiscAmt = (float) ($quotation->extra_discount_amount ?? ($quotation->extra_discount ?? 0));
+                                $lineDiscAmt = max(0, (float) $quotation->discount - $extraDiscAmt);
+                            @endphp
+                            @if($lineDiscAmt > 0 && $extraDiscAmt > 0)
+                                <div class="flex justify-between items-center text-rose-500 text-xs">
+                                    <span>{{ app()->getLocale() == 'ar' ? 'خصومات البنود:' : 'Item Discounts:' }}</span>
+                                    <span dir="ltr" class="font-mono font-semibold tabular-nums">-{{ number_format($lineDiscAmt, 2) }} {{ currency_symbol($quotation->currency ?? null) }}</span>
+                                </div>
+                            @endif
+                            @if($extraDiscAmt > 0)
+                                <div class="flex justify-between items-center text-rose-600 dark:text-rose-400 text-xs">
+                                    <span>
+                                        {{ app()->getLocale() == 'ar' ? 'خصم إضافي على العرض' : 'Quotation Discount' }}
+                                        @if(($quotation->extra_discount_type ?? 'fixed') === 'percentage')
+                                            ({{ rtrim(rtrim(number_format((float) $quotation->extra_discount_value, 2), '0'), '.') }}%)
+                                        @endif:
+                                    </span>
+                                    <span dir="ltr" class="font-mono font-semibold tabular-nums">-{{ number_format($extraDiscAmt, 2) }} {{ currency_symbol($quotation->currency ?? null) }}</span>
+                                </div>
+                            @endif
+                            <div class="flex justify-between items-center text-rose-600 dark:text-rose-400">
+                                <span>{{ app()->getLocale() == 'ar' ? 'إجمالي الخصم التجاري:' : 'Commercial Discount:' }}</span>
+                                <span dir="ltr" class="font-mono font-semibold tabular-nums">-{{ number_format($quotation->discount, 2) }} {{ currency_symbol($quotation->currency ?? null) }}</span>
                             </div>
                         @endif
-                        @if((float)($quotation->extra_discount ?? 0) > 0)
-                            <div class="flex justify-between text-rose-600 dark:text-rose-400">
-                                <span>{{ app()->getLocale() == 'ar' ? 'خصم إضافي:' : 'Additional Discount:' }}</span>
-                                <span class="font-mono font-semibold">-{{ number_format($quotation->extra_discount, 2) }} {{ $qCurrency }}</span>
-                            </div>
-                        @endif
-                        <div class="flex justify-between text-slate-600 dark:text-slate-400">
-                            <span>{{ app()->getLocale() == 'ar' ? "ضريبة القيمة المضافة ({$qTaxRate}%):" : "VAT ({$qTaxRate}%):" }}</span>
-                            <span class="font-mono font-semibold text-slate-900 dark:text-white">{{ number_format($quotation->tax, 2) }} {{ $qCurrency }}</span>
+                        @php
+                            $qNet = max(0, (float) $quotation->subtotal - (float) $quotation->discount);
+                            $qRate = ($qNet > 0 && (float) $quotation->tax > 0)
+                                ? \App\Services\TaxService::formatRate(round(((float) $quotation->tax / $qNet) * 100, 2))
+                                : ((float) $quotation->tax == 0 ? '0' : \App\Services\TaxService::formatRate());
+                        @endphp
+                        <div class="flex justify-between items-center text-slate-600 dark:text-slate-400">
+                            <span>{{ \App\Services\TaxService::getVatLabel((float) $qRate) }}:</span>
+                            <span dir="ltr" class="font-mono font-semibold tabular-nums text-slate-900 dark:text-white">{{ number_format($quotation->tax, 2) }} {{ currency_symbol($quotation->currency ?? null) }}</span>
                         </div>
-                        <div class="border-t border-slate-200 dark:border-slate-800 pt-3 flex justify-between items-center">
+                        <div class="border-t border-slate-200 dark:border-slate-700 pt-3 flex justify-between items-center">
                             <span class="font-bold text-base text-slate-900 dark:text-white">{{ app()->getLocale() == 'ar' ? 'المجموع النهائي:' : 'Net Quotation Total:' }}</span>
-                            <span class="font-mono text-xl font-black text-emerald-600 dark:text-emerald-400">{{ number_format($quotation->total, 2) }} {{ $qCurrency }}</span>
+                            <span dir="ltr" class="font-mono text-xl font-black tabular-nums text-emerald-600 dark:text-emerald-400">{{ number_format($quotation->total, 2) }} {{ currency_symbol($quotation->currency ?? null) }}</span>
                         </div>
                     </div>
                 </div>
@@ -237,7 +269,7 @@
                         {{ app()->getLocale() == 'ar' ? 'الشروط والأحكام' : 'Terms & Conditions' }}
                     </h4>
                     <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line m-0">
-                        {{ $quotation->terms_conditions ?? (app()->getLocale() == 'ar' ? 'يسري هذا العرض لمدة 30 يوماً من تاريخ إصداره. الأسعار تشمل ضريبة القيمة المضافة 15%. يتم تأكيد الطلب فور سداد الدفعة أو إصدار أمر شراء رسمي.' : 'This quotation is valid for 30 days from the date of issue. Prices include 15% VAT. Order confirmed upon issuance of official PO or initial payment.') }}
+                        {{ $quotation->terms_conditions ?? (app()->getLocale() == 'ar' ? "يسري هذا العرض لمدة 30 يوماً من تاريخ إصداره. الأسعار تشمل ضريبة القيمة المضافة {$qRate}%. يتم تأكيد الطلب فور سداد الدفعة أو إصدار أمر شراء رسمي." : "This quotation is valid for 30 days from the date of issue. Prices include {$qRate}% VAT. Order confirmed upon issuance of official PO or initial payment.") }}
                     </p>
                 </div>
 
@@ -277,24 +309,24 @@
                 </div>
 
                 <div class="space-y-3 text-xs">
-                    <div class="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-slate-800/50">
-                        <span class="text-slate-400"><i class="fa-solid fa-envelope mr-1.5 ml-1.5"></i> {{ app()->getLocale() == 'ar' ? 'البريد الإلكتروني' : 'Email' }}</span>
-                        <span class="font-medium text-slate-800 dark:text-slate-200">{{ $quotation->customer_email ?? '—' }}</span>
+                    <div class="flex items-center justify-between gap-3 py-1.5 border-b border-slate-100 dark:border-slate-800/50">
+                        <span class="text-slate-400 shrink-0 whitespace-nowrap"><i class="fa-solid fa-envelope mr-1.5 ml-1.5"></i> {{ app()->getLocale() == 'ar' ? 'البريد الإلكتروني' : 'Email' }}</span>
+                        <span dir="ltr" class="font-medium text-slate-800 dark:text-slate-200 break-all text-end">{{ $quotation->customer_email ?? '—' }}</span>
                     </div>
 
-                    <div class="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-slate-800/50">
-                        <span class="text-slate-400"><i class="fa-solid fa-phone mr-1.5 ml-1.5"></i> {{ app()->getLocale() == 'ar' ? 'رقم الهاتف' : 'Phone' }}</span>
-                        <span class="font-mono font-medium text-slate-800 dark:text-slate-200 dir-ltr">{{ $quotation->customer_phone ?? '—' }}</span>
+                    <div class="flex items-center justify-between gap-3 py-1.5 border-b border-slate-100 dark:border-slate-800/50">
+                        <span class="text-slate-400 shrink-0 whitespace-nowrap"><i class="fa-solid fa-phone mr-1.5 ml-1.5"></i> {{ app()->getLocale() == 'ar' ? 'رقم الهاتف' : 'Phone' }}</span>
+                        <span dir="ltr" class="font-mono font-medium text-slate-800 dark:text-slate-200 text-end">{{ $quotation->customer_phone ?? '—' }}</span>
                     </div>
 
-                    <div class="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-slate-800/50">
-                        <span class="text-slate-400"><i class="fa-solid fa-building mr-1.5 ml-1.5"></i> {{ app()->getLocale() == 'ar' ? 'الجهة التجارية' : 'Company' }}</span>
-                        <span class="font-medium text-slate-800 dark:text-slate-200">{{ $quotation->company_name ?? 'Individual' }}</span>
+                    <div class="flex items-center justify-between gap-3 py-1.5 border-b border-slate-100 dark:border-slate-800/50">
+                        <span class="text-slate-400 shrink-0 whitespace-nowrap"><i class="fa-solid fa-building mr-1.5 ml-1.5"></i> {{ app()->getLocale() == 'ar' ? 'الجهة التجارية' : 'Company' }}</span>
+                        <span class="font-medium text-slate-800 dark:text-slate-200 text-end">{{ $quotation->company_name ?? 'Individual' }}</span>
                     </div>
 
-                    <div class="flex items-center justify-between py-1.5">
-                        <span class="text-slate-400"><i class="fa-solid fa-user-shield mr-1.5 ml-1.5"></i> {{ app()->getLocale() == 'ar' ? 'محرر العرض' : 'Prepared By' }}</span>
-                        <span class="font-medium text-slate-800 dark:text-slate-200">{{ $quotation->creator?->name ?? 'Sales Officer' }}</span>
+                    <div class="flex items-center justify-between gap-3 py-1.5">
+                        <span class="text-slate-400 shrink-0 whitespace-nowrap"><i class="fa-solid fa-user-shield mr-1.5 ml-1.5"></i> {{ app()->getLocale() == 'ar' ? 'محرر العرض' : 'Prepared By' }}</span>
+                        <span class="font-medium text-slate-800 dark:text-slate-200 text-end">{{ $quotation->creator?->name ?? 'Sales Officer' }}</span>
                     </div>
                 </div>
             </div>

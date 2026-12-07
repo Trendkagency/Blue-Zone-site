@@ -57,7 +57,7 @@
 
             <div class="flex border-b border-slate-100 pb-3">
                 <span class="w-44 text-slate-400 font-bold uppercase text-xs">Disbursed Amount / المبلغ:</span>
-                <span class="font-mono font-black text-xl text-blue-600">{{ number_format($payment->amount, 2) }} SAR</span>
+                <span class="font-mono font-black text-xl text-blue-600">{{ number_format($payment->amount, 2) }} {{ currency_symbol() }}</span>
             </div>
 
             <div class="flex border-b border-slate-100 pb-3">

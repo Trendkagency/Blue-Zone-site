@@ -12,7 +12,7 @@
                         <th>Invoice #</th>
                         <th>Order Ref</th>
                         <th>Customer</th>
-                        <th>Tax (15%)</th>
+                        <th>Tax ({{ \App\Services\TaxService::formatRate() }}%)</th>
                         <th>Gross Total</th>
                         <th>Payment Status</th>
                         <th>Issue Date</th>

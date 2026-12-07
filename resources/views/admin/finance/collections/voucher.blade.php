@@ -283,14 +283,14 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td>{{ number_format($entry->amount_excl_vat, 2) }} SAR</td>
+                        <td>{{ number_format($entry->amount_excl_vat, 2) }} {{ currency_symbol() }}</td>
                         <td>{{ number_format($entry->vat_rate, 1) }}%</td>
-                        <td style="color: #b45309; font-weight: bold;">{{ number_format($entry->vat_amount, 2) }} SAR</td>
-                        <td style="font-weight: 900; color: #0A4F78;">{{ number_format($entry->gross_amount, 2) }} SAR</td>
+                        <td style="color: #b45309; font-weight: bold;">{{ number_format($entry->vat_amount, 2) }} {{ currency_symbol() }}</td>
+                        <td style="font-weight: 900; color: #0A4F78;">{{ number_format($entry->gross_amount, 2) }} {{ currency_symbol() }}</td>
                     </tr>
                     <tr class="fin-total-row">
                         <td colspan="3" style="text-align: right;">{{ app()->getLocale() === 'ar' ? 'إجمالي المبلغ المقبوض شامل الضريبة / Total Paid:' : 'Total Amount Collected:' }}</td>
-                        <td>{{ number_format($entry->gross_amount, 2) }} SAR</td>
+                        <td>{{ number_format($entry->gross_amount, 2) }} {{ currency_symbol() }}</td>
                     </tr>
                 </tbody>
             </table>

@@ -52,7 +52,7 @@
                         {{ __('finance.total_treasury_balance') }}
                     </h2>
                     <div class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white font-mono mt-1 tracking-tight">
-                        {{ number_format($totalLiquidity, 2) }} <span class="text-lg font-bold text-emerald-600 dark:text-emerald-400">SAR</span>
+                        {{ number_format($totalLiquidity, 2) }} <span class="text-lg font-bold text-emerald-600 dark:text-emerald-400">{{ currency_symbol() }}</span>
                     </div>
                 </div>
 
@@ -63,7 +63,7 @@
                             Commercial Banks
                         </div>
                         <div class="text-lg sm:text-xl font-black text-sky-700 dark:text-sky-400 font-mono mt-1">
-                            {{ number_format($accounts->where('type', 'bank')->sum('current_balance'), 2) }} <span class="text-[10px] text-slate-500 font-bold">SAR</span>
+                            {{ number_format($accounts->where('type', 'bank')->sum('current_balance'), 2) }} <span class="text-[10px] text-slate-500 font-bold">{{ currency_symbol() }}</span>
                         </div>
                     </div>
                     <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
@@ -72,7 +72,7 @@
                             Vaults & Cash
                         </div>
                         <div class="text-lg sm:text-xl font-black text-amber-600 dark:text-amber-400 font-mono mt-1">
-                            {{ number_format($accounts->where('type', 'cash')->sum('current_balance'), 2) }} <span class="text-[10px] text-slate-500 font-bold">SAR</span>
+                            {{ number_format($accounts->where('type', 'cash')->sum('current_balance'), 2) }} <span class="text-[10px] text-slate-500 font-bold">{{ currency_symbol() }}</span>
                         </div>
                     </div>
                     <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
@@ -81,7 +81,7 @@
                             Gateways / POS
                         </div>
                         <div class="text-lg sm:text-xl font-black text-purple-700 dark:text-purple-400 font-mono mt-1">
-                            {{ number_format($accounts->where('type', 'gateway')->sum('current_balance'), 2) }} <span class="text-[10px] text-slate-500 font-bold">SAR</span>
+                            {{ number_format($accounts->where('type', 'gateway')->sum('current_balance'), 2) }} <span class="text-[10px] text-slate-500 font-bold">{{ currency_symbol() }}</span>
                         </div>
                     </div>
                 </div>
@@ -186,7 +186,7 @@
                                 <span class="font-mono font-black text-2xl text-emerald-600 dark:text-emerald-400">
                                     {{ number_format($acc->current_balance, 2) }}
                                 </span>
-                                <span class="text-xs text-slate-500 dark:text-slate-400 font-bold ml-1.5 mr-1.5">SAR</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400 font-bold ml-1.5 mr-1.5">{{ currency_symbol() }}</span>
                             </div>
                         </div>
                         <a href="{{ route('admin.finance.accounts.show', $acc->id) }}" class="btn btn-sm btn-secondary border border-slate-300 dark:border-slate-700 text-sky-700 dark:text-sky-300 hover:bg-sky-50 dark:hover:bg-sky-950/50 rounded-xl text-xs font-bold px-3 py-1.5 flex items-center gap-1.5 shadow-sm transition">
@@ -280,9 +280,9 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">{{ __('finance.initial_balance') }} (SAR) *</label>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">{{ __('finance.initial_balance') }} ({{ currency_code() }}) *</label>
                         <input type="number" step="0.01" min="0" name="initial_balance" required value="0.00" class="form-control text-xs w-full rounded-xl bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white font-mono font-bold">
-                        <input type="hidden" name="currency" value="SAR">
+                        <input type="hidden" name="currency" value="{{ currency_code() }}">
                     </div>
                 </div>
 
@@ -334,7 +334,7 @@
                     <select name="from_account_id" required class="form-select text-xs w-full rounded-xl bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white font-medium">
                         <option value="">Select source account...</option>
                         @foreach($accounts as $acc)
-                            <option value="{{ $acc->id }}">{{ $acc->localized_name }} ({{ number_format($acc->current_balance, 2) }} SAR)</option>
+                            <option value="{{ $acc->id }}">{{ $acc->localized_name }} ({{ number_format($acc->current_balance, 2) }} {{ currency_symbol() }})</option>
                         @endforeach
                     </select>
                 </div>
@@ -344,7 +344,7 @@
                     <select name="to_account_id" required class="form-select text-xs w-full rounded-xl bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white font-medium">
                         <option value="">Select destination account...</option>
                         @foreach($accounts as $acc)
-                            <option value="{{ $acc->id }}">{{ $acc->localized_name }} ({{ number_format($acc->current_balance, 2) }} SAR)</option>
+                            <option value="{{ $acc->id }}">{{ $acc->localized_name }} ({{ number_format($acc->current_balance, 2) }} {{ currency_symbol() }})</option>
                         @endforeach
                     </select>
                 </div>

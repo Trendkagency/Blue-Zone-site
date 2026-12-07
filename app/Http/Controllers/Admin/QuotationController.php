@@ -87,11 +87,13 @@ class QuotationController extends Controller
     }
 
     /**
-     * Store new quotation.
+     * Validate create/update quotation payload.
+     *
+     * @return array<string, mixed>
      */
-    public function store(Request $request): RedirectResponse
+    protected function validateQuotationRequest(Request $request): array
     {
-        $validated = $request->validate([
+        return $request->validate([
             'customer_name' => 'required|string|max:255',
             'customer_id' => 'nullable|exists:customers,id',
             'customer_email' => 'nullable|email|max:255',
@@ -99,9 +101,12 @@ class QuotationController extends Controller
             'company_name' => 'nullable|string|max:255',
             'date' => 'required|date',
             'valid_until' => 'nullable|date|after_or_equal:date',
+            'extra_discount_type' => 'nullable|string|in:fixed,percentage',
+            'extra_discount_value' => 'nullable|numeric|min:0',
+            'extra_discount' => 'nullable|numeric|min:0',
+            'discount_reason' => 'nullable|string|max:500',
             'terms_conditions' => 'nullable|string',
             'notes' => 'nullable|string',
-            'extra_discount' => 'nullable|numeric|min:0',
             'items' => 'required|array|min:1',
             'items.*.product_id' => 'nullable|exists:products,id',
             'items.*.item_name' => 'required|string|max:255',
@@ -110,53 +115,106 @@ class QuotationController extends Controller
             'items.*.unit_price' => 'required|numeric|min:0',
             'items.*.disc_1' => 'nullable|numeric|min:0|max:100',
             'items.*.disc_2' => 'nullable|numeric|min:0|max:100',
+            'items.*.discount_type' => 'nullable|string|in:fixed,percentage',
             'items.*.discount' => 'nullable|numeric|min:0',
         ]);
+    }
 
-        DB::beginTransaction();
-        try {
-            $discountCalc = DiscountCalculationService::getInstance();
-            $taxRate = TaxService::getTaxRate();
-            $currencyCode = CurrencyService::code();
+    /**
+     * Compute quotation totals, line items, extra quotation discount, and VAT.
+     *
+     * @param array<string, mixed> $validated
+     * @return array{attributes: array<string, mixed>, items: array<int, array<string, mixed>>}
+     */
+    protected function buildQuotationData(array $validated): array
+    {
+        $subtotal = 0.0;
+        $lineDiscountTotal = 0.0;
+        $itemsData = [];
 
-            $itemsNetSubtotal = 0.0;
-            $itemDiscountTotal = 0.0;
-            $itemsData = [];
+        $defaultTaxRate = TaxService::getTaxRate();
+        $discountCalc = DiscountCalculationService::getInstance();
 
-            foreach ($validated['items'] as $raw) {
-                $qty = (int) $raw['quantity'];
-                $price = (float) $raw['unit_price'];
-                $disc1 = (float) ($raw['disc_1'] ?? 0);
-                $disc2 = (float) ($raw['disc_2'] ?? 0);
-                $flatDiscount = (float) ($raw['discount'] ?? 0);
+        foreach ($validated['items'] as $raw) {
+            $qty = (int) $raw['quantity'];
+            $price = (float) $raw['unit_price'];
+            $lineGross = round($qty * $price, 2);
 
-                $line = $discountCalc->calculateLine($qty, $price, $disc1, $disc2, $flatDiscount);
+            $disc1Input = (float) ($raw['disc_1'] ?? 0);
+            $disc2Input = min(100.0, max(0.0, (float) ($raw['disc_2'] ?? 0)));
+            $itemDiscType = ($raw['discount_type'] ?? 'fixed') === 'percentage' ? 'percentage' : 'fixed';
+            $rawDiscInput = max(0.0, (float) ($raw['discount'] ?? 0));
 
-                $itemsNetSubtotal += $line['net'];
-                $itemDiscountTotal += $line['discount'];
-
-                $product = !empty($raw['product_id']) ? Product::find($raw['product_id']) : null;
-
-                $itemsData[] = [
-                    'product_id' => $product?->id,
-                    'item_type' => $raw['item_type'] ?? ($product?->type ?? 'product'),
-                    'item_name' => $raw['item_name'],
-                    'sku' => $product?->sku ?? 'CUSTOM-SKU',
-                    'quantity' => $qty,
-                    'unit_price' => $price,
-                    'disc_1' => $line['disc_1'],
-                    'disc_2' => $line['disc_2'],
-                    'discount' => $line['discount'],
-                    'tax_rate' => $taxRate,
-                    'total' => $line['net'],
-                ];
+            if ($disc1Input > 0) {
+                $line = $discountCalc->calculateLine($qty, $price, $disc1Input, $disc2Input, 0.0);
+                $itemDiscType = 'percentage';
+                $itemDiscVal = $line['disc_1'];
+            } elseif ($itemDiscType === 'percentage') {
+                $pct = min(100.0, $rawDiscInput);
+                $line = $discountCalc->calculateLine($qty, $price, $pct, $disc2Input, 0.0);
+                $itemDiscVal = $pct;
+            } else {
+                $lineFirst = $discountCalc->calculateLine($qty, $price, 0.0, 0.0, $rawDiscInput);
+                if ($disc2Input > 0) {
+                    $afterFirst = $lineFirst['net'];
+                    $disc2Amt = round($afterFirst * ($disc2Input / 100), 2);
+                    $lineNet = max(0.0, round($afterFirst - $disc2Amt, 2));
+                    $line = [
+                        'gross' => $lineFirst['gross'],
+                        'disc_1' => $lineFirst['disc_1'],
+                        'disc_2' => round($disc2Input, 2),
+                        'discount' => round(max(0.0, $lineFirst['gross'] - $lineNet), 2),
+                        'net' => $lineNet,
+                    ];
+                } else {
+                    $line = $lineFirst;
+                }
+                $itemDiscVal = $lineFirst['discount'];
             }
 
-            $extraDiscount = (float) ($validated['extra_discount'] ?? 0);
-            $summary = $discountCalc->calculateSummary($itemsNetSubtotal, $extraDiscount, $taxRate);
+            $itemDiscount = $line['discount'];
+            $lineSub = $line['net'];
 
-            $quotation = Quotation::create([
-                'quotation_number' => Quotation::generateNumber(),
+            $subtotal += $lineGross;
+            $lineDiscountTotal += $itemDiscount;
+
+            $product = !empty($raw['product_id']) ? Product::find($raw['product_id']) : null;
+
+            $itemsData[] = [
+                'product_id' => $product?->id,
+                'item_type' => $raw['item_type'] ?? ($product?->type ?? 'product'),
+                'item_name' => $raw['item_name'],
+                'sku' => $product?->sku ?? 'CUSTOM-SKU',
+                'quantity' => $qty,
+                'unit_price' => $price,
+                'disc_1' => $line['disc_1'],
+                'disc_2' => $line['disc_2'],
+                'discount_type' => $itemDiscType,
+                'discount_value' => round($itemDiscVal, 2),
+                'discount' => $itemDiscount,
+                'tax_rate' => $defaultTaxRate,
+                'total' => $lineSub,
+            ];
+        }
+
+        $netAfterLineDiscounts = max(0.0, $subtotal - $lineDiscountTotal);
+        $extraDiscountType = ($validated['extra_discount_type'] ?? 'fixed') === 'percentage' ? 'percentage' : 'fixed';
+        $extraDiscountValue = max(0.0, (float) ($validated['extra_discount_value'] ?? ($validated['extra_discount'] ?? 0)));
+
+        if ($extraDiscountType === 'percentage') {
+            $extraDiscountValue = min(100.0, $extraDiscountValue);
+            $extraDiscountAmount = round($netAfterLineDiscounts * ($extraDiscountValue / 100), 2);
+        } else {
+            $extraDiscountAmount = round(min($extraDiscountValue, $netAfterLineDiscounts), 2);
+        }
+
+        $totalDiscount = round($lineDiscountTotal + $extraDiscountAmount, 2);
+        $taxable = max(0.0, round($subtotal - $totalDiscount, 2));
+        $tax = TaxService::calculateTax($taxable, $defaultTaxRate);
+        $grandTotal = round($taxable + $tax, 2);
+
+        return [
+            'attributes' => [
                 'customer_id' => $validated['customer_id'] ?? null,
                 'customer_name' => $validated['customer_name'],
                 'customer_email' => $validated['customer_email'] ?? null,
@@ -164,19 +222,41 @@ class QuotationController extends Controller
                 'company_name' => $validated['company_name'] ?? null,
                 'date' => $validated['date'],
                 'valid_until' => $validated['valid_until'] ?? now()->addDays(30)->toDateString(),
-                'status' => 'Draft',
-                'subtotal' => $summary['subtotal'],
-                'discount' => round($itemDiscountTotal, 2),
-                'extra_discount' => $summary['extra_discount'],
-                'tax' => $summary['tax'],
-                'total' => $summary['total'],
-                'currency' => $currencyCode,
+                'subtotal' => round($subtotal, 2),
+                'discount' => $totalDiscount,
+                'extra_discount' => $extraDiscountAmount,
+                'extra_discount_type' => $extraDiscountType,
+                'extra_discount_value' => round($extraDiscountValue, 2),
+                'extra_discount_amount' => $extraDiscountAmount,
+                'discount_reason' => $validated['discount_reason'] ?? null,
+                'tax' => $tax,
+                'total' => $grandTotal,
                 'terms_conditions' => $validated['terms_conditions'] ?? null,
                 'notes' => $validated['notes'] ?? null,
-                'created_by' => auth()->id(),
-            ]);
+            ],
+            'items' => $itemsData,
+        ];
+    }
 
-            foreach ($itemsData as $item) {
+    /**
+     * Store new quotation.
+     */
+    public function store(Request $request): RedirectResponse
+    {
+        $validated = $this->validateQuotationRequest($request);
+
+        DB::beginTransaction();
+        try {
+            $built = $this->buildQuotationData($validated);
+
+            $quotation = Quotation::create(array_merge($built['attributes'], [
+                'quotation_number' => Quotation::generateNumber(),
+                'status' => 'Draft',
+                'currency' => $validated['currency'] ?? \App\Services\CurrencyService::code(),
+                'created_by' => auth()->id(),
+            ]));
+
+            foreach ($built['items'] as $item) {
                 $quotation->items()->create($item);
             }
 
@@ -186,6 +266,68 @@ class QuotationController extends Controller
                 ->with('status', app()->getLocale() === 'ar'
                     ? "تم إنشاء عرض السعر رقم {$quotation->quotation_number} بنجاح."
                     : "Quotation {$quotation->quotation_number} generated successfully.");
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->withInput()->withErrors(['quote_error' => $e->getMessage()]);
+        }
+    }
+
+    /**
+     * Show quotation edit form.
+     */
+    public function edit(int $id): View|RedirectResponse
+    {
+        $quotation = Quotation::with(['items.product', 'customer'])->findOrFail($id);
+
+        if ($quotation->status === 'Converted') {
+            return redirect()->route('admin.sales.quotations.show', $quotation->id)
+                ->withErrors(['quote_error' => app()->getLocale() === 'ar'
+                    ? 'لا يمكن تعديل عرض سعر تم تحويله إلى أمر بيع.'
+                    : 'Converted quotations cannot be edited.']);
+        }
+
+        $customers = Customer::orderBy('name')->get(['id', 'name', 'email', 'phone']);
+        $products = Product::where('status', 'active')->orderBy('name_en')->get(['id', 'name_en', 'name_ar', 'price', 'sku', 'type']);
+
+        return view('admin.sales.quotations.edit', [
+            'quotation' => $quotation,
+            'customers' => $customers,
+            'products' => $products,
+        ]);
+    }
+
+    /**
+     * Update existing quotation.
+     */
+    public function update(Request $request, int $id): RedirectResponse
+    {
+        $quotation = Quotation::findOrFail($id);
+
+        if ($quotation->status === 'Converted') {
+            return redirect()->route('admin.sales.quotations.show', $quotation->id)
+                ->withErrors(['quote_error' => app()->getLocale() === 'ar'
+                    ? 'لا يمكن تعديل عرض سعر تم تحويله إلى أمر بيع.'
+                    : 'Converted quotations cannot be edited.']);
+        }
+
+        $validated = $this->validateQuotationRequest($request);
+
+        DB::beginTransaction();
+        try {
+            $built = $this->buildQuotationData($validated);
+            $quotation->update($built['attributes']);
+            $quotation->items()->delete();
+
+            foreach ($built['items'] as $item) {
+                $quotation->items()->create($item);
+            }
+
+            DB::commit();
+
+            return redirect()->route('admin.sales.quotations.show', $quotation->id)
+                ->with('status', app()->getLocale() === 'ar'
+                    ? "تم تحديث عرض السعر رقم {$quotation->quotation_number} بنجاح."
+                    : "Quotation {$quotation->quotation_number} updated successfully.");
         } catch (\Exception $e) {
             DB::rollBack();
             return back()->withInput()->withErrors(['quote_error' => $e->getMessage()]);
@@ -238,13 +380,22 @@ class QuotationController extends Controller
             foreach ($quotation->items as $qItem) {
                 $qty = (int) $qItem->quantity;
                 $unitPrice = (float) $qItem->unit_price;
+                $itemDisc1 = (float) ($qItem->disc_1 ?? 0);
+                if ($itemDisc1 <= 0 && ($qItem->discount_type ?? 'fixed') === 'percentage' && (float) ($qItem->discount_value ?? 0) > 0) {
+                    $itemDisc1 = (float) $qItem->discount_value;
+                }
                 $line = $discountCalc->calculateLine(
                     $qty,
                     $unitPrice,
-                    (float) ($qItem->disc_1 ?? 0),
+                    $itemDisc1,
                     (float) ($qItem->disc_2 ?? 0),
                     (float) ($qItem->discount ?? 0)
                 );
+                if (($qItem->discount_type ?? 'fixed') === 'fixed' && (float) ($qItem->discount ?? 0) > 0 && (float) ($qItem->disc_2 ?? 0) > 0) {
+                    $gross = round($qty * $unitPrice, 2);
+                    $line['discount'] = round(min($gross, (float) $qItem->discount), 2);
+                    $line['net'] = round(max(0.0, $gross - $line['discount']), 2);
+                }
 
                 $itemsNetSubtotal += $line['net'];
                 $sumItemDiscounts += $line['discount'];
@@ -252,7 +403,10 @@ class QuotationController extends Controller
             }
 
             $orderSubtotal = count($computedItems) > 0 ? round($itemsNetSubtotal, 2) : (float) $quotation->subtotal;
-            $extraDiscount = (float) ($quotation->extra_discount ?? 0);
+            $extraDiscount = (float) ($quotation->extra_discount_amount ?? 0);
+            if ($extraDiscount <= 0) {
+                $extraDiscount = (float) ($quotation->extra_discount ?? 0);
+            }
             if ($extraDiscount <= 0 && (float) $quotation->discount > $sumItemDiscounts) {
                 // Preserve any header-only commercial discount not already accounted for in line items
                 $extraDiscount = round((float) $quotation->discount - $sumItemDiscounts, 2);

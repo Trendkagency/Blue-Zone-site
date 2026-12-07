@@ -36,9 +36,9 @@ class SupplierRequest extends FormRequest
             $merge['audit_expiry'] = now()->addYear()->format('Y-m-d');
         }
 
-        // Default currency to SAR if missing or empty
+        // Default currency to active global CurrencyService code if missing or empty
         if (!$this->has('currency') || empty(trim((string) $this->input('currency')))) {
-            $merge['currency'] = 'SAR';
+            $merge['currency'] = \App\Services\CurrencyService::code();
         }
 
         // Default lead time days to 14 if missing

@@ -57,6 +57,7 @@ class LandedCostService
                 'adjustment' => app()->getLocale() === 'ar' ? 'تسوية مالية' : 'Financial Adjustment',
                 default => (string) $t->type,
             };
+            $currCode = CurrencyService::code();
             $amountFormatted = number_format((float) $t->amount, 2);
             $note = $t->notes ? ' - ' . \Illuminate\Support\Str::limit($t->notes, 30) : '';
 
@@ -66,7 +67,7 @@ class LandedCostService
                 'amount' => (float) $t->amount,
                 'date' => $date,
                 'type' => $t->type,
-                'label' => "[{$t->transaction_number}] {$date} — {$amountFormatted} EGP ({$typeLabel}){$note}",
+                'label' => "[{$t->transaction_number}] {$date} — {$amountFormatted} {$currCode} ({$typeLabel}){$note}",
             ];
         }
 
@@ -103,6 +104,7 @@ class LandedCostService
             ->limit($limit)
             ->get();
 
+        $currCode = CurrencyService::code();
         $formatted = [];
         foreach ($invMovements as $m) {
             $qty = abs((float) $m->quantity);
@@ -122,7 +124,7 @@ class LandedCostService
                 'unit_cost' => $cost,
                 'total_value' => $val,
                 'date' => $date,
-                'label' => "[{$m->movement_number}] {$date} — {$m->movement_type} ({$prodName}) | {$qty} وحدة × " . number_format($cost, 2) . " = خصم " . number_format($val, 2) . " EGP",
+                'label' => "[{$m->movement_number}] {$date} — {$m->movement_type} ({$prodName}) | {$qty} وحدة × " . number_format($cost, 2) . " = خصم " . number_format($val, 2) . " {$currCode}",
             ];
         }
 
@@ -161,7 +163,7 @@ class LandedCostService
                 'unit_cost' => $cost,
                 'total_value' => $val,
                 'date' => $date,
-                'label' => "[{$num}] {$date} — {$typeLabel} ({$matName}) | {$qty} كجم × " . number_format($cost, 2) . " = خصم " . number_format($val, 2) . " EGP",
+                'label' => "[{$num}] {$date} — {$typeLabel} ({$matName}) | {$qty} كجم × " . number_format($cost, 2) . " = خصم " . number_format($val, 2) . " {$currCode}",
             ];
         }
 

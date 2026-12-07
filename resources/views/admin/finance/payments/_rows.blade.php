@@ -73,20 +73,20 @@
         <!-- 7. Amount Excl. VAT -->
         <td class="py-3 px-3.5 text-right whitespace-nowrap tabular-nums">
             <span class="font-bold text-slate-800 dark:text-slate-200 text-xs">{{ number_format($item->amount_excl_vat, 2) }}</span>
-            <span class="text-[10px] text-slate-500 font-semibold ml-0.5">SAR</span>
+            <span class="text-[10px] text-slate-500 font-semibold ml-0.5">{{ currency_symbol() }}</span>
         </td>
 
         <!-- 8. VAT (15%) -->
         <td class="py-3 px-3.5 text-right whitespace-nowrap tabular-nums">
             <span class="font-bold text-amber-700 dark:text-amber-400 text-xs">{{ number_format($item->vat_amount, 2) }}</span>
-            <span class="text-[10px] text-amber-600/70 font-semibold ml-0.5">SAR</span>
+            <span class="text-[10px] text-amber-600/70 font-semibold ml-0.5">{{ currency_symbol() }}</span>
         </td>
 
         <!-- 9. Gross Amount (Creative Prominent Highlight) -->
         <td class="py-3 px-3.5 text-right whitespace-nowrap tabular-nums">
             <span class="inline-flex items-center gap-1 font-black text-slate-950 dark:text-white bg-slate-100 dark:bg-slate-800/90 px-2.5 py-1 rounded-md border border-slate-200/90 dark:border-slate-700 shadow-2xs group-hover:border-rose-300 dark:group-hover:border-rose-700 transition">
                 <span class="text-xs sm:text-[13px] font-black tracking-tight text-rose-700 dark:text-rose-400">{{ number_format($item->gross_amount, 2) }}</span>
-                <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400">SAR</span>
+                <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400">{{ currency_symbol() }}</span>
             </span>
         </td>
 

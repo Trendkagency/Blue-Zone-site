@@ -418,6 +418,11 @@
                     </div>
                 </div>
 
+                @include('admin.products.partials.bom_recipe_builder', [
+                    'rawMaterials' => $rawMaterials ?? collect(),
+                    'recipeItems' => collect(),
+                ])
+
                 <!-- Dynamic Promotional Discount Module -->
                 <div style="margin-top: 1.5rem; background: var(--color-bg-subtle, #f8fafc); border: 1px solid var(--color-border); border-radius: var(--radius-lg, 16px); padding: 1.5rem; transition: all 0.3s ease;">
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
@@ -1754,8 +1759,8 @@
                     </div>
                     <div style="font-size: 0.8rem; line-height: 1.6; opacity: 0.9;">
                         ${isAr 
-                            ? `سيتم قيد <strong style="font-family: monospace;">${stock} وحدة</strong> بتكلفة تقديرية <strong style="font-family: monospace;">${cost.toFixed(2)} SAR</strong> مباشرة في التشغيلة <strong style="font-family: monospace; color: var(--color-primary);">${batchNo}</strong> بصلاحية تنتهي في <strong style="font-family: monospace;">${expDate}</strong> وحالة <strong class="${statusColor}">${statusText}</strong>، وستخضع لقواعد الصرف الذكي FEFO.`
-                            : `Opening buffer of <strong style="font-family: monospace;">${stock} units</strong> at unit cost <strong style="font-family: monospace;">${cost.toFixed(2)} SAR</strong> will be assigned to batch <strong style="font-family: monospace; color: var(--color-primary);">${batchNo}</strong> expiring on <strong style="font-family: monospace;">${expDate}</strong> (${statusText}) with First-Expired First-Out automation.`}
+                            ? `سيتم قيد <strong style="font-family: monospace;">${stock} وحدة</strong> بتكلفة تقديرية <strong style="font-family: monospace;">${cost.toFixed(2)} {{ currency_symbol() }}</strong> مباشرة في التشغيلة <strong style="font-family: monospace; color: var(--color-primary);">${batchNo}</strong> بصلاحية تنتهي في <strong style="font-family: monospace;">${expDate}</strong> وحالة <strong class="${statusColor}">${statusText}</strong>، وستخضع لقواعد الصرف الذكي FEFO.`
+                            : `Opening buffer of <strong style="font-family: monospace;">${stock} units</strong> at unit cost <strong style="font-family: monospace;">${cost.toFixed(2)} {{ currency_symbol() }}</strong> will be assigned to batch <strong style="font-family: monospace; color: var(--color-primary);">${batchNo}</strong> expiring on <strong style="font-family: monospace;">${expDate}</strong> (${statusText}) with First-Expired First-Out automation.`}
                     </div>
                 `;
             } else {

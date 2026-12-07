@@ -392,7 +392,7 @@
                     <th style="text-align: center; width: 75px;">{{ app()->getLocale() == 'ar' ? 'خصم 1' : 'Disc. 1' }}</th>
                     <th style="text-align: center; width: 75px;">{{ app()->getLocale() == 'ar' ? 'خصم 2' : 'Disc. 2' }}</th>
                     <th style="text-align: right; width: 95px;">{{ app()->getLocale() == 'ar' ? 'الخصم' : 'Discount' }}</th>
-                    <th style="text-align: right; width: 120px;">{{ app()->getLocale() == 'ar' ? 'الإجمالي' : "Total ({$qCurrency})" }}</th>
+                    <th style="text-align: right; width: 120px;">{{ app()->getLocale() == 'ar' ? 'الإجمالي' : 'Total (' . ($quotation->currency ?? currency_code()) . ')' }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -417,7 +417,14 @@
                         <td style="text-align: center; font-family: monospace;">{{ $itemLine['disc_1'] > 0 ? $itemLine['disc_1'] . '%' : '0%' }}</td>
                         <td style="text-align: center; font-family: monospace;">{{ $itemLine['disc_2'] > 0 ? $itemLine['disc_2'] . '%' : '0%' }}</td>
                         <td style="text-align: right; font-family: monospace; color: #e11d48;">
-                            {{ $itemLine['discount'] > 0 ? '-' . number_format($itemLine['discount'], 2) : '0.00' }}
+                            @if($itemLine['discount'] > 0)
+                                -{{ number_format($itemLine['discount'], 2) }}
+                                @if(($item->discount_type ?? 'fixed') === 'percentage' && ($item->discount_value ?? 0) > 0 && (float) ($item->disc_2 ?? 0) == 0)
+                                    <span style="font-size: 0.68rem;">({{ rtrim(rtrim(number_format((float) $item->discount_value, 2), '0'), '.') }}%)</span>
+                                @endif
+                            @else
+                                0.00
+                            @endif
                         </td>
                         <td style="text-align: right; font-family: monospace; font-weight: 700; color: #031827;">
                             {{ number_format($item->total, 2) }}
@@ -431,28 +438,42 @@
         <div class="totals-section">
             <table class="totals-table">
                 <tr>
-                    <td>{{ app()->getLocale() == 'ar' ? 'المجموع بعد خصم الأصناف:' : 'Subtotal After Items:' }}</td>
-                    <td>{{ number_format($quotation->subtotal, 2) }} {{ $qCurrency }}</td>
+                    <td>{{ app()->getLocale() == 'ar' ? 'المجموع الفرعي:' : 'Subtotal:' }}</td>
+                    <td>{{ number_format($quotation->subtotal, 2) }} {{ currency_symbol($quotation->currency ?? null) }}</td>
                 </tr>
                 @if($quotation->discount > 0)
+                    @php
+                        $extraDiscAmt = (float) ($quotation->extra_discount_amount ?? ($quotation->extra_discount ?? 0));
+                    @endphp
+                    @if($extraDiscAmt > 0)
+                        <tr style="color: #e11d48;">
+                            <td>
+                                {{ app()->getLocale() == 'ar' ? 'خصم إضافي على العرض' : 'Quotation Discount' }}
+                                @if(($quotation->extra_discount_type ?? 'fixed') === 'percentage')
+                                    ({{ rtrim(rtrim(number_format((float) $quotation->extra_discount_value, 2), '0'), '.') }}%)
+                                @endif:
+                            </td>
+                            <td>-{{ number_format($extraDiscAmt, 2) }} {{ currency_symbol($quotation->currency ?? null) }}</td>
+                        </tr>
+                    @endif
                     <tr style="color: #e11d48;">
-                        <td>{{ app()->getLocale() == 'ar' ? 'خصم الأصناف:' : 'Item Discounts:' }}</td>
-                        <td>-{{ number_format($quotation->discount, 2) }} {{ $qCurrency }}</td>
+                        <td>{{ app()->getLocale() == 'ar' ? 'إجمالي الخصم:' : 'Discount Total:' }}</td>
+                        <td>-{{ number_format($quotation->discount, 2) }} {{ currency_symbol($quotation->currency ?? null) }}</td>
                     </tr>
                 @endif
-                @if((float)($quotation->extra_discount ?? 0) > 0)
-                    <tr style="color: #e11d48;">
-                        <td>{{ app()->getLocale() == 'ar' ? 'خصم إضافي:' : 'Additional Discount:' }}</td>
-                        <td>-{{ number_format($quotation->extra_discount, 2) }} {{ $qCurrency }}</td>
-                    </tr>
-                @endif
+                @php
+                    $qNet = max(0, (float) $quotation->subtotal - (float) $quotation->discount);
+                    $qRate = ($qNet > 0 && (float) $quotation->tax > 0)
+                        ? \App\Services\TaxService::formatRate(round(((float) $quotation->tax / $qNet) * 100, 2))
+                        : ((float) $quotation->tax == 0 ? '0' : \App\Services\TaxService::formatRate());
+                @endphp
                 <tr>
-                    <td>{{ app()->getLocale() == 'ar' ? "ضريبة القيمة المضافة ({$qTaxRate}%):" : "VAT ({$qTaxRate}%):" }}</td>
-                    <td>{{ number_format($quotation->tax, 2) }} {{ $qCurrency }}</td>
+                    <td>{{ \App\Services\TaxService::getVatLabel((float) $qRate) }}:</td>
+                    <td>{{ number_format($quotation->tax, 2) }} {{ currency_symbol($quotation->currency ?? null) }}</td>
                 </tr>
                 <tr class="grand-total">
                     <td>{{ app()->getLocale() == 'ar' ? 'المجموع الإجمالي:' : 'Grand Total:' }}</td>
-                    <td>{{ number_format($quotation->total, 2) }} {{ $qCurrency }}</td>
+                    <td>{{ number_format($quotation->total, 2) }} {{ currency_symbol($quotation->currency ?? null) }}</td>
                 </tr>
             </table>
         </div>
@@ -460,7 +481,7 @@
         <!-- Terms -->
         <div class="terms-box">
             <strong>{{ app()->getLocale() == 'ar' ? 'الشروط والأحكام التجارية:' : 'Commercial Terms & Conditions:' }}</strong>
-            <p>{{ $quotation->terms_conditions ?? (app()->getLocale() == 'ar' ? 'يسري هذا العرض لمدة 30 يوماً من تاريخ الإصدار. الأسعار تشمل ضريبة القيمة المضافة 15%. يُعتبر العرض معتمداً فور التوقيع أدناه أو استلام أمر الشراء الرسمي.' : 'This quotation is valid for 30 days from the issue date. All prices are inclusive of 15% VAT. Terms become binding upon signature or receipt of an authorized Purchase Order.') }}</p>
+            <p>{{ $quotation->terms_conditions ?? (app()->getLocale() == 'ar' ? "يسري هذا العرض لمدة 30 يوماً من تاريخ الإصدار. الأسعار تشمل ضريبة القيمة المضافة {$qRate}%. يُعتبر العرض معتمداً فور التوقيع أدناه أو استلام أمر الشراء الرسمي." : "This quotation is valid for 30 days from the issue date. All prices are inclusive of {$qRate}% VAT. Terms become binding upon signature or receipt of an authorized Purchase Order.") }}</p>
         </div>
 
         <!-- Signatures -->

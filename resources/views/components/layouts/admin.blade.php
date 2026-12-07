@@ -38,8 +38,8 @@
 
                 @php
                     $u = auth()->user();
-                    $isPurchasesActive = request()->routeIs('admin.suppliers.*') || request()->routeIs('admin.supplier-quotations.*') || request()->routeIs('admin.finance.purchase-invoices.*') || request()->routeIs('admin.goods-receipts.*');
-                    $isSupplyChainActive = request()->routeIs('admin.raw-materials.*') || request()->routeIs('admin.batches.*') || request()->routeIs('admin.qc.*') || request()->routeIs('admin.work-orders.*') || request()->routeIs('admin.supply-chain-reports.*');
+                    $isPurchasesActive = request()->routeIs('admin.suppliers.*') || request()->routeIs('admin.supplier-quotations.*') || request()->routeIs('admin.purchase-orders.*') || request()->routeIs('admin.finance.purchase-invoices.*') || request()->routeIs('admin.goods-receipts.*');
+                    $isSupplyChainActive = request()->routeIs('admin.raw-materials.*') || request()->routeIs('admin.product-recipes.*') || request()->routeIs('admin.batches.*') || request()->routeIs('admin.qc.*') || request()->routeIs('admin.work-orders.*') || request()->routeIs('admin.supply-chain-reports.*');
                     $isCatalogActive = request()->routeIs('admin.products.*') || request()->routeIs('admin.categories.*') || request()->routeIs('admin.hero-slides.*');
                     $isInventoryActive = request()->routeIs('admin.inventory.*') || request()->routeIs('admin.locations.*') || request()->routeIs('admin.warehouses.*') || request()->routeIs('admin.products.*') || request()->routeIs('admin.categories.*');
                     $isSalesActive = request()->routeIs('admin.sales.*') || request()->routeIs('admin.orders.*') || request()->routeIs('admin.invoices.*');
@@ -424,17 +424,22 @@
                             <a href="{{ route('admin.supplier-quotations.index') }}"
                                 class="sidebar-sublink {{ request()->routeIs('admin.supplier-quotations.*') ? 'active' : '' }}">
                                 <i class="fa-solid fa-file-contract text-xs text-amber-400"></i>
-                                <span>{{ app()->getLocale() === 'ar' ? 'عروض الأسعار (RFQ)' : 'Supplier RFQs' }}</span>
+                                <span>{{ app()->getLocale() === 'ar' ? 'طلبات عروض الأسعار (RFQ)' : 'Supplier Price Requests (RFQ)' }}</span>
+                            </a>
+                            <a href="{{ route('admin.purchase-orders.index') }}"
+                                class="sidebar-sublink {{ request()->routeIs('admin.purchase-orders.*') ? 'active' : '' }}">
+                                <i class="fa-solid fa-clipboard-list text-xs text-cyan-400"></i>
+                                <span>{{ app()->getLocale() === 'ar' ? 'أوامر الشراء' : 'Purchase Orders' }}</span>
+                            </a>
+                            <a href="{{ route('admin.goods-receipts.index') }}"
+                                class="sidebar-sublink {{ request()->routeIs('admin.goods-receipts.*') ? 'active' : '' }}">
+                                <i class="fa-solid fa-truck-ramp-box text-xs text-purple-400"></i>
+                                <span>{{ app()->getLocale() === 'ar' ? 'سندات استلام البضاعة' : 'Goods Receipts' }}</span>
                             </a>
                             <a href="{{ route('admin.finance.purchase-invoices.index') }}"
                                 class="sidebar-sublink {{ request()->routeIs('admin.finance.purchase-invoices.*') ? 'active' : '' }}">
                                 <i class="fa-solid fa-file-invoice-dollar text-xs text-emerald-400"></i>
                                 <span class="font-bold">{{ app()->getLocale() === 'ar' ? 'فواتير المشتريات' : 'Purchase Invoices' }}</span>
-                            </a>
-                            <a href="{{ route('admin.goods-receipts.index') }}"
-                                class="sidebar-sublink {{ request()->routeIs('admin.goods-receipts.*') ? 'active' : '' }}">
-                                <i class="fa-solid fa-truck-ramp-box text-xs text-purple-400"></i>
-                                <span>{{ app()->getLocale() === 'ar' ? 'سندات الاستلام' : 'Goods Receipts' }}</span>
                             </a>
                         </div>
                     </div>
@@ -456,27 +461,32 @@
                             <a href="{{ route('admin.raw-materials.index') }}"
                                 class="sidebar-sublink {{ request()->routeIs('admin.raw-materials.*') ? 'active' : '' }}">
                                 <i class="fa-solid fa-flask text-xs text-emerald-400"></i>
-                                <span>{{ app()->getLocale() === 'ar' ? 'المواد الأولية' : 'Raw Materials' }}</span>
+                                <span>{{ app()->getLocale() === 'ar' ? 'كتالوج الخامات الأولية' : 'Raw Materials' }}</span>
+                            </a>
+                            <a href="{{ route('admin.product-recipes.index') }}"
+                                class="sidebar-sublink {{ request()->routeIs('admin.product-recipes.*') ? 'active' : '' }}">
+                                <i class="fa-solid fa-diagram-project text-xs text-sky-400"></i>
+                                <span>{{ app()->getLocale() === 'ar' ? 'تركيبات المنتجات (BOM)' : 'Product Recipes (BOM)' }}</span>
                             </a>
                             <a href="{{ route('admin.batches.index') }}"
                                 class="sidebar-sublink {{ request()->routeIs('admin.batches.*') ? 'active' : '' }}">
                                 <i class="fa-solid fa-boxes-stacked text-xs text-amber-400"></i>
-                                <span>{{ app()->getLocale() === 'ar' ? 'التشغيلات والصلاحية (FEFO)' : 'Batches & FEFO' }}</span>
+                                <span>{{ app()->getLocale() === 'ar' ? 'تشغيلات الخامات والصلاحية' : 'Raw Material Batches' }}</span>
                             </a>
                             <a href="{{ route('admin.qc.index') }}"
                                 class="sidebar-sublink {{ request()->routeIs('admin.qc.*') ? 'active' : '' }}">
                                 <i class="fa-solid fa-microscope text-xs text-pink-400"></i>
-                                <span>{{ app()->getLocale() === 'ar' ? 'مراقبة الجودة (QC)' : 'Quality Control (QC)' }}</span>
+                                <span>{{ app()->getLocale() === 'ar' ? 'فحص ومراقبة الجودة (QC)' : 'Quality Control (QC)' }}</span>
                             </a>
                             <a href="{{ route('admin.work-orders.index') }}"
                                 class="sidebar-sublink {{ request()->routeIs('admin.work-orders.*') ? 'active' : '' }}">
                                 <i class="fa-solid fa-industry text-xs text-indigo-400"></i>
-                                <span>{{ app()->getLocale() === 'ar' ? 'أوامر الإنتاج' : 'Work Orders' }}</span>
+                                <span>{{ app()->getLocale() === 'ar' ? 'أوامر الإنتاج والتصنيع' : 'Work Orders' }}</span>
                             </a>
                             <a href="{{ route('admin.supply-chain-reports.lot-traceability') }}"
                                 class="sidebar-sublink text-cyan-300 font-bold bg-cyan-950/20 rounded-lg {{ request()->routeIs('admin.supply-chain-reports.*') ? 'active' : '' }}">
                                 <i class="fa-solid fa-route text-xs text-cyan-400"></i>
-                                <span>{{ app()->getLocale() === 'ar' ? 'التتبع والاستدعاء' : 'Traceability & Recall' }} ↗</span>
+                                <span>{{ app()->getLocale() === 'ar' ? 'تتبع التشغيلات والاستدعاء' : 'Traceability & Recall' }} ↗</span>
                             </a>
                         </div>
                     </div>

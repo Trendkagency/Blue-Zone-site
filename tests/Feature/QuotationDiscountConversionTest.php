@@ -99,10 +99,10 @@ class QuotationDiscountConversionTest extends TestCase
         $this->assertEquals(130.50, (float) $qItem->discount);
         $this->assertEquals(769.50, (float) $qItem->total);
 
-        // Subtotal after item discounts = 769.50, extra_discount = 10.00, net = 759.50, VAT 15% = 113.93, total = 873.43
-        $this->assertEquals(769.50, (float) $quotation->subtotal);
-        $this->assertEquals(130.50, (float) $quotation->discount);
-        $this->assertEquals(10.00, (float) $quotation->extra_discount);
+        // Quotation header stores gross subtotal + combined discount + extra_discount_amount
+        $this->assertEquals(900.00, (float) $quotation->subtotal);
+        $this->assertEquals(140.50, (float) $quotation->discount);
+        $this->assertEquals(10.00, (float) $quotation->extra_discount_amount);
         $this->assertEquals(113.93, (float) $quotation->tax);
         $this->assertEquals(873.43, (float) $quotation->total);
 
@@ -115,6 +115,7 @@ class QuotationDiscountConversionTest extends TestCase
         $order = Order::with('items')->findOrFail($quotation->converted_order_id);
         $orderItem = $order->items->firstOrFail();
 
+        // Converted Order isolates net subtotal after item discounts (769.50) and extra discount (10.00)
         $this->assertEquals(769.50, (float) $order->subtotal);
         $this->assertEquals(10.00, (float) $order->discount);
         $this->assertEquals(113.93, (float) $order->tax);
@@ -126,21 +127,22 @@ class QuotationDiscountConversionTest extends TestCase
         $this->assertEquals(769.50, (float) $orderItem->total);
 
         // Verify Invoice Show & Print display both item discounts and extra discount cleanly
+        $currSym = currency_symbol('SAR');
         $showRes = $this->actingAs($this->admin, 'web')->get(route('admin.invoices.show', $order->id));
         $showRes->assertOk();
         $showRes->assertSee('10%');
         $showRes->assertSee('5%');
         $showRes->assertSee('769.50');
-        $showRes->assertSee('SAR 10.00');
-        $showRes->assertSee('SAR 873.43');
+        $showRes->assertSee($currSym . ' 10.00');
+        $showRes->assertSee($currSym . ' 873.43');
 
         $printRes = $this->actingAs($this->admin, 'web')->get(route('admin.invoices.print', $order->id));
         $printRes->assertOk();
         $printRes->assertSee('10%');
         $printRes->assertSee('5%');
         $printRes->assertSee('769.50');
-        $printRes->assertSee('SAR 10.00');
-        $printRes->assertSee('SAR 873.43');
+        $printRes->assertSee($currSym . ' 10.00');
+        $printRes->assertSee($currSym . ' 873.43');
     }
 
     public function test_legacy_flat_item_discount_quotation_converts_without_reclassifying_as_extra_discount(): void
@@ -198,13 +200,64 @@ class QuotationDiscountConversionTest extends TestCase
         $this->assertEquals(422.50, (float) $order->subtotal);
         $this->assertEquals(0.00, (float) $order->discount);
 
+        $currSym = currency_symbol('EGP');
         $printRes = $this->actingAs($this->admin, 'web')->get(route('admin.invoices.print', $order->id));
         $printRes->assertOk();
         $printRes->assertSee('6.11%');
         $printRes->assertSee('422.50');
         $printRes->assertSee('59.15');
         $printRes->assertSee('481.65');
-        $printRes->assertSee('EGP 0.00');
-        $printRes->assertSee('EGP 481.65');
+        $printRes->assertSee($currSym . ' 0.00');
+        $printRes->assertSee($currSym . ' 481.65');
+    }
+
+    public function test_quotation_form_fixed_and_percentage_discounts_roundtrip_edit_and_convert(): void
+    {
+        Setting::set('tax_percentage', '14', 'tax', 'float');
+        Setting::set('currency', 'EGP', 'general', 'string');
+
+        $storeRes = $this->actingAs($this->admin, 'web')->post(route('admin.sales.quotations.store'), [
+            'customer_id' => $this->customer->id,
+            'customer_name' => $this->customer->name,
+            'date' => now()->toDateString(),
+            'extra_discount_type' => 'fixed',
+            'extra_discount_value' => 0,
+            'items' => [
+                [
+                    'product_id' => $this->product->id,
+                    'item_name' => 'بلو جوينت',
+                    'item_type' => 'product',
+                    'quantity' => 1,
+                    'unit_price' => 450.00,
+                    'discount_type' => 'fixed',
+                    'discount' => 27.50,
+                    'disc_2' => 0,
+                ],
+            ],
+        ]);
+        $storeRes->assertRedirect();
+        $storeRes->assertSessionHasNoErrors();
+
+        $quotation = Quotation::with('items')->latest('id')->firstOrFail();
+        $this->actingAs($this->admin, 'web')->get(route('admin.sales.quotations.create'))->assertOk();
+        $this->actingAs($this->admin, 'web')->get(route('admin.sales.quotations.edit', $quotation->id))->assertOk();
+
+        $this->actingAs($this->admin, 'web')
+            ->post(route('admin.sales.quotations.convert', $quotation->id))
+            ->assertRedirect()
+            ->assertSessionHasNoErrors();
+
+        $quotation->refresh();
+        $order = Order::with('items')->findOrFail($quotation->converted_order_id);
+        $orderItem = $order->items->firstOrFail();
+
+        $this->assertEquals(6.11, (float) $orderItem->disc_1);
+        $this->assertEquals(0.00, (float) $orderItem->disc_2);
+        $this->assertEquals(27.50, (float) $orderItem->discount);
+        $this->assertEquals(422.50, (float) $orderItem->total);
+        $this->assertEquals(422.50, (float) $order->subtotal);
+        $this->assertEquals(0.00, (float) $order->discount);
+        $this->assertEquals(59.15, (float) $order->tax);
+        $this->assertEquals(481.65, (float) $order->total);
     }
 }

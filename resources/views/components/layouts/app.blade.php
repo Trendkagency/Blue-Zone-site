@@ -144,7 +144,7 @@
     </script>
 
     <!-- Global Request Lazy Loading & Progress Engine -->
-    <script src="{{ asset('js/request-loader.js') }}"></script>
+    <script src="{{ asset('js/request-loader.js') }}?v={{ file_exists(public_path('js/request-loader.js')) ? filemtime(public_path('js/request-loader.js')) : time() }}"></script>
 
     <!-- Scripts from lazy_html & Toast Engine (Deferred) -->
     <script defer src="{{ asset('js/toast.js') }}"></script>

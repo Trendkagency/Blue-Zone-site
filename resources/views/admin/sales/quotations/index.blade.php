@@ -238,6 +238,13 @@
                                             <i class="fa-solid fa-eye"></i>
                                         </a>
 
+                                        @if($quote->status !== 'Converted')
+                                            <!-- Edit -->
+                                            <a href="{{ route('admin.sales.quotations.edit', $quote->id) }}" class="btn btn-secondary btn-sm text-[11px] font-bold py-1 px-2.5 text-amber-600 dark:text-amber-400" title="{{ app()->getLocale() === 'ar' ? 'تعديل العرض' : 'Edit Quotation' }}">
+                                                <i class="fa-solid fa-pen-to-square"></i>
+                                            </a>
+                                        @endif
+
                                         <!-- Print -->
                                         <a href="{{ route('admin.sales.quotations.print', $quote->id) }}" target="_blank" class="btn btn-secondary btn-sm text-[11px] font-bold py-1 px-2.5" title="{{ app()->getLocale() === 'ar' ? 'طباعة العرض' : 'Print Proposal' }}">
                                             <i class="fa-solid fa-print"></i>

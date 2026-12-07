@@ -92,7 +92,7 @@
                         <label class="form-label font-bold text-xs">{{ __('suppliers.currency') }} <span class="text-rose-500">*</span></label>
                         <select name="currency" required class="form-select text-sm font-bold @error('currency') border-rose-500 @enderror">
                             @foreach($currencies as $curr)
-                                <option value="{{ $curr }}" {{ old('currency', 'SAR') === $curr ? 'selected' : '' }}>
+                                <option value="{{ $curr }}" {{ old('currency', currency_code()) === $curr ? 'selected' : '' }}>
                                     {{ $curr }}
                                 </option>
                             @endforeach

@@ -332,7 +332,7 @@
                                 <i class="fa-solid fa-circle-info text-sky-500"></i>
                                 <span>Commercial Verification & cGMP Audit:</span>
                             </div>
-                            <p>Line items and unit prices will populate the official Purchase Order upon 1-click conversion. Standard tax defaults to 15% VAT unless supplier is registered under exempt or zero-rated export treaties.</p>
+                            <p>Line items and unit prices will populate the official Purchase Order upon 1-click conversion. Standard tax defaults to {{ \App\Services\TaxService::formatRate() }}% VAT unless supplier is registered under exempt or zero-rated export treaties.</p>
                         </div>
                     </div>
 

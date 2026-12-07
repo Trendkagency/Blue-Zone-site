@@ -376,8 +376,14 @@
                         <span class="font-semibold">{{ (float)$shipping > 0 ? format_currency((float)$shipping) : (app()->getLocale() == 'ar' ? 'شحن مجاني' : 'Free Shipping') }}</span>
                     </div>
 
+                    @php
+                        $orderTaxBase = max(0, (float) $subtotal - (float) $discount);
+                        $orderVatRate = ($orderTaxBase > 0 && (float) $tax > 0)
+                            ? \App\Services\TaxService::formatRate(round(((float) $tax / $orderTaxBase) * 100, 2))
+                            : ((float) $tax == 0 ? '0' : \App\Services\TaxService::formatRate());
+                    @endphp
                     <div class="flex justify-between text-slate-600 dark:text-slate-400">
-                        <span>{{ __('admin.invoices.vat_breakdown') }} ({{ \App\Services\TaxService::getTaxRate() }}%):</span>
+                        <span>{{ __('admin.invoices.vat_breakdown') }} ({{ $orderVatRate }}%):</span>
                         <span class="font-semibold">@currency((float)$tax)</span>
                     </div>
 

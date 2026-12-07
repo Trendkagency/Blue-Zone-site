@@ -34,7 +34,7 @@ class HrSettingController extends Controller
 
             // Payroll Settings
             'payroll_generation_day' => Setting::get('hr_payroll_generation_day', 25),
-            'currency_code' => Setting::get('currency_code', 'SAR'),
+            'currency_code' => \App\Services\CurrencyService::code(),
         ];
 
         return view('admin.hr.settings.index', compact('settings'));

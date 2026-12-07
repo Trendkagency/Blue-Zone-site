@@ -10,6 +10,8 @@ use App\Models\InventoryItem;
 use App\Models\InventoryMovement;
 use App\Models\Product;
 use App\Models\ProductBatch;
+use App\Models\ProductRecipeItem;
+use App\Models\RawMaterial;
 use App\Models\Setting;
 use App\Services\TaxService;
 use App\View\ViewModels\CategoryViewModel;
@@ -151,6 +153,7 @@ class ProductController extends Controller
             'categories' => $categories,
             'taxInfo' => $taxInfo,
             'detailsSettings' => $this->getGlobalDetailsSettings(),
+            'rawMaterials' => RawMaterial::where('is_active', true)->orderBy('name_en')->get(),
             'allProducts' => Product::select('id', 'name_en', 'name_ar', 'price', 'sale_price', 'image', 'sku')->get(),
         ]);
     }
@@ -184,6 +187,7 @@ class ProductController extends Controller
             $data['batch_status']
         );
         $product = Product::create($data);
+        $this->syncRecipeItemsFromRequest($request, $product);
 
         // Attach Primary Image (Dual-Engine: Spatie Media Library + Direct Storage Fallback)
         $primaryFile = $request->file('primary_image') ?? ($request->hasFile('image') ? $request->file('image') : null);
@@ -361,8 +365,12 @@ class ProductController extends Controller
         ]);
     }
 
-    public function edit(int $id): View
+    public function edit(int|string $id): View
     {
+        if (!ctype_digit((string) $id)) {
+            abort(404);
+        }
+        $id = (int) $id;
         $dbProduct = Product::with(['category', 'inventoryItems'])->find($id);
 
         if ($dbProduct) {
@@ -479,6 +487,7 @@ class ProductController extends Controller
             'locations' => $locations,
             'detailsSettings' => $this->getGlobalDetailsSettings(),
             'sectionSettings' => $dbProduct?->section_settings ?? ($product['section_settings'] ?? []),
+            'rawMaterials' => RawMaterial::where('is_active', true)->orderBy('name_en')->get(),
             'allProducts' => Product::select('id', 'name_en', 'name_ar', 'price', 'sale_price', 'image', 'sku')->where('id', '!=', $id)->get(),
         ]);
     }
@@ -553,6 +562,7 @@ class ProductController extends Controller
         |--------------------------------------------------------------------------
         */
         $product->update($data);
+        $this->syncRecipeItemsFromRequest($request, $product);
 
         // If configured for dynamic BOM cost rollup, recalculate and sync unit cost
         if (($data['cost_calculation_mode'] ?? $product->cost_calculation_mode) === 'auto_bom') {
@@ -1555,10 +1565,19 @@ class ProductController extends Controller
                     break;
 
                 case 3:
-                    // Pricing & Taxes
+                    // Pricing, Taxes & BOM Overhead
                     if (isset($data['cost_price'])) $product->cost_price = (float) $data['cost_price'];
                     if (isset($data['price'])) $product->price = (float) $data['price'];
                     $product->sale_price = (!empty($data['sale_price']) && (float) $data['sale_price'] > 0) ? (float) $data['sale_price'] : null;
+                    if (!empty($data['cost_calculation_mode']) && in_array($data['cost_calculation_mode'], ['manual_locked', 'auto_bom'], true)) {
+                        $product->cost_calculation_mode = $data['cost_calculation_mode'];
+                    }
+                    if (isset($data['packaging_overhead_cost'])) {
+                        $product->packaging_overhead_cost = max(0, (float) $data['packaging_overhead_cost']);
+                    }
+                    if (isset($data['labor_overhead_cost'])) {
+                        $product->labor_overhead_cost = max(0, (float) $data['labor_overhead_cost']);
+                    }
                     break;
 
                 case 4:
@@ -1688,6 +1707,11 @@ class ProductController extends Controller
             }
 
             $product->save();
+
+            if ($step === 3) {
+                $this->syncRecipeItemsFromRequest($request, $product);
+                $product->refresh();
+            }
 
             $taxInfo = null;
             if ($step === 3) {
@@ -1891,5 +1915,52 @@ class ProductController extends Controller
             'message' => app()->getLocale() === 'ar' ? 'تم تعيين الصورة كصورة رئيسية للمنتج بنجاح.' : 'Image set as primary hero image successfully.',
             'primary_image_url' => $product->primary_image_url,
         ]);
+    }
+
+    /**
+     * Sync inline BOM recipe items submitted from the product create/edit form.
+     */
+    protected function syncRecipeItemsFromRequest(Request $request, Product $product): void
+    {
+        if (!$request->boolean('recipe_items_submitted')) {
+            return;
+        }
+
+        $submitted = collect($request->input('recipe_items', []))
+            ->filter(fn ($row) => is_array($row) && !empty($row['raw_material_id']) && (float) ($row['quantity_per_unit'] ?? 0) > 0)
+            ->keyBy(fn ($row) => (int) $row['raw_material_id']);
+
+        $validMaterialIds = $submitted->isNotEmpty()
+            ? RawMaterial::whereIn('id', $submitted->keys())->pluck('id')->all()
+            : [];
+
+        ProductRecipeItem::where('product_id', $product->id)
+            ->when(!empty($validMaterialIds), fn ($q) => $q->whereNotIn('raw_material_id', $validMaterialIds))
+            ->get()
+            ->each
+            ->delete();
+
+        foreach ($validMaterialIds as $materialId) {
+            $row = $submitted->get($materialId);
+            $qty = round((float) $row['quantity_per_unit'], 6);
+            $loss = max(0.0, min(99.99, (float) ($row['loss_percentage'] ?? 0)));
+
+            ProductRecipeItem::updateOrCreate(
+                [
+                    'product_id' => $product->id,
+                    'raw_material_id' => $materialId,
+                ],
+                [
+                    'quantity_per_unit' => $qty,
+                    'quantity' => $qty,
+                    'loss_percentage' => $loss,
+                    'is_critical' => !empty($row['is_critical']),
+                ]
+            );
+        }
+
+        if ($product->cost_calculation_mode === 'auto_bom') {
+            $product->syncCostFromBom();
+        }
     }
 }

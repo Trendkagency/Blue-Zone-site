@@ -97,8 +97,14 @@
                                 <span>{{ app()->getLocale() === 'ar' ? 'المجموع الفرعي:' : 'Subtotal:' }}</span>
                                 <span class="font-mono">@currency($order->subtotal)</span>
                             </div>
+                            @php
+                                $payBase = max(0, (float) ($order->subtotal ?? 0) - (float) ($order->discount ?? 0));
+                                $payRate = ($payBase > 0 && (float) $order->tax > 0)
+                                    ? \App\Services\TaxService::formatRate(round(((float) $order->tax / $payBase) * 100, 2))
+                                    : ((float) $order->tax == 0 ? '0' : \App\Services\TaxService::formatRate());
+                            @endphp
                             <div style="display: flex; justify-content: space-between; color: #94a3b8;">
-                                <span>{{ app()->getLocale() === 'ar' ? 'ضريبة القيمة المضافة (15%):' : 'VAT (15%):' }}</span>
+                                <span>{{ \App\Services\TaxService::getVatLabel((float) $payRate) }}:</span>
                                 <span class="font-mono">@currency($order->tax)</span>
                             </div>
                             <div style="display: flex; justify-content: space-between; color: #fff; font-size: 1.15rem; font-weight: 900; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid rgba(255,255,255,0.15);">

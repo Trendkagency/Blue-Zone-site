@@ -4,6 +4,10 @@
     :breadcrumbs="[__('raw_materials.title') => route('admin.raw-materials.index')]"
 >
     <x-slot name="actions">
+        <a href="{{ route('admin.product-recipes.index') }}" class="btn btn-secondary font-bold text-xs shadow-sm inline-flex items-center gap-1.5 px-3 py-2">
+            <i class="fa-solid fa-diagram-project text-emerald-500"></i>
+            <span>{{ app()->getLocale() === 'ar' ? 'تركيبات المنتجات (BOM)' : 'Product Recipes (BOM)' }}</span>
+        </a>
         <a href="{{ route('admin.batches.index') }}" class="btn btn-secondary font-bold text-xs shadow-sm inline-flex items-center gap-1.5 px-3 py-2">
             <i class="fa-solid fa-boxes-stacked text-sky-500"></i>
             <span>{{ app()->getLocale() === 'ar' ? 'تشغيلات المواد (FEFO)' : 'Batches & FEFO' }}</span>

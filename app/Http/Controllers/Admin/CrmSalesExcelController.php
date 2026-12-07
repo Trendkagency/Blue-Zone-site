@@ -105,7 +105,7 @@ class CrmSalesExcelController extends Controller
             'H1' => 'Country',
             'I1' => 'Status (new/contacted/qualified)',
             'J1' => 'Priority (low/medium/high/urgent)',
-            'K1' => 'Estimated Value (SAR)',
+            'K1' => 'Estimated Value (' . \App\Services\CurrencyService::code() . ')',
             'L1' => 'Currency',
             'M1' => 'Lead Source',
             'N1' => 'Marketing Campaign',
@@ -148,32 +148,33 @@ class CrmSalesExcelController extends Controller
         $sheet->getRowDimension(1)->setRowHeight(32);
 
         // Realistic Samples
+        $currCode = \App\Services\CurrencyService::code();
         $samples = [
             [
                 'Dr. Hisham', 'Al-Khatib', 'Oasis Longevity & Wellness Clinic', 'Chief Medical Officer',
                 'dr.hisham@oasisclinic.sa', '+966 50 112 3344', 'Riyadh', 'Saudi Arabia',
-                'qualified', 'high', 45000.00, 'SAR', 'Clinic Outreach', 'Cellular Health 2026',
+                'qualified', 'high', 45000.00, $currCode, 'Clinic Outreach', 'Cellular Health 2026',
                 'admin@bluezone.com', 'Zoom Meeting: Longevity Protocol Presentation', 'meeting',
                 Carbon::now()->addDays(2)->format('Y-m-d'), 'Seeking bulk NMN 18000 and Resveratrol longevity protocol for 50 clinic members.',
             ],
             [
                 'Dr. Sarah', 'Al-Mansoor', 'Vitality Medical Center', 'Head of Clinical Anti-Aging',
                 's.mansoor@vitalitymed.sa', '+966 55 987 6543', 'Jeddah', 'Saudi Arabia',
-                'new', 'urgent', 72000.00, 'SAR', 'Medical Conference', 'Biotech Longevity Summit',
+                'new', 'urgent', 72000.00, $currCode, 'Medical Conference', 'Biotech Longevity Summit',
                 'admin@bluezone.com', 'Deliver Clinical Sample Kit to Clinic', 'task',
                 Carbon::now()->addDays(1)->format('Y-m-d'), 'Interested in prescribing NAD+ boosters and Blue Mind cognitive enhancers for executive patients.',
             ],
             [
                 'Eng. Tariq', 'Al-Ghamdi', 'Al-Nokhba Health & Wellness Group', 'Procurement Director',
                 'tariq@alnokhbagroup.com', '+966 54 332 1199', 'Dammam', 'Saudi Arabia',
-                'contacted', 'medium', 120000.00, 'SAR', 'Partner Referral', '',
+                'contacted', 'medium', 120000.00, $currCode, 'Partner Referral', '',
                 'admin@bluezone.com', 'Introductory Call: Bulk Wholesale Terms', 'call',
                 Carbon::now()->addDays(3)->format('Y-m-d'), 'Annual corporate wellness supply contract for 3 medical branches across the Eastern Province.',
             ],
             [
                 'Reem', 'Al-Zahrani', 'Private VIP Longevity Client', 'Executive Director',
                 'reem.z@vip-wellness.sa', '+966 50 445 5667', 'Khobar', 'Saudi Arabia',
-                'new', 'high', 18500.00, 'SAR', 'WhatsApp', '',
+                'new', 'high', 18500.00, $currCode, 'WhatsApp', '',
                 'admin@bluezone.com', 'Phone Consultation: Personal Regimen', 'call',
                 Carbon::now()->addDays(4)->format('Y-m-d'), 'Personalized annual protocol inquiry for cellular rejuvenation and mitochondrial support.',
             ],
@@ -298,7 +299,7 @@ class CrmSalesExcelController extends Controller
                             'company' => $company ?: 'Individual Client',
                             'email' => $email ?: '—',
                             'phone' => $phone ?: '—',
-                            'value' => number_format($value, 2) . ' SAR',
+                            'value' => \App\Services\CurrencyService::format($value),
                             'status' => ucfirst(trim($cells[8] ?? 'new')),
                             'is_duplicate' => $isDuplicate,
                             'errors' => $errors,
@@ -526,7 +527,7 @@ class CrmSalesExcelController extends Controller
                     'status' => $status,
                     'priority' => $priority,
                     'estimated_value' => $value,
-                    'currency' => 'SAR',
+                    'currency' => \App\Services\CurrencyService::code(),
                     'owner_id' => $rowOwnerId,
                     'assigned_at' => now(),
                     'notes' => $notes,
@@ -544,7 +545,7 @@ class CrmSalesExcelController extends Controller
                         'stage_id' => $initialStage->id,
                         'owner_id' => $rowOwnerId,
                         'value' => $value,
-                        'currency' => 'SAR',
+                        'currency' => \App\Services\CurrencyService::code(),
                         'probability' => $initialStage->probability ?? 25,
                         'status' => 'open',
                         'expected_close_date' => Carbon::now()->addDays(30),
@@ -604,7 +605,7 @@ class CrmSalesExcelController extends Controller
             'C1' => 'Phone',
             'D1' => 'Email',
             'E1' => 'City',
-            'F1' => 'Deal Value (SAR)',
+            'F1' => 'Deal Value (' . \App\Services\CurrencyService::code() . ')',
             'G1' => 'Status',
             'H1' => 'Priority',
             'I1' => 'Next Action / Task',
@@ -673,7 +674,8 @@ class CrmSalesExcelController extends Controller
         $rowIdx = 2;
 
         if ($type === 'leads' || $type === 'all_sales') {
-            $headers = ['A1' => 'Lead #', 'B1' => 'Client Name', 'C1' => 'Company', 'D1' => 'Phone', 'E1' => 'Email', 'F1' => 'Country', 'G1' => 'City', 'H1' => 'Status', 'I1' => 'Priority', 'J1' => 'Est. Value (SAR)', 'K1' => 'Source', 'L1' => 'Owner / Rep', 'M1' => 'Created Date'];
+            $currCode = \App\Services\CurrencyService::code();
+            $headers = ['A1' => 'Lead #', 'B1' => 'Client Name', 'C1' => 'Company', 'D1' => 'Phone', 'E1' => 'Email', 'F1' => 'Country', 'G1' => 'City', 'H1' => 'Status', 'I1' => 'Priority', 'J1' => "Est. Value ({$currCode})", 'K1' => 'Source', 'L1' => 'Owner / Rep', 'M1' => 'Created Date'];
             foreach ($headers as $cell => $txt) {
                 $sheet->setCellValue($cell, $txt);
             }
@@ -710,7 +712,8 @@ class CrmSalesExcelController extends Controller
             }
         } else {
             // Opportunities
-            $headers = ['A1' => 'Deal #', 'B1' => 'Opportunity Name', 'C1' => 'Associated Lead / Client', 'D1' => 'Pipeline', 'E1' => 'Stage', 'F1' => 'Status', 'G1' => 'Deal Value (SAR)', 'H1' => 'Probability (%)', 'I1' => 'Expected Close', 'J1' => 'Owner / Rep', 'K1' => 'Created Date'];
+            $currCode = \App\Services\CurrencyService::code();
+            $headers = ['A1' => 'Deal #', 'B1' => 'Opportunity Name', 'C1' => 'Associated Lead / Client', 'D1' => 'Pipeline', 'E1' => 'Stage', 'F1' => 'Status', 'G1' => "Deal Value ({$currCode})", 'H1' => 'Probability (%)', 'I1' => 'Expected Close', 'J1' => 'Owner / Rep', 'K1' => 'Created Date'];
             foreach ($headers as $cell => $txt) {
                 $sheet->setCellValue($cell, $txt);
             }
@@ -766,7 +769,7 @@ class CrmSalesExcelController extends Controller
             if ($type === 'leads' || $type === 'all_sales') {
                 fputcsv($handle, [
                     'Lead Number', 'Client Name', 'Company', 'Phone', 'Email',
-                    'Country', 'City', 'Status', 'Priority', 'Estimated Value (SAR)',
+                    'Country', 'City', 'Status', 'Priority', 'Estimated Value (' . \App\Services\CurrencyService::code() . ')',
                     'Source', 'Owner', 'Created At'
                 ]);
 
@@ -792,7 +795,7 @@ class CrmSalesExcelController extends Controller
             } else {
                 fputcsv($handle, [
                     'Opportunity Number', 'Name', 'Client', 'Pipeline', 'Stage',
-                    'Status', 'Value (SAR)', 'Probability (%)', 'Expected Close', 'Owner', 'Created At'
+                    'Status', 'Value (' . \App\Services\CurrencyService::code() . ')', 'Probability (%)', 'Expected Close', 'Owner', 'Created At'
                 ]);
 
                 $oppsQuery->chunk(200, function ($opps) use ($handle) {

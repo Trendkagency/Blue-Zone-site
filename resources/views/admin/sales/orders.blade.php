@@ -40,11 +40,11 @@
                 </div>
             </div>
             <div class="text-2xl font-black text-slate-900 dark:text-white font-mono">
-                {{ number_format($totalRevenue, 2) }} <span class="text-xs font-sans text-slate-400">SAR</span>
+                {{ number_format($totalRevenue, 2) }} <span class="text-xs font-sans text-slate-400">{{ currency_symbol() }}</span>
             </div>
             <div class="text-xs text-slate-500 dark:text-slate-400 mt-2 flex items-center gap-1.5">
                 <span class="text-emerald-500 font-bold"><i class="fa-solid fa-shield-check"></i> 100%</span>
-                <span>{{ app()->getLocale() == 'ar' ? 'شامل ضريبة القيمة المضافة 15%' : 'Includes 15% VAT' }}</span>
+                <span>{{ app()->getLocale() == 'ar' ? 'شامل ضريبة القيمة المضافة ' . \App\Services\TaxService::formatRate() . '%' : 'Includes ' . \App\Services\TaxService::formatRate() . '% VAT' }}</span>
             </div>
         </div>
 
@@ -99,7 +99,7 @@
                 </div>
             </div>
             <div class="text-2xl font-black text-slate-900 dark:text-white font-mono">
-                {{ number_format($avgOrderValue, 2) }} <span class="text-xs font-sans text-slate-400">SAR</span>
+                {{ number_format($avgOrderValue, 2) }} <span class="text-xs font-sans text-slate-400">{{ currency_symbol() }}</span>
             </div>
             <div class="text-xs text-slate-500 dark:text-slate-400 mt-2">
                 {{ app()->getLocale() == 'ar' ? 'معدل سلة الشراء لكل عميل' : 'Blended basket size per order' }}
@@ -279,7 +279,7 @@
 
                             <!-- Total -->
                             <td class="p-4 text-right rtl:text-left font-mono font-bold text-slate-900 dark:text-white">
-                                {{ number_format($ord->total, 2) }} SAR
+                                {{ number_format($ord->total, 2) }} {{ $ord->currency ?? currency_symbol() }}
                             </td>
 
                             <!-- Date -->

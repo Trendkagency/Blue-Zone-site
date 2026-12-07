@@ -405,17 +405,21 @@
                                 🧪 {{ app()->getLocale() === 'ar' ? 'تكلفة المواد الخام المباشرة' : 'Raw Materials Cost (BOM)' }}
                             </span>
                             <div class="font-mono font-black text-lg text-emerald-600" id="displayBomMaterialCost">
-                                {{ number_format($product['bom_material_cost'] ?? 0, 4) }} SAR
+                                {{ number_format($product['bom_material_cost'] ?? 0, 4) }} {{ currency_symbol() }}
                             </div>
                             <span class="text-[11px] text-muted block mt-0.5">
                                 {{ $recipeItems->count() }} {{ app()->getLocale() === 'ar' ? 'مواد خام مدخلة' : 'recipe components' }}
                             </span>
+                            <a href="{{ route('admin.product-recipes.edit', $product['id']) }}" class="inline-flex items-center gap-1 mt-2 text-[11px] font-bold text-sky-600 dark:text-sky-400 hover:underline">
+                                <i class="fa-solid fa-diagram-project"></i>
+                                <span>{{ app()->getLocale() === 'ar' ? 'إدارة / ربط الخامات بالمنتج' : 'Manage BOM Raw Materials' }}</span>
+                            </a>
                         </div>
 
                         <!-- Packaging Overhead -->
                         <div>
                             <label class="form-label text-xs font-bold block mb-1">
-                                📦 {{ app()->getLocale() === 'ar' ? 'تكلفة التعبئة والتغليف (لكل وحدة)' : 'Packaging Overhead (SAR)' }}
+                                📦 {{ app()->getLocale() === 'ar' ? 'تكلفة التعبئة والتغليف (لكل وحدة)' : 'Packaging Overhead (' . currency_code() . ')' }}
                             </label>
                             <input 
                                 type="number" 
@@ -432,7 +436,7 @@
                         <!-- Labor Overhead -->
                         <div>
                             <label class="form-label text-xs font-bold block mb-1">
-                                ⚙️ {{ app()->getLocale() === 'ar' ? 'مصاريف التشغيل والعمالة (لكل وحدة)' : 'Labor & Overhead (SAR)' }}
+                                ⚙️ {{ app()->getLocale() === 'ar' ? 'مصاريف التشغيل والعمالة (لكل وحدة)' : 'Labor & Overhead (' . currency_code() . ')' }}
                             </label>
                             <input 
                                 type="number" 
@@ -453,7 +457,7 @@
                                     {{ app()->getLocale() === 'ar' ? 'إجمالي التكلفة المحسوبة' : 'Total Calculated Cost' }}
                                 </span>
                                 <div class="font-mono font-black text-xl text-emerald-600" id="displayTotalBomCost">
-                                    {{ number_format($product['bom_total_cost'] ?? 0, 4) }} SAR
+                                    {{ number_format($product['bom_total_cost'] ?? 0, 4) }} {{ currency_symbol() }}
                                 </div>
                             </div>
                             <button type="button" onclick="applyBomCostToCostPrice()" class="btn btn-sm btn-outline border-emerald-500 text-emerald-600 hover:bg-emerald-600 hover:text-white rounded-xl text-xs font-bold shadow-sm">
@@ -461,6 +465,11 @@
                             </button>
                         </div>
                     </div>
+
+                    @include('admin.products.partials.bom_recipe_builder', [
+                        'rawMaterials' => $rawMaterials ?? collect(),
+                        'recipeItems' => $recipeItems ?? collect(),
+                    ])
                 </div>
 
                 <!-- Dynamic Promotional Discount Module -->
@@ -1743,7 +1752,12 @@
             }
         }
 
-        const bomMaterialCostBase = {{ (float) ($product['bom_material_cost'] ?? 0) }};
+        let bomMaterialCostBase = {{ (float) ($product['bom_material_cost'] ?? 0) }};
+
+        window.setBomMaterialCostBase = function(val) {
+            bomMaterialCostBase = parseFloat(val) || 0;
+            recalcTotalBomCost();
+        };
 
         function recalcTotalBomCost() {
             const pkg = parseFloat(document.getElementById('inputPackagingCost')?.value) || 0;
@@ -1752,7 +1766,7 @@
             
             const displayEl = document.getElementById('displayTotalBomCost');
             if (displayEl) {
-                displayEl.innerText = total.toFixed(4) + ' SAR';
+                displayEl.innerText = total.toFixed(4) + ' ' + @json(currency_symbol());
             }
 
             const mode = document.getElementById('selectCostCalculationMode')?.value;
@@ -1783,11 +1797,30 @@
             const pkg = parseFloat(document.getElementById('inputPackagingCost')?.value) || 0;
             const labor = parseFloat(document.getElementById('inputLaborCost')?.value) || 0;
             const total = bomMaterialCostBase + pkg + labor;
-            
-            const costInput = document.getElementById('inputCostPrice');
+
+            const costInput = document.getElementById('inputCostPrice') || document.querySelector('input[name="cost_price"]');
             if (costInput) {
                 costInput.value = total.toFixed(2);
+                costInput.dispatchEvent(new Event('input', { bubbles: true }));
+                costInput.dispatchEvent(new Event('change', { bubbles: true }));
                 recalculateTaxAndMargin();
+
+                const origBorder = costInput.style.borderColor;
+                const origShadow = costInput.style.boxShadow;
+                costInput.style.borderColor = '#10b981';
+                costInput.style.boxShadow = '0 0 0 3px rgba(16, 185, 129, 0.25)';
+                setTimeout(() => {
+                    costInput.style.borderColor = origBorder;
+                    costInput.style.boxShadow = origShadow;
+                }, 1500);
+
+                if (typeof window.showFloatingToast === 'function') {
+                    const isAr = @json(app()->getLocale() === 'ar');
+                    window.showFloatingToast(
+                        isAr ? 'تم اعتماد التكلفة' : 'Cost Price Updated',
+                        (isAr ? 'تم تحديث تكلفة الوحدة إلى ' : 'Unit Cost set to ') + total.toFixed(2) + ' ' + @json(currency_symbol())
+                    );
+                }
             }
         }
 

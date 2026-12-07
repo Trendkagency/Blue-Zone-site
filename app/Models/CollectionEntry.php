@@ -62,34 +62,36 @@ class CollectionEntry extends Model
 
     public static function getCategories(): array
     {
+        $defaultTaxRate = \App\Services\TaxService::getTaxRate();
+
         return [
             self::CATEGORY_ONLINE_SALES_AUTO => [
                 'name_en' => 'online sales (auto)',
                 'name_ar' => 'مبيعات أونلاين (آلي)',
                 'badge_color' => '#0284c7',
                 'bg_color' => 'rgba(2, 132, 199, 0.1)',
-                'default_vat' => 15.00,
+                'default_vat' => $defaultTaxRate,
             ],
             self::CATEGORY_SALES => [
                 'name_en' => 'sales',
                 'name_ar' => 'مبيعات تجارية',
                 'badge_color' => '#10b981',
                 'bg_color' => 'rgba(16, 185, 129, 0.1)',
-                'default_vat' => 15.00,
+                'default_vat' => $defaultTaxRate,
             ],
             self::CATEGORY_SUPPLIER_REFUND => [
                 'name_en' => 'supplier refund / credit',
                 'name_ar' => 'استرداد / تسوية مورد',
                 'badge_color' => '#d97706',
                 'bg_color' => 'rgba(217, 119, 6, 0.1)',
-                'default_vat' => 15.00,
+                'default_vat' => $defaultTaxRate,
             ],
             self::CATEGORY_ASSETS => [
                 'name_en' => 'asset sale / disposal',
                 'name_ar' => 'تحصيل بيع أصول',
                 'badge_color' => '#059669',
                 'bg_color' => 'rgba(5, 150, 105, 0.1)',
-                'default_vat' => 15.00,
+                'default_vat' => $defaultTaxRate,
             ],
             self::CATEGORY_NON_OPERATIONAL => [
                 'name_en' => 'non-operational revenue',

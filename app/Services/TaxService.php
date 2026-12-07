@@ -56,6 +56,57 @@ class TaxService
     }
 
     /**
+     * Get the tax rate as a decimal multiplier (e.g., 15% => 0.15).
+     */
+    public static function getMultiplier(?float $rate = null): float
+    {
+        $taxRate = $rate ?? static::getTaxRate();
+        if ($taxRate <= 0) {
+            return 0.0;
+        }
+
+        return $taxRate / 100;
+    }
+
+    /**
+     * Extract net (pre-tax) amount from a tax-inclusive gross amount.
+     */
+    public static function extractNetFromGross(float $grossAmount, ?float $rate = null): float
+    {
+        $taxRate = $rate ?? static::getTaxRate();
+        if ($taxRate <= 0) {
+            return round($grossAmount, 2);
+        }
+
+        return round($grossAmount / (1 + ($taxRate / 100)), 2);
+    }
+
+    /**
+     * Format a tax rate cleanly (e.g., 15.00 -> "15", 14.50 -> "14.5").
+     */
+    public static function formatRate(?float $rate = null): string
+    {
+        $taxRate = $rate ?? static::getTaxRate();
+        $formatted = number_format($taxRate, 2, '.', '');
+        $trimmed = rtrim(rtrim($formatted, '0'), '.');
+
+        return $trimmed === '' ? '0' : $trimmed;
+    }
+
+    /**
+     * Localized VAT label with dynamic percentage (e.g., "VAT (15%)" / "ضريبة القيمة المضافة (15%)").
+     */
+    public static function getVatLabel(?float $rate = null, ?string $locale = null): string
+    {
+        $loc = $locale ?? app()->getLocale();
+        $pct = static::formatRate($rate);
+
+        return $loc === 'ar'
+            ? "ضريبة القيمة المضافة ({$pct}%)"
+            : "VAT ({$pct}%)";
+    }
+
+    /**
      * Calculate comprehensive price, tax, and margin breakdown for product formulation.
      *
      * @param float $retailPrice

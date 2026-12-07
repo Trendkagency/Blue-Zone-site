@@ -50,7 +50,7 @@
                             {{ __('finance.total_operating_expenses') }}
                         </span>
                         <div class="text-2xl font-black text-rose-600 dark:text-rose-400 mt-1 font-mono">
-                            {{ number_format($totalExpenses, 2) }} <span class="text-xs font-sans text-slate-400">SAR</span>
+                            {{ number_format($totalExpenses, 2) }} <span class="text-xs font-sans text-slate-400">{{ currency_symbol() }}</span>
                         </div>
                     </div>
                     <div class="w-12 h-12 rounded-xl bg-rose-500/10 dark:bg-rose-500/20 border border-rose-500/20 flex items-center justify-center text-rose-500 dark:text-rose-400 text-xl">
@@ -64,10 +64,10 @@
                 <div class="flex items-center justify-between">
                     <div>
                         <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
-                            {{ __('finance.tax_amount') }} (VAT 15%)
+                            {{ __('finance.tax_amount') }} ({{ \App\Services\TaxService::getVatLabel() }})
                         </span>
                         <div class="text-2xl font-black text-amber-500 dark:text-amber-400 mt-1 font-mono">
-                            {{ number_format($totalVat, 2) }} <span class="text-xs font-sans text-slate-400">SAR</span>
+                            {{ number_format($totalVat, 2) }} <span class="text-xs font-sans text-slate-400">{{ currency_symbol() }}</span>
                         </div>
                     </div>
                     <div class="w-12 h-12 rounded-xl bg-amber-500/10 dark:bg-amber-500/20 border border-amber-500/20 flex items-center justify-center text-amber-500 dark:text-amber-400 text-xl">
@@ -215,7 +215,7 @@
                                     {{ number_format($expense->tax_amount, 2) }}
                                 </td>
                                 <td class="py-3.5 px-4 text-right rtl:text-left font-mono font-bold text-rose-600 dark:text-rose-400 text-sm">
-                                    {{ number_format($expense->total_amount, 2) }} <span class="text-[10px] text-slate-400 font-normal">SAR</span>
+                                    {{ number_format($expense->total_amount, 2) }} <span class="text-[10px] text-slate-400 font-normal">{{ currency_symbol() }}</span>
                                 </td>
                                 <td class="py-3.5 px-4 text-center">
                                     @if($expense->receipt_path)
@@ -367,7 +367,7 @@
                                 >
                                     <option value="">{{ app()->getLocale() === 'ar' ? '-- اختر الحساب / الخزينة --' : 'Select bank/cash vault...' }}</option>
                                     @foreach($accounts as $acc)
-                                        <option value="{{ $acc->id }}">{{ $acc->localized_name }} ({{ number_format($acc->current_balance, 2) }} SAR)</option>
+                                        <option value="{{ $acc->id }}">{{ $acc->localized_name }} ({{ number_format($acc->current_balance, 2) }} {{ currency_symbol() }})</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -423,7 +423,7 @@
 
                             <div>
                                 <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                                    {{ __('finance.tax_amount') }} (15%)
+                                    {{ __('finance.tax_amount') }} ({{ \App\Services\TaxService::formatRate() }}%)
                                 </label>
                                 <input 
                                     type="number" 
@@ -694,7 +694,7 @@
                 },
                 calcTotals() {
                     const amt = Number(this.amount) || 0;
-                    const tax = Math.round(amt * 0.15 * 100) / 100;
+                    const tax = Math.round(amt * {{ json_encode(\App\Services\TaxService::getMultiplier()) }} * 100) / 100;
                     this.taxAmount = tax;
                 },
                 calcManualTax() {
