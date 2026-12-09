@@ -56,6 +56,16 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(\App\Services\CollectionService::class, function () {
             return new \App\Services\CollectionService();
         });
+
+        // Singleton pattern: CogsProfitabilityReportService
+        $this->app->singleton(\App\Services\CogsProfitabilityReportService::class, function () {
+            return new \App\Services\CogsProfitabilityReportService();
+        });
+
+        // Singleton pattern: InventoryReportService
+        $this->app->singleton(\App\Services\InventoryReportService::class, function () {
+            return new \App\Services\InventoryReportService();
+        });
     }
 
     /**

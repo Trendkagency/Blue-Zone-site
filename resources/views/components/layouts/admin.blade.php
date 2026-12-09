@@ -549,6 +549,20 @@
                                 <span>{{ app()->getLocale() === 'ar' ? 'لوحة تحكم المالية' : 'Finance Dashboard' }}</span>
                             </a>
 
+                            <!-- 1.b COGS & Product Profitability Report -->
+                            <a href="{{ route('admin.finance.cogs-profitability') }}"
+                                class="sidebar-sublink {{ request()->routeIs('admin.finance.cogs-profitability*') ? 'active' : '' }}">
+                                <i class="fa-solid fa-calculator text-xs text-cyan-400"></i>
+                                <span>{{ app()->getLocale() === 'ar' ? 'تكلفة البضاعة والربحية (COGS)' : 'COGS & Profitability' }}</span>
+                            </a>
+
+                            <!-- 1.c Multi-Warehouse Inventory Report -->
+                            <a href="{{ route('admin.finance.inventory-report') }}"
+                                class="sidebar-sublink {{ request()->routeIs('admin.finance.inventory-report*') ? 'active' : '' }}">
+                                <i class="fa-solid fa-warehouse text-xs text-sky-400"></i>
+                                <span>{{ app()->getLocale() === 'ar' ? 'تقرير المخزون والتقييم' : 'Inventory Report' }}</span>
+                            </a>
+
                             <!-- 2. Sales Invoices -->
                             <a href="{{ route('admin.finance.sales-invoices.index') }}"
                                 class="sidebar-sublink {{ request()->routeIs('admin.finance.sales-invoices.*') ? 'active' : '' }}">

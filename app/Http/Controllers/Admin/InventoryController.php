@@ -934,8 +934,10 @@ class InventoryController extends Controller
                 InventoryService::syncProductModelStock($product);
 
                 // Record movement audit log
+                $rebalanceCost = (float) ($onlineItem->unit_cost ?? $centralItem->unit_cost ?? $product->cost_price ?? 0);
                 InventoryMovement::create([
                     'product_id' => $product->id,
+                    'location_id' => 'online',
                     'product_name_en' => $product->name_en,
                     'product_name_ar' => $product->name_ar ?? $product->name_en,
                     'sku' => $product->sku,
@@ -945,6 +947,8 @@ class InventoryController extends Controller
                     'quantity' => $totalStock,
                     'previous_qty' => $totalStock,
                     'new_qty' => $totalStock,
+                    'unit_cost' => $rebalanceCost,
+                    'total_value' => 0.0000,
                     'date' => now()->toDateString(),
                     'time' => now()->format('H:i:s'),
                     'user' => auth()->user()?->name ?? 'Admin Allocator',

@@ -23,6 +23,20 @@
 
             <!-- Master Excel Dossier & Board Print Buttons -->
             <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                <!-- Quick Cross-Link to Accounting COGS & Product Profitability Report -->
+                <a href="{{ route('admin.finance.cogs-profitability') }}"
+                   class="btn btn-secondary"
+                   style="font-weight: 800; padding: 0.6rem 1.15rem; border-color: rgba(14,165,233,0.4);">
+                    <i class="fa-solid fa-calculator mr-1.5 ml-1.5 text-sky-500 text-base"></i> {{ app()->getLocale() === 'ar' ? 'تكلفة البضاعة والربحية (COGS)' : 'COGS & Profitability' }}
+                </a>
+
+                <!-- Quick Cross-Link to Multi-Warehouse Inventory Report -->
+                <a href="{{ route('admin.finance.inventory-report') }}"
+                   class="btn btn-secondary"
+                   style="font-weight: 800; padding: 0.6rem 1.15rem; border-color: rgba(16,185,129,0.4);">
+                    <i class="fa-solid fa-warehouse mr-1.5 ml-1.5 text-emerald-500 text-base"></i> {{ app()->getLocale() === 'ar' ? 'تقرير المخزون والتقييم' : 'Inventory Report' }}
+                </a>
+
                 <!-- Full Master Excel Dossier Button -->
                 <a href="{{ route('admin.reports.export', array_merge(request()->query(), ['type' => 'master', 'format' => 'excel'])) }}" 
                    class="btn btn-primary" 

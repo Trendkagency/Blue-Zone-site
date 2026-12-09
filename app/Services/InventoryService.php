@@ -339,6 +339,15 @@ class InventoryService
 
             // Increment destination
             $destItem->current_stock += $quantity;
+            // Synchronize destination unit_cost using Weighted Average Cost (IAS 2)
+            $transferCost = (float) ($sourceItem->unit_cost ?? $product->cost_price ?? 0);
+            if ($transferCost > 0) {
+                $prevDestVal = max(0, $prevDestQty) * (float) ($destItem->unit_cost ?? $transferCost);
+                $incomingVal = $quantity * $transferCost;
+                $destItem->unit_cost = $destItem->current_stock > 0
+                    ? round(($prevDestVal + $incomingVal) / $destItem->current_stock, 4)
+                    : $transferCost;
+            }
             $destItem->refreshStatus();
 
             // Synchronize product batches (FEFO move/split) BEFORE syncing product model stock
@@ -348,8 +357,10 @@ class InventoryService
             self::syncProductModelStock($product);
 
             // Record Movement
+            $unitCost = $transferCost;
             return self::recordMovement([
                 'product_id' => $product->id,
+                'location_id' => $fromLocationId,
                 'product_name_en' => $product->name_en,
                 'product_name_ar' => $product->name_ar,
                 'sku' => $product->sku,
@@ -360,6 +371,8 @@ class InventoryService
                 'quantity' => $quantity,
                 'previous_qty' => $prevSourceQty,
                 'new_qty' => $sourceItem->current_stock,
+                'unit_cost' => $unitCost,
+                'total_value' => round($quantity * $unitCost, 4),
                 'date' => now()->toDateString(),
                 'time' => now()->format('H:i:s'),
                 'user' => $userName ?? auth()->user()?->name ?? 'System Admin',
@@ -389,6 +402,18 @@ class InventoryService
             $prevQty = $item->current_stock;
             $newQty = max(0, $prevQty + $quantityDelta);
 
+            $incomingCost = isset($batchMeta['unit_cost']) ? (float) $batchMeta['unit_cost'] : null;
+            if ($quantityDelta > 0 && $incomingCost !== null && $incomingCost > 0) {
+                self::applyWeightedAverageCost(
+                    product: $product,
+                    item: $item,
+                    prevItemQty: $prevQty,
+                    addedQty: $quantityDelta,
+                    incomingUnitCost: $incomingCost,
+                    syncProductCost: (bool) ($batchMeta['update_product_cost'] ?? true)
+                );
+            }
+
             $item->current_stock = $newQty;
             $item->refreshStatus();
 
@@ -401,8 +426,14 @@ class InventoryService
             $from = $quantityDelta < 0 ? ($item->location_name_en ?? $locationId) : ($sourceOrTarget ?? 'External Inbound');
             $to = $quantityDelta < 0 ? ($sourceOrTarget ?? 'Inventory Write-Off') : ($item->location_name_en ?? $locationId);
 
+            $unitCost = isset($batchMeta['unit_cost'])
+                ? (float) $batchMeta['unit_cost']
+                : (float) ($item->unit_cost ?? $product->cost_price ?? 0);
+            $actualDelta = $newQty - $prevQty;
+
             return self::recordMovement([
                 'product_id' => $product->id,
+                'location_id' => $locationId,
                 'product_name_en' => $product->name_en,
                 'product_name_ar' => $product->name_ar,
                 'sku' => $product->sku,
@@ -413,6 +444,8 @@ class InventoryService
                 'quantity' => $quantityDelta,
                 'previous_qty' => $prevQty,
                 'new_qty' => $newQty,
+                'unit_cost' => $unitCost,
+                'total_value' => round($actualDelta * $unitCost, 4),
                 'date' => now()->toDateString(),
                 'time' => now()->format('H:i:s'),
                 'user' => $userName ?? auth()->user()?->name ?? 'System Admin',
@@ -527,14 +560,56 @@ class InventoryService
 
 
     /**
+     * Update location InventoryItem and global Product cost_price using IAS 2 Weighted Average Cost.
+     */
+    public static function applyWeightedAverageCost(
+        Product $product,
+        InventoryItem $item,
+        int $prevItemQty,
+        int $addedQty,
+        float $incomingUnitCost,
+        bool $syncProductCost = true
+    ): void {
+        if ($addedQty <= 0 || $incomingUnitCost <= 0) {
+            return;
+        }
+
+        $safePrevQty = max(0, $prevItemQty);
+        $oldItemCost = (float) ($item->unit_cost ?? $product->cost_price ?? $incomingUnitCost);
+        $newItemQty = $safePrevQty + $addedQty;
+        $item->unit_cost = round((($safePrevQty * $oldItemCost) + ($addedQty * $incomingUnitCost)) / $newItemQty, 4);
+
+        if ($syncProductCost) {
+            $totalOtherStock = (int) InventoryItem::where('product_id', $product->id)
+                ->where('location_id', '!=', $item->location_id)
+                ->sum('current_stock');
+            $totalPrevGlobalQty = max(0, $totalOtherStock + $safePrevQty);
+            $oldGlobalCost = (float) ($product->cost_price ?? $incomingUnitCost);
+            $newGlobalQty = $totalPrevGlobalQty + $addedQty;
+
+            if ($newGlobalQty > 0) {
+                $product->cost_price = round((($totalPrevGlobalQty * $oldGlobalCost) + ($addedQty * $incomingUnitCost)) / $newGlobalQty, 4);
+                $product->save();
+            }
+        }
+    }
+
+    /**
      * Record an auditable InventoryMovement.
      *
      * @param array<string, mixed> $data
      */
     public static function recordMovement(array $data): InventoryMovement
     {
+        $unitCost = isset($data['unit_cost']) ? (float) $data['unit_cost'] : null;
+        $qty = (int) $data['quantity'];
+        $totalValue = isset($data['total_value'])
+            ? (float) $data['total_value']
+            : ($unitCost !== null ? round($qty * $unitCost, 4) : null);
+
         return InventoryMovement::create([
             'product_id' => $data['product_id'],
+            'location_id' => $data['location_id'] ?? null,
             'product_name_en' => $data['product_name_en'],
             'product_name_ar' => $data['product_name_ar'] ?? null,
             'sku' => $data['sku'] ?? null,
@@ -542,9 +617,11 @@ class InventoryService
             'movement_type' => $data['movement_type'],
             'from_location' => $data['from_location'] ?? null,
             'to_location' => $data['to_location'] ?? null,
-            'quantity' => (int) $data['quantity'],
+            'quantity' => $qty,
             'previous_qty' => isset($data['previous_qty']) ? (int) $data['previous_qty'] : null,
             'new_qty' => isset($data['new_qty']) ? (int) $data['new_qty'] : null,
+            'unit_cost' => $unitCost,
+            'total_value' => $totalValue,
             'date' => $data['date'] ?? now()->toDateString(),
             'time' => $data['time'] ?? now()->format('H:i:s'),
             'user' => $data['user'] ?? auth()->user()?->name ?? 'System',

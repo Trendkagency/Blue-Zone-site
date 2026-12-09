@@ -454,7 +454,12 @@ class QuotationController extends Controller
                 $allocatedExpiryDate = null;
 
                 if ($product) {
-                    foreach (['central_wh', 'online'] as $hub) {
+                    $candidateHubs = array_values(array_unique(array_merge(
+                        ['central_wh', 'online'],
+                        \App\Models\Location::where('is_active', true)->pluck('id')->all()
+                    )));
+
+                    foreach ($candidateHubs as $hub) {
                         try {
                             $allocations = FifoAllocationEngine::getInstance()->allocateProduct($product, $qty, $hub);
                             if (!empty($allocations)) {
@@ -498,6 +503,23 @@ class QuotationController extends Controller
                         auth()->user()?->name ?? 'System',
                         $order
                     );
+                } elseif ($product && $qty > 0) {
+                    $fallbackItem = \App\Models\InventoryItem::where('product_id', $product->id)
+                        ->orderByDesc('current_stock')
+                        ->first();
+                    if ($fallbackItem && (int) $fallbackItem->current_stock > 0) {
+                        \App\Services\InventoryService::adjustStock(
+                            product: $product,
+                            locationId: (string) $fallbackItem->location_id,
+                            quantityDelta: -$qty,
+                            movementType: 'Sales Issue',
+                            reason: "Sales Order #{$order->order_number} (from Quotation #{$quotation->quotation_number})",
+                            userName: auth()->user()?->name ?? 'System',
+                            sourceOrTarget: "Order #{$order->id}",
+                            syncBatch: true,
+                            batchMeta: ['unit_cost' => (float) ($fallbackItem->unit_cost ?? $product->cost_price ?? 0)]
+                        );
+                    }
                 }
             }
 

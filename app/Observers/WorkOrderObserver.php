@@ -109,6 +109,7 @@ class WorkOrderObserver
                     // 4. Log InventoryMovement for finished good
                     InventoryMovement::create([
                         'product_id' => $product->id,
+                        'location_id' => $order->location_id,
                         'product_name_en' => $product->name_en,
                         'product_name_ar' => $product->name_ar,
                         'sku' => $product->sku,
@@ -119,6 +120,8 @@ class WorkOrderObserver
                         'quantity' => $order->produced_qty,
                         'previous_qty' => $prevStock,
                         'new_qty' => $item->current_stock,
+                        'unit_cost' => $unitCost,
+                        'total_value' => round((float) $order->produced_qty * (float) $unitCost, 4),
                         'date' => now()->toDateString(),
                         'time' => now()->toTimeString(),
                         'user' => auth()->user()?->name ?? 'Manufacturing System',

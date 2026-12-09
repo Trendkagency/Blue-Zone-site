@@ -109,41 +109,25 @@ class OrderController extends Controller
         $newStatus = strtolower($validated['status']);
 
         if ($oldStatus !== $newStatus) {
-            $order->update(['status' => $newStatus]);
+            \Illuminate\Support\Facades\DB::transaction(function () use ($order, $oldStatus, $newStatus) {
+                $order->update(['status' => $newStatus]);
 
-            // If order cancelled, return items to inventory
-            if ($newStatus === 'cancelled' && $oldStatus !== 'cancelled') {
-                $targetLoc = $order->channel === 'offline' ? 'offline' : 'online';
+                $wasInactive = $this->isInactiveOrderStatus($oldStatus);
+                $isNowInactive = $this->isInactiveOrderStatus($newStatus);
 
-                foreach ($order->items as $item) {
-                    if ($item->product_id) {
-                        $product = \App\Models\Product::find($item->product_id);
-                        if ($product) {
-                            $batchRestored = false;
-                            $batchLoc = $targetLoc;
-                            if ($item->product_batch_id) {
-                                $linkedBatch = \App\Models\ProductBatch::find($item->product_batch_id);
-                                if ($linkedBatch) {
-                                    $linkedBatch->restoreQuantity((int) $item->quantity);
-                                    $batchLoc = $linkedBatch->location_id ?: $targetLoc;
-                                    $batchRestored = true;
-                                }
-                            }
+                // Transitioning from active -> Cancelled/Returned restores inventory & batches once
+                if (! $wasInactive && $isNowInactive) {
+                    $movementType = $newStatus === 'returned' ? 'Return' : 'Cancelled Order';
+                    $reasonLabel = $newStatus === 'returned'
+                        ? "Automatic inventory restock due to order return #{$order->order_number}"
+                        : "Automatic inventory restock due to order cancellation #{$order->order_number}";
 
-                            \App\Services\InventoryService::adjustStock(
-                                product: $product,
-                                locationId: $batchLoc,
-                                quantityDelta: (int) $item->quantity,
-                                movementType: 'Cancelled Order',
-                                reason: "Automatic inventory restock due to order cancellation #{$order->order_number}",
-                                userName: auth()->user()?->name ?? 'System Admin',
-                                sourceOrTarget: "Order #{$order->order_number}",
-                                syncBatch: !$batchRestored
-                            );
-                        }
-                    }
+                    $this->restoreOrderInventory($order, $movementType, $reasonLabel);
+                } elseif ($wasInactive && ! $isNowInactive) {
+                    // Reactivating a cancelled/returned order re-deducts stock
+                    $this->deductOrderInventory($order, "Order #{$order->order_number} reactivated to {$newStatus}");
                 }
-            }
+            });
         }
 
         return back()->with('success', __('admin.order_status_updated', ['default' => 'Order status updated to :status successfully.', 'status' => $newStatus]));
@@ -151,9 +135,15 @@ class OrderController extends Controller
 
     public function destroy(int $id): RedirectResponse
     {
-        $order = Order::findOrFail($id);
+        $order = Order::with('items')->findOrFail($id);
         $orderNumber = $order->order_number;
-        $order->delete();
+
+        \Illuminate\Support\Facades\DB::transaction(function () use ($order, $orderNumber) {
+            if (! $this->isInactiveOrderStatus((string) $order->status)) {
+                $this->restoreOrderInventory($order, 'Cancelled Order', "Inventory restocked due to deleting order #{$orderNumber}");
+            }
+            $order->delete();
+        });
 
         return redirect()->route('admin.orders.index')
             ->with('success', app()->getLocale() === 'ar'
@@ -163,14 +153,112 @@ class OrderController extends Controller
 
     public function restore(int $id): RedirectResponse
     {
-        $order = Order::onlyTrashed()->findOrFail($id);
+        $order = Order::onlyTrashed()->with('items')->findOrFail($id);
         $orderNumber = $order->order_number;
-        $order->restore();
+
+        \Illuminate\Support\Facades\DB::transaction(function () use ($order, $orderNumber) {
+            $order->restore();
+            if (! $this->isInactiveOrderStatus((string) $order->status)) {
+                $this->deductOrderInventory($order, "Order #{$orderNumber} restored from trash");
+            }
+        });
 
         return redirect()->route('admin.orders.index', ['status' => 'trashed'])
             ->with('success', app()->getLocale() === 'ar'
                 ? "تم استعادة الطلب [{$orderNumber}] بنجاح!"
                 : "Order [{$orderNumber}] restored successfully!");
+    }
+
+    private function isInactiveOrderStatus(string $status): bool
+    {
+        return in_array(strtolower(trim($status)), ['cancelled', 'returned'], true);
+    }
+
+    private function restoreOrderInventory(Order $order, string $movementType, string $reason): void
+    {
+        $order->loadMissing('items');
+        $defaultLoc = $order->channel === 'offline' ? 'offline' : 'online';
+
+        foreach ($order->items as $item) {
+            if (! $item->product_id || (int) $item->quantity <= 0) {
+                continue;
+            }
+
+            $product = \App\Models\Product::find($item->product_id);
+            if (! $product) {
+                continue;
+            }
+
+            $batchRestored = false;
+            $batchLoc = $defaultLoc;
+            $unitCost = (float) ($product->cost_price ?? 0);
+
+            if ($item->product_batch_id) {
+                $linkedBatch = \App\Models\ProductBatch::find($item->product_batch_id);
+                if ($linkedBatch) {
+                    $linkedBatch->restoreQuantity((int) $item->quantity);
+                    $batchLoc = $linkedBatch->location_id ?: $defaultLoc;
+                    $unitCost = (float) ($linkedBatch->unit_cost ?? $unitCost);
+                    $batchRestored = true;
+                }
+            }
+
+            \App\Services\InventoryService::adjustStock(
+                product: $product,
+                locationId: $batchLoc,
+                quantityDelta: (int) $item->quantity,
+                movementType: $movementType,
+                reason: $reason,
+                userName: auth()->user()?->name ?? 'System Admin',
+                sourceOrTarget: "Order #{$order->order_number}",
+                syncBatch: ! $batchRestored,
+                batchMeta: ['unit_cost' => $unitCost, 'update_product_cost' => false]
+            );
+        }
+    }
+
+    private function deductOrderInventory(Order $order, string $reason): void
+    {
+        $order->loadMissing('items');
+        $defaultLoc = $order->channel === 'offline' ? 'offline' : 'online';
+
+        foreach ($order->items as $item) {
+            if (! $item->product_id || (int) $item->quantity <= 0) {
+                continue;
+            }
+
+            $product = \App\Models\Product::find($item->product_id);
+            if (! $product) {
+                continue;
+            }
+
+            $qty = (int) $item->quantity;
+            $targetLoc = $defaultLoc;
+            $unitCost = (float) ($product->cost_price ?? 0);
+            $batchDeducted = false;
+
+            if ($item->product_batch_id) {
+                $linkedBatch = \App\Models\ProductBatch::find($item->product_batch_id);
+                if ($linkedBatch && (int) $linkedBatch->available_qty >= $qty) {
+                    $linkedBatch->deductQuantity($qty, $reason);
+                    $targetLoc = $linkedBatch->location_id ?: $defaultLoc;
+                    $unitCost = (float) ($linkedBatch->unit_cost ?? $unitCost);
+                    $batchDeducted = true;
+                }
+            }
+
+            \App\Services\InventoryService::adjustStock(
+                product: $product,
+                locationId: $targetLoc,
+                quantityDelta: -$qty,
+                movementType: 'Sales Issue',
+                reason: $reason,
+                userName: auth()->user()?->name ?? 'System Admin',
+                sourceOrTarget: "Order #{$order->order_number}",
+                syncBatch: ! $batchDeducted,
+                batchMeta: ['unit_cost' => $unitCost]
+            );
+        }
     }
 
     public function forceDelete(int $id): RedirectResponse

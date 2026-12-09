@@ -159,15 +159,6 @@ class GoodsReceiptController extends Controller
                             'status' => 'approved',
                         ]);
 
-                        // Update Product Cost Price using Weighted Average Cost (WAC - IAS 2) in inventory
-                        $currentStock = (int) ($product->stock_online ?? 0);
-                        $currentCost = (float) ($product->cost_price ?? 0);
-                        $newStockTotal = $currentStock + $qty;
-                        if ($newStockTotal > 0) {
-                            $product->cost_price = round((($currentStock * $currentCost) + ($qty * $effectiveBatchUnitCost)) / $newStockTotal, 4);
-                            $product->save();
-                        }
-
                         InventoryService::adjustStock(
                             $product,
                             $data['location_id'],
@@ -176,7 +167,8 @@ class GoodsReceiptController extends Controller
                             "GRN: {$grn->grn_number} (PO: {$po->po_number}) | Lot: {$batchNumber}",
                             auth()->user()?->name,
                             $po->supplier?->name_en ?? 'Supplier',
-                            false
+                            false,
+                            ['unit_cost' => $effectiveBatchUnitCost, 'update_product_cost' => true]
                         );
                     }
                 } else {
@@ -347,7 +339,8 @@ class GoodsReceiptController extends Controller
                             "Adjustment on GRN: {$goodsReceipt->grn_number} (PO: " . ($po?->po_number ?? 'N/A') . ")",
                             auth()->user()?->name,
                             $goodsReceipt->supplier?->name_en ?? 'Supplier',
-                            false
+                            false,
+                            ['unit_cost' => (float) ($productBatch?->unit_cost ?? $product->cost_price ?? 0), 'update_product_cost' => true]
                         );
                     }
                 } else {
@@ -459,7 +452,8 @@ class GoodsReceiptController extends Controller
                             "Deleted GRN {$goodsReceipt->grn_number}",
                             auth()->user()?->name,
                             $goodsReceipt->supplier?->name_en ?? 'Supplier',
-                            false
+                            false,
+                            ['unit_cost' => (float) ($productBatch?->unit_cost ?? $product->cost_price ?? 0)]
                         );
                     }
                 } else {

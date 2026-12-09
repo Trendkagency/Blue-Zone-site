@@ -2388,3 +2388,69 @@ html.dark .table td {
 .quick-action-btn:active {
   transform: translateY(0) !important;
 }
+
+/* ==========================================================================
+   GLOBAL ADMIN PRINT LAYOUT RESET
+   Strips navigation chrome, removes sidebar offset, and prevents clipping
+   ========================================================================== */
+@media print {
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .admin-sidebar,
+  .admin-sidebar-backdrop,
+  .admin-header,
+  .admin-mobile-toggle,
+  .modal-backdrop,
+  .bz-fcm-modal-backdrop,
+  .no-print {
+    display: none !important;
+  }
+
+  .admin-layout,
+  .admin-layout.sidebar-collapsed,
+  .dark .admin-layout {
+    display: block !important;
+    width: 100% !important;
+    min-height: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #FFFFFF !important;
+  }
+
+  .admin-main,
+  .admin-layout.sidebar-collapsed .admin-main {
+    display: block !important;
+    margin: 0 !important;
+    margin-inline-start: 0 !important;
+    margin-inline-end: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #FFFFFF !important;
+  }
+
+  .admin-content-body {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+}

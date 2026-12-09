@@ -7,6 +7,9 @@
         <a href="{{ route('admin.warehouses.index') }}" class="btn btn-secondary">
             <i class="fa-solid fa-warehouse mr-1.5 ml-1.5 text-indigo-400"></i> {{ app()->getLocale() === 'ar' ? 'المستودعات والمخازن' : 'Warehouses & Hubs' }}
         </a>
+        <a href="{{ route('admin.finance.inventory-report') }}" class="btn btn-secondary">
+            <i class="fa-solid fa-table-columns mr-1.5 ml-1.5 text-emerald-400"></i> {{ app()->getLocale() === 'ar' ? 'تقرير تقييم المخزون' : 'Inventory Valuation Report' }}
+        </a>
         <a href="{{ route('admin.inventory.allocator') }}" class="btn btn-primary" style="font-weight: 800;">
             <i class="fa-solid fa-network-wired mr-1.5 ml-1.5"></i> {{ app()->getLocale() === 'ar' ? 'موزع المخزون (Live)' : 'Stock Allocator (Live)' }}
         </a>

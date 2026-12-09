@@ -26,6 +26,8 @@ use App\Http\Controllers\Admin\InventoryController;
 use App\Http\Controllers\Admin\ProductRecipeController;
 use App\Http\Controllers\Admin\InvoiceController;
 use App\Http\Controllers\Admin\Finance\FinanceDashboardController;
+use App\Http\Controllers\Admin\Finance\CogsProfitabilityController;
+use App\Http\Controllers\Admin\Finance\InventoryReportController;
 use App\Http\Controllers\Admin\Finance\SalesInvoiceController;
 use App\Http\Controllers\Admin\Finance\PurchaseInvoiceController;
 use App\Http\Controllers\Admin\Finance\CustomerPaymentController;
@@ -934,6 +936,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::prefix('finance')->name('finance.')->group(function () {
             // 1. Finance Dashboard
             Route::get('/dashboard', [FinanceDashboardController::class, 'index'])->name('dashboard');
+
+            // 1.b COGS & Product Profitability Accounting Report
+            Route::get('/cogs-profitability', [CogsProfitabilityController::class, 'index'])->name('cogs-profitability');
+            Route::get('/cogs-profitability/export', [CogsProfitabilityController::class, 'export'])->name('cogs-profitability.export');
+
+            // 1.c Multi-Warehouse Inventory Valuation Report
+            Route::get('/inventory-report', [InventoryReportController::class, 'index'])->name('inventory-report');
+            Route::get('/inventory-report/export', [InventoryReportController::class, 'export'])->name('inventory-report.export');
 
             // 2. Sales Invoices
             Route::prefix('sales-invoices')->name('sales-invoices.')->group(function () {

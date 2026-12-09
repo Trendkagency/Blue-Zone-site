@@ -9,6 +9,7 @@ class InventoryMovement extends Model
 {
     protected $fillable = [
         'product_id',
+        'location_id',
         'product_name_en',
         'product_name_ar',
         'sku',
@@ -19,6 +20,8 @@ class InventoryMovement extends Model
         'quantity',
         'previous_qty',
         'new_qty',
+        'unit_cost',
+        'total_value',
         'date',
         'time',
         'user',
@@ -32,6 +35,8 @@ class InventoryMovement extends Model
             'quantity' => 'integer',
             'previous_qty' => 'integer',
             'new_qty' => 'integer',
+            'unit_cost' => 'decimal:4',
+            'total_value' => 'decimal:4',
         ];
     }
 

@@ -225,7 +225,8 @@ class FifoAllocationEngine
                         $reason ?? "Deducted via FEFO Batch {$batch->batch_number}",
                         $userName,
                         $reference ? get_class($reference) . " #{$reference->id}" : 'Invoice / Order',
-                        false
+                        false,
+                        ['product_batch_id' => $batch->id, 'unit_cost' => (float) ($alloc['unit_cost'] ?? $batch->unit_cost ?? 0)]
                     );
                 }
             }

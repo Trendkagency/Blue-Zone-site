@@ -406,7 +406,8 @@ class FinanceService
                                     "Bill {$invoice->invoice_number} | Batch: {$batchNumber}",
                                     auth()->user()?->name ?? 'Finance System',
                                     $invoice->supplier?->name_en ?? 'Supplier',
-                                    false
+                                    false,
+                                    ['product_batch_id' => $productBatchId, 'unit_cost' => (float) $price, 'update_product_cost' => true]
                                 );
                             }
                         }

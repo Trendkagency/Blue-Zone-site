@@ -269,8 +269,10 @@ class ProductController extends Controller
         ]);
 
         // Record initial inventory movement
+        $initUnitCost = (float) ($product->cost_price ?? 0);
         InventoryMovement::create([
             'product_id' => $product->id,
+            'location_id' => 'online',
             'product_name_en' => $product->name_en,
             'product_name_ar' => $product->name_ar,
             'sku' => $product->sku,
@@ -280,6 +282,8 @@ class ProductController extends Controller
             'quantity' => $product->stock_online,
             'previous_qty' => 0,
             'new_qty' => $product->stock_online,
+            'unit_cost' => $initUnitCost,
+            'total_value' => round((int) $product->stock_online * $initUnitCost, 4),
             'date' => now()->toDateString(),
             'time' => now()->format('H:i:s'),
             'user' => auth()->user()?->name ?? 'Clinical Admin',
