@@ -28,6 +28,7 @@ use App\Http\Controllers\Admin\InvoiceController;
 use App\Http\Controllers\Admin\Finance\FinanceDashboardController;
 use App\Http\Controllers\Admin\Finance\CogsProfitabilityController;
 use App\Http\Controllers\Admin\Finance\InventoryReportController;
+use App\Http\Controllers\Admin\Finance\AccountsReceivableStatementController;
 use App\Http\Controllers\Admin\Finance\SalesInvoiceController;
 use App\Http\Controllers\Admin\Finance\PurchaseInvoiceController;
 use App\Http\Controllers\Admin\Finance\CustomerPaymentController;
@@ -944,6 +945,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
             // 1.c Multi-Warehouse Inventory Valuation Report
             Route::get('/inventory-report', [InventoryReportController::class, 'index'])->name('inventory-report');
             Route::get('/inventory-report/export', [InventoryReportController::class, 'export'])->name('inventory-report.export');
+
+            // 1.d Accounts Receivable & Customer Statement Report
+            Route::get('/ar-statement', [AccountsReceivableStatementController::class, 'index'])->name('ar-statement');
+            Route::get('/ar-statement/export', [AccountsReceivableStatementController::class, 'export'])->name('ar-statement.export');
 
             // 2. Sales Invoices
             Route::prefix('sales-invoices')->name('sales-invoices.')->group(function () {

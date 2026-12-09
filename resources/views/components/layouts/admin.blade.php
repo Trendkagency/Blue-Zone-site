@@ -563,6 +563,13 @@
                                 <span>{{ app()->getLocale() === 'ar' ? 'تقرير المخزون والتقييم' : 'Inventory Report' }}</span>
                             </a>
 
+                            <!-- 1.d Accounts Receivable & Customer Statement -->
+                            <a href="{{ route('admin.finance.ar-statement') }}"
+                                class="sidebar-sublink {{ request()->routeIs('admin.finance.ar-statement*') ? 'active' : '' }}">
+                                <i class="fa-solid fa-file-invoice-dollar text-xs text-emerald-400"></i>
+                                <span>{{ app()->getLocale() === 'ar' ? 'كشف حساب العملاء (AR)' : 'AR & Customer Statement' }}</span>
+                            </a>
+
                             <!-- 2. Sales Invoices -->
                             <a href="{{ route('admin.finance.sales-invoices.index') }}"
                                 class="sidebar-sublink {{ request()->routeIs('admin.finance.sales-invoices.*') ? 'active' : '' }}">
