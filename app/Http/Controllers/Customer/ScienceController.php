@@ -25,20 +25,26 @@ class ScienceController extends Controller
         ];
         $slug = $aliases[$slug] ?? $slug;
 
+        $isInactiveInDb = false;
         try {
             // Check if product exists in database but is inactive
             $dbProduct = Product::where('slug', $slug)->first();
-            if ($dbProduct && (! $dbProduct->is_active || $dbProduct->status === 'inactive')) {
-                abort(404, 'Product science dossier not found.');
+            if ($dbProduct && ! $dbProduct->isEffectivelyActive()) {
+                $isInactiveInDb = true;
+                $product = null;
+            } else {
+                // Safely fetch active product with eager loaded category to avoid N+1 queries
+                $product = Product::with(['category', 'media'])
+                    ->active()
+                    ->where('slug', $slug)
+                    ->first();
             }
-
-            // Safely fetch active product with eager loaded category to avoid N+1 queries
-            $product = Product::with(['category', 'media'])
-                ->where('is_active', true)
-                ->where('slug', $slug)
-                ->first();
         } catch (\Throwable) {
             $product = null;
+        }
+
+        if ($isInactiveInDb) {
+            abort(404, 'Product science dossier not found.');
         }
 
         // Fallback to ViewModel if database is seeding or transitioning
@@ -57,7 +63,7 @@ class ScienceController extends Controller
         try {
             $relatedProducts = Product::with(['category', 'media'])
                 ->where('id', '!=', $productId)
-                ->where('is_active', true)
+                ->active()
                 ->orderBy('sort_order')
                 ->take(4)
                 ->get();

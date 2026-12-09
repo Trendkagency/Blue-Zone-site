@@ -68,7 +68,7 @@ class PurchaseOrderController extends Controller
         $this->authorize('create', PurchaseOrder::class);
         $suppliers = Supplier::where('is_active', true)->with('country')->orderBy('name_en')->get();
         $materials = RawMaterial::where('is_active', true)->orderBy('name_en')->get();
-        $products = Product::where('status', 'active')->orWhereNull('status')->orderBy('name_en')->get(['id', 'sku', 'name_en', 'name_ar', 'price', 'cost_price']);
+        $products = Product::active()->orderBy('name_en')->get(['id', 'sku', 'name_en', 'name_ar', 'price', 'cost_price']);
         $locations = Location::where('is_active', true)->get();
         $baseCurrency = \App\Services\CurrencyService::code();
         $supportedCurrencies = \App\Services\CurrencyService::supportedCurrencies();

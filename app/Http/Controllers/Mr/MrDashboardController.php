@@ -116,7 +116,7 @@ class MrDashboardController extends Controller
                 ->get();
         }
 
-        $availableProducts = Product::where('status', 'active')
+        $availableProducts = Product::active()
             ->orWhereNull('status')
             ->orderBy('name_en')
             ->get(['id', 'name_en', 'name_ar', 'sku']);

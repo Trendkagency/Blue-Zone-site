@@ -26,9 +26,7 @@ class HomeController extends Controller
         $content = ContentViewModel::all();
 
         try {
-            $dbProducts = \App\Models\Product::orderBy('id', 'desc')->with('category')->where(function ($q) {
-                $q->where('status', 'active')->orWhere('is_active', true);
-            })->get();
+            $dbProducts = \App\Models\Product::orderBy('id', 'desc')->with('category')->active()->get();
         } catch (\Throwable) {
             $dbProducts = collect();
         }
@@ -116,7 +114,7 @@ class HomeController extends Controller
 
         try {
             // This Is Feature Products 
-            $products = \App\Models\Product::with('category')->where('is_active', true)->orderBy('sort_order')->get();
+            $products = \App\Models\Product::with('category')->active()->orderBy('sort_order')->get();
             if ($products->isEmpty()) {
                 $products = collect(ProductViewModel::all());
             }

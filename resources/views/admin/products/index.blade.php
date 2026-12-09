@@ -915,7 +915,18 @@
                                         <i class="fa-solid fa-trash-can mr-1 ml-1"></i> {{ app()->getLocale() === 'ar' ? 'محذوف' : 'Trashed' }}
                                     </span>
                                 @else
-                                    <x-status-badge :status="$pStatus" />
+                                    @php $isRowActive = strtolower((string) $pStatus) === 'active'; @endphp
+                                    <button type="button"
+                                            onclick="toggleProductStatus(this, {{ $pId }})"
+                                            data-product-id="{{ $pId }}"
+                                            data-status="{{ strtolower((string) $pStatus) }}"
+                                            class="status-toggle-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold transition-all shadow-xs border cursor-pointer {{ $isRowActive ? 'bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800' : 'bg-rose-50 text-rose-700 border-rose-300 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800' }}"
+                                            title="{{ app()->getLocale() === 'ar' ? 'اضغط لتبديل حالة المنتج (نشط / غير نشط) عبر النظام بالكامل' : 'Click to toggle Active / Inactive across the entire system' }}">
+                                        <span class="w-2 h-2 rounded-full {{ $isRowActive ? 'bg-emerald-500 ring-2 ring-emerald-300/50 dark:ring-emerald-700/50' : 'bg-rose-500' }}"></span>
+                                        <span>
+                                            {{ $isRowActive ? (app()->getLocale() === 'ar' ? 'نشط' : 'Active') : (strtolower((string) $pStatus) === 'draft' ? (app()->getLocale() === 'ar' ? 'مسودة' : 'Draft') : (app()->getLocale() === 'ar' ? 'غير نشط' : 'Inactive')) }}
+                                        </span>
+                                    </button>
                                 @endif
                             </td>
                             <td>
@@ -1166,6 +1177,54 @@
             } catch (err) {
                 console.error(err);
                 alert('Connection error while toggling landing state');
+                button.innerHTML = originalHtml;
+            } finally {
+                button.disabled = false;
+                button.style.opacity = '1';
+            }
+        }
+
+        async function toggleProductStatus(button, productId) {
+            const originalHtml = button.innerHTML;
+            button.disabled = true;
+            button.style.opacity = '0.7';
+
+            try {
+                const response = await fetch(`{{ url('admin/products') }}/${productId}/toggle-status`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                        'Accept': 'application/json'
+                    }
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    const isActive = !!data.is_active;
+                    button.setAttribute('data-status', data.status);
+                    const isAr = {{ app()->getLocale() === 'ar' ? 'true' : 'false' }};
+                    const label = isActive ? (isAr ? 'نشط' : 'Active') : (isAr ? 'غير نشط' : 'Inactive');
+
+                    if (isActive) {
+                        button.className = "status-toggle-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold transition-all shadow-xs border cursor-pointer bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800";
+                        button.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-emerald-300/50 dark:ring-emerald-700/50"></span><span>${label}</span>`;
+                    } else {
+                        button.className = "status-toggle-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold transition-all shadow-xs border cursor-pointer bg-rose-50 text-rose-700 border-rose-300 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800";
+                        button.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span><span>${label}</span>`;
+                    }
+
+                    if (typeof showToast === 'function') {
+                        showToast(data.message, 'success');
+                    }
+                } else {
+                    alert(data.message || 'Error toggling product status');
+                    button.innerHTML = originalHtml;
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Connection error while toggling product status');
                 button.innerHTML = originalHtml;
             } finally {
                 button.disabled = false;

@@ -74,7 +74,7 @@ class QuotationController extends Controller
     public function create(): View
     {
         $customers = Customer::orderBy('name')->get();
-        $products = Product::where('is_active', true)->orderBy('name_en')->get();
+        $products = Product::active()->orderBy('name_en')->get();
         $nextQuoteNumber = Quotation::generateNumber();
 
         return view('admin.sales.quotations.create', [
@@ -287,7 +287,7 @@ class QuotationController extends Controller
         }
 
         $customers = Customer::orderBy('name')->get(['id', 'name', 'email', 'phone']);
-        $products = Product::where('status', 'active')->orderBy('name_en')->get(['id', 'name_en', 'name_ar', 'price', 'sku', 'type']);
+        $products = Product::active()->orderBy('name_en')->get(['id', 'name_en', 'name_ar', 'price', 'sku', 'type']);
 
         return view('admin.sales.quotations.edit', [
             'quotation' => $quotation,

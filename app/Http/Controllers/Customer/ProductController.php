@@ -22,10 +22,21 @@ class ProductController extends Controller
         ];
         $slug = $aliases[$slug] ?? $slug;
 
+        $dbProductExists = false;
         try {
-            $product = Product::with(['category', 'media'])->where('slug', $slug)->first();
+            $dbProduct = Product::with(['category', 'media'])->where('slug', $slug)->first();
+            if ($dbProduct) {
+                $dbProductExists = true;
+                $product = $dbProduct->isEffectivelyActive() ? $dbProduct : null;
+            } else {
+                $product = null;
+            }
         } catch (\Throwable) {
             $product = null;
+        }
+
+        if ($dbProductExists && ! $product) {
+            abort(404);
         }
 
         if (!$product) {
@@ -42,7 +53,7 @@ class ProductController extends Controller
         try {
             $relatedProducts = Product::with(['category', 'media'])
                 ->where('id', '!=', $productId)
-                ->where('is_active', true)
+                ->active()
                 ->take(3)
                 ->get();
         } catch (\Throwable) {

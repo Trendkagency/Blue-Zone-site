@@ -96,7 +96,7 @@ class MrDashboardController extends Controller
         $availableDoctors = $availableDoctorsQuery->orderBy('name')->get();
 
         // 5. Active Products for Visit Sampling & Promotion
-        $products = Product::where('is_active', true)
+        $products = Product::active()
             ->select('id', 'name_en', 'name_ar', 'sku')
             ->orderBy('name_en')
             ->get();

@@ -59,7 +59,7 @@ class SupplierQuotationController extends Controller
     {
         $suppliers = Supplier::with('country')->orderByDesc('is_active')->orderBy('name_en')->get();
         $rawMaterials = RawMaterial::orderBy('name_en')->get(['id', 'name_en', 'name_ar', 'code', 'standard_cost', 'unit_of_measure']);
-        $products = Product::orderBy('name_en')->get(['id', 'name_en', 'name_ar', 'sku', 'cost_price']);
+        $products = Product::active()->orderBy('name_en')->get(['id', 'name_en', 'name_ar', 'sku', 'cost_price']);
         $supportedCurrencies = \App\Services\CurrencyService::supportedCurrencies();
         $currencies = array_keys($supportedCurrencies);
         $baseCurrency = \App\Services\CurrencyService::code();
@@ -178,7 +178,7 @@ class SupplierQuotationController extends Controller
         $supplierQuotation->load(['items.rawMaterial', 'items.product', 'supplier.country']);
         $suppliers = Supplier::with('country')->orderByDesc('is_active')->orderBy('name_en')->get();
         $rawMaterials = RawMaterial::orderBy('name_en')->get(['id', 'name_en', 'name_ar', 'code', 'standard_cost', 'unit_of_measure']);
-        $products = Product::orderBy('name_en')->get(['id', 'name_en', 'name_ar', 'sku', 'cost_price']);
+        $products = Product::active()->orderBy('name_en')->get(['id', 'name_en', 'name_ar', 'sku', 'cost_price']);
         $supportedCurrencies = \App\Services\CurrencyService::supportedCurrencies();
         $currencies = array_keys($supportedCurrencies);
         $baseCurrency = \App\Services\CurrencyService::code();

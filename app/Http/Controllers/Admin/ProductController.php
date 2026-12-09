@@ -116,9 +116,7 @@ class ProductController extends Controller
             'landing_products_cta_text_ar' => \App\Models\Setting::get('landing_products_cta_text_ar', 'عرض جميع المستحضرات'),
         ];
 
-        $landingProductsCount = Product::where(function ($q) {
-            $q->where('status', 'active')->orWhere('is_active', true);
-        })->where('show_on_landing', true)->count();
+        $landingProductsCount = Product::active()->where('show_on_landing', true)->count();
 
         $detailsSettings = $this->getGlobalDetailsSettings();
         $buttonSettings = $this->getGlobalButtonSettings();
@@ -154,7 +152,7 @@ class ProductController extends Controller
             'taxInfo' => $taxInfo,
             'detailsSettings' => $this->getGlobalDetailsSettings(),
             'rawMaterials' => RawMaterial::where('is_active', true)->orderBy('name_en')->get(),
-            'allProducts' => Product::select('id', 'name_en', 'name_ar', 'price', 'sale_price', 'image', 'sku')->get(),
+            'allProducts' => Product::active()->select('id', 'name_en', 'name_ar', 'price', 'sale_price', 'image', 'sku')->get(),
         ]);
     }
 
@@ -492,7 +490,7 @@ class ProductController extends Controller
             'detailsSettings' => $this->getGlobalDetailsSettings(),
             'sectionSettings' => $dbProduct?->section_settings ?? ($product['section_settings'] ?? []),
             'rawMaterials' => RawMaterial::where('is_active', true)->orderBy('name_en')->get(),
-            'allProducts' => Product::select('id', 'name_en', 'name_ar', 'price', 'sale_price', 'image', 'sku')->where('id', '!=', $id)->get(),
+            'allProducts' => Product::active()->select('id', 'name_en', 'name_ar', 'price', 'sale_price', 'image', 'sku')->where('id', '!=', $id)->get(),
         ]);
     }
 
@@ -1256,6 +1254,39 @@ class ProductController extends Controller
             return response()->json([
                 'success' => true,
                 'show_on_landing' => (bool) $product->show_on_landing,
+                'product_id' => $product->id,
+                'product_name' => $prodName,
+                'message' => $message,
+            ]);
+        }
+
+        return redirect()->back()->with('success', $message);
+    }
+
+    /**
+     * Toggle product publication status (Active <-> Inactive) with full system sync via ProductObserver.
+     */
+    public function toggleStatus(Request $request, int $id): RedirectResponse|\Illuminate\Http\JsonResponse
+    {
+        $product = Product::findOrFail($id);
+        $newStatus = $product->isEffectivelyActive() ? 'inactive' : 'active';
+        $product->status = $newStatus;
+        $product->is_active = ($newStatus === 'active');
+        $product->save();
+
+        \Illuminate\Support\Facades\Cache::flush();
+
+        $prodName = app()->getLocale() === 'ar' && ! empty($product->name_ar) ? $product->name_ar : $product->name_en;
+        $isActive = $product->isEffectivelyActive();
+        $message = $isActive
+            ? (app()->getLocale() === 'ar' ? "تم تفعيل المنتج [{$prodName}] ومزامنته مع كافة أقسام النظام!" : "Product [{$prodName}] is now Active across the entire system!")
+            : (app()->getLocale() === 'ar' ? "تم تعطيل المنتج [{$prodName}] وإخفاؤه من المتجر والـ Bundles والعمليات الجديدة!" : "Product [{$prodName}] is now Inactive and hidden from Storefront, Bundles & new operations!");
+
+        if ($request->wantsJson() || $request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'status' => $product->status,
+                'is_active' => $isActive,
                 'product_id' => $product->id,
                 'product_name' => $prodName,
                 'message' => $message,

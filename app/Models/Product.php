@@ -59,6 +59,7 @@ class Product extends Model implements HasMedia
         'is_best_seller',
         'is_new',
         'status',
+        'is_active',
         'rating',
         'reviews_count',
         'image',
@@ -103,6 +104,7 @@ class Product extends Model implements HasMedia
             'landing_order' => 'integer',
             'is_best_seller' => 'boolean',
             'is_new' => 'boolean',
+            'is_active' => 'boolean',
             'enable_backorders' => 'boolean',
             'shelf_life_months' => 'integer',
             'packaging_overhead_cost' => 'decimal:4',
@@ -197,13 +199,27 @@ class Product extends Model implements HasMedia
     }
 
     /**
+     * Single Source of Truth scope for active/published products across the entire platform.
+     */
+    public function scopeActive($query)
+    {
+        return $query->where('status', 'active')->where('is_active', true);
+    }
+
+    /**
+     * Determine whether this product is effectively active and available for sale/selection.
+     */
+    public function isEffectivelyActive(): bool
+    {
+        return strtolower((string) $this->status) === 'active' && (bool) $this->is_active;
+    }
+
+    /**
      * Scope query to active products configured to display on the landing page.
      */
     public function scopeForLanding($query)
     {
-        return $query->where(function ($q) {
-            $q->where('status', 'active')->orWhere('is_active', true);
-        })
+        return $query->active()
             ->where('show_on_landing', true)
             ->orderBy('landing_order', 'asc')
             ->orderBy('sort_order', 'asc')
@@ -1141,9 +1157,7 @@ class Product extends Model implements HasMedia
 
         $bundleProducts = self::whereIn('id', $bundle['product_ids'])
             ->where('id', '!=', $this->id)
-            ->where(function ($q) {
-                $q->where('status', 'active')->orWhere('is_active', true);
-            })
+            ->active()
             ->get();
 
         if ($bundleProducts->isEmpty()) {

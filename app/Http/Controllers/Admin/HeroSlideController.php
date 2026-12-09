@@ -19,7 +19,7 @@ class HeroSlideController extends Controller
     public function index()
     {
         $slides = HeroSlide::with('product')->ordered()->get();
-        $products = Product::where('status', 'active')
+        $products = Product::active()
             ->orWhere('is_active', true)
             ->select('id', 'name_en', 'name_ar', 'slug', 'image', 'rating', 'price')
             ->orderBy('name_en')

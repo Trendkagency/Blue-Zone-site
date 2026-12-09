@@ -66,6 +66,11 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(\App\Services\InventoryReportService::class, function () {
             return new \App\Services\InventoryReportService();
         });
+
+        // Singleton pattern: AccountsReceivableStatementService
+        $this->app->singleton(\App\Services\AccountsReceivableStatementService::class, function () {
+            return new \App\Services\AccountsReceivableStatementService();
+        });
     }
 
     /**
@@ -110,7 +115,8 @@ class AppServiceProvider extends ServiceProvider
             return "<?php echo \App\Services\CurrencyService::code(); ?>";
         });
 
-        // Observer pattern: Orders, Inventory items, movements, MR visits, and Areas observers
+        // Observer pattern: Orders, Products, Inventory items, movements, MR visits, and Areas observers
+        \App\Models\Product::observe(\App\Observers\ProductObserver::class);
         \App\Models\Order::observe(\App\Observers\OrderObserver::class);
         \App\Models\InventoryItem::observe(\App\Observers\InventoryItemObserver::class);
         \App\Models\InventoryMovement::observe(\App\Observers\InventoryMovementObserver::class);

@@ -137,6 +137,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('/details-section-settings', [ProductController::class, 'updateDetailsSectionSettings'])->middleware('permission:products.edit')->name('details-section-settings');
             Route::post('/button-settings', [ProductController::class, 'updateButtonSettings'])->middleware('permission:products.edit')->name('button-settings');
             Route::post('/{id}/toggle-landing', [ProductController::class, 'toggleLandingVisibility'])->middleware('permission:products.edit')->name('toggle-landing');
+            Route::post('/{id}/toggle-status', [ProductController::class, 'toggleStatus'])->middleware('permission:products.edit')->name('toggle-status');
             Route::get('/create', [ProductController::class, 'create'])->middleware('permission:products.create')->name('create');
             Route::post('/', [ProductController::class, 'store'])->middleware('permission:products.create')->name('store');
             Route::get('/{id}', [ProductController::class, 'show'])->middleware('permission:products.view')->name('show');

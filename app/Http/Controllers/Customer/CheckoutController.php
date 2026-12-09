@@ -81,10 +81,17 @@ class CheckoutController extends Controller
             'payment_method' => ['required', 'string', 'in:stripe,card,cod'],
         ]);
 
-        // Verify stock online for each item
+        // Verify active status and stock online for each item
         foreach ($summary['items'] as $item) {
             $product = Product::find($item['id']);
-            if (!$product || (int)$product->stock_online < (int)$item['quantity']) {
+            if (!$product || !$product->isEffectivelyActive()) {
+                $pName = app()->getLocale() === 'ar' ? ($product?->name_ar ?? $item['name_ar']) : ($product?->name_en ?? $item['name_en']);
+                return redirect()->route('customer.cart')
+                    ->with('error', app()->getLocale() === 'ar'
+                        ? "عذراً، تركيبة [{$pName}] لم تعد متاحة للبيع حالياً. يرجى إزالتها من السلة للمتابعة."
+                        : "Formulation [{$pName}] is no longer available for sale. Please remove it from your cart to continue.");
+            }
+            if ((int)$product->stock_online < (int)$item['quantity']) {
                 $pName = app()->getLocale() === 'ar' ? ($product?->name_ar ?? $item['name_ar']) : ($product?->name_en ?? $item['name_en']);
                 return redirect()->route('customer.cart')
                     ->with('error', app()->getLocale() === 'ar'

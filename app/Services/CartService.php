@@ -65,6 +65,11 @@ class CartService
 
         $itemData = null;
         if ($productModel) {
+            if (! $productModel->isEffectivelyActive()) {
+                throw new InvalidArgumentException(app()->getLocale() === 'ar'
+                    ? "عذراً، تركيبة [{$productModel->name_ar}] غير متاحة حالياً."
+                    : "Formulation [{$productModel->name_en}] is currently unavailable.");
+            }
             $maxStock = (int) ($productModel->stock_online ?? 99);
             if ($maxStock <= 0) {
                 throw new InvalidArgumentException(app()->getLocale() === 'ar' 

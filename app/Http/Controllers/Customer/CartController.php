@@ -20,7 +20,7 @@ class CartController extends Controller
     public function index(): View
     {
         $summary = CartService::getSummary();
-        $crossSell = Product::where('status', 'Active')
+        $crossSell = Product::active()
             ->whereNotIn('id', array_column($summary['items'], 'id'))
             ->take(3)
             ->get();

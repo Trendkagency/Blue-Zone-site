@@ -56,7 +56,7 @@ class VisitController extends Controller
                 ->get();
         }
 
-        $products = Product::where('is_active', true)
+        $products = Product::active()
             ->select('id', 'name_en', 'name_ar')
             ->orderBy('name_en')
             ->get();

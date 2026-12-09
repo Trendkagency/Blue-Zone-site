@@ -72,7 +72,7 @@ class WorkOrderController extends Controller
         $this->authorize('create', WorkOrder::class);
 
         // Eager load recipe items to prevent lazy loading violations
-        $products = Product::where('status', 'active')
+        $products = Product::active()
             ->with(['recipeItems.rawMaterial'])
             ->withCount('recipeItems')
             ->orderBy('name_en')
