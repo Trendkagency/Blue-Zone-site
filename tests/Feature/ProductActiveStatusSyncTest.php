@@ -127,7 +127,7 @@ class ProductActiveStatusSyncTest extends TestCase
         $this->assertFalse($allProducts->contains('id', $companion->id));
 
         // 3. Storefront direct product URL returns 404
-        $this->get(route('customer.products.show', $companion->slug))->assertNotFound();
+        $this->get(route('customer.product.show', $companion->slug))->assertNotFound();
 
         // 4. CartService rejects adding inactive product
         $this->expectException(InvalidArgumentException::class);

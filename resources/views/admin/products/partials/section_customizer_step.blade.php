@@ -1098,33 +1098,37 @@
                                         </div>
 
                                         <!-- Live Dynamic Calculation HUD Card -->
-                                        <div class="p-4 rounded-2xl bg-gradient-to-br from-[#02131F] to-[#0A4F78] text-white space-y-3 shadow-lg border border-white/10" id="bundleLiveCalculationHUD">
-                                            <div class="flex items-center justify-between text-xs font-mono border-b border-white/10 pb-2">
-                                                <span class="flex items-center gap-1.5 text-pink-300 font-bold">
+                                        <div class="p-4 rounded-2xl text-white space-y-3 shadow-lg border border-sky-400/25"
+                                             id="bundleLiveCalculationHUD"
+                                             style="background: linear-gradient(135deg, #031827 0%, #0A4F78 100%); color: #FFFFFF;">
+                                            <div class="flex items-center justify-between text-xs font-mono pb-2" style="border-bottom: 1px solid rgba(255, 255, 255, 0.14);">
+                                                <span class="flex items-center gap-1.5 font-bold" style="color: #F9A8D4;">
                                                     <i class="fa-solid fa-calculator"></i>
                                                     {{ $isAr ? 'الحساب التلقائي لأسعار باقة البروتوكول:' : 'Protocol Bundle Pricing Breakdown:' }}
                                                 </span>
-                                                <span class="px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-200 text-[10px] font-bold" id="bundleItemCountPill">
+                                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold"
+                                                      id="bundleItemCountPill"
+                                                      style="background: rgba(236, 72, 153, 0.28); color: #FDF2F8; border: 1px solid rgba(244, 114, 182, 0.45);">
                                                     1 + 0 items
                                                 </span>
                                             </div>
 
                                             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                                                <div class="bg-white/5 p-2 rounded-xl">
-                                                    <div class="text-[10px] text-white/60 uppercase font-mono">{{ $isAr ? 'المنتج الحالي' : 'Primary Product' }}</div>
-                                                    <div class="text-xs font-mono font-bold text-white mt-0.5">{{ currency_symbol() }} <span id="hudPrimaryPrice">{{ number_format($currentProductPrice, 2) }}</span></div>
+                                                <div class="p-2.5 rounded-xl" style="background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.14);">
+                                                    <div class="text-[10px] uppercase font-mono font-bold" style="color: #CBD5E1;">{{ $isAr ? 'المنتج الحالي' : 'Primary Product' }}</div>
+                                                    <div class="text-xs font-mono font-black mt-0.5" style="color: #FFFFFF;">{{ currency_symbol() }} <span id="hudPrimaryPrice">{{ number_format($currentProductPrice, 2) }}</span></div>
                                                 </div>
-                                                <div class="bg-white/5 p-2 rounded-xl">
-                                                    <div class="text-[10px] text-white/60 uppercase font-mono">{{ $isAr ? 'المجموع الأصلي' : 'Original Total' }}</div>
-                                                    <div class="text-xs font-mono font-bold text-slate-300 mt-0.5 line-through">{{ currency_symbol() }} <span id="hudOriginalTotal">{{ number_format($currentProductPrice, 2) }}</span></div>
+                                                <div class="p-2.5 rounded-xl" style="background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.14);">
+                                                    <div class="text-[10px] uppercase font-mono font-bold" style="color: #CBD5E1;">{{ $isAr ? 'المجموع الأصلي' : 'Original Total' }}</div>
+                                                    <div class="text-xs font-mono font-bold mt-0.5 line-through" style="color: #E2E8F0;">{{ currency_symbol() }} <span id="hudOriginalTotal">{{ number_format($currentProductPrice, 2) }}</span></div>
                                                 </div>
-                                                <div class="bg-pink-500/15 p-2 rounded-xl border border-pink-500/30">
-                                                    <div class="text-[10px] text-pink-300 uppercase font-mono">{{ $isAr ? 'قيمة الخصم' : 'Savings' }}</div>
-                                                    <div class="text-xs font-mono font-black text-pink-400 mt-0.5">-{{ currency_symbol() }} <span id="hudDiscountAmount">0.00</span></div>
+                                                <div class="p-2.5 rounded-xl" style="background: rgba(236, 72, 153, 0.22); border: 1px solid rgba(244, 114, 182, 0.5);">
+                                                    <div class="text-[10px] uppercase font-mono font-bold" style="color: #FBCFE8;">{{ $isAr ? 'قيمة الخصم' : 'Savings' }}</div>
+                                                    <div class="text-xs font-mono font-black mt-0.5" style="color: #FCE7F3;">-{{ currency_symbol() }} <span id="hudDiscountAmount">0.00</span></div>
                                                 </div>
-                                                <div class="bg-emerald-500/20 p-2 rounded-xl border border-emerald-500/40">
-                                                    <div class="text-[10px] text-[#B8D98A] uppercase font-mono">{{ $isAr ? 'السعر النهائي للباقة' : 'Bundle Price' }}</div>
-                                                    <div class="text-sm font-mono font-black text-[#67B34A] mt-0.5">{{ currency_symbol() }} <span id="hudFinalPrice">{{ number_format($currentProductPrice, 2) }}</span></div>
+                                                <div class="p-2.5 rounded-xl" style="background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(52, 211, 153, 0.55);">
+                                                    <div class="text-[10px] uppercase font-mono font-bold" style="color: #D1FAE5;">{{ $isAr ? 'السعر النهائي للباقة' : 'Bundle Price' }}</div>
+                                                    <div class="text-sm font-mono font-black mt-0.5" style="color: #86EFAC;">{{ currency_symbol() }} <span id="hudFinalPrice">{{ number_format($currentProductPrice, 2) }}</span></div>
                                                 </div>
                                             </div>
                                         </div>
@@ -1168,24 +1172,25 @@
             <div class="rounded-3xl bg-white dark:bg-[#031827] border border-slate-200/90 dark:border-slate-800 shadow-xl overflow-hidden">
                 
                 <!-- Studio Header & Viewport Mode Switcher -->
-                <div class="p-4 bg-gradient-to-r from-[#02131F] to-[#0A4F78] text-white flex items-center justify-between border-b border-white/10">
+                <div class="p-4 text-white flex items-center justify-between border-b border-white/10"
+                     style="background: linear-gradient(90deg, #031827 0%, #0A4F78 100%); color: #FFFFFF;">
                     <div class="flex items-center gap-2">
                         <span class="w-2.5 h-2.5 rounded-full bg-[#67B34A] bz-live-dot"></span>
-                        <h4 class="text-xs font-black tracking-wider uppercase">
+                        <h4 class="text-xs font-black tracking-wider uppercase" style="color: #FFFFFF; margin: 0;">
                             {{ $isAr ? 'معاينة حية للمتجر' : 'Live Storefront Simulator' }}
                         </h4>
                     </div>
 
                     <div class="flex items-center gap-2">
                         <!-- Preview Device Toggle -->
-                        <div class="inline-flex rounded-lg p-0.5 bg-black/30 border border-white/15">
+                        <div class="inline-flex rounded-lg p-0.5" style="background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.2);">
                             <button type="button" onclick="setStudioPreviewMode('desktop')" id="btnPreviewDesktop"
                                     class="px-2.5 py-1 rounded-md text-[10px] font-bold text-white bg-white/20 transition-all flex items-center gap-1">
                                 <i class="fa-solid fa-display"></i>
                                 <span>Desktop</span>
                             </button>
                             <button type="button" onclick="setStudioPreviewMode('mobile')" id="btnPreviewMobile"
-                                    class="px-2.5 py-1 rounded-md text-[10px] font-bold text-white/70 hover:text-white transition-all flex items-center gap-1">
+                                    class="px-2.5 py-1 rounded-md text-[10px] font-bold text-white/80 hover:text-white transition-all flex items-center gap-1">
                                 <i class="fa-solid fa-mobile-screen"></i>
                                 <span>Mobile</span>
                             </button>
@@ -1193,7 +1198,8 @@
 
                         <!-- Language Switch -->
                         <button type="button" onclick="toggleStudioPreviewLang()" id="btnPreviewLang"
-                                class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-mono font-bold text-white border border-white/15 transition-all">
+                                class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold text-white transition-all"
+                                style="background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25);">
                             {{ $isAr ? 'AR' : 'EN' }}
                         </button>
                     </div>
@@ -1231,7 +1237,11 @@
                                 $enDesktop = array_key_exists('enabled_desktop', $sConf) ? (bool) $sConf['enabled_desktop'] : true;
                                 $enMobile = array_key_exists('enabled_mobile', $sConf) ? (bool) $sConf['enabled_mobile'] : true;
                                 $defOpen = array_key_exists('default_open', $sConf) ? (bool) $sConf['default_open'] : ($sDef['default_open'] ?? false);
-                                $tTitle = !empty($sConf['title_' . app()->getLocale()]) ? $sConf['title_' . app()->getLocale()] : ($sConf['title_en'] ?? $sDef['default_title_' . app()->getLocale()]);
+                                $tTitle = !empty($sConf['title_' . app()->getLocale()])
+                                    ? $sConf['title_' . app()->getLocale()]
+                                    : (!empty($sConf['title_en'])
+                                        ? $sConf['title_en']
+                                        : ($sDef['default_title_' . app()->getLocale()] ?? $sDef['default_title_en'] ?? ucfirst(str_replace('_', ' ', $sKey))));
                             @endphp
                             <div class="sim-section-card rounded-xl bg-white dark:bg-[#062B49] border border-slate-200/70 dark:border-slate-800 overflow-hidden transition-all duration-200"
                                  id="sim-sec-{{ $sKey }}"
