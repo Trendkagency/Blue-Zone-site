@@ -192,7 +192,10 @@ class WarehouseController extends Controller
     {
         $warehouse = Location::findOrFail($id);
 
-        $query = InventoryItem::with(['product', 'product.category'])
+        $query = InventoryItem::with([
+                'product' => fn ($q) => $q->withTrashed(),
+                'product.category',
+            ])
             ->where('location_id', $warehouse->id)
             ->join('products', 'inventory_items.product_id', '=', 'products.id')
             ->select('inventory_items.*');

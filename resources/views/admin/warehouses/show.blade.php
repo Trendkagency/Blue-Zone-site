@@ -129,17 +129,20 @@
                                 <td>
                                     <div class="flex items-center gap-3">
                                         <div class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-bold text-xs border border-slate-200 dark:border-slate-700 flex-shrink-0">
-                                            {{ Str::substr($item->product->name_en ?? 'P', 0, 2) }}
+                                            {{ Str::substr($item->product?->name_en ?? $item->product?->name_ar ?? 'P', 0, 2) }}
                                         </div>
                                         <div>
                                             <div class="font-bold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-                                                {{ app()->getLocale() === 'ar' ? $item->product->name_ar : $item->product->name_en }}
+                                                {{ (app()->getLocale() === 'ar'
+                                                    ? ($item->product?->name_ar ?? $item->product?->name_en)
+                                                    : ($item->product?->name_en ?? $item->product?->name_ar))
+                                                    ?? (app()->getLocale() === 'ar' ? 'منتج محذوف' : 'Deleted Product') }}
                                             </div>
                                             <div class="text-[11px] text-slate-500 dark:text-slate-400">{{ $item->variant_en ?? 'Standard' }}</div>
                                         </div>
                                     </div>
                                 </td>
-                                <td class="font-mono text-slate-700 dark:text-slate-300 font-semibold">{{ $item->product->sku ?? $item->sku }}</td>
+                                <td class="font-mono text-slate-700 dark:text-slate-300 font-semibold">{{ $item->product?->sku ?? $item->sku ?? '—' }}</td>
                                 <td style="text-align: center;" class="font-bold text-slate-900 dark:text-white text-sm">{{ $item->current_stock }}</td>
                                 <td style="text-align: center;" class="font-mono text-slate-500 dark:text-slate-400">{{ $item->reserved_stock }}</td>
                                 <td style="text-align: center;" class="font-bold {{ $item->available_stock > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400' }} text-sm">{{ $item->available_stock }}</td>

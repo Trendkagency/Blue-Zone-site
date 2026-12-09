@@ -248,4 +248,41 @@ class WarehouseManagementTest extends TestCase
         $this->assertDatabaseMissing('locations', ['id' => 'wh_khobar']);
         $this->assertDatabaseMissing('inventory_items', ['location_id' => 'wh_khobar']);
     }
+
+    public function test_admin_can_view_warehouse_when_inventory_item_product_is_soft_deleted(): void
+    {
+        $this->product->delete();
+
+        $response = $this->actingAs($this->admin, 'web')->get(route('admin.warehouses.show', 'online'));
+
+        $response->assertStatus(200);
+        $response->assertSee('Longevity NMN Complex');
+        $response->assertSee($this->product->sku);
+    }
+
+    public function test_warehouse_show_view_handles_inventory_item_with_null_product(): void
+    {
+        $warehouse = Location::findOrFail('online');
+        $orphanItem = InventoryItem::where('location_id', 'online')->firstOrFail();
+        $orphanItem->setRelation('product', null);
+
+        $stockItems = new \Illuminate\Pagination\LengthAwarePaginator(
+            collect([$orphanItem]),
+            1,
+            25
+        );
+
+        $html = view('admin.warehouses.show', [
+            'warehouse' => $warehouse,
+            'stockItems' => $stockItems,
+            'totalUnits' => 0,
+            'capacity' => 10000,
+            'utilizationPercent' => 0,
+            'valuation' => 0,
+            'recentMovements' => collect(),
+            'allLocations' => collect(),
+        ])->render();
+
+        $this->assertStringContainsString('Deleted Product', $html);
+    }
 }
