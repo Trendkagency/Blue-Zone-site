@@ -157,7 +157,7 @@
                             </div>
                             <div>
                                 <label class="form-label font-bold text-xs">{{ app()->getLocale() === 'ar' ? 'تاريخ انتهاء الصلاحية (Expiry)' : 'Expiry Date' }}</label>
-                                <input type="date" name="expiry_date" value="{{ $workOrder->product ? $workOrder->product->calculateDefaultExpiryDate(now())->format('Y-m-d') : now()->addMonths(24)->toDateString() }}" class="form-control text-sm font-mono font-bold">
+                                <input type="date" name="expiry_date" value="{{ $workOrder->product ? $workOrder->product->calculateDefaultExpiryDate(now()) : now()->addMonths(24)->toDateString() }}" class="form-control text-sm font-mono font-bold">
                             </div>
                         </div>
                         <div>

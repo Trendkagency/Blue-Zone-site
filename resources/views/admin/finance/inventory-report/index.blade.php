@@ -54,12 +54,267 @@
             border-top-color: #475569;
             border-bottom-color: #38BDF8;
         }
+        .inv-print-only {
+            display: none;
+        }
         @media print {
-            .no-print { display: none !important; }
-            body { background: #FFFFFF !important; color: #000000 !important; }
-            .card { box-shadow: none !important; border-color: #CBD5E1 !important; }
+            @page {
+                size: A4 landscape;
+                margin: 9mm 9mm 11mm 9mm;
+            }
+
+            html,
+            body {
+                background: #FFFFFF !important;
+                color: #0F172A !important;
+                font-size: 9pt !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            /* Hide screen-only chrome & duplicate page title */
+            .no-print,
+            .page-header,
+            .admin-sidebar,
+            .admin-sidebar-backdrop,
+            .admin-header {
+                display: none !important;
+            }
+
+            /* Reveal print-only executive header & sign-off footer */
+            .inv-print-only {
+                display: block !important;
+            }
+            .inv-print-header {
+                display: flex !important;
+                align-items: flex-start !important;
+                justify-content: space-between !important;
+                gap: 12px !important;
+                padding-bottom: 8px !important;
+                margin-bottom: 10px !important;
+                border-bottom: 2px solid #1F4E78 !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            /* Neutralize Dark Mode & Card Shadows for crisp light-paper ink */
+            .card,
+            .dark .card {
+                background: #FFFFFF !important;
+                color: #0F172A !important;
+                box-shadow: none !important;
+                border: 1px solid #CBD5E1 !important;
+                border-radius: 6px !important;
+            }
+
+            /* Eliminate horizontal clipping & scrollbars in print */
+            .inv-table-card,
+            .inv-table-scroll,
+            .overflow-x-auto,
+            .overflow-hidden {
+                overflow: visible !important;
+                max-width: 100% !important;
+            }
+
+            /* Force KPI strip into 4 equal horizontal columns */
+            .inv-kpi-grid {
+                display: grid !important;
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+                gap: 6px !important;
+                margin-bottom: 10px !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+            .inv-kpi-grid .card {
+                padding: 7px 9px !important;
+                background: #F8FAFC !important;
+                border-color: #CBD5E1 !important;
+            }
+            .inv-kpi-grid .text-xl,
+            .inv-kpi-grid .text-lg {
+                font-size: 11.5pt !important;
+                line-height: 1.2 !important;
+                margin-top: 3px !important;
+            }
+            .inv-kpi-grid .text-\[11px\] {
+                font-size: 7pt !important;
+                line-height: 1.25 !important;
+            }
+
+            /* Table Banner */
+            .inv-table-card {
+                margin-bottom: 10px !important;
+            }
+            .inv-sheet-banner {
+                background-color: #1F4E78 !important;
+                color: #FFFFFF !important;
+                padding: 6px 10px !important;
+                border-radius: 5px 5px 0 0 !important;
+            }
+            .inv-sheet-banner span {
+                color: #FFFFFF !important;
+                opacity: 1 !important;
+            }
+
+            /* Multi-Warehouse Table: Fit all columns cleanly on A4 Landscape */
+            .inv-sheet-table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+                table-layout: auto !important;
+            }
+            .inv-sheet-table thead {
+                display: table-header-group !important;
+            }
+            /* Prevent Grand Total row from repeating on every printed page */
+            .inv-sheet-table tfoot {
+                display: table-row-group !important;
+            }
+            .inv-sheet-table tr {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+            .inv-sheet-table th.sticky {
+                position: static !important;
+                left: auto !important;
+                right: auto !important;
+                z-index: auto !important;
+            }
+            .inv-sheet-table th {
+                white-space: normal !important;
+                line-height: 1.2 !important;
+                font-size: 7.4pt !important;
+                padding: 5px 5px !important;
+                vertical-align: bottom !important;
+                border: 1px solid #94A3B8 !important;
+            }
+            .inv-sheet-table td {
+                font-size: 8pt !important;
+                padding: 4.5px 5px !important;
+                border-bottom: 1px solid #CBD5E1 !important;
+                border-left: 1px solid #E2E8F0 !important;
+                border-right: 1px solid #E2E8F0 !important;
+                font-variant-numeric: tabular-nums !important;
+            }
+            .inv-sheet-table th:first-child,
+            .inv-sheet-table td:first-child {
+                white-space: normal !important;
+                word-break: break-word !important;
+                min-width: 130px !important;
+                max-width: 200px !important;
+            }
+            .inv-sheet-table td:not(:first-child) {
+                white-space: nowrap !important;
+            }
+
+            /* Override Dark Mode Table Header & Total Colors */
+            .inv-sheet-header th,
+            .dark .inv-sheet-header th {
+                background-color: #D9E1F2 !important;
+                color: #0F172A !important;
+                border-bottom: 2px solid #1F4E78 !important;
+            }
+            .inv-sheet-total td,
+            .dark .inv-sheet-total td {
+                background-color: #D9E1F2 !important;
+                color: #0F172A !important;
+                font-weight: 800 !important;
+                border-top: 2px solid #475569 !important;
+                border-bottom: 3px double #1F4E78 !important;
+            }
+            .inv-sheet-table tbody tr:nth-child(even) td {
+                background-color: #F8FAFC !important;
+            }
+            .inv-sheet-table tbody td.inv-total-col {
+                background-color: #EFF6FF !important;
+            }
+
+            /* High-contrast light-mode ink overrides for Dark Mode users */
+            .dark .inv-report-root .text-slate-900,
+            .dark .inv-report-root .dark\:text-white,
+            .dark .inv-report-root .dark\:text-slate-200 {
+                color: #0F172A !important;
+            }
+            .dark .inv-report-root .text-slate-700,
+            .dark .inv-report-root .dark\:text-slate-300 {
+                color: #334155 !important;
+            }
+            .dark .inv-report-root .text-slate-500,
+            .dark .inv-report-root .text-slate-400,
+            .dark .inv-report-root .dark\:text-slate-400 {
+                color: #475569 !important;
+            }
+            .dark .inv-report-root .text-emerald-600,
+            .dark .inv-report-root .dark\:text-emerald-400 {
+                color: #047857 !important;
+            }
+            .dark .inv-report-root .text-rose-600,
+            .dark .inv-report-root .text-rose-500,
+            .dark .inv-report-root .dark\:text-rose-400 {
+                color: #BE123C !important;
+            }
+            .dark .inv-report-root .text-amber-600,
+            .dark .inv-report-root .text-amber-500,
+            .dark .inv-report-root .dark\:text-amber-400 {
+                color: #B45309 !important;
+            }
+            .dark .inv-report-root .text-sky-600,
+            .dark .inv-report-root .text-sky-500,
+            .dark .inv-report-root .dark\:text-sky-400 {
+                color: #0369A1 !important;
+            }
+
+            /* Print-only Accounting Basis Note & Sign-Off Block */
+            .inv-print-footnote {
+                font-size: 7.4pt !important;
+                color: #475569 !important;
+                margin-top: 6px !important;
+                padding: 5px 8px !important;
+                background: #F8FAFC !important;
+                border: 1px solid #E2E8F0 !important;
+                border-radius: 4px !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+            .inv-print-footer {
+                display: grid !important;
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 24px !important;
+                margin-top: 14px !important;
+                padding-top: 10px !important;
+                border-top: 1px solid #CBD5E1 !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
         }
     </style>
+
+    <div class="inv-report-root">
+        {{-- Print-Only Official Financial Statement Header --}}
+        <div class="inv-print-only inv-print-header">
+            <div>
+                <div style="font-size: 8pt; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #1F4E78;">
+                    BLUE ZONE &mdash; BZ-OS FINANCE
+                </div>
+                <div style="font-size: 14pt; font-weight: 900; color: #0F172A; margin-top: 2px;">
+                    {{ $pageTitle }}
+                </div>
+                <div style="font-size: 7.8pt; color: #475569; margin-top: 2px;">
+                    {{ $pageSubtitle }}
+                </div>
+            </div>
+            <div style="text-align: {{ $isAr ? 'left' : 'right' }}; font-size: 7.8pt; color: #334155; line-height: 1.5; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">
+                <div><strong>{{ $isAr ? 'تاريخ الجرد والتقييم:' : 'As Of:' }}</strong> {{ $report['generated_at'] }}</div>
+                <div><strong>{{ $isAr ? 'العملة والأساس:' : 'Currency & Basis:' }}</strong> {{ $currencyCode }} | {{ $isAr ? 'المخزون المملوك × تكلفة التشغيلات / WAC' : 'Owned Stock × Batch Cost / WAC' }}</div>
+                <div>
+                    <strong>{{ $isAr ? 'النطاق:' : 'Scope:' }}</strong>
+                    {{ $audit['warehouse_count'] }} {{ $isAr ? 'مستودع' : 'warehouse(s)' }}, {{ $audit['product_count'] }} {{ $isAr ? 'منتج' : 'product(s)' }}
+                    @if(!empty($filters['search']))
+                        | <strong>{{ $isAr ? 'بحث:' : 'Filter:' }}</strong> {{ $filters['search'] }}
+                    @endif
+                </div>
+                <div><strong>{{ $isAr ? 'تاريخ الطباعة:' : 'Printed:' }}</strong> {{ now()->format('Y-m-d H:i') }} &middot; {{ auth()->user()?->name ?? 'System' }}</div>
+            </div>
+        </div>
 
     {{-- Top Command Banner --}}
     <div class="card no-print mb-6 p-5 border border-slate-200 dark:border-slate-800 rounded-2xl bg-gradient-to-r from-[#1F4E78]/10 via-sky-500/5 to-emerald-500/10">
@@ -165,7 +420,7 @@
     </div>
 
     {{-- Executive KPI Cards --}}
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    <div class="inv-kpi-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <div class="card p-4 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49]">
             <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 {{ $isAr ? 'إجمالي قيمة المخزون (أصل الميزانية)' : 'Total Inventory Asset Value' }}
@@ -222,7 +477,7 @@
     </div>
 
     {{-- Main Multi-Warehouse Inventory Report Table --}}
-    <div class="card mb-6 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden bg-white dark:bg-[#062B49] shadow-sm">
+    <div class="card inv-table-card mb-6 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden bg-white dark:bg-[#062B49] shadow-sm">
         <div class="inv-sheet-banner px-5 py-3 flex flex-wrap items-center justify-between gap-2">
             <span class="font-extrabold text-sm tracking-wide">Inventory Report</span>
             <span class="text-xs font-mono opacity-90">
@@ -230,7 +485,7 @@
             </span>
         </div>
 
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto inv-table-scroll">
             <table class="w-full text-left border-collapse inv-sheet-table">
                 <thead>
                     <tr class="inv-sheet-header">
@@ -283,10 +538,10 @@
                                 </td>
                             @endforeach
 
-                            <td class="text-right font-mono font-bold text-slate-900 dark:text-white bg-slate-50/60 dark:bg-slate-800/30">
+                            <td class="inv-total-col text-right font-mono font-bold text-slate-900 dark:text-white bg-slate-50/60 dark:bg-slate-800/30">
                                 {{ number_format($row['total_qty']) }}
                             </td>
-                            <td class="text-right font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-slate-50/60 dark:bg-slate-800/30">
+                            <td class="inv-total-col text-right font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-slate-50/60 dark:bg-slate-800/30">
                                 {{ number_format($row['total_value'], 2) }} {{ $currencyCode }}
                             </td>
                         </tr>
@@ -311,6 +566,42 @@
                     </tr>
                 </tfoot>
             </table>
+        </div>
+    </div>
+
+        {{-- Print-Only Valuation Footnote & Accounting Sign-Off --}}
+        <div class="inv-print-only inv-print-footnote">
+            <strong>{{ $isAr ? 'ملاحظة محاسبية:' : 'Valuation Basis:' }}</strong>
+            {{ $isAr
+                ? 'تم تقييم المخزون الفعلي المملوك بناءً على طبقات تكلفة التشغيلات (ProductBatch) ومتوسط التكلفة المرجح (WAC)، بما يتطابق مع رصيد مخزون آخر المدة في تقرير COGS.'
+                : 'Physical owned inventory is valued using ProductBatch cost layers and Weighted Average Cost (WAC), synchronized with the COGS Closing Inventory Balance.' }}
+        </div>
+
+        <div class="inv-print-only inv-print-footer">
+            <div>
+                <div style="font-size: 7.5pt; font-weight: 700; color: #475569; text-transform: uppercase;">
+                    {{ $isAr ? 'إعداد (Prepared By)' : 'Prepared By' }}
+                </div>
+                <div style="margin-top: 22px; border-top: 1px solid #94A3B8; padding-top: 3px; font-size: 7.5pt; color: #334155;">
+                    {{ auth()->user()?->name ?? '' }}
+                </div>
+            </div>
+            <div>
+                <div style="font-size: 7.5pt; font-weight: 700; color: #475569; text-transform: uppercase;">
+                    {{ $isAr ? 'مراجعة المدير المالي (Reviewed By)' : 'Reviewed By (Finance Manager)' }}
+                </div>
+                <div style="margin-top: 22px; border-top: 1px solid #94A3B8; padding-top: 3px; font-size: 7.5pt; color: #64748B;">
+                    {{ $isAr ? 'التوقيع والتاريخ' : 'Signature & Date' }}
+                </div>
+            </div>
+            <div>
+                <div style="font-size: 7.5pt; font-weight: 700; color: #475569; text-transform: uppercase;">
+                    {{ $isAr ? 'اعتماد الإدارة (Approved By)' : 'Approved By (CFO / Director)' }}
+                </div>
+                <div style="margin-top: 22px; border-top: 1px solid #94A3B8; padding-top: 3px; font-size: 7.5pt; color: #64748B;">
+                    {{ $isAr ? 'التوقيع والتاريخ' : 'Signature & Date' }}
+                </div>
+            </div>
         </div>
     </div>
 </x-layouts.admin>
