@@ -889,7 +889,7 @@
     </div>
 
     {{-- ================= Professional GPS Configuration & Permission Modal ================= --}}
-    <div id="gps-config-modal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4">
+    <div id="gps-config-modal" data-bz-modal class="fixed inset-0 z-[100000] bg-slate-950/70 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4">
         <div class="glass-card bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl w-full max-w-lg p-4 sm:p-8 space-y-5 sm:space-y-6 shadow-2xl border border-slate-200 dark:border-slate-700/80 relative max-h-[90vh] overflow-y-auto">
             
             <!-- Modal Header -->
@@ -1019,8 +1019,8 @@
     </div>
 
     {{-- ================= Unified Direct Visit & Don't Visit Execution Modal ================= --}}
-    <div id="direct-visit-modal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-        <div class="glass-card bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl w-full max-w-lg p-4 sm:p-6 space-y-4 shadow-2xl border border-slate-200 dark:border-slate-700/80 relative my-auto max-h-[92vh] flex flex-col">
+    <div id="direct-visit-modal" data-bz-modal class="fixed inset-0 z-[100000] bg-slate-950/70 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4">
+        <div class="glass-card bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl w-full max-w-lg p-4 sm:p-6 space-y-4 shadow-2xl border border-slate-200 dark:border-slate-700/80 relative max-h-[90vh] flex flex-col">
             
             <!-- Modal Header -->
             <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3 flex-shrink-0">
@@ -1397,8 +1397,8 @@
     </div>
 
     {{-- ================= Schedule Appointment Modal (With Live Quota Logic) ================= --}}
-    <div id="schedule-modal" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4">
-        <div class="glass-card bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl w-full max-w-md p-5 sm:p-6 space-y-4 shadow-2xl border border-slate-200 dark:border-slate-700/80 relative">
+    <div id="schedule-modal" data-bz-modal class="fixed inset-0 z-[100000] bg-slate-950/70 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4">
+        <div class="glass-card bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-4 shadow-2xl border border-slate-200 dark:border-slate-700/80 relative">
             <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
                 <h3 class="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
                     <i class="fa-solid fa-calendar-plus text-sky-500 dark:text-sky-400"></i>
@@ -1474,7 +1474,7 @@
     </div>
 
     {{-- ================= Visits Done / Completed Doctors Modal ================= --}}
-    <div id="visits-done-modal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4">
+    <div id="visits-done-modal" data-bz-modal class="fixed inset-0 z-[100000] bg-slate-950/70 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4">
         <div class="glass-card bg-white dark:bg-slate-900 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col p-4 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-800 relative">
             
             <!-- Modal Header -->
@@ -2839,6 +2839,37 @@
                 showToast('Network error: ' + err.message, 'error');
             }
         }
+
+        // Standardized MR Portal modal backdrop click, Escape key, and body scroll lock
+        (function () {
+            const syncLock = () => {
+                const open = Array.from(document.querySelectorAll('[data-bz-modal]')).some(
+                    (el) => !el.classList.contains('hidden')
+                );
+                document.body.style.overflow = open ? 'hidden' : '';
+            };
+
+            document.addEventListener('click', (e) => {
+                if (e.target instanceof HTMLElement && e.target.hasAttribute('data-bz-modal') && !e.target.classList.contains('hidden')) {
+                    e.target.classList.add('hidden');
+                    syncLock();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key !== 'Escape') return;
+                document.querySelectorAll('[data-bz-modal]').forEach((el) => {
+                    if (!el.classList.contains('hidden')) el.classList.add('hidden');
+                });
+                syncLock();
+            });
+
+            new MutationObserver(syncLock).observe(document.body, {
+                attributes: true,
+                attributeFilter: ['class'],
+                subtree: true,
+            });
+        })();
     </script>
 </body>
 </html>

@@ -1,14 +1,128 @@
+/* ==========================================================================
+   BLUE ZONE Unified Modal & Dialog System
+   - Always viewport-centered (desktop & mobile)
+   - Consistent z-index above navbar/sidebar/banners (100000), below toasts (999999)
+   - Max height 90vh with internal scrolling so headers/footers stay visible
+   - Standardized dimmed + blurred backdrop
+   ========================================================================== */
+
+body.bz-modal-open {
+  overflow: hidden !important;
+}
+
+@keyframes bzModalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* 1. Native HTML <dialog class="modal"> Standardization */
+dialog.modal:not([open]) {
+  display: none !important;
+}
+
+dialog.modal[open] {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  max-width: 100vw !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  margin: 0 !important;
+  padding: 1rem !important;
+  border: none !important;
+  background: transparent !important;
+  color: inherit;
+  z-index: 100000 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+
+dialog.modal::backdrop {
+  background-color: rgba(3, 24, 39, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: bzBackdropFade 0.2s ease;
+}
+
+@keyframes bzBackdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Override any legacy DaisyUI bottom-sheet utility so mobile is always centered */
+dialog.modal.modal-bottom[open],
+dialog.modal.sm\:modal-middle[open] {
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+dialog.modal > form.modal-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: block !important;
+}
+
+dialog.modal > form.modal-backdrop button {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: default;
+  border: 0;
+  background: transparent;
+}
+
+@layer components {
+  dialog.modal .modal-box {
+    max-width: 32rem;
+  }
+}
+
+dialog.modal .modal-box {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 1rem;
+  box-shadow: 0 25px 50px -12px rgba(3, 24, 39, 0.4);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  animation: bzModalEnter 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.dark dialog.modal .modal-box {
+  border-color: #133957;
+  box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.75);
+}
+
+/* 2. Custom .modal-backdrop / .modal-dialog System */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(3, 24, 39, 0.75);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  z-index: 10000;
+  background-color: rgba(3, 24, 39, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 100000;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.25rem;
+  padding: 1rem;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -36,7 +150,7 @@
   transition: transform 0.2s ease;
   overflow: hidden;
   position: relative;
-  z-index: 10001;
+  z-index: 100001;
 }
 
 html.dark .modal-dialog {
@@ -58,6 +172,7 @@ html.dark .modal-dialog {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-shrink: 0;
 }
 
 html.dark .modal-header {
@@ -79,6 +194,8 @@ html.dark .modal-title {
 .modal-body {
   padding: 1.5rem;
   overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
   background-color: var(--color-bg-surface, #FFFFFF);
   color: var(--color-text-primary);
 }
@@ -96,11 +213,65 @@ html.dark .modal-body {
   align-items: center;
   justify-content: flex-end;
   gap: 0.75rem;
+  flex-shrink: 0;
 }
 
 html.dark .modal-footer {
   background-color: #051A2C;
   border-top-color: #133957;
+}
+
+/* 3. POS / Inline Modal Backdrop Standardization */
+.pos-modal-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 100000 !important;
+  background: rgba(3, 24, 39, 0.72) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 1rem !important;
+}
+
+.pos-modal-backdrop > * {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* 4. Standardized Inline-Styled Modals (.bz-inline-modal) */
+.bz-inline-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 100000 !important;
+  background: rgba(3, 24, 39, 0.72) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 1rem !important;
+}
+
+.bz-inline-modal > div {
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 25px 50px -12px rgba(3, 24, 39, 0.4) !important;
+  border: 1px solid rgba(148, 163, 184, 0.25) !important;
+  animation: bzModalEnter 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.dark .bz-inline-modal > div {
+  background: #071F33 !important;
+  border-color: #133957 !important;
+  color: #F8FAFC !important;
+  box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.75) !important;
+}
+
+html.dark .bz-inline-modal > div h3,
+html.dark .bz-inline-modal > div h4,
+html.dark .bz-inline-modal > div label {
+  color: #F8FAFC !important;
 }
 
 /* Offcanvas Drawer */

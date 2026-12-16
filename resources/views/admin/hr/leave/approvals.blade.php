@@ -128,8 +128,8 @@
     </div>
 
     <!-- Reject Reason Modal -->
-    <div id="approvalsRejectModal" class="hidden fixed inset-0 z-[99999] items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-md shadow-2xl overflow-hidden animate-scale-up">
+    <div id="approvalsRejectModal" data-bz-modal class="hidden fixed inset-0 z-[100000] items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl animate-scale-up">
             <div class="flex items-center justify-between p-5 border-b border-slate-100 dark:border-slate-800 bg-rose-50/50 dark:bg-rose-950/20">
                 <div class="flex items-center gap-2.5">
                     <span class="w-8 h-8 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold text-sm">

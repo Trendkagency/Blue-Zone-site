@@ -77,7 +77,7 @@
             @endif
 
             <!-- Dispense Modal -->
-            <div x-show="dispenseOpen" class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" style="display: none;">
+            <div x-show="dispenseOpen" data-bz-modal @click.self="dispenseOpen = false" @keydown.escape.window="dispenseOpen = false" class="fixed inset-0 z-[100000] overflow-y-auto flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" style="display: none;">
                 <div class="card max-w-lg w-full p-6 shadow-2xl space-y-4 border border-gray-100 dark:border-gray-800" @click.away="dispenseOpen = false">
                     <div class="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 pb-3">
                         <h3 class="text-base font-bold text-slate-800 dark:text-white flex items-center gap-2">
@@ -126,7 +126,7 @@
             </div>
 
             <!-- Complete Modal -->
-            <div x-show="completeOpen" class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" style="display: none;">
+            <div x-show="completeOpen" data-bz-modal @click.self="completeOpen = false" @keydown.escape.window="completeOpen = false" class="fixed inset-0 z-[100000] overflow-y-auto flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" style="display: none;">
                 <div class="card max-w-md w-full p-6 shadow-2xl space-y-4 border border-gray-100 dark:border-gray-800" @click.away="completeOpen = false">
                     <div class="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 pb-3">
                         <h3 class="text-base font-bold text-slate-800 dark:text-white flex items-center gap-2">
@@ -175,7 +175,7 @@
             </div>
 
             <!-- Cancel Confirmation Modal -->
-            <div x-show="cancelOpen" class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" style="display: none;">
+            <div x-show="cancelOpen" data-bz-modal @click.self="cancelOpen = false" @keydown.escape.window="cancelOpen = false" class="fixed inset-0 z-[100000] overflow-y-auto flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" style="display: none;">
                 <div class="card max-w-md w-full p-6 shadow-2xl space-y-4 border border-rose-100 dark:border-rose-900" @click.away="cancelOpen = false">
                     <div class="flex items-center gap-3 text-rose-600">
                         <i class="fa-solid fa-triangle-exclamation text-2xl"></i>

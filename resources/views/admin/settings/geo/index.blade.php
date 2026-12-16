@@ -416,7 +416,7 @@
         </div>
 
         <!-- ================= MODAL: ADD COUNTRY ================= -->
-        <div x-show="showAddCountryModal" class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md" style="display: none;">
+        <div x-show="showAddCountryModal" data-bz-modal @click.self="showAddCountryModal = false" @keydown.escape.window="showAddCountryModal = false" class="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md" style="display: none;">
             <div @click.away="showAddCountryModal = false" class="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl relative max-h-[90vh] overflow-y-auto animate-fadeIn" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
                 <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
                     <div class="flex items-center gap-3">
@@ -483,7 +483,7 @@
         </div>
 
         <!-- ================= MODAL: EDIT COUNTRY ================= -->
-        <div x-show="showEditCountryModal" class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md" style="display: none;">
+        <div x-show="showEditCountryModal" data-bz-modal @click.self="showEditCountryModal = false" @keydown.escape.window="showEditCountryModal = false" class="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md" style="display: none;">
             <div @click.away="showEditCountryModal = false" class="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl relative max-h-[90vh] overflow-y-auto animate-fadeIn" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
                 <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
                     <div class="flex items-center gap-3">
@@ -550,7 +550,7 @@
         </div>
 
         <!-- ================= MODAL: ADD CITY ================= -->
-        <div x-show="showAddCityModal" class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md" style="display: none;">
+        <div x-show="showAddCityModal" data-bz-modal @click.self="showAddCityModal = false" @keydown.escape.window="showAddCityModal = false" class="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md" style="display: none;">
             <div @click.away="showAddCityModal = false" class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl relative max-h-[90vh] overflow-y-auto animate-fadeIn" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
                 <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
                     <div class="flex items-center gap-3">
@@ -604,7 +604,7 @@
         </div>
 
         <!-- ================= MODAL: EDIT CITY ================= -->
-        <div x-show="showEditCityModal" class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md" style="display: none;">
+        <div x-show="showEditCityModal" data-bz-modal @click.self="showEditCityModal = false" @keydown.escape.window="showEditCityModal = false" class="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md" style="display: none;">
             <div @click.away="showEditCityModal = false" class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl relative max-h-[90vh] overflow-y-auto animate-fadeIn" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
                 <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
                     <div class="flex items-center gap-3">

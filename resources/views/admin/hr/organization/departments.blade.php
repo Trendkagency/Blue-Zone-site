@@ -236,7 +236,7 @@
     <!-- ========================================== -->
     <!-- MODAL: ADD NEW DEPARTMENT                  -->
     <!-- ========================================== -->
-    <div id="addDeptModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden p-4">
+    <div id="addDeptModal" data-bz-modal class="fixed inset-0 z-[100000] flex items-center justify-center bg-slate-950/70 backdrop-blur-sm hidden p-4">
         <div class="w-full max-w-lg bg-white dark:bg-[#071F33] rounded-3xl border border-slate-200 dark:border-[#133957] p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
                 <div class="flex items-center gap-2.5">
@@ -319,7 +319,7 @@
     <!-- ========================================== -->
     <!-- MODAL: EDIT DEPARTMENT                     -->
     <!-- ========================================== -->
-    <div id="editDeptModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden p-4">
+    <div id="editDeptModal" data-bz-modal class="fixed inset-0 z-[100000] flex items-center justify-center bg-slate-950/70 backdrop-blur-sm hidden p-4">
         <div class="w-full max-w-lg bg-white dark:bg-[#071F33] rounded-3xl border border-slate-200 dark:border-[#133957] p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
                 <div class="flex items-center gap-2.5">

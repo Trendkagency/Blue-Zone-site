@@ -498,8 +498,8 @@
     </div>
 
     <!-- Interactive Professional Payment Entry Modal -->
-    <div id="newPaymentModal" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-300 dark:border-slate-800 w-full max-w-3xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 my-8" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
+    <div id="newPaymentModal" data-bz-modal class="fixed inset-0 z-[100000] bg-slate-950/75 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-300 dark:border-slate-800 w-full max-w-3xl max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
             
             <!-- Top Accent Stripe -->
             <div class="h-1 w-full bg-gradient-to-r from-rose-600 via-rose-500 to-amber-500" style="height: 4px; background: linear-gradient(90deg, #e11d48 0%, #f43f5e 50%, #f59e0b 100%);"></div>

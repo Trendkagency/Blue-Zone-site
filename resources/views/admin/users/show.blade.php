@@ -1215,8 +1215,8 @@
     <!-- MANUAL ATTENDANCE LOGGING MODAL -->
     <!-- ========================================== -->
     @if(!empty($employee))
-        <div id="attendance-modal" class="fixed inset-0 z-[1050] overflow-y-auto bg-slate-950/70 p-3 sm:p-4 hidden backdrop-blur-sm" onclick="if(event.target === this) closeAttendanceModal()">
-            <div class="min-h-full flex items-center justify-center p-0">
+        <div id="attendance-modal" data-bz-modal class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/70 p-3 sm:p-4 hidden backdrop-blur-sm" onclick="if(event.target === this) closeAttendanceModal()">
+            <div class="min-h-full flex items-center justify-center p-0" onclick="if(event.target === this) closeAttendanceModal()">
                 <div class="card max-w-lg w-full p-0 shadow-2xl relative flex flex-col max-h-[88vh] border border-slate-200 dark:border-[#15456E] rounded-2xl overflow-hidden bg-white dark:bg-[#062B49] transition-colors">
                     <div class="flex items-center justify-between border-b border-slate-100 dark:border-[#15456E] px-6 py-4 flex-shrink-0 bg-slate-50/70 dark:bg-[#031827]/70">
                         <h3 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2.5 m-0">

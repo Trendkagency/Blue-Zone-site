@@ -698,8 +698,8 @@
     <!-- ========================================================================= -->
     <!-- MODAL 1: FULL DOCTOR & VISIT 360° DETAILS MODAL                           -->
     <!-- ========================================================================= -->
-    <div id="visit-details-modal" class="fixed inset-0 z-[1050] overflow-y-auto bg-slate-950/70 p-3 sm:p-4 hidden backdrop-blur-sm" onclick="if(event.target === this) closeVisitDetailsModal()">
-        <div class="min-h-full flex items-center justify-center p-0">
+    <div id="visit-details-modal" data-bz-modal class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/70 p-3 sm:p-4 hidden backdrop-blur-sm" onclick="if(event.target === this) closeVisitDetailsModal()">
+        <div class="min-h-full flex items-center justify-center p-0" onclick="if(event.target === this) closeVisitDetailsModal()">
             <div class="card max-w-2xl w-full p-0 shadow-2xl relative flex flex-col max-h-[90vh] border border-slate-200 dark:border-[#15456E] rounded-3xl overflow-hidden bg-white dark:bg-[#062B49]">
                 <!-- Modal Header -->
                 <div class="flex items-center justify-between border-b border-slate-100 dark:border-[#15456E] px-6 py-4 flex-shrink-0 bg-slate-50/70 dark:bg-[#031827]">
@@ -854,8 +854,8 @@
     <!-- ========================================================================= -->
     <!-- MODAL 2: SCHEDULE DOCTOR VISIT MODAL (WITH STRICT CLASS QUOTA LOGIC)      -->
     <!-- ========================================================================= -->
-    <div id="schedule-doctor-modal" class="fixed inset-0 z-[1050] overflow-y-auto bg-slate-950/70 p-3 sm:p-4 hidden backdrop-blur-sm" onclick="if(event.target === this) closeScheduleModal()">
-        <div class="min-h-full flex items-center justify-center p-0">
+    <div id="schedule-doctor-modal" data-bz-modal class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/70 p-3 sm:p-4 hidden backdrop-blur-sm" onclick="if(event.target === this) closeScheduleModal()">
+        <div class="min-h-full flex items-center justify-center p-0" onclick="if(event.target === this) closeScheduleModal()">
             <div class="card max-w-xl w-full p-0 shadow-2xl relative flex flex-col max-h-[90vh] border border-slate-200 dark:border-[#15456E] rounded-3xl overflow-hidden bg-white dark:bg-[#062B49]">
                 <!-- Modal Header -->
                 <div class="flex items-center justify-between border-b border-slate-100 dark:border-[#15456E] px-6 py-4 flex-shrink-0 bg-slate-50/70 dark:bg-[#031827]">

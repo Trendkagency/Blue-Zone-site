@@ -403,7 +403,7 @@
     <!-- ========================================================================= -->
     <!-- SLIDE CREATE / EDIT MODAL (LUXURY EXECUTIVE DESIGN & SEAMLESS DARK/LIGHT) -->
     <!-- ========================================================================= -->
-    <div id="slideModal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/70 backdrop-blur-md hidden transition-all duration-300">
+    <div id="slideModal" data-bz-modal class="fixed inset-0 z-[100000] flex items-center justify-center p-3 sm:p-5 bg-slate-950/70 backdrop-blur-md hidden transition-all duration-300">
         <div class="bg-white dark:bg-[#031827] rounded-3xl shadow-[0_25px_70px_-15px_rgba(0,0,0,0.4)] border border-slate-200/90 dark:border-slate-800 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             
             <!-- Modal Header -->

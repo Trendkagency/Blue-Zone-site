@@ -763,9 +763,10 @@
         <!-- ==================================================================== -->
         <!-- PRE-FLIGHT FILE INSPECTION MODAL                                     -->
         <!-- ==================================================================== -->
-        <div x-show="showInspectModal" x-cloak style="display: none;" 
-            class="fixed inset-0 z-[1050] overflow-y-auto bg-slate-950/75 backdrop-blur-md p-3 sm:p-6 flex items-center justify-center transition-all duration-300"
-            @click.self="showInspectModal = false">
+        <div x-show="showInspectModal" data-bz-modal x-cloak style="display: none;" 
+            class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/75 backdrop-blur-md p-3 sm:p-6 flex items-center justify-center transition-all duration-300"
+            @click.self="showInspectModal = false"
+            @keydown.escape.window="showInspectModal = false">
             
             <div class="max-w-4xl w-full shadow-2xl relative flex flex-col max-h-[92vh] border rounded-3xl overflow-hidden bg-white dark:bg-[#071F33] border-slate-200/90 dark:border-[#133957]">
                 <!-- Header -->

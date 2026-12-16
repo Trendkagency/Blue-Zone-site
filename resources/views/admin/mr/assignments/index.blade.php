@@ -182,8 +182,8 @@
     </div>
 
     <!-- Assignment Modal -->
-    <div id="assign-modal" class="fixed inset-0 z-[1050] overflow-y-auto bg-black/60 p-3 sm:p-4 hidden backdrop-blur-sm" onclick="if(event.target === this) closeAssignModal()">
-        <div class="min-h-full flex items-center justify-center p-0">
+    <div id="assign-modal" data-bz-modal class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/70 p-3 sm:p-4 hidden backdrop-blur-sm" onclick="if(event.target === this) closeAssignModal()">
+        <div class="min-h-full flex items-center justify-center p-0" onclick="if(event.target === this) closeAssignModal()">
             <div class="card max-w-2xl w-full p-0 shadow-2xl relative flex flex-col max-h-[88vh] border border-gray-100 dark:border-gray-800 rounded-2xl overflow-hidden bg-white dark:bg-gray-850">
                 <div class="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 px-6 py-3.5 flex-shrink-0 bg-white dark:bg-gray-800">
                     <h3 class="font-bold text-base text-gray-900 dark:text-white flex items-center gap-2.5">

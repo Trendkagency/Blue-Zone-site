@@ -6,7 +6,8 @@
      Blue Zone BZ-OS High-Resolution Product Image Studio & Lightbox Inspector
      ========================================================================= -->
 <div id="bzImageStudioModal" 
-     class="fixed inset-0 z-[10000] hidden items-center justify-center p-4 sm:p-6 transition-opacity duration-300 backdrop-blur-md"
+     data-bz-modal
+     class="fixed inset-0 z-[100000] hidden items-center justify-center p-4 sm:p-6 transition-opacity duration-300 backdrop-blur-md"
      style="background: rgba(2, 19, 31, 0.88);"
      role="dialog" 
      aria-modal="true" 

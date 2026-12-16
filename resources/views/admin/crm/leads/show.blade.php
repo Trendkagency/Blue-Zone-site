@@ -192,7 +192,7 @@
     </div>
 
     <!-- Convert Lead Modal -->
-    <div id="convertLeadModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 50; padding: 1rem;">
+    <div class="bz-inline-modal" data-bz-modal id="convertLeadModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 50; padding: 1rem;">
         <div style="background: #ffffff; border-radius: 0.75rem; max-width: 500px; width: 100%; padding: 1.5rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid #E2E8F0; padding-bottom: 0.5rem;">
                 <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0; color: #0F172A;">

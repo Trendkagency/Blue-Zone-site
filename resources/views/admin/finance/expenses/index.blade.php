@@ -251,9 +251,10 @@
         <!-- ========================================================================= -->
         <div 
             id="expenseDraggableModalWrapper"
+            data-bz-modal
             x-show="isOpen" 
             x-cloak
-            class="fixed inset-0 z-[99999]"
+            class="fixed inset-0 z-[100000]"
             style="display: none;"
         >
             <!-- Semi-transparent backdrop to view underlying figures while positioning -->

@@ -208,8 +208,8 @@
     </div>
 
     <!-- Register New Product Batch Modal -->
-    <div id="registerBatchModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="card max-w-lg w-full p-6 shadow-2xl space-y-4">
+    <div id="registerBatchModal" data-bz-modal class="hidden fixed inset-0 z-[100000] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="card max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 pb-3">
                 <h3 class="text-base font-bold text-slate-800 dark:text-white">
                     <i class="fa-solid fa-boxes-packing text-sky-500 mr-1.5"></i>
@@ -270,8 +270,8 @@
     </div>
 
     <!-- Edit Batch Expiry Modal -->
-    <div id="editProductBatchModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="card max-w-md w-full p-6 shadow-2xl space-y-4">
+    <div id="editProductBatchModal" data-bz-modal class="hidden fixed inset-0 z-[100000] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="card max-w-md w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 pb-3">
                 <h3 class="text-base font-bold text-slate-800 dark:text-white">
                     <i class="fa-solid fa-calendar-pen text-amber-500 mr-1.5"></i>

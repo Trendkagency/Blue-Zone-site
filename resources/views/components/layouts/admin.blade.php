@@ -1951,7 +1951,7 @@
             background: rgba(10, 25, 45, 0.78);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            z-index: 999999;
+            z-index: 100000;
             display: none;
             align-items: center;
             justify-content: center;
@@ -2149,7 +2149,7 @@
         }
     </style>
 
-    <div id="fcmPermissionModal" class="bz-fcm-modal-backdrop"
+    <div id="fcmPermissionModal" data-bz-modal class="bz-fcm-modal-backdrop"
         onclick="if(event.target === this) closeFcmPermissionModal(3)">
         <div class="bz-fcm-modal-dialog" role="dialog" aria-modal="true">
 

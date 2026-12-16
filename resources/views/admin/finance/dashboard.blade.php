@@ -331,10 +331,15 @@
     <!-- Quick Expense Modal -->
     <dialog id="modal-quick-expense" class="modal">
         <div class="modal-box rounded-2xl max-w-lg bg-white dark:bg-[#062B49] text-slate-900 dark:text-white p-6">
-            <h3 class="font-black text-base flex items-center gap-2 mb-4">
-                <i class="fa-solid fa-receipt text-rose-500"></i>
-                {{ __('finance.new_expense') }}
-            </h3>
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
+                <h3 class="font-black text-base flex items-center gap-2 m-0">
+                    <i class="fa-solid fa-receipt text-rose-500"></i>
+                    {{ __('finance.new_expense') }}
+                </h3>
+                <button type="button" onclick="document.getElementById('modal-quick-expense').close()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white text-lg cursor-pointer" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
             <form method="POST" action="{{ route('admin.finance.expenses.store') }}" enctype="multipart/form-data" class="space-y-4">
                 @csrf
                 <div>
@@ -407,10 +412,15 @@
     <!-- Quick Transfer Modal -->
     <dialog id="modal-quick-transfer" class="modal">
         <div class="modal-box rounded-2xl max-w-md bg-white dark:bg-[#062B49] text-slate-900 dark:text-white p-6">
-            <h3 class="font-black text-base flex items-center gap-2 mb-4">
-                <i class="fa-solid fa-arrow-right-arrow-left text-indigo-500"></i>
-                {{ __('finance.transfer_funds') }}
-            </h3>
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
+                <h3 class="font-black text-base flex items-center gap-2 m-0">
+                    <i class="fa-solid fa-arrow-right-arrow-left text-indigo-500"></i>
+                    {{ __('finance.transfer_funds') }}
+                </h3>
+                <button type="button" onclick="document.getElementById('modal-quick-transfer').close()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white text-lg cursor-pointer" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
             <form method="POST" action="{{ route('admin.finance.accounts.transfer') }}" class="space-y-4">
                 @csrf
                 <div>

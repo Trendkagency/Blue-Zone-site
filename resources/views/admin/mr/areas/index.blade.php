@@ -300,9 +300,10 @@
         </div>
 
         <!-- CREATE AREA MODAL -->
-        <div x-show="showCreateModal" x-cloak style="display: none;" 
-            class="fixed inset-0 z-[1050] overflow-y-auto bg-slate-950/75 backdrop-blur-md p-3 sm:p-6 flex items-center justify-center transition-all duration-300"
+        <div x-show="showCreateModal" data-bz-modal x-cloak style="display: none;" 
+            class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/75 backdrop-blur-md p-3 sm:p-6 flex items-center justify-center transition-all duration-300"
             @click.self="showCreateModal = false"
+            @keydown.escape.window="showCreateModal = false"
             x-transition:enter="ease-out duration-300"
             x-transition:enter-start="opacity-0"
             x-transition:enter-end="opacity-100"
@@ -463,9 +464,10 @@
         </div>
 
         <!-- EDIT AREA MODAL -->
-        <div x-show="showEditModal" x-cloak style="display: none;" 
-            class="fixed inset-0 z-[1050] overflow-y-auto bg-slate-950/75 backdrop-blur-md p-3 sm:p-6 flex items-center justify-center transition-all duration-300"
+        <div x-show="showEditModal" data-bz-modal x-cloak style="display: none;" 
+            class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/75 backdrop-blur-md p-3 sm:p-6 flex items-center justify-center transition-all duration-300"
             @click.self="showEditModal = false"
+            @keydown.escape.window="showEditModal = false"
             x-transition:enter="ease-out duration-300"
             x-transition:enter-start="opacity-0"
             x-transition:enter-end="opacity-100"
@@ -625,9 +627,10 @@
         </div>
 
         <!-- DELETE CONFIRMATION MODAL -->
-        <div x-show="showDeleteModal" x-cloak style="display: none;" 
-            class="fixed inset-0 z-[1050] overflow-y-auto bg-slate-950/75 backdrop-blur-md p-3 sm:p-6 flex items-center justify-center transition-all duration-300"
+        <div x-show="showDeleteModal" data-bz-modal x-cloak style="display: none;" 
+            class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/75 backdrop-blur-md p-3 sm:p-6 flex items-center justify-center transition-all duration-300"
             @click.self="showDeleteModal = false"
+            @keydown.escape.window="showDeleteModal = false"
             x-transition:enter="ease-out duration-300"
             x-transition:enter-start="opacity-0"
             x-transition:enter-end="opacity-100"

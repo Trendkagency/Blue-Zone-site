@@ -205,7 +205,7 @@
     </div>
 
     <!-- Add Account Modal (Fully Optimized Light & Dark Mode) -->
-    <dialog id="newAccountModal" class="modal modal-bottom sm:modal-middle">
+    <dialog id="newAccountModal" class="modal">
         <div class="modal-box bg-white dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-2xl sm:rounded-3xl max-w-xl p-6 sm:p-7 shadow-2xl relative">
             
             <!-- Top Gradient Accent -->
@@ -303,7 +303,7 @@
     </dialog>
 
     <!-- Transfer Funds Modal (Fully Optimized Light & Dark Mode) -->
-    <dialog id="transferFundsModal" class="modal modal-bottom sm:modal-middle">
+    <dialog id="transferFundsModal" class="modal">
         <div class="modal-box bg-white dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-2xl sm:rounded-3xl max-w-lg p-6 sm:p-7 shadow-2xl relative">
             
             <!-- Top Gradient Accent -->

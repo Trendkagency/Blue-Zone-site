@@ -1,7 +1,7 @@
 <!-- ========================================================== -->
 <!-- BZ-OS ENTERPRISE FONTAWESOME ICON SELECTOR STUDIO MODAL     -->
 <!-- ========================================================== -->
-<div id="bzIconPickerModal" class="fixed inset-0 z-[99999] hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 transition-all duration-200">
+<div id="bzIconPickerModal" data-bz-modal class="fixed inset-0 z-[100000] hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 transition-all duration-200">
     <div class="relative w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl bg-white dark:bg-[#031827] border-2 border-slate-200 dark:border-slate-700/80 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
         
         <!-- Header -->

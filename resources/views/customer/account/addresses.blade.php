@@ -122,7 +122,7 @@
     </div>
 
     <!-- Add/Edit Address Modal -->
-    <div id="addressModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 9999; align-items: center; justify-content: center; padding: 1rem;">
+    <div id="addressModal" class="bz-inline-modal" data-bz-modal style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 9999; align-items: center; justify-content: center; padding: 1rem;">
         <div class="card" style="max-width: 520px; width: 100%; padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); position: relative;">
             <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--color-border); padding-bottom: 1rem; margin-bottom: 1.5rem;">
                 <h3 id="addressModalTitle" style="font-size: 1.25rem; font-weight: 800; margin: 0;">

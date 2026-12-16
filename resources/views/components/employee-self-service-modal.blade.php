@@ -15,8 +15,8 @@
 @endphp
 
 <!-- Employee Self-Service Modal Backdrop & Dialog -->
-<div id="employeeSelfServiceModal" class="hidden fixed inset-0 z-[999999] items-center justify-center bg-slate-950/75 backdrop-blur-md p-3 sm:p-5 overflow-y-auto" role="dialog" aria-modal="true">
-    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] transition-all transform animate-scale-up relative">
+<div id="employeeSelfServiceModal" data-bz-modal class="hidden fixed inset-0 z-[100000] items-center justify-center bg-slate-950/75 backdrop-blur-md p-3 sm:p-5" role="dialog" aria-modal="true">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] transition-all transform animate-scale-up relative">
         
         <!-- Top Radiant Gradient Accent Bar -->
         <div class="h-1.5 w-full bg-gradient-to-r from-[#0A4F78] via-sky-500 to-teal-400"></div>

@@ -65,31 +65,184 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initTabs();
 
-    // 3. Modal / Drawer Management
+    // 3. Unified Modal / Dialog / Drawer Management
+    const isElementVisible = (el) => {
+        if (!el) return false;
+        if (el.tagName === 'DIALOG') return el.hasAttribute('open');
+        if (el.classList.contains('hidden')) return false;
+        if (el.classList.contains('modal-backdrop') || el.classList.contains('drawer-backdrop')) {
+            return el.classList.contains('is-active') || el.classList.contains('active') || el.style.display === 'flex';
+        }
+        const style = window.getComputedStyle(el);
+        return style.display !== 'none' && style.visibility !== 'hidden' && style.opacity !== '0';
+    };
+
+    const syncModalBodyLock = () => {
+        let shouldLock = Boolean(document.querySelector('dialog[open]'));
+        if (!shouldLock) {
+            const candidates = document.querySelectorAll(
+                '.modal-backdrop.is-active, .modal-backdrop.active, .drawer-backdrop.is-active, .pos-modal-backdrop, .bz-modal-overlay, [data-bz-modal]'
+            );
+            for (const el of candidates) {
+                if (isElementVisible(el)) {
+                    shouldLock = true;
+                    break;
+                }
+            }
+        }
+        const isLocked = document.body.classList.contains('bz-modal-open');
+        if (shouldLock !== isLocked) {
+            document.body.classList.toggle('bz-modal-open', shouldLock);
+        }
+    };
+
     window.openModal = (modalId) => {
         const modal = document.getElementById(modalId);
-        if (modal) {
-            modal.classList.add('is-active');
-            document.body.style.overflow = 'hidden';
+        if (!modal) return;
+        if (modal.tagName === 'DIALOG' && typeof modal.showModal === 'function') {
+            if (!modal.open) modal.showModal();
+        } else {
+            modal.classList.remove('hidden');
+            modal.classList.add('is-active', 'active');
+            if (modal.style.display === 'none') {
+                modal.style.display = 'flex';
+            }
         }
+        syncModalBodyLock();
     };
 
     window.closeModal = (modalId) => {
         const modal = document.getElementById(modalId);
-        if (modal) {
-            modal.classList.remove('is-active');
-            document.body.style.overflow = '';
+        if (!modal) return;
+        if (modal.tagName === 'DIALOG' && typeof modal.close === 'function') {
+            if (modal.open) modal.close();
+        } else {
+            modal.classList.remove('is-active', 'active');
+            if (modal.style.display === 'flex') {
+                modal.style.display = 'none';
+            }
+        }
+        syncModalBodyLock();
+    };
+
+    // Enhance all native <dialog> elements: click outside backdrop to close + body scroll lock
+    const bindDialogEnhancements = (dialog) => {
+        if (!dialog || dialog.dataset.bzDialogBound) return;
+        dialog.dataset.bzDialogBound = '1';
+
+        dialog.addEventListener('click', (e) => {
+            if (e.target === dialog && !dialog.hasAttribute('data-static-backdrop')) {
+                dialog.close();
+            }
+        });
+
+        dialog.addEventListener('close', () => {
+            syncModalBodyLock();
+        });
+
+        const origShowModal = dialog.showModal?.bind(dialog);
+        if (origShowModal) {
+            dialog.showModal = (...args) => {
+                origShowModal(...args);
+                syncModalBodyLock();
+            };
         }
     };
 
-    // Close modal on backdrop click or ESC key
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            document.querySelectorAll('.modal-backdrop.is-active, .drawer-backdrop.is-active').forEach(el => {
-                el.classList.remove('is-active');
-            });
-            document.body.style.overflow = '';
+    document.querySelectorAll('dialog').forEach(bindDialogEnhancements);
+
+    // Close modal on backdrop click for inline/pos/standard modals & ESC key
+    document.addEventListener('click', (e) => {
+        const target = e.target;
+        if (!(target instanceof HTMLElement)) return;
+        if (target.hasAttribute('data-static-backdrop')) return;
+
+        if (target.classList.contains('modal-backdrop') && (target.classList.contains('is-active') || target.classList.contains('active') || target.style.display === 'flex')) {
+            if (!target.hasAttribute('onclick')) {
+                target.classList.remove('is-active', 'active');
+                if (target.style.display === 'flex') target.style.display = 'none';
+                syncModalBodyLock();
+            }
+        } else if (target.classList.contains('pos-modal-backdrop') && target.style.display !== 'none') {
+            if (!target.hasAttribute('onclick')) {
+                target.style.display = 'none';
+                syncModalBodyLock();
+            }
+        } else if (target.hasAttribute('data-bz-modal') && isElementVisible(target)) {
+            if (!target.hasAttribute('onclick')) {
+                if (target.style.display === 'flex' || target.style.display === 'block') {
+                    target.style.display = 'none';
+                } else {
+                    target.classList.add('hidden');
+                    target.classList.remove('flex');
+                }
+                syncModalBodyLock();
+            }
         }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+
+        // Native <dialog> handles Escape on its own, just sync lock
+        if (document.querySelector('dialog[open]')) {
+            setTimeout(syncModalBodyLock, 20);
+            return;
+        }
+
+        // Close .modal-backdrop / .drawer-backdrop
+        document.querySelectorAll('.modal-backdrop.is-active, .modal-backdrop.active, .drawer-backdrop.is-active').forEach(el => {
+            el.classList.remove('is-active', 'active');
+            if (el.style.display === 'flex') el.style.display = 'none';
+        });
+
+        // Close .pos-modal-backdrop
+        document.querySelectorAll('.pos-modal-backdrop').forEach(el => {
+            if (el.style.display !== 'none') {
+                el.style.display = 'none';
+            }
+        });
+
+        // Close standardized [data-bz-modal] overlays
+        document.querySelectorAll('[data-bz-modal]').forEach(el => {
+            if (!isElementVisible(el)) return;
+            if (el.hasAttribute('x-show')) return; // Let Alpine @keydown.escape.window handle it
+            if (el.style.display === 'flex' || el.style.display === 'block') {
+                el.style.display = 'none';
+            } else {
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            }
+        });
+
+        syncModalBodyLock();
+    });
+
+    // Observe modal class/style changes to keep body scroll lock accurate
+    let lockSyncScheduled = false;
+    const modalObserver = new MutationObserver((mutations) => {
+        if (lockSyncScheduled) return;
+        const relevant = mutations.some((m) => {
+            const t = m.target;
+            if (!(t instanceof HTMLElement) || t === document.body) return false;
+            return t.tagName === 'DIALOG'
+                || t.hasAttribute('data-bz-modal')
+                || t.classList.contains('modal-backdrop')
+                || t.classList.contains('pos-modal-backdrop')
+                || t.classList.contains('drawer-backdrop')
+                || t.classList.contains('bz-modal-overlay');
+        });
+        if (!relevant) return;
+        lockSyncScheduled = true;
+        requestAnimationFrame(() => {
+            lockSyncScheduled = false;
+            syncModalBodyLock();
+        });
+    });
+    modalObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'open'],
+        subtree: true,
     });
 
     // 4. Quantity Adjuster

@@ -1046,6 +1046,7 @@
     {{-- 6. INTERACTIVE ARCHIFY HTML MODAL VIEWER --}}
     {{-- ======================================================================= --}}
     <div id="archifyModal"
+         data-bz-modal
          class="fixed inset-0 z-[110000] hidden flex-col bg-slate-950/92 backdrop-blur-md p-2 sm:p-4 lg:p-6"
          onclick="if (event.target === this) closeArchifyModal();">
         <div class="flex-1 flex flex-col bg-white dark:bg-slate-950 rounded-2xl overflow-hidden border border-slate-700 shadow-2xl">

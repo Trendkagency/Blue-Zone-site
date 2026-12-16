@@ -498,8 +498,8 @@
     </div>
 
     <!-- Modal: Pay Supplier -->
-    <dialog id="modal-pay-supplier" class="modal p-0 rounded-2xl shadow-2xl backdrop:bg-slate-900/40">
-        <div class="card p-6 w-[480px] max-w-full space-y-4">
+    <dialog id="modal-pay-supplier" class="modal">
+        <div class="modal-box card p-6 max-w-lg bg-white dark:bg-[#062B49] text-slate-900 dark:text-white space-y-4">
             <div class="flex items-center justify-between border-b pb-3">
                 <h4 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
                     <i class="fa-solid fa-money-bill-transfer text-emerald-600"></i>
@@ -702,8 +702,8 @@
     </style>
 
     <!-- Edit Batch & Expiry Modal -->
-    <div id="batchExpiryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4 print:hidden">
-        <div class="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-5">
+    <div id="batchExpiryModal" data-bz-modal class="fixed inset-0 z-[100000] hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 print:hidden">
+        <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-5">
             <div class="flex items-center justify-between mb-3">
                 <h3 class="text-sm font-black text-slate-900 dark:text-white">Update Real Batch & Expiry Date</h3>
                 <button type="button" onclick="closeBatchExpiryModal()" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
