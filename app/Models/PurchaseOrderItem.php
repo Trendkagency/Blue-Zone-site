@@ -18,6 +18,7 @@ class PurchaseOrderItem extends Model
         'ordered_qty',
         'quantity_ordered',
         'received_qty',
+        'returned_qty',
         'quantity_received',
         'unit_price',
         'total_price',
@@ -32,6 +33,7 @@ class PurchaseOrderItem extends Model
         return [
             'ordered_qty' => 'decimal:4',
             'received_qty' => 'decimal:4',
+            'returned_qty' => 'decimal:4',
             'unit_price' => 'decimal:4',
             'total_price' => 'decimal:2',
             'allocated_landed_cost' => 'decimal:2',
@@ -78,6 +80,11 @@ class PurchaseOrderItem extends Model
     public function getPendingQtyAttribute(): float
     {
         return max(0.0, (float) $this->ordered_qty - (float) $this->received_qty);
+    }
+
+    public function getNetReceivedQtyAttribute(): float
+    {
+        return max(0.0, round((float) $this->received_qty - (float) ($this->returned_qty ?? 0), 4));
     }
 
     public function getQuantityOrderedAttribute(): float

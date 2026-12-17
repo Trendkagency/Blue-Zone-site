@@ -298,6 +298,8 @@ class PurchaseOrderController extends Controller
             'goodsReceipts.items.rawMaterial',
             'goodsReceipts.items.product',
             'purchaseInvoices',
+            'purchaseReturns.creator',
+            'purchaseReturns.approver',
         ]);
 
         return view('admin.supply_chain.purchase_orders.show', compact('purchaseOrder'));

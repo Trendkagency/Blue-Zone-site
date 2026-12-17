@@ -93,6 +93,18 @@ class PurchaseOrder extends Model
         return $this->hasMany(PurchaseInvoice::class);
     }
 
+    public function purchaseReturns(): HasMany
+    {
+        return $this->hasMany(PurchaseReturn::class);
+    }
+
+    public function approvedReturnTotal(): float
+    {
+        return round((float) $this->purchaseReturns()
+            ->where('status', \App\Enums\PurchaseReturnStatus::Approved->value)
+            ->sum('total_amount'), 2);
+    }
+
     public function batches(): HasMany
     {
         return $this->hasMany(RawMaterialBatch::class);

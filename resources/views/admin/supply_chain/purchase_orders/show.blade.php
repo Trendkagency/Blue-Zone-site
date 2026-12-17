@@ -44,6 +44,13 @@
                 </a>
             @endif
 
+            @if(in_array($purchaseOrder->status, [\App\Enums\PurchaseOrderStatus::PartiallyReceived, \App\Enums\PurchaseOrderStatus::Received]))
+                <a href="{{ route('admin.purchase-returns.create', ['po_id' => $purchaseOrder->id]) }}" class="btn btn-outline font-bold text-sm shadow-sm flex items-center gap-1.5">
+                    <i class="fa-solid fa-rotate-left text-amber-500"></i>
+                    <span>{{ app()->getLocale() === 'ar' ? 'إنشاء مرتجع PO' : 'Create PO Return' }}</span>
+                </a>
+            @endif
+
             @if(in_array($purchaseOrder->status, [\App\Enums\PurchaseOrderStatus::Confirmed, \App\Enums\PurchaseOrderStatus::PartiallyReceived, \App\Enums\PurchaseOrderStatus::Received]))
                 <a href="{{ route('admin.finance.purchase-invoices.create', ['purchase_order_id' => $purchaseOrder->id]) }}" class="btn btn-secondary font-bold text-sm shadow-sm flex items-center gap-1.5">
                     <i class="fa-solid fa-file-invoice-dollar text-emerald-600"></i>
@@ -284,6 +291,11 @@
                                         <div class="bg-emerald-500 h-full transition-all" style="width: {{ $pct }}%;"></div>
                                     </div>
                                     <span class="text-[10px] font-mono text-gray-400">{{ $pct }}%</span>
+                                    @if((float) ($item->returned_qty ?? 0) > 0)
+                                        <span class="text-[10px] font-mono font-bold text-rose-500 block">
+                                            {{ app()->getLocale() === 'ar' ? 'مرتجع:' : 'Returned:' }} -{{ rtrim(rtrim(number_format((float) $item->returned_qty, 4), '0'), '.') }}
+                                        </span>
+                                    @endif
                                 </div>
                             </td>
                             <td class="font-mono text-slate-700 dark:text-slate-300">
@@ -480,6 +492,65 @@
                                 <td style="text-align: center;">
                                     <a href="{{ route('admin.finance.purchase-invoices.index', ['search' => $inv->invoice_number]) }}" class="btn btn-ghost btn-xs text-sky-600">
                                         <i class="fa-solid fa-eye mr-1"></i> {{ app()->getLocale() === 'ar' ? 'عرض الفاتورة' : 'View Bill' }}
+                                    </a>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    @endif
+
+    <!-- 6. PO Returns (RTV) & Supplier Debit Notes -->
+    @if($purchaseOrder->purchaseReturns && $purchaseOrder->purchaseReturns->isNotEmpty())
+        <div class="card p-5 mb-6 border border-gray-100 dark:border-gray-800 shadow-sm space-y-3">
+            <h4 class="text-sm font-bold text-slate-800 dark:text-white flex items-center justify-between border-b border-gray-100 dark:border-gray-800 pb-3">
+                <span class="flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-left text-amber-500"></i>
+                    <span>{{ app()->getLocale() === 'ar' ? 'مرتجعات أمر الشراء وإشعارات الخصم (PO Returns & Debit Notes)' : 'PO Returns (RTV) & Supplier Debit Notes' }}</span>
+                </span>
+                <span class="badge badge-warning text-xs font-mono">{{ $purchaseOrder->purchaseReturns->count() }} RTV</span>
+            </h4>
+
+            <div class="table-responsive">
+                <table class="table text-xs w-full">
+                    <thead>
+                        <tr class="bg-gray-50/70 dark:bg-slate-800/50">
+                            <th>{{ app()->getLocale() === 'ar' ? 'رقم المرتجع' : 'Return #' }}</th>
+                            <th>{{ app()->getLocale() === 'ar' ? 'إشعار الخصم' : 'Debit Note #' }}</th>
+                            <th>{{ app()->getLocale() === 'ar' ? 'تاريخ المرتجع' : 'Return Date' }}</th>
+                            <th>{{ app()->getLocale() === 'ar' ? 'السبب' : 'Reason' }}</th>
+                            <th style="text-align: right;">{{ app()->getLocale() === 'ar' ? 'القيمة' : 'Total' }}</th>
+                            <th>{{ app()->getLocale() === 'ar' ? 'الحالة' : 'Status' }}</th>
+                            <th style="text-align: center;">{{ app()->getLocale() === 'ar' ? 'الإجراء' : 'Action' }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($purchaseOrder->purchaseReturns as $ret)
+                            <tr>
+                                <td class="font-mono font-bold text-sky-600 dark:text-sky-400">
+                                    <a href="{{ route('admin.purchase-returns.show', $ret) }}" class="hover:underline">{{ $ret->return_number }}</a>
+                                </td>
+                                <td class="font-mono">
+                                    @if($ret->debit_note_number)
+                                        <span class="badge badge-success text-[10px]">{{ $ret->debit_note_number }}</span>
+                                    @else
+                                        <span class="text-slate-400">—</span>
+                                    @endif
+                                </td>
+                                <td class="font-mono">{{ $ret->return_date?->format('Y-m-d') }}</td>
+                                <td class="max-w-[220px] truncate">{{ $ret->reason }}</td>
+                                <td class="font-mono font-bold text-right">{{ number_format((float) $ret->total_amount, 2) }} {{ $ret->currency }}</td>
+                                <td>
+                                    <span class="badge {{ $ret->status->badgeClass() }} text-[11px]">
+                                        {{ $ret->status->label(app()->getLocale() === 'ar' ? 'ar' : 'en') }}
+                                    </span>
+                                </td>
+                                <td style="text-align: center;">
+                                    <a href="{{ route('admin.purchase-returns.show', $ret) }}" class="btn btn-ghost btn-xs text-sky-600 dark:text-sky-400 font-bold">
+                                        <i class="fa-solid {{ $ret->status === \App\Enums\PurchaseReturnStatus::PendingApproval ? 'fa-stamp' : 'fa-eye' }} mr-1"></i>
+                                        {{ $ret->status === \App\Enums\PurchaseReturnStatus::PendingApproval ? (app()->getLocale() === 'ar' ? 'مراجعة واعتماد' : 'Review') : (app()->getLocale() === 'ar' ? 'عرض' : 'View') }}
                                     </a>
                                 </td>
                             </tr>

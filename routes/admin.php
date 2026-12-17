@@ -82,6 +82,7 @@ use App\Http\Controllers\Admin\SupplierController;
 use App\Http\Controllers\Admin\SupplierQuotationController;
 use App\Http\Controllers\Admin\RawMaterialController;
 use App\Http\Controllers\Admin\PurchaseOrderController;
+use App\Http\Controllers\Admin\PurchaseReturnController;
 use App\Http\Controllers\Admin\GoodsReceiptController;
 use App\Http\Controllers\Admin\RawMaterialBatchController;
 use App\Http\Controllers\Admin\ProductBatchController;
@@ -868,6 +869,21 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('/{purchaseOrder}/approve', [PurchaseOrderController::class, 'approve'])->middleware('permission:purchase_orders.approve')->name('approve');
             Route::post('/{purchaseOrder}/cancel', [PurchaseOrderController::class, 'cancel'])->middleware('permission:purchase_orders.edit')->name('cancel');
             Route::get('/{purchaseOrder}/print', [PurchaseOrderController::class, 'print'])->middleware('permission:purchase_orders.view')->name('print');
+        });
+
+        // Purchase Order Returns (RTV / Supplier Debit Notes with Approval Workflow)
+        Route::prefix('purchase-returns')->name('purchase-returns.')->group(function () {
+            Route::get('/', [PurchaseReturnController::class, 'index'])->name('index');
+            Route::get('/create', [PurchaseReturnController::class, 'create'])->name('create');
+            Route::post('/', [PurchaseReturnController::class, 'store'])->name('store');
+            Route::get('/{purchaseReturn}', [PurchaseReturnController::class, 'show'])->name('show');
+            Route::get('/{purchaseReturn}/edit', [PurchaseReturnController::class, 'edit'])->name('edit');
+            Route::put('/{purchaseReturn}', [PurchaseReturnController::class, 'update'])->name('update');
+            Route::post('/{purchaseReturn}/submit', [PurchaseReturnController::class, 'submit'])->name('submit');
+            Route::post('/{purchaseReturn}/approve', [PurchaseReturnController::class, 'approve'])->name('approve');
+            Route::post('/{purchaseReturn}/reject', [PurchaseReturnController::class, 'reject'])->name('reject');
+            Route::post('/{purchaseReturn}/cancel', [PurchaseReturnController::class, 'cancel'])->name('cancel');
+            Route::get('/{purchaseReturn}/print', [PurchaseReturnController::class, 'print'])->name('print');
         });
 
         // Goods Receipt Notes (GRN)

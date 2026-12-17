@@ -41,7 +41,7 @@
 
                 @php
                     $u = auth()->user();
-                    $isPurchasesActive = request()->routeIs('admin.suppliers.*') || request()->routeIs('admin.supplier-quotations.*') || request()->routeIs('admin.purchase-orders.*') || request()->routeIs('admin.finance.purchase-invoices.*') || request()->routeIs('admin.goods-receipts.*');
+                    $isPurchasesActive = request()->routeIs('admin.suppliers.*') || request()->routeIs('admin.supplier-quotations.*') || request()->routeIs('admin.purchase-orders.*') || request()->routeIs('admin.purchase-returns.*') || request()->routeIs('admin.finance.purchase-invoices.*') || request()->routeIs('admin.goods-receipts.*');
                     $isSupplyChainActive = request()->routeIs('admin.raw-materials.*') || request()->routeIs('admin.product-recipes.*') || request()->routeIs('admin.batches.*') || request()->routeIs('admin.qc.*') || request()->routeIs('admin.work-orders.*') || request()->routeIs('admin.supply-chain-reports.*');
                     $isCatalogActive = request()->routeIs('admin.products.*') || request()->routeIs('admin.categories.*') || request()->routeIs('admin.hero-slides.*');
                     $isInventoryActive = request()->routeIs('admin.inventory.*') || request()->routeIs('admin.locations.*') || request()->routeIs('admin.warehouses.*') || request()->routeIs('admin.products.*') || request()->routeIs('admin.categories.*');
@@ -433,6 +433,22 @@
                                 class="sidebar-sublink {{ request()->routeIs('admin.purchase-orders.*') ? 'active' : '' }}">
                                 <i class="fa-solid fa-clipboard-list text-xs text-cyan-400"></i>
                                 <span>{{ app()->getLocale() === 'ar' ? 'أوامر الشراء' : 'Purchase Orders' }}</span>
+                            </a>
+                            <a href="{{ route('admin.purchase-returns.index') }}"
+                                class="sidebar-sublink {{ request()->routeIs('admin.purchase-returns.*') ? 'active' : '' }}">
+                                <i class="fa-solid fa-rotate-left text-xs text-amber-400"></i>
+                                <span>{{ app()->getLocale() === 'ar' ? 'مرتجعات المشتريات (PO Returns)' : 'PO Returns (RTV)' }}</span>
+                                @php
+                                    $pendingPoReturnsCount = 0;
+                                    try {
+                                        $pendingPoReturnsCount = \App\Models\PurchaseReturn::where('status', \App\Enums\PurchaseReturnStatus::PendingApproval->value)->count();
+                                    } catch (\Throwable) {
+                                        $pendingPoReturnsCount = 0;
+                                    }
+                                @endphp
+                                @if($pendingPoReturnsCount > 0)
+                                    <span class="badge badge-warning text-[10px] py-0 px-1.5 font-bold rounded-full ms-auto">{{ $pendingPoReturnsCount }}</span>
+                                @endif
                             </a>
                             <a href="{{ route('admin.goods-receipts.index') }}"
                                 class="sidebar-sublink {{ request()->routeIs('admin.goods-receipts.*') ? 'active' : '' }}">

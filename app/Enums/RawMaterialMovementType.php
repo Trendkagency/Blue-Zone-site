@@ -10,6 +10,7 @@ enum RawMaterialMovementType: string
     case Transfer = 'transfer';
     case Adjustment = 'adjustment';
     case Scrap = 'scrap';
+    case ReturnToVendor = 'return_to_vendor';
 
     public function label(string $locale = 'en'): string
     {
@@ -20,6 +21,7 @@ enum RawMaterialMovementType: string
             self::Transfer => $locale === 'ar' ? 'نقل بين المستودعات' : 'Inter-Warehouse Transfer',
             self::Adjustment => $locale === 'ar' ? 'تسوية جردية معتمدة' : 'Approved Stock Adjustment',
             self::Scrap => $locale === 'ar' ? 'إتلاف وتكهين مواد' : 'Scrap / Disposal',
+            self::ReturnToVendor => $locale === 'ar' ? 'مرتجع للمورد (RTV)' : 'Return to Vendor (RTV)',
         };
     }
 }

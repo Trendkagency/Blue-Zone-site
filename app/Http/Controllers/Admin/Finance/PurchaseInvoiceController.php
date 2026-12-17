@@ -152,9 +152,23 @@ class PurchaseInvoiceController extends Controller
 
         $accounts = FinancialAccount::where('is_active', true)->get();
 
+        $approvedReturns = \App\Models\PurchaseReturn::where('status', \App\Enums\PurchaseReturnStatus::Approved->value)
+            ->where(function ($q) use ($invoice) {
+                $q->where('purchase_invoice_id', $invoice->id);
+                if ($invoice->purchase_order_id) {
+                    $q->orWhere(function ($pq) use ($invoice) {
+                        $pq->where('purchase_order_id', $invoice->purchase_order_id)
+                            ->whereNull('purchase_invoice_id');
+                    });
+                }
+            })
+            ->latest('id')
+            ->get();
+
         return view('admin.finance.purchase-invoices.show', [
             'invoice' => $invoice,
             'accounts' => $accounts,
+            'approvedReturns' => $approvedReturns,
         ]);
     }
 

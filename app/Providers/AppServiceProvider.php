@@ -143,6 +143,7 @@ class AppServiceProvider extends ServiceProvider
         \App\Models\ProductRecipeItem::observe(\App\Observers\ProductRecipeItemObserver::class);
         \App\Models\QcInspection::observe(\App\Observers\QcInspectionObserver::class);
         \App\Models\PurchaseOrder::observe(\App\Observers\PurchaseOrderObserver::class);
+        \App\Models\PurchaseReturn::observe(\App\Observers\PurchaseReturnObserver::class);
         \App\Models\WorkOrder::observe(\App\Observers\WorkOrderObserver::class);
 
         // Enforce HTTPS scheme on all URLs, assets, forms, and routes:
@@ -196,6 +197,11 @@ class AppServiceProvider extends ServiceProvider
             'purchase_orders.edit',
             'purchase_orders.delete',
             'purchase_orders.approve',
+            'purchase_returns.view',
+            'purchase_returns.create',
+            'purchase_returns.edit',
+            'purchase_returns.delete',
+            'purchase_returns.approve',
             'goods_receipts.view',
             'goods_receipts.create',
             'batches.view',

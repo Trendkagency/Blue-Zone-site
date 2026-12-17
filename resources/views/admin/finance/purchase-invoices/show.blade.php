@@ -113,6 +113,42 @@
             </div>
         </div>
 
+        @if(isset($approvedReturns) && $approvedReturns->isNotEmpty())
+            @php
+                $totalDebitNotes = round((float) $approvedReturns->sum('total_amount'), 2);
+                $netPayableAfterReturns = round(max(0.0, $dueBalance - $totalDebitNotes), 2);
+            @endphp
+            <div class="card p-4 border border-amber-300/80 dark:border-amber-600/50 bg-amber-50/70 dark:bg-amber-950/30 rounded-2xl flex flex-wrap items-center justify-between gap-4 text-xs">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </div>
+                    <div>
+                        <div class="font-black text-amber-900 dark:text-amber-200">
+                            {{ app()->getLocale() === 'ar' ? 'إشعارات خصم معتمدة مرتبطة (Approved PO Returns / Debit Notes)' : 'Linked Approved Debit Notes (PO Returns)' }}
+                        </div>
+                        <div class="text-amber-800 dark:text-amber-300 flex flex-wrap items-center gap-2 mt-0.5">
+                            @foreach($approvedReturns as $ar)
+                                <a href="{{ route('admin.purchase-returns.show', $ar) }}" class="font-mono font-bold underline hover:text-sky-600">
+                                    {{ $ar->debit_note_number ?? $ar->return_number }} (-{{ number_format((float) $ar->total_amount, 2) }})
+                                </a>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-5 font-mono">
+                    <div>
+                        <span class="text-slate-500 dark:text-slate-400 block text-[10px]">{{ app()->getLocale() === 'ar' ? 'إجمالي إشعارات الخصم' : 'Total Debit Notes' }}</span>
+                        <strong class="text-rose-600 dark:text-rose-400">-{{ number_format($totalDebitNotes, 2) }}</strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 dark:text-slate-400 block text-[10px]">{{ app()->getLocale() === 'ar' ? 'صافي المستحق بعد المرتجعات' : 'Net Payable After Returns' }}</span>
+                        <strong class="text-emerald-700 dark:text-emerald-300 text-sm">{{ number_format($netPayableAfterReturns, 2) }}</strong>
+                    </div>
+                </div>
+            </div>
+        @endif
+
         <!-- Official Purchase Invoice Screen Canvas (Matching the exact uploaded design) -->
         <div id="printable-purchase-invoice-container" class="w-full flex justify-center overflow-x-auto pb-4">
             <div 

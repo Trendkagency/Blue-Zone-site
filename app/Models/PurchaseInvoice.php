@@ -58,6 +58,11 @@ class PurchaseInvoice extends Model
         return $this->hasMany(FinancialTransaction::class, 'purchase_invoice_id');
     }
 
+    public function purchaseReturns(): HasMany
+    {
+        return $this->hasMany(PurchaseReturn::class, 'purchase_invoice_id');
+    }
+
     public function getDueBalanceAttribute(): float
     {
         return max(0, (float) $this->grand_total - (float) $this->paid_amount);
