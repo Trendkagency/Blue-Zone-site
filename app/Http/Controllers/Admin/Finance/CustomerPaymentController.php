@@ -6,10 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Models\FinancialAccount;
 use App\Models\FinancialTransaction;
 use App\Models\Order;
+use App\Services\Finance\FinanceExcelExportService;
 use App\Services\FinanceService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class CustomerPaymentController extends Controller
 {
@@ -91,5 +93,36 @@ class CustomerPaymentController extends Controller
         return view('admin.finance.customer-payments.voucher', [
             'payment' => $payment,
         ]);
+    }
+
+    /**
+     * Export customer payments as formatted Excel (.xlsx).
+     */
+    public function export(Request $request): StreamedResponse
+    {
+        $search = $request->query('search');
+
+        $query = FinancialTransaction::with(['account', 'customer', 'order'])
+            ->where('type', 'customer_payment')
+            ->latest('id');
+
+        if ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('transaction_number', 'like', "%{$search}%")
+                  ->orWhere('receipt_voucher_number', 'like', "%{$search}%")
+                  ->orWhere('reference_number', 'like', "%{$search}%")
+                  ->orWhereHas('order', function ($oq) use ($search) {
+                      $oq->where('order_number', 'like', "%{$search}%")
+                        ->orWhere('invoice_number', 'like', "%{$search}%")
+                        ->orWhere('customer_name', 'like', "%{$search}%");
+                  });
+            });
+        }
+
+        return FinanceExcelExportService::getInstance()->exportCustomerPayments(
+            $query->get(),
+            ['search' => $search],
+            app()->getLocale() === 'ar'
+        );
     }
 }

@@ -8,6 +8,10 @@
 >
     <x-slot name="actions">
         <div class="flex items-center gap-2.5 flex-wrap">
+            <a href="{{ route('admin.finance.sales-invoices.export', request()->query()) }}" class="btn btn-secondary font-bold shadow-sm">
+                <i class="fa-solid fa-file-excel mr-1.5 ml-1.5 text-emerald-600 dark:text-emerald-400"></i>
+                {{ app()->getLocale() === 'ar' ? 'تصدير إكسل' : 'Export Excel' }}
+            </a>
             <a href="{{ route('admin.finance.customer-payments.index') }}" class="btn btn-outline font-bold shadow-sm">
                 <i class="fa-solid fa-receipt mr-1.5 ml-1.5 text-teal-500"></i>
                 {{ __('finance.customer_payments') }}

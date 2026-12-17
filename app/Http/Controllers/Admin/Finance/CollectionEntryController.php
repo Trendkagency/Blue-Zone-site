@@ -247,7 +247,7 @@ class CollectionEntryController extends Controller
     }
 
     /**
-     * Export collection entries as CSV.
+     * Export collection entries as professionally formatted Excel (.xlsx).
      */
     public function export(Request $request): StreamedResponse
     {
@@ -271,51 +271,25 @@ class CollectionEntryController extends Controller
             $query->whereDate('entry_date', '<=', $request->query('date_to'));
         }
 
-        $records = $query->get();
+        if ($search = $request->query('search')) {
+            $query->where(function ($q) use ($search) {
+                $q->where('collection_number', 'like', "%{$search}%")
+                    ->orWhere('customer_source', 'like', "%{$search}%")
+                    ->orWhere('customer_code', 'like', "%{$search}%")
+                    ->orWhere('description', 'like', "%{$search}%");
+            });
+        }
 
-        $headers = [
-            'Content-Type' => 'text/csv; charset=UTF-8',
-            'Content-Disposition' => 'attachment; filename="collection_entries_'.date('Y_m_d_His').'.csv"',
-        ];
-
-        $callback = function () use ($records) {
-            $file = fopen('php://output', 'w');
-            // UTF-8 BOM for Arabic support in Excel
-            fprintf($file, chr(0xEF).chr(0xBB).chr(0xBF));
-
-            fputcsv($file, [
-                'Date',
-                'Collection No.',
-                'Category',
-                'Description',
-                'Customer Code',
-                'Customer / Source',
-                'Amount Excl. VAT',
-                'VAT',
-                'Gross Amount',
-                'Payment Method / Account',
-                'Status',
-            ]);
-
-            foreach ($records as $r) {
-                fputcsv($file, [
-                    $r->entry_date ? $r->entry_date->format('Y-m-d') : '',
-                    $r->collection_number,
-                    $r->category_meta['name_en'] ?? $r->category,
-                    $r->description,
-                    $r->customer_code,
-                    $r->customer_source,
-                    number_format($r->amount_excl_vat, 2, '.', ''),
-                    number_format($r->vat_amount, 2, '.', ''),
-                    number_format($r->gross_amount, 2, '.', ''),
-                    ($r->financialAccount ? $r->financialAccount->name_en : $r->payment_method),
-                    $r->status,
-                ]);
-            }
-
-            fclose($file);
-        };
-
-        return response()->stream($callback, 200, $headers);
+        return \App\Services\Finance\FinanceExcelExportService::getInstance()->exportCollectionEntries(
+            $query->get(),
+            [
+                'category' => $request->query('category'),
+                'account_id' => $request->query('account_id'),
+                'date_from' => $request->query('date_from'),
+                'date_to' => $request->query('date_to'),
+                'search' => $request->query('search'),
+            ],
+            app()->getLocale() === 'ar'
+        );
     }
 }

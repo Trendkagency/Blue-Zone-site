@@ -240,7 +240,15 @@ class PaymentEntryIntegrationTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertHeader('Content-Disposition');
-        $this->assertStringContainsString('PAY-2026-0002', $response->streamedContent());
+        $this->assertStringContainsString('.xlsx', (string) $response->headers->get('Content-Disposition'));
+
+        $tmp = tempnam(sys_get_temp_dir(), 'pay_xlsx_');
+        file_put_contents($tmp, $response->streamedContent());
+        $workbook = \PhpOffice\PhpSpreadsheet\IOFactory::load($tmp);
+        @unlink($tmp);
+
+        $flat = json_encode($workbook->getActiveSheet()->toArray());
+        $this->assertStringContainsString('PAY-2026-0002', (string) $flat);
     }
 
     public function test_admin_can_view_official_payment_voucher(): void

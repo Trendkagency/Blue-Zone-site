@@ -5,10 +5,12 @@ namespace App\Http\Controllers\Admin\Finance;
 use App\Http\Controllers\Controller;
 use App\Models\FinancialAccount;
 use App\Models\Order;
+use App\Services\Finance\FinanceExcelExportService;
 use App\Services\FinanceService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class SalesInvoiceController extends Controller
 {
@@ -82,5 +84,36 @@ class SalesInvoiceController extends Controller
         $this->financeService->recordCustomerPayment($order, (float) $validated['amount'], $account, $validated);
 
         return redirect()->back()->with('status', __('finance.success_payment'));
+    }
+
+    /**
+     * Export filtered sales invoices as formatted Excel (.xlsx).
+     */
+    public function export(Request $request): StreamedResponse
+    {
+        $status = $request->query('payment_status', 'all');
+        $search = $request->query('search');
+
+        $query = Order::with(['items', 'customer', 'financialPayments'])->latest('id');
+
+        if ($status && $status !== 'all') {
+            $query->where('payment_status', $status);
+        }
+
+        if ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('invoice_number', 'like', "%{$search}%")
+                  ->orWhere('order_number', 'like', "%{$search}%")
+                  ->orWhere('customer_name', 'like', "%{$search}%")
+                  ->orWhere('customer_email', 'like', "%{$search}%")
+                  ->orWhere('customer_phone', 'like', "%{$search}%");
+            });
+        }
+
+        return FinanceExcelExportService::getInstance()->exportSalesInvoices(
+            $query->get(),
+            ['payment_status' => $status, 'search' => $search],
+            app()->getLocale() === 'ar'
+        );
     }
 }

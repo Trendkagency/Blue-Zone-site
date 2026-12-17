@@ -227,7 +227,15 @@ class CollectionEntryIntegrationTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertHeader('Content-Disposition');
-        $this->assertStringContainsString('COL-EXPORT-01', $response->streamedContent());
+        $this->assertStringContainsString('.xlsx', (string) $response->headers->get('Content-Disposition'));
+
+        $tmp = tempnam(sys_get_temp_dir(), 'col_xlsx_');
+        file_put_contents($tmp, $response->streamedContent());
+        $workbook = \PhpOffice\PhpSpreadsheet\IOFactory::load($tmp);
+        @unlink($tmp);
+
+        $flat = json_encode($workbook->getActiveSheet()->toArray());
+        $this->assertStringContainsString('COL-EXPORT-01', (string) $flat);
     }
 
     public function test_admin_can_collect_from_system_customer_with_auto_filled_details(): void

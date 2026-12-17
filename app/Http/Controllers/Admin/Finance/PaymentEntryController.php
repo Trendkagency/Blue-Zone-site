@@ -205,7 +205,7 @@ class PaymentEntryController extends Controller
     }
 
     /**
-     * Export payment entries to CSV/Excel.
+     * Export payment entries as professionally formatted Excel (.xlsx).
      */
     public function export(Request $request): StreamedResponse
     {
@@ -213,7 +213,9 @@ class PaymentEntryController extends Controller
             ->category($request->query('category'))
             ->account($request->query('account_id'))
             ->status($request->query('status'))
-            ->dateBetween($request->query('date_from'), $request->query('date_to'));
+            ->dateBetween($request->query('date_from'), $request->query('date_to'))
+            ->latest('entry_date')
+            ->latest('id');
 
         if ($search = $request->query('search')) {
             $query->where(function ($q) use ($search) {
@@ -224,57 +226,17 @@ class PaymentEntryController extends Controller
             });
         }
 
-        $filename = 'payment_entries_' . date('Y_m_d_His') . '.csv';
-
-        return response()->streamDownload(function () use ($query) {
-            $handle = fopen('php://output', 'w');
-            // Write UTF-8 BOM for proper Arabic rendering in Excel
-            fwrite($handle, "\xEF\xBB\xBF");
-
-            fputcsv($handle, [
-                'Payment Number',
-                'Date',
-                'Category',
-                'Supplier Code',
-                'Payee Name',
-                'Description',
-                'Amount Excl. VAT (' . \App\Services\CurrencyService::code() . ')',
-                'VAT Rate (%)',
-                'VAT Amount (' . \App\Services\CurrencyService::code() . ')',
-                'Gross Total (' . \App\Services\CurrencyService::code() . ')',
-                'Payment Method',
-                'Account / Bank',
-                'Cheque Number',
-                'Status',
-                'Created At',
-            ]);
-
-            $query->chunk(250, function ($records) use ($handle) {
-                foreach ($records as $item) {
-                    fputcsv($handle, [
-                        $item->payment_number,
-                        $item->entry_date ? $item->entry_date->format('Y-m-d') : '',
-                        $item->category,
-                        $item->supplier_code ?: '',
-                        $item->payee_name,
-                        $item->description ?: '',
-                        number_format($item->amount_excl_vat, 2, '.', ''),
-                        number_format($item->vat_rate, 2, '.', ''),
-                        number_format($item->vat_amount, 2, '.', ''),
-                        number_format($item->gross_amount, 2, '.', ''),
-                        $item->payment_method,
-                        $item->financialAccount ? ($item->financialAccount->name_en . ' / ' . $item->financialAccount->name_ar) : '',
-                        $item->cheque_number ?: '',
-                        $item->status,
-                        $item->created_at ? $item->created_at->format('Y-m-d H:i') : '',
-                    ]);
-                }
-            });
-
-            fclose($handle);
-        }, $filename, [
-            'Content-Type' => 'text/csv; charset=UTF-8',
-            'Content-Disposition' => "attachment; filename=\"{$filename}\"",
-        ]);
+        return \App\Services\Finance\FinanceExcelExportService::getInstance()->exportPaymentEntries(
+            $query->get(),
+            [
+                'category' => $request->query('category'),
+                'account_id' => $request->query('account_id'),
+                'status' => $request->query('status'),
+                'date_from' => $request->query('date_from'),
+                'date_to' => $request->query('date_to'),
+                'search' => $search,
+            ],
+            app()->getLocale() === 'ar'
+        );
     }
 }

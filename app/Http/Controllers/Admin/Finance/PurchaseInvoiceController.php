@@ -9,10 +9,12 @@ use App\Models\PurchaseInvoice;
 use App\Models\PurchaseOrder;
 use App\Models\RawMaterial;
 use App\Models\Supplier;
+use App\Services\Finance\FinanceExcelExportService;
 use App\Services\FinanceService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class PurchaseInvoiceController extends Controller
 {
@@ -71,6 +73,43 @@ class PurchaseInvoiceController extends Controller
             'selectedSupplier' => $supplierId,
             'search' => $search,
         ]);
+    }
+
+    /**
+     * Export filtered purchase invoices as formatted Excel (.xlsx).
+     */
+    public function export(Request $request): StreamedResponse
+    {
+        $status = $request->query('payment_status', 'all');
+        $supplierId = $request->query('supplier_id', 'all');
+        $search = $request->query('search');
+
+        $query = PurchaseInvoice::with(['supplier', 'purchaseOrder', 'items', 'payments'])->latest('id');
+
+        if ($status && $status !== 'all') {
+            $query->where('payment_status', $status);
+        }
+
+        if ($supplierId && $supplierId !== 'all') {
+            $query->where('supplier_id', $supplierId);
+        }
+
+        if ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('invoice_number', 'like', "%{$search}%")
+                  ->orWhere('reference_number', 'like', "%{$search}%")
+                  ->orWhereHas('supplier', function ($sq) use ($search) {
+                      $sq->where('name_en', 'like', "%{$search}%")
+                        ->orWhere('name_ar', 'like', "%{$search}%");
+                  });
+            });
+        }
+
+        return FinanceExcelExportService::getInstance()->exportPurchaseInvoices(
+            $query->get(),
+            ['payment_status' => $status, 'supplier_id' => $supplierId, 'search' => $search],
+            app()->getLocale() === 'ar'
+        );
     }
 
     /**

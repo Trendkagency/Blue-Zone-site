@@ -8,6 +8,10 @@
 >
     <x-slot name="actions">
         <div class="flex items-center gap-2.5 flex-wrap">
+            <a href="{{ route('admin.finance.customer-payments.export', request()->query()) }}" class="btn btn-secondary font-bold shadow-sm">
+                <i class="fa-solid fa-file-excel mr-1.5 ml-1.5 text-emerald-600 dark:text-emerald-400"></i>
+                {{ app()->getLocale() === 'ar' ? 'تصدير إكسل' : 'Export Excel' }}
+            </a>
             <button type="button" onclick="document.getElementById('modal-new-payment').showModal()" class="btn btn-primary font-bold shadow-md">
                 <i class="fa-solid fa-hand-holding-dollar mr-1.5 ml-1.5"></i>
                 {{ __('finance.receive_customer_payment') }}

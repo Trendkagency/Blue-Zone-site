@@ -954,6 +954,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::prefix('finance')->name('finance.')->group(function () {
             // 1. Finance Dashboard
             Route::get('/dashboard', [FinanceDashboardController::class, 'index'])->name('dashboard');
+            Route::get('/dashboard/export', [FinanceDashboardController::class, 'export'])->name('dashboard.export');
 
             // 1.b COGS & Product Profitability Accounting Report
             Route::get('/cogs-profitability', [CogsProfitabilityController::class, 'index'])->name('cogs-profitability');
@@ -970,12 +971,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
             // 2. Sales Invoices
             Route::prefix('sales-invoices')->name('sales-invoices.')->group(function () {
                 Route::get('/', [SalesInvoiceController::class, 'index'])->name('index');
+                Route::get('/export', [SalesInvoiceController::class, 'export'])->name('export');
                 Route::post('/{order}/receive-payment', [SalesInvoiceController::class, 'receivePayment'])->name('receive-payment');
             });
 
             // 3. Purchase Invoices (Vendor Bills)
             Route::prefix('purchase-invoices')->name('purchase-invoices.')->group(function () {
                 Route::get('/', [PurchaseInvoiceController::class, 'index'])->name('index');
+                Route::get('/export', [PurchaseInvoiceController::class, 'export'])->name('export');
                 Route::get('/create', [PurchaseInvoiceController::class, 'create'])->name('create');
                 Route::post('/', [PurchaseInvoiceController::class, 'store'])->name('store');
                 Route::get('/{purchaseInvoice}', [PurchaseInvoiceController::class, 'show'])->name('show');
@@ -996,6 +999,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             // 5. Customer Payments
             Route::prefix('customer-payments')->name('customer-payments.')->group(function () {
                 Route::get('/', [CustomerPaymentController::class, 'index'])->name('index');
+                Route::get('/export', [CustomerPaymentController::class, 'export'])->name('export');
                 Route::post('/', [CustomerPaymentController::class, 'store'])->name('store');
                 Route::get('/{transaction}/voucher', [CustomerPaymentController::class, 'voucher'])->name('voucher');
             });
@@ -1012,6 +1016,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             // Supplier Payments (Dedicated Disbursement Workflow & Voucher)
             Route::prefix('supplier-payments')->name('supplier-payments.')->group(function () {
                 Route::get('/', [SupplierPaymentController::class, 'index'])->name('index');
+                Route::get('/export', [SupplierPaymentController::class, 'export'])->name('export');
                 Route::post('/', [SupplierPaymentController::class, 'store'])->name('store');
                 Route::get('/{id}/voucher', [SupplierPaymentController::class, 'voucher'])->name('voucher');
             });
@@ -1019,14 +1024,17 @@ Route::prefix('admin')->name('admin.')->group(function () {
             // 6. Expenses
             Route::prefix('expenses')->name('expenses.')->group(function () {
                 Route::get('/', [ExpenseController::class, 'index'])->name('index');
+                Route::get('/export', [ExpenseController::class, 'export'])->name('export');
                 Route::post('/', [ExpenseController::class, 'store'])->name('store');
             });
 
             // 7. Cash & Bank Accounts
             Route::prefix('accounts')->name('accounts.')->group(function () {
                 Route::get('/', [FinancialAccountController::class, 'index'])->name('index');
+                Route::get('/export-all', [FinancialAccountController::class, 'exportAll'])->name('export-all');
                 Route::post('/', [FinancialAccountController::class, 'store'])->name('store');
                 Route::post('/transfer', [FinancialAccountController::class, 'transfer'])->name('transfer');
+                Route::get('/{financialAccount}/export', [FinancialAccountController::class, 'export'])->name('export');
                 Route::get('/{financialAccount}', [FinancialAccountController::class, 'show'])->name('show');
             });
         });

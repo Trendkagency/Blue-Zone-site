@@ -7,9 +7,11 @@ use App\Models\ExpenseCategory;
 use App\Models\FinancialAccount;
 use App\Models\Order;
 use App\Models\PurchaseInvoice;
+use App\Services\Finance\FinanceExcelExportService;
 use App\Services\FinanceService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class FinanceDashboardController extends Controller
 {
@@ -42,5 +44,18 @@ class FinanceDashboardController extends Controller
             'unpaidOrders' => $unpaidOrders,
             'unpaidBills' => $unpaidBills,
         ]));
+    }
+
+    /**
+     * Export Executive Finance Dashboard workbook (.xlsx).
+     */
+    public function export(Request $request): StreamedResponse
+    {
+        $analytics = $this->financeService->getDashboardAnalytics();
+
+        return FinanceExcelExportService::getInstance()->exportDashboard(
+            $analytics,
+            app()->getLocale() === 'ar'
+        );
     }
 }

@@ -8,6 +8,10 @@
 >
     <x-slot name="actions">
         <div class="flex items-center gap-2.5 flex-wrap" x-data>
+            <a href="{{ route('admin.finance.expenses.export', request()->query()) }}" class="btn btn-secondary font-bold shadow-sm px-4 py-2.5 rounded-xl flex items-center gap-2">
+                <i class="fa-solid fa-file-excel text-emerald-600 dark:text-emerald-400"></i>
+                <span>{{ app()->getLocale() === 'ar' ? 'تصدير إكسل' : 'Export Excel' }}</span>
+            </a>
             <button 
                 type="button" 
                 onclick="window.openExpenseModal && window.openExpenseModal()" 

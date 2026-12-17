@@ -6,10 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Models\FinancialAccount;
 use App\Models\FinancialTransaction;
 use App\Models\PurchaseInvoice;
+use App\Services\Finance\FinanceExcelExportService;
 use App\Services\FinanceService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class SupplierPaymentController extends Controller
 {
@@ -92,5 +94,35 @@ class SupplierPaymentController extends Controller
         return view('admin.finance.supplier-payments.voucher', [
             'payment' => $payment,
         ]);
+    }
+
+    /**
+     * Export supplier disbursements as formatted Excel (.xlsx).
+     */
+    public function export(Request $request): StreamedResponse
+    {
+        $search = $request->query('search');
+
+        $query = FinancialTransaction::with(['account', 'supplier', 'purchaseInvoice'])
+            ->where('type', 'supplier_payment')
+            ->latest('id');
+
+        if ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('transaction_number', 'like', "%{$search}%")
+                  ->orWhere('receipt_voucher_number', 'like', "%{$search}%")
+                  ->orWhere('reference_number', 'like', "%{$search}%")
+                  ->orWhereHas('supplier', function ($sq) use ($search) {
+                      $sq->where('name_en', 'like', "%{$search}%")
+                        ->orWhere('name_ar', 'like', "%{$search}%");
+                  });
+            });
+        }
+
+        return FinanceExcelExportService::getInstance()->exportSupplierPayments(
+            $query->get(),
+            ['search' => $search],
+            app()->getLocale() === 'ar'
+        );
     }
 }

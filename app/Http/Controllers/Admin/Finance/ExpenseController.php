@@ -6,10 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Models\Expense;
 use App\Models\ExpenseCategory;
 use App\Models\FinancialAccount;
+use App\Services\Finance\FinanceExcelExportService;
 use App\Services\FinanceService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ExpenseController extends Controller
 {
@@ -95,5 +97,41 @@ class ExpenseController extends Controller
         $this->financeService->recordExpense($validated);
 
         return redirect()->back()->with('status', __('finance.success_created'));
+    }
+
+    /**
+     * Export filtered operational expenses as formatted Excel (.xlsx).
+     */
+    public function export(Request $request): StreamedResponse
+    {
+        $categoryId = $request->query('category_id', 'all');
+        $accountId = $request->query('account_id', 'all');
+        $search = $request->query('search');
+
+        $query = Expense::with(['category', 'account', 'creator'])->latest('id');
+
+        if ($categoryId && $categoryId !== 'all') {
+            $query->where('expense_category_id', $categoryId);
+        }
+
+        if ($accountId && $accountId !== 'all') {
+            $query->where('financial_account_id', $accountId);
+        }
+
+        if ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('expense_number', 'like', "%{$search}%")
+                  ->orWhere('title_en', 'like', "%{$search}%")
+                  ->orWhere('title_ar', 'like', "%{$search}%")
+                  ->orWhere('beneficiary_name', 'like', "%{$search}%")
+                  ->orWhere('reference_number', 'like', "%{$search}%");
+            });
+        }
+
+        return FinanceExcelExportService::getInstance()->exportExpenses(
+            $query->get(),
+            ['category_id' => $categoryId, 'account_id' => $accountId, 'search' => $search],
+            app()->getLocale() === 'ar'
+        );
     }
 }
