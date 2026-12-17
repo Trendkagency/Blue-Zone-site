@@ -131,7 +131,7 @@
                         <span class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-600 font-mono text-[10px] font-black">
                             CARD #{{ $idx + 1 }}
                         </span>
-                        <button type="button" onclick="this.closest('.protocol-card-row').remove()" 
+                        <button type="button" onclick="bzRemoveRepeaterRow(this, '.protocol-card-row', 'sec3CardsList')" 
                                 class="w-7 h-7 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center transition-colors cursor-pointer"
                                 title="{{ $isAr ? 'حذف البطاقة' : 'Remove Card' }}">
                             <i class="fa-solid fa-trash-can text-xs"></i>

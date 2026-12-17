@@ -66,7 +66,7 @@
                                    class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-mono">
                         </div>
                     </div>
-                    <button type="button" onclick="this.closest('.cert-row').remove()" 
+                    <button type="button" onclick="bzRemoveRepeaterRow(this, '.cert-row', 'sec6CertificatesList')" 
                             class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center shrink-0 self-end sm:self-center transition-colors cursor-pointer"
                             title="{{ $isAr ? 'حذف الشهادة' : 'Remove' }}">
                         <i class="fa-solid fa-trash-can text-xs"></i>

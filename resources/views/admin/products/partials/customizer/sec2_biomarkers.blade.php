@@ -58,7 +58,7 @@
             <div class="flex items-center gap-2">
                 <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs font-bold text-amber-700 dark:text-amber-300 cursor-pointer">
                     <input type="hidden" name="section_settings[sec2][use_custom_benefits]" value="0">
-                    <input type="checkbox" name="section_settings[sec2][use_custom_benefits]" value="1" {{ $useCustomBenefits ? 'checked' : '' }} class="w-4 h-4 rounded text-amber-600">
+                    <input type="checkbox" id="sec2UseCustomBenefitsCheckbox" name="section_settings[sec2][use_custom_benefits]" value="1" {{ $useCustomBenefits ? 'checked' : '' }} class="w-4 h-4 rounded text-amber-600">
                     <span>{{ $isAr ? 'تخصيص مختلف عن Step 5' : 'Override Step 5' }}</span>
                 </label>
                 <button type="button" onclick="addBenefitRow()" 
@@ -87,12 +87,12 @@
                             <input type="text" name="section_settings[sec2][benefits][{{ $idx }}][text_ar]" value="{{ $benAr }}" dir="rtl" placeholder="تسريع التوصيل العصبي وشحذ اليقظة..." class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-tajawal font-medium">
                         </div>
                     </div>
-                    <button type="button" onclick="this.closest('.benefit-row').remove()" class="w-7 h-7 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center shrink-0 self-end sm:self-center transition-colors cursor-pointer" title="{{ $isAr ? 'حذف الفائدة' : 'Remove' }}">
+                    <button type="button" onclick="bzRemoveRepeaterRow(this, '.benefit-row', 'sec2BenefitsList')" class="w-7 h-7 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center shrink-0 self-end sm:self-center transition-colors cursor-pointer" title="{{ $isAr ? 'حذف الفائدة' : 'Remove' }}">
                         <i class="fa-solid fa-trash-can text-xs"></i>
                     </button>
                 </div>
             @empty
-                <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#062B49]/40 border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 text-center">
+                <div id="sec2BenefitsEmptyNotice" class="p-4 rounded-xl bg-slate-50 dark:bg-[#062B49]/40 border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 text-center">
                     {{ $isAr ? 'يتم العرض تلقائياً من فوائد الخطوة 5 (Step 5). أضف فائدة وفعّل التخصيص عند الحاجة.' : 'Inherits automatically from Step 5 Benefits. Add custom items & enable Override only when needed.' }}
                 </div>
             @endforelse
@@ -126,7 +126,7 @@
             @foreach($sec2Phases as $idx => $ph)
                 <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 space-y-3 phase-card-row" data-index="{{ $idx }}">
                     <div class="flex justify-end">
-                        <button type="button" onclick="this.closest('.phase-card-row').remove()" class="text-rose-500 hover:text-rose-700 text-xs font-bold cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+                        <button type="button" onclick="bzRemoveRepeaterRow(this, '.phase-card-row', 'sec2PhasesList')" class="text-rose-500 hover:text-rose-700 text-xs font-bold cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>

@@ -57,10 +57,10 @@
             <div class="flex items-center gap-2">
                 <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs font-bold text-emerald-700 dark:text-emerald-300 cursor-pointer">
                     <input type="hidden" name="section_settings[sec1][use_custom_items]" value="0">
-                    <input type="checkbox" name="section_settings[sec1][use_custom_items]" value="1" {{ $useCustomItems ? 'checked' : '' }} class="w-4 h-4 rounded text-emerald-600">
+                    <input type="checkbox" id="sec1UseCustomItemsCheckbox" name="section_settings[sec1][use_custom_items]" value="1" {{ $useCustomItems ? 'checked' : '' }} class="w-4 h-4 rounded text-emerald-600">
                     <span>{{ $isAr ? 'تخصيص مختلف عن Step 5' : 'Override Step 5' }}</span>
                 </label>
-                <button type="button" onclick="addIngredientRow()" 
+                <button type="button" onclick="addSec1CompoundRow()" 
                         class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black transition-all flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
                     <i class="fa-solid fa-plus text-[10px]"></i>
                     <span>{{ $isAr ? 'إضافة مادة فعالة' : 'Add Compound' }}</span>
@@ -98,12 +98,12 @@
                             <input type="text" name="section_settings[sec1][items][{{ $idx }}][role_ar]" value="{{ $it['role_ar'] ?? '' }}" dir="rtl" placeholder="تنشيط الطاقة الخلوية" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-tajawal">
                         </div>
                     </div>
-                    <button type="button" onclick="this.closest('.ingredient-row').remove()" class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center shrink-0 self-end lg:self-center transition-colors cursor-pointer" title="{{ $isAr ? 'حذف المادة' : 'Remove' }}">
+                    <button type="button" onclick="bzRemoveRepeaterRow(this, '.ingredient-row', 'sec1IngredientsList')" class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center shrink-0 self-end lg:self-center transition-colors cursor-pointer" title="{{ $isAr ? 'حذف المادة' : 'Remove' }}">
                         <i class="fa-solid fa-trash-can text-xs"></i>
                     </button>
                 </div>
             @empty
-                <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#062B49]/40 border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 text-center">
+                <div id="sec1IngredientsEmptyNotice" class="p-4 rounded-xl bg-slate-50 dark:bg-[#062B49]/40 border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 text-center">
                     {{ $isAr ? 'يتم العرض تلقائياً من مكونات الخطوة 5 (Step 5). اضغط «إضافة مادة فعالة» وفعّل «تخصيص مختلف» عند الحاجة.' : 'Automatically syncing from Step 5 Clinical Ingredients. Click "Add Compound" and enable Override only if needed.' }}
                 </div>
             @endforelse
@@ -133,7 +133,7 @@
                     <input type="text" name="section_settings[sec1][quality_badges][{{ $qIdx }}][icon]" value="{{ $qb['icon'] ?? 'fa-check-double' }}" placeholder="fa-check-double" class="sm:w-36 px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-mono">
                     <input type="text" name="section_settings[sec1][quality_badges][{{ $qIdx }}][text_en]" value="{{ $qb['text_en'] ?? '' }}" placeholder="Triple HPLC Assayed" class="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-bold">
                     <input type="text" name="section_settings[sec1][quality_badges][{{ $qIdx }}][text_ar]" value="{{ $qb['text_ar'] ?? '' }}" dir="rtl" placeholder="فحص HPLC ثلاثي" class="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-tajawal font-bold">
-                    <button type="button" onclick="this.closest('.quality-badge-row').remove()" class="w-8 h-8 rounded-lg bg-rose-500/10 text-rose-600 flex items-center justify-center shrink-0 cursor-pointer"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                    <button type="button" onclick="bzRemoveRepeaterRow(this, '.quality-badge-row', 'sec1QualityBadgesList')" class="w-8 h-8 rounded-lg bg-rose-500/10 text-rose-600 flex items-center justify-center shrink-0 cursor-pointer"><i class="fa-solid fa-trash-can text-xs"></i></button>
                 </div>
             @endforeach
         </div>

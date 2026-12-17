@@ -899,7 +899,7 @@
                             <i class="fa-solid fa-flask-vial" style="color: #8B5CF6;"></i>
                             <span>{{ __('admin.products.fields.ingredients') }}</span>
                         </div>
-                        <button type="button" class="btn btn-secondary btn-sm" id="btnAddIngredient" onclick="addIngredientRow('', '', '')" style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; padding: 0.35rem 0.75rem;">
+                        <button type="button" class="btn btn-secondary btn-sm" id="btnAddIngredient" onclick="addIngredientRow('', '', '', true)" style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; padding: 0.35rem 0.75rem;">
                             <i class="fa-solid fa-plus"></i> {{ __('admin.products.fields.add_ingredient') }}
                         </button>
                     </div>
@@ -1879,7 +1879,7 @@
 
         // Dynamic Active Compounds Repeater
         let ingredientCount = 0;
-        function addIngredientRow(nameEn = '', nameAr = '', dose = '') {
+        function addIngredientRow(nameEn = '', nameAr = '', dose = '', shouldFocus = false) {
             const tbody = document.getElementById('ingredientsContainer');
             if (!tbody) return;
             const tr = document.createElement('tr');
@@ -1903,11 +1903,19 @@
             `;
             tbody.appendChild(tr);
             ingredientCount++;
+            if (shouldFocus) {
+                tr.querySelector('input[type="text"]')?.focus();
+                tbody.dispatchEvent(new Event('input', { bubbles: true }));
+                if (typeof scheduleLivePreviewSync === 'function') scheduleLivePreviewSync();
+            }
         }
 
         function removeIngredientRow(id) {
+            const tbody = document.getElementById('ingredientsContainer');
             const row = document.getElementById(`ingredient-row-${id}`);
             if (row) row.remove();
+            if (tbody) tbody.dispatchEvent(new Event('input', { bubbles: true }));
+            if (typeof scheduleLivePreviewSync === 'function') scheduleLivePreviewSync();
         }
 
         function escapeHtml(text) {
@@ -2249,6 +2257,9 @@
             } else {
                 addIngredientRow('', '', '');
             }
+            const ingTbody = document.getElementById('ingredientsContainer');
+            if (ingTbody) ingTbody.dataset.bzHydrated = '1';
+            if (typeof scheduleLivePreviewSync === 'function') scheduleLivePreviewSync();
 
             // Sync Primary Image Input Preview
             const primaryInput = document.getElementById('primary_image_file') || document.querySelector('input[name="primary_image"]');

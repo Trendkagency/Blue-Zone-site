@@ -464,4 +464,53 @@ class ProductSectionSettingsServiceTest extends TestCase
         $this->assertSame('', $cleared['protocol_durations']['title_en']);
         $this->assertSame('', $cleared['footer']['title_en']);
     }
+
+    public function test_sec1_custom_compounds_and_sec4_pathways_present_clearing(): void
+    {
+        $saved = $this->service->normalize([
+            'sec1' => [
+                'use_custom_items' => '1',
+                'items_present' => '1',
+                'items' => [
+                    '1001' => [
+                        'compound_en' => 'Liposomal Glutathione',
+                        'compound_ar' => 'جلوتاثيون ليبوسومي',
+                        'potency' => '250 mg',
+                        'purity' => '99.4% Pure',
+                        'role_en' => 'Master antioxidant defense',
+                        'role_ar' => 'مضاد أكسدة خلوي رئيسي',
+                    ],
+                ],
+            ],
+            'sec4' => [
+                'pathways_present' => '1',
+                'pathways' => [
+                    '1002' => [
+                        'icon' => 'fa-microchip',
+                        'title_en' => 'Mitochondrial Biogenesis',
+                        'title_ar' => 'تخليق الميتوكوندريا',
+                        'description_en' => 'Activates PGC-1a',
+                        'description_ar' => 'ينشط مسار PGC-1a',
+                    ],
+                ],
+            ],
+        ], []);
+
+        $this->assertTrue($saved['sec1']['use_custom_items']);
+        $this->assertCount(1, $saved['sec1']['items']);
+        $this->assertSame('Liposomal Glutathione', $saved['sec1']['items'][0]['compound_en']);
+        $this->assertSame('250 mg', $saved['sec1']['items'][0]['potency']);
+        $this->assertCount(1, $saved['sec4']['pathways']);
+        $this->assertTrue($saved['sec4']['pathways_customized']);
+
+        // Deleting all pathways on sec4 with pathways_present=1 must clear pathways rather than revert
+        $cleared = $this->service->normalize([
+            'sec4' => [
+                'pathways_present' => '1',
+            ],
+        ], $saved);
+
+        $this->assertSame([], $cleared['sec4']['pathways']);
+        $this->assertTrue($cleared['sec4']['pathways_customized']);
+    }
 }

@@ -300,7 +300,7 @@
                                dir="rtl" 
                                class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-tajawal font-bold">
                     </div>
-                    <button type="button" onclick="this.closest('.trust-badge-row').remove(); syncBuyBoxPreview();" 
+                    <button type="button" onclick="bzRemoveRepeaterRow(this, '.trust-badge-row', 'trustBadgesList')" 
                             class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center shrink-0 self-end sm:self-center transition-colors cursor-pointer"
                             title="{{ $isAr ? 'حذف الشارة' : 'Remove' }}">
                         <i class="fa-solid fa-trash-can text-xs"></i>

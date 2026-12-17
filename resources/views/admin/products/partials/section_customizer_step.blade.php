@@ -2070,6 +2070,35 @@
         };
     }
 
+    function bzGetLiveStep5Ingredients() {
+        const tbody = document.getElementById('ingredientsContainer');
+        if (!tbody) return bzCompactList(bzProductFallbacks.ingredients);
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+        if (rows.length === 0 && tbody.dataset.bzHydrated !== '1') {
+            return bzCompactList(bzProductFallbacks.ingredients);
+        }
+        return rows.map((tr) => ({
+            name_en: (tr.querySelector('input[name*="[name_en]"]')?.value || '').trim(),
+            name_ar: (tr.querySelector('input[name*="[name_ar]"]')?.value || '').trim(),
+            dose: (tr.querySelector('input[name*="[dose]"]')?.value || '').trim(),
+        })).filter((it) => it.name_en !== '' || it.name_ar !== '');
+    }
+
+    function bzGetLiveStep5Benefits(lang) {
+        const form = document.getElementById('customizerSectionCardsContainer')?.closest('form')
+            || document.getElementById('productEditForm')
+            || document.getElementById('productCreationForm');
+        const primarySel = lang === 'ar' ? 'textarea[name="benefits_ar"]' : 'textarea[name="benefits_en"]';
+        const fallbackSel = lang === 'ar' ? 'textarea[name="benefits_en"]' : 'textarea[name="benefits_ar"]';
+        const el = form?.querySelector(primarySel) || form?.querySelector(fallbackSel);
+        if (!el) {
+            return lang === 'ar' ? bzCompactList(bzProductFallbacks.benefits_ar) : bzCompactList(bzProductFallbacks.benefits_en);
+        }
+        const primaryEl = form?.querySelector(primarySel);
+        const raw = (primaryEl?.value || '').trim() || (form?.querySelector(fallbackSel)?.value || '').trim();
+        return raw ? raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean) : [];
+    }
+
     function syncAllLeftCardHeaders(data) {
         const secData = data || bzCollectLiveSectionSettings();
         Object.keys(bzSectionMeta).forEach((secKey) => {
@@ -2227,7 +2256,7 @@
             const intro = bzPickLang(sConf, 'intro', lang);
             const useCustom = bzIsTruthyFlag(sConf.use_custom_items, false);
             const customItems = bzCompactList(sConf.items).filter(i => (i.compound_en || i.compound_ar || '').trim() !== '');
-            const items = (useCustom && customItems.length) ? customItems : bzCompactList(bzProductFallbacks.ingredients);
+            const items = (useCustom && customItems.length) ? customItems : bzGetLiveStep5Ingredients();
             const qBadges = bzCompactList(sConf.quality_badges).filter(b => (b.text_en || b.text_ar || '').trim() !== '');
 
             let html = `<div class="space-y-2">
@@ -2262,7 +2291,7 @@
             const timelineHead = bzPickLang(sConf, 'timeline_heading', lang, 'Progressive Biological Timeline:', 'مراحل التراكم الحيوي:');
             const useCustomBen = bzIsTruthyFlag(sConf.use_custom_benefits, false);
             const customBens = bzCompactList(sConf.benefits).map(b => typeof b === 'string' ? b : bzPickLang(b, 'text', lang)).filter(Boolean);
-            const fallbackBens = isAr ? bzCompactList(bzProductFallbacks.benefits_ar) : bzCompactList(bzProductFallbacks.benefits_en);
+            const fallbackBens = bzGetLiveStep5Benefits(lang);
             const benefits = (useCustomBen && customBens.length) ? customBens : fallbackBens;
             const phases = bzCompactList(sConf.phases).filter(p => (p.title_en || p.title_ar || p.phase_label_en || p.phase_label_ar || '').trim() !== '');
 
@@ -3364,13 +3393,50 @@
         }
     }
 
+    // Shared collision-free repeater helpers
+    let bzRepeaterSeq = 1000;
+    function bzNextRepeaterIdx(container, rowSelector) {
+        let maxIdx = -1;
+        if (container) {
+            const rows = container.querySelectorAll(rowSelector);
+            rows.forEach((r) => {
+                const parsed = parseInt(r.dataset.index, 10);
+                if (!Number.isNaN(parsed) && parsed > maxIdx) maxIdx = parsed;
+            });
+            if (rows.length - 1 > maxIdx) maxIdx = rows.length - 1;
+        }
+        bzRepeaterSeq = Math.max(bzRepeaterSeq + 1, maxIdx + 1);
+        return bzRepeaterSeq;
+    }
+
+    function bzNotifyRepeaterChange(targetEl) {
+        scheduleLivePreviewSync();
+        const dispatchTarget = targetEl
+            || document.getElementById('customizerSectionCardsContainer')
+            || document.getElementById('productEditForm')
+            || document.getElementById('productCreationForm');
+        if (dispatchTarget) {
+            dispatchTarget.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+    }
+
+    function bzRemoveRepeaterRow(btn, rowSelector, containerId) {
+        const row = btn?.closest(rowSelector);
+        const container = (containerId ? document.getElementById(containerId) : null)
+            || row?.parentElement
+            || btn?.closest('form');
+        if (row) row.remove();
+        bzNotifyRepeaterChange(container);
+    }
+    window.bzRemoveRepeaterRow = bzRemoveRepeaterRow;
+
     // Hero Overlays Dynamic Badges Repeater
     function addOverlayBadgeRow() {
         const container = document.getElementById('heroOverlayBadgesList');
         if (!container) return;
         const notice = document.getElementById('noBadgesNotice');
         if (notice) notice.remove();
-        const nextIdx = container.querySelectorAll('.overlay-badge-row').length + Math.floor(Math.random() * 1000);
+        const nextIdx = bzNextRepeaterIdx(container, '.overlay-badge-row');
         const div = document.createElement('div');
         div.className = 'p-4 rounded-xl bg-slate-50 dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 flex flex-col md:flex-row items-stretch md:items-center gap-3 overlay-badge-row';
         div.dataset.index = nextIdx;
@@ -3404,19 +3470,20 @@
                     <input type="text" name="section_settings[hero_overlays][badges][${nextIdx}][text_ar]" value="" oninput="syncHeroOverlaysPreview()" dir="rtl" placeholder="يدعم الذاكرة" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-tajawal font-bold">
                 </div>
             </div>
-            <button type="button" onclick="this.closest('.overlay-badge-row').remove(); syncHeroOverlaysPreview();" class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center shrink-0 self-end md:self-center transition-colors cursor-pointer" title="Remove">
+            <button type="button" onclick="bzRemoveRepeaterRow(this, '.overlay-badge-row', 'heroOverlayBadgesList')" class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center shrink-0 self-end md:self-center transition-colors cursor-pointer" title="Remove">
                 <i class="fa-solid fa-trash-can text-xs"></i>
             </button>
         `;
         container.appendChild(div);
-        syncHeroOverlaysPreview();
+        bzNotifyRepeaterChange(container);
+        div.querySelector('input[type="text"]')?.focus();
     }
 
     // Protocol Duration Plans Repeater
     function addDurationTierRow() {
         const container = document.getElementById('durationTiersList');
         if (!container) return;
-        const nextIdx = container.querySelectorAll('.duration-tier-row').length + Math.floor(Math.random() * 1000);
+        const nextIdx = bzNextRepeaterIdx(container, '.duration-tier-row');
         const div = document.createElement('div');
         div.className = 'p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-[#062B49] border-2 border-slate-200 dark:border-slate-700 space-y-3 duration-tier-row';
         div.dataset.index = nextIdx;
@@ -3431,7 +3498,7 @@
                         <span>Recommended Plan</span>
                     </label>
                 </div>
-                <button type="button" onclick="this.closest('.duration-tier-row').remove(); syncProtocolDurationsPreview();" class="text-rose-500 hover:text-rose-700 text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer">
+                <button type="button" onclick="bzRemoveRepeaterRow(this, '.duration-tier-row', 'durationTiersList')" class="text-rose-500 hover:text-rose-700 text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer">
                     <i class="fa-solid fa-trash-can text-[10px]"></i> <span>Remove</span>
                 </button>
             </div>
@@ -3476,14 +3543,15 @@
             </div>
         `;
         container.appendChild(div);
-        syncProtocolDurationsPreview();
+        bzNotifyRepeaterChange(container);
+        div.querySelector('input[type="text"]')?.focus();
     }
 
     // Trust Badges Repeater
     function addTrustBadgeRow() {
         const container = document.getElementById('trustBadgesList');
         if (!container) return;
-        const nextIdx = container.querySelectorAll('.trust-badge-row').length + Math.floor(Math.random() * 1000);
+        const nextIdx = bzNextRepeaterIdx(container, '.trust-badge-row');
         const div = document.createElement('div');
         div.className = 'p-3.5 rounded-xl bg-slate-50 dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 trust-badge-row';
         div.dataset.index = nextIdx;
@@ -3497,19 +3565,29 @@
                 <label class="block text-[10px] font-bold text-slate-500 mb-1">Text (AR):</label>
                 <input type="text" name="section_settings[buy_box][trust_badges][${nextIdx}][text_ar]" value="" oninput="syncBuyBoxPreview()" dir="rtl" placeholder="مفحوص مخبرياً" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-tajawal font-bold">
             </div>
-            <button type="button" onclick="this.closest('.trust-badge-row').remove(); syncBuyBoxPreview();" class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center shrink-0 self-end sm:self-center transition-colors cursor-pointer" title="Remove">
+            <button type="button" onclick="bzRemoveRepeaterRow(this, '.trust-badge-row', 'trustBadgesList')" class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center shrink-0 self-end sm:self-center transition-colors cursor-pointer" title="Remove">
                 <i class="fa-solid fa-trash-can text-xs"></i>
             </button>
         `;
         container.appendChild(div);
-        syncBuyBoxPreview();
+        bzNotifyRepeaterChange(container);
+        div.querySelector('input[type="text"]')?.focus();
     }
 
-    // Active Ingredients Repeater
-    function addIngredientRow() {
+    // Active Ingredients Repeater (Section 01 — isolated from Step 5 addIngredientRow)
+    function addSec1CompoundRow() {
         const container = document.getElementById('sec1IngredientsList');
         if (!container) return;
-        const nextIdx = container.querySelectorAll('.ingredient-row').length + Math.floor(Math.random() * 1000);
+        const emptyNotice = document.getElementById('sec1IngredientsEmptyNotice');
+        if (emptyNotice) emptyNotice.remove();
+
+        const overrideCb = document.getElementById('sec1UseCustomItemsCheckbox');
+        if (overrideCb && !overrideCb.checked) {
+            overrideCb.checked = true;
+            overrideCb.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+
+        const nextIdx = bzNextRepeaterIdx(container, '.ingredient-row');
         const div = document.createElement('div');
         div.className = 'p-4 rounded-xl bg-slate-50 dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 flex flex-col lg:flex-row items-stretch lg:items-center gap-3 ingredient-row';
         div.dataset.index = nextIdx;
@@ -3540,100 +3618,31 @@
                     <input type="text" name="section_settings[sec1][items][${nextIdx}][role_ar]" value="" dir="rtl" placeholder="الأثر الحيوي" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-tajawal">
                 </div>
             </div>
-            <button type="button" onclick="this.closest('.ingredient-row').remove()" class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center shrink-0 self-end lg:self-center transition-colors cursor-pointer" title="Remove">
+            <button type="button" onclick="bzRemoveRepeaterRow(this, '.ingredient-row', 'sec1IngredientsList')" class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center shrink-0 self-end lg:self-center transition-colors cursor-pointer" title="Remove">
                 <i class="fa-solid fa-trash-can text-xs"></i>
             </button>
         `;
         container.appendChild(div);
+        bzNotifyRepeaterChange(container);
+        div.querySelector('input[type="text"]')?.focus();
     }
-
-    // Biomarkers Repeater
-    function addBiomarkerRow() {
-        const container = document.getElementById('sec2BiomarkersList');
-        if (!container) return;
-        const nextIdx = container.querySelectorAll('.biomarker-row').length + Math.floor(Math.random() * 1000);
-        const div = document.createElement('div');
-        div.className = 'p-4 rounded-xl bg-slate-50 dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 flex flex-col md:flex-row items-stretch md:items-center gap-3 biomarker-row';
-        div.dataset.index = nextIdx;
-        div.innerHTML = `
-            <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 flex-1">
-                <div class="sm:col-span-1">
-                    <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Value (النتيجة):</label>
-                    <input type="text" name="section_settings[sec2][items][${nextIdx}][value]" value="+25%" placeholder="+25%" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-mono font-black text-amber-600 dark:text-amber-400">
-                </div>
-                <div class="sm:col-span-1">
-                    <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Metric (EN):</label>
-                    <input type="text" name="section_settings[sec2][items][${nextIdx}][metric_en]" value="" placeholder="Target Metric" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-bold">
-                </div>
-                <div class="sm:col-span-1">
-                    <label class="block text-[10px] font-bold text-slate-500 mb-0.5">المؤشر (AR):</label>
-                    <input type="text" name="section_settings[sec2][items][${nextIdx}][metric_ar]" value="" dir="rtl" placeholder="اسم المؤشر" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-tajawal font-bold">
-                </div>
-                <div class="sm:col-span-1">
-                    <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Detail (EN):</label>
-                    <input type="text" name="section_settings[sec2][items][${nextIdx}][description_en]" value="" placeholder="Description" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white">
-                </div>
-                <div class="sm:col-span-1">
-                    <label class="block text-[10px] font-bold text-slate-500 mb-0.5">التفصيل (AR):</label>
-                    <input type="text" name="section_settings[sec2][items][${nextIdx}][description_ar]" value="" dir="rtl" placeholder="التفاصيل" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-tajawal">
-                </div>
-            </div>
-            <button type="button" onclick="this.closest('.biomarker-row').remove()" class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center shrink-0 self-end md:self-center transition-colors cursor-pointer" title="Remove">
-                <i class="fa-solid fa-trash-can text-xs"></i>
-            </button>
-        `;
-        container.appendChild(div);
-    }
-
-    // Protocol Step Repeater
-    function addProtocolStepRow() {
-        const container = document.getElementById('sec3ProtocolList');
-        if (!container) return;
-        const nextIdx = container.querySelectorAll('.protocol-step-row').length + Math.floor(Math.random() * 1000);
-        const div = document.createElement('div');
-        div.className = 'p-4 rounded-xl bg-slate-50 dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 flex flex-col md:flex-row items-stretch md:items-center gap-3 protocol-step-row';
-        div.dataset.index = nextIdx;
-        div.innerHTML = `
-            <input type="hidden" name="section_settings[sec3][items][${nextIdx}][icon]" value="fa-clock">
-            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 flex-1">
-                <div>
-                    <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Step (EN):</label>
-                    <input type="text" name="section_settings[sec3][items][${nextIdx}][step_en]" value="" placeholder="Step Title" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-bold">
-                </div>
-                <div>
-                    <label class="block text-[10px] font-bold text-slate-500 mb-0.5">الخطوة (AR):</label>
-                    <input type="text" name="section_settings[sec3][items][${nextIdx}][step_ar]" value="" dir="rtl" placeholder="عنوان الخطوة" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-tajawal font-bold">
-                </div>
-                <div>
-                    <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Instruction (EN):</label>
-                    <input type="text" name="section_settings[sec3][items][${nextIdx}][instruction_en]" value="" placeholder="Direction" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white">
-                </div>
-                <div>
-                    <label class="block text-[10px] font-bold text-slate-500 mb-0.5">التوجيه (AR):</label>
-                    <input type="text" name="section_settings[sec3][items][${nextIdx}][instruction_ar]" value="" dir="rtl" placeholder="الإرشادات" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-tajawal">
-                </div>
-            </div>
-            <button type="button" onclick="this.closest('.protocol-step-row').remove()" class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center shrink-0 self-end md:self-center transition-colors cursor-pointer" title="Remove">
-                <i class="fa-solid fa-trash-can text-xs"></i>
-            </button>
-        `;
-        container.appendChild(div);
-    }
+    window.addSec1CompoundRow = addSec1CompoundRow;
 
     // Protocol 4-Cards Repeater
     function addProtocolCardRow() {
         const container = document.getElementById('sec3CardsList');
         if (!container) return;
-        const nextIdx = container.querySelectorAll('.protocol-card-row').length + Math.floor(Math.random() * 1000);
+        const nextIdx = bzNextRepeaterIdx(container, '.protocol-card-row');
+        const displayNum = container.querySelectorAll('.protocol-card-row').length + 1;
         const div = document.createElement('div');
         div.className = 'p-4 rounded-xl bg-slate-50 dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 space-y-3 protocol-card-row';
         div.dataset.index = nextIdx;
         div.innerHTML = `
             <div class="flex items-center justify-between">
                 <span class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-600 font-mono text-[10px] font-black">
-                    CARD #${nextIdx + 1}
+                    CARD #${displayNum}
                 </span>
-                <button type="button" onclick="this.closest('.protocol-card-row').remove()" class="w-7 h-7 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center transition-colors cursor-pointer">
+                <button type="button" onclick="bzRemoveRepeaterRow(this, '.protocol-card-row', 'sec3CardsList')" class="w-7 h-7 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center transition-colors cursor-pointer">
                     <i class="fa-solid fa-trash-can text-xs"></i>
                 </button>
             </div>
@@ -3660,13 +3669,24 @@
             </div>
         `;
         container.appendChild(div);
+        bzNotifyRepeaterChange(container);
+        div.querySelector('input[type="text"]')?.focus();
     }
 
     // Key Benefits Bullet Repeater
     function addBenefitRow() {
         const container = document.getElementById('sec2BenefitsList');
         if (!container) return;
-        const nextIdx = container.querySelectorAll('.benefit-row').length + Math.floor(Math.random() * 1000);
+        const emptyNotice = document.getElementById('sec2BenefitsEmptyNotice');
+        if (emptyNotice) emptyNotice.remove();
+
+        const overrideCb = document.getElementById('sec2UseCustomBenefitsCheckbox');
+        if (overrideCb && !overrideCb.checked) {
+            overrideCb.checked = true;
+            overrideCb.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+
+        const nextIdx = bzNextRepeaterIdx(container, '.benefit-row');
         const div = document.createElement('div');
         div.className = 'p-3.5 rounded-xl bg-slate-50 dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 benefit-row';
         div.dataset.index = nextIdx;
@@ -3681,27 +3701,30 @@
                     <input type="text" name="section_settings[sec2][benefits][${nextIdx}][text_ar]" value="" dir="rtl" placeholder="فائدة سريرية جديدة..." class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-tajawal font-medium">
                 </div>
             </div>
-            <button type="button" onclick="this.closest('.benefit-row').remove()" class="w-7 h-7 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center shrink-0 self-end sm:self-center transition-colors cursor-pointer">
+            <button type="button" onclick="bzRemoveRepeaterRow(this, '.benefit-row', 'sec2BenefitsList')" class="w-7 h-7 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center shrink-0 self-end sm:self-center transition-colors cursor-pointer">
                 <i class="fa-solid fa-trash-can text-xs"></i>
             </button>
         `;
         container.appendChild(div);
+        bzNotifyRepeaterChange(container);
+        div.querySelector('input[type="text"]')?.focus();
     }
 
     // Precision Pathways Repeater
     function addPathwayRow() {
         const container = document.getElementById('sec4PathwaysList');
         if (!container) return;
-        const nextIdx = container.querySelectorAll('.pathway-card-row').length + Math.floor(Math.random() * 1000);
+        const nextIdx = bzNextRepeaterIdx(container, '.pathway-card-row');
+        const displayNum = container.querySelectorAll('.pathway-card-row').length + 1;
         const div = document.createElement('div');
         div.className = 'p-4 rounded-xl bg-slate-50 dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 space-y-3 pathway-card-row';
         div.dataset.index = nextIdx;
         div.innerHTML = `
             <div class="flex items-center justify-between">
                 <span class="px-2 py-0.5 rounded-md bg-purple-500/15 text-purple-600 font-mono text-[10px] font-black">
-                    PATHWAY #${nextIdx + 1}
+                    PATHWAY #${displayNum}
                 </span>
-                <button type="button" onclick="this.closest('.pathway-card-row').remove()" class="w-7 h-7 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center transition-colors cursor-pointer">
+                <button type="button" onclick="bzRemoveRepeaterRow(this, '.pathway-card-row', 'sec4PathwaysList')" class="w-7 h-7 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center transition-colors cursor-pointer">
                     <i class="fa-solid fa-trash-can text-xs"></i>
                 </button>
             </div>
@@ -3728,13 +3751,15 @@
             </div>
         `;
         container.appendChild(div);
+        bzNotifyRepeaterChange(container);
+        div.querySelector('input[type="text"]')?.focus();
     }
 
     // Quality Certificates Repeater
     function addCertificateRow() {
         const container = document.getElementById('sec6CertificatesList');
         if (!container) return;
-        const nextIdx = container.querySelectorAll('.cert-row').length + Math.floor(Math.random() * 1000);
+        const nextIdx = bzNextRepeaterIdx(container, '.cert-row');
         const div = document.createElement('div');
         div.className = 'p-4 rounded-xl bg-slate-50 dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 cert-row';
         div.dataset.index = nextIdx;
@@ -3754,11 +3779,13 @@
                     <input type="text" name="section_settings[sec6][certificates][${nextIdx}][standard]" value="" placeholder="ISO Code" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-mono">
                 </div>
             </div>
-            <button type="button" onclick="this.closest('.cert-row').remove()" class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center shrink-0 self-end sm:self-center transition-colors cursor-pointer" title="Remove">
+            <button type="button" onclick="bzRemoveRepeaterRow(this, '.cert-row', 'sec6CertificatesList')" class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center shrink-0 self-end sm:self-center transition-colors cursor-pointer" title="Remove">
                 <i class="fa-solid fa-trash-can text-xs"></i>
             </button>
         `;
         container.appendChild(div);
+        bzNotifyRepeaterChange(container);
+        div.querySelector('input[type="text"]')?.focus();
     }
 
     // Custom Modular Blocks Manager (supports faq, rich_text, features_grid)
@@ -3767,7 +3794,7 @@
         if (!container) return;
         const notice = document.getElementById('noBlocksNotice');
         if (notice) notice.remove();
-        const nextIdx = container.querySelectorAll('.custom-block-row').length + Math.floor(Math.random() * 1000);
+        const nextIdx = bzNextRepeaterIdx(container, '.custom-block-row');
         const div = document.createElement('div');
         div.className = 'p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#031827] border-2 border-purple-500/30 space-y-4 custom-block-row';
         div.dataset.index = nextIdx;
@@ -3822,7 +3849,7 @@
                     <label class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 dark:text-slate-300"><input type="hidden" name="section_settings[custom_blocks][${nextIdx}][enabled_desktop]" value="0"><input type="checkbox" name="section_settings[custom_blocks][${nextIdx}][enabled_desktop]" value="1" checked class="w-3.5 h-3.5 rounded"> Desktop</label>
                     <label class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 dark:text-slate-300"><input type="hidden" name="section_settings[custom_blocks][${nextIdx}][enabled_mobile]" value="0"><input type="checkbox" name="section_settings[custom_blocks][${nextIdx}][enabled_mobile]" value="1" checked class="w-3.5 h-3.5 rounded"> Mobile</label>
                 </div>
-                <button type="button" onclick="this.closest('.custom-block-row').remove()" class="text-rose-500 hover:text-rose-700 text-xs font-bold flex items-center gap-1 cursor-pointer">
+                <button type="button" onclick="bzRemoveRepeaterRow(this, '.custom-block-row', 'customBlocksContainer')" class="text-rose-500 hover:text-rose-700 text-xs font-bold flex items-center gap-1 cursor-pointer">
                     <i class="fa-solid fa-trash-can text-[10px]"></i> <span>Delete Block</span>
                 </button>
             </div>
@@ -3836,17 +3863,20 @@
         `;
         container.appendChild(div);
         if (type === 'faq') addFaqItemToBlock(nextIdx);
-        if (type === 'features_grid') addFeatureItemToBlock(nextIdx);
+        else if (type === 'features_grid') addFeatureItemToBlock(nextIdx);
+        else div.querySelector('input[type="text"]')?.focus();
+        bzNotifyRepeaterChange(container);
     }
 
     function addFeatureItemToBlock(blockIdx) {
         const container = document.getElementById(`featureItemsContainer-${blockIdx}`);
         if (!container) return;
-        const nextItemIdx = container.querySelectorAll('.feature-item-row').length + Math.floor(Math.random() * 1000);
+        const nextItemIdx = bzNextRepeaterIdx(container, '.feature-item-row');
         const div = document.createElement('div');
         div.className = 'p-3 rounded-xl bg-slate-50 dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 space-y-2 feature-item-row';
+        div.dataset.index = nextItemIdx;
         div.innerHTML = `
-            <div class="flex items-center justify-between"><span class="text-[10px] font-mono text-slate-400 font-bold">Feature Item</span><button type="button" onclick="this.closest('.feature-item-row').remove()" class="text-rose-500 text-xs"><i class="fa-solid fa-times"></i></button></div>
+            <div class="flex items-center justify-between"><span class="text-[10px] font-mono text-slate-400 font-bold">Feature Item</span><button type="button" onclick="bzRemoveRepeaterRow(this, '.feature-item-row', 'customBlocksContainer')" class="text-rose-500 text-xs cursor-pointer"><i class="fa-solid fa-times"></i></button></div>
             <input type="hidden" name="section_settings[custom_blocks][${blockIdx}][items][${nextItemIdx}][icon]" value="fa-circle-check">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <input type="text" name="section_settings[custom_blocks][${blockIdx}][items][${nextItemIdx}][title_en]" value="" placeholder="Feature Title (EN)" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-bold">
@@ -3856,31 +3886,37 @@
             </div>
         `;
         container.appendChild(div);
+        bzNotifyRepeaterChange(container);
+        div.querySelector('input[type="text"]')?.focus();
     }
 
     function addSec1QualityBadgeRow() {
         const container = document.getElementById('sec1QualityBadgesList');
         if (!container) return;
-        const nextIdx = container.querySelectorAll('.quality-badge-row').length + Math.floor(Math.random() * 1000);
+        const nextIdx = bzNextRepeaterIdx(container, '.quality-badge-row');
         const div = document.createElement('div');
         div.className = 'p-3 rounded-xl bg-slate-50 dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 quality-badge-row';
+        div.dataset.index = nextIdx;
         div.innerHTML = `
             <input type="text" name="section_settings[sec1][quality_badges][${nextIdx}][icon]" value="fa-check-double" placeholder="fa-check-double" class="sm:w-36 px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-mono">
             <input type="text" name="section_settings[sec1][quality_badges][${nextIdx}][text_en]" value="" placeholder="Quality Standard (EN)" class="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-bold">
             <input type="text" name="section_settings[sec1][quality_badges][${nextIdx}][text_ar]" value="" dir="rtl" placeholder="معيار الجودة (AR)" class="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-tajawal font-bold">
-            <button type="button" onclick="this.closest('.quality-badge-row').remove()" class="w-8 h-8 rounded-lg bg-rose-500/10 text-rose-600 flex items-center justify-center shrink-0 cursor-pointer"><i class="fa-solid fa-trash-can text-xs"></i></button>
+            <button type="button" onclick="bzRemoveRepeaterRow(this, '.quality-badge-row', 'sec1QualityBadgesList')" class="w-8 h-8 rounded-lg bg-rose-500/10 text-rose-600 flex items-center justify-center shrink-0 cursor-pointer"><i class="fa-solid fa-trash-can text-xs"></i></button>
         `;
         container.appendChild(div);
+        bzNotifyRepeaterChange(container);
+        div.querySelector('input[name*="[text_en]"]')?.focus();
     }
 
     function addSec2PhaseRow() {
         const container = document.getElementById('sec2PhasesList');
         if (!container) return;
-        const nextIdx = container.querySelectorAll('.phase-card-row').length + Math.floor(Math.random() * 1000);
+        const nextIdx = bzNextRepeaterIdx(container, '.phase-card-row');
         const div = document.createElement('div');
         div.className = 'p-4 rounded-xl bg-slate-50 dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 space-y-3 phase-card-row';
+        div.dataset.index = nextIdx;
         div.innerHTML = `
-            <div class="flex justify-end"><button type="button" onclick="this.closest('.phase-card-row').remove()" class="text-rose-500 hover:text-rose-700 text-xs font-bold cursor-pointer"><i class="fa-solid fa-trash-can"></i></button></div>
+            <div class="flex justify-end"><button type="button" onclick="bzRemoveRepeaterRow(this, '.phase-card-row', 'sec2PhasesList')" class="text-rose-500 hover:text-rose-700 text-xs font-bold cursor-pointer"><i class="fa-solid fa-trash-can"></i></button></div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <input type="text" name="section_settings[sec2][phases][${nextIdx}][phase_label_en]" value="" placeholder="Phase Label (EN)" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-mono font-bold">
                 <input type="text" name="section_settings[sec2][phases][${nextIdx}][phase_label_ar]" value="" dir="rtl" placeholder="رمز المرحلة (AR)" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-tajawal font-bold">
@@ -3891,6 +3927,8 @@
             </div>
         `;
         container.appendChild(div);
+        bzNotifyRepeaterChange(container);
+        div.querySelector('input[type="text"]')?.focus();
     }
 
     /**
@@ -3936,14 +3974,14 @@
     function addFaqItemToBlock(blockIdx) {
         const container = document.getElementById(`faqItemsContainer-${blockIdx}`);
         if (!container) return;
-        const nextItemIdx = container.querySelectorAll('.faq-item-row').length + Math.floor(Math.random() * 1000);
+        const nextItemIdx = bzNextRepeaterIdx(container, '.faq-item-row');
         const div = document.createElement('div');
         div.className = 'p-3.5 rounded-xl bg-slate-50 dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 space-y-2 faq-item-row';
         div.dataset.index = nextItemIdx;
         div.innerHTML = `
             <div class="flex items-center justify-between">
                 <span class="text-[10px] font-mono text-slate-400 font-bold">Q&A Item</span>
-                <button type="button" onclick="this.closest('.faq-item-row').remove()" class="text-rose-500 hover:text-rose-700 text-xs">
+                <button type="button" onclick="bzRemoveRepeaterRow(this, '.faq-item-row', 'customBlocksContainer')" class="text-rose-500 hover:text-rose-700 text-xs cursor-pointer">
                     <i class="fa-solid fa-times"></i>
                 </button>
             </div>
@@ -3957,6 +3995,8 @@
             </div>
         `;
         container.appendChild(div);
+        bzNotifyRepeaterChange(container);
+        div.querySelector('input[type="text"]')?.focus();
     }
 
     function syncHeroOverlaysPreview() { scheduleLivePreviewSync(); }
@@ -3975,7 +4015,8 @@
                 const name = e.target?.getAttribute?.('name') || '';
                 if (
                     name.startsWith('section_settings[') ||
-                    ['name_en', 'name_ar', 'price', 'sale_price', 'sku', 'product_size', 'usage_en', 'usage_ar', 'clinical_mechanism', 'warnings', 'contraindications'].includes(name)
+                    name.startsWith('ingredients[') ||
+                    ['name_en', 'name_ar', 'price', 'sale_price', 'sku', 'product_size', 'usage_en', 'usage_ar', 'clinical_mechanism', 'warnings', 'contraindications', 'benefits_en', 'benefits_ar'].includes(name)
                 ) {
                     scheduleLivePreviewSync();
                 }

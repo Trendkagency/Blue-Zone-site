@@ -194,7 +194,7 @@
                         </div>
                     </div>
                     
-                    <button type="button" onclick="this.closest('.overlay-badge-row').remove(); syncHeroOverlaysPreview();" 
+                    <button type="button" onclick="bzRemoveRepeaterRow(this, '.overlay-badge-row', 'heroOverlayBadgesList')" 
                             class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center shrink-0 self-end md:self-center transition-colors cursor-pointer" 
                             title="{{ $isAr ? 'حذف الشارة' : 'Remove Badge' }}">
                         <i class="fa-solid fa-trash-can text-xs"></i>

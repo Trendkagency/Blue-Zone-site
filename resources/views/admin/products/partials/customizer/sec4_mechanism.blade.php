@@ -100,6 +100,7 @@
             </button>
         </div>
 
+        <input type="hidden" name="section_settings[sec4][pathways_present]" value="1">
         <div class="space-y-4" id="sec4PathwaysList">
             @foreach($sec4Pathways as $idx => $pw)
                 <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 space-y-3 pathway-card-row" data-index="{{ $idx }}">
@@ -107,7 +108,7 @@
                         <span class="px-2 py-0.5 rounded-md bg-purple-500/15 text-purple-600 font-mono text-[10px] font-black">
                             PATHWAY #{{ $idx + 1 }}
                         </span>
-                        <button type="button" onclick="this.closest('.pathway-card-row').remove()" 
+                        <button type="button" onclick="bzRemoveRepeaterRow(this, '.pathway-card-row', 'sec4PathwaysList')" 
                                 class="w-7 h-7 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 flex items-center justify-center transition-colors cursor-pointer"
                                 title="{{ $isAr ? 'حذف المسار' : 'Remove' }}">
                             <i class="fa-solid fa-trash-can text-xs"></i>

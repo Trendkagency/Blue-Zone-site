@@ -138,7 +138,7 @@
                                 <span>{{ $isAr ? 'تمييز كخطة موصى بها (Recommended Highlight)' : 'Mark as Recommended Plan' }}</span>
                             </label>
                         </div>
-                        <button type="button" onclick="this.closest('.duration-tier-row').remove(); syncProtocolDurationsPreview();" 
+                        <button type="button" onclick="bzRemoveRepeaterRow(this, '.duration-tier-row', 'durationTiersList')" 
                                 class="text-rose-500 hover:text-rose-700 text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer"
                                 title="{{ $isAr ? 'حذف الخطة' : 'Remove Plan' }}">
                             <i class="fa-solid fa-trash-can text-[10px]"></i> <span>{{ $isAr ? 'حذف' : 'Remove' }}</span>

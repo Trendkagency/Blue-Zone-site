@@ -112,7 +112,7 @@
                                 <span>Mobile</span>
                             </label>
                         </div>
-                        <button type="button" onclick="this.closest('.custom-block-row').remove()" 
+                        <button type="button" onclick="bzRemoveRepeaterRow(this, '.custom-block-row', 'customBlocksContainer')" 
                                 class="text-rose-500 hover:text-rose-700 text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer">
                             <i class="fa-solid fa-trash-can text-[10px]"></i> <span>{{ $isAr ? 'حذف هذا القسم' : 'Delete Block' }}</span>
                         </button>
@@ -175,7 +175,7 @@
                                     <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 space-y-2 feature-item-row">
                                         <div class="flex items-center justify-between">
                                             <span class="text-[10px] font-mono text-slate-400 font-bold">Feature #{{ $iIdx + 1 }}</span>
-                                            <button type="button" onclick="this.closest('.feature-item-row').remove()" class="text-rose-500 text-xs"><i class="fa-solid fa-times"></i></button>
+                                            <button type="button" onclick="bzRemoveRepeaterRow(this, '.feature-item-row', 'customBlocksContainer')" class="text-rose-500 text-xs"><i class="fa-solid fa-times"></i></button>
                                         </div>
                                         <input type="hidden" name="section_settings[custom_blocks][{{ $bIdx }}][items][{{ $iIdx }}][icon]" value="{{ $it['icon'] ?? 'fa-circle-check' }}">
                                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -207,7 +207,7 @@
                                 <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 space-y-2 faq-item-row" data-index="{{ $iIdx }}">
                                     <div class="flex items-center justify-between">
                                         <span class="text-[10px] font-mono text-slate-400 font-bold">Q#{{ $iIdx + 1 }}</span>
-                                        <button type="button" onclick="this.closest('.faq-item-row').remove()" class="text-rose-500 hover:text-rose-700 text-xs">
+                                        <button type="button" onclick="bzRemoveRepeaterRow(this, '.faq-item-row', 'customBlocksContainer')" class="text-rose-500 hover:text-rose-700 text-xs">
                                             <i class="fa-solid fa-times"></i>
                                         </button>
                                     </div>
