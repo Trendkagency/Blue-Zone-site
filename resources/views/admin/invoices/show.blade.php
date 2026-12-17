@@ -173,6 +173,7 @@
     </x-slot>
 
     <!-- Embedded High-End Styles for Current Invoice Format & 3D Interactive Studio -->
+    @push('styles')
     <style>
         :root {
             --inv-border: {{ $tpl['styling']['border_color'] ?? '#0f172a' }};
@@ -748,6 +749,7 @@
             }
         }
     </style>
+    @endpush
 
     <!-- 3D Scene Viewport: Invoice Canvas + Floating Real-Time Studio -->
     <div class="invoice-3d-scene" id="invoiceScene">
@@ -847,7 +849,7 @@
 
                             <div class="invoice-main-title">
                                 <span class="live-edit-field" contenteditable="false" data-field="title_ar">{{ $tpl['title_ar'] ?? 'فاتورة مبيعات' }}</span>
-                                <span style="display: block; font-size: 0.74rem; font-weight: 700; color: #475569; letter-spacing: 0.04em; margin-top: 0.1rem;">
+                                <span style="display: block; font-size: 0.74rem; font-weight: 700; color: var(--color-text-secondary); letter-spacing: 0.04em; margin-top: 0.1rem;">
                                     فاتورة ضريبية رسمية &bull; TAX INVOICE
                                 </span>
                             </div>
@@ -1240,7 +1242,7 @@
         <!-- Floating 3D Interactive Control Sidebar (Active in Studio Mode) -->
         <aside class="studio-floating-panel" id="studioPanel">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; border-bottom: 1px solid rgba(0,0,0,0.08); padding-bottom: 0.75rem;">
-                <div style="font-weight: 900; font-size: 0.95rem; color: #0f172a; display: flex; align-items: center; gap: 0.4rem;">
+                <div style="font-weight: 900; font-size: 0.95rem; color: var(--color-text-primary); display: flex; align-items: center; gap: 0.4rem;">
                     <i class="fa-solid fa-sliders text-purple-600"></i>
                     <span>{{ app()->getLocale() === 'ar' ? 'لوحة التحرير اللحظي 3D' : 'Real-time Studio' }}</span>
                 </div>
@@ -1261,44 +1263,44 @@
             <!-- Quick Form Controls (Instantly reflected on Invoice) -->
             <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.25rem;">
                 <div>
-                    <label style="font-size: 0.75rem; font-weight: 800; color: #334155; display: block; margin-bottom: 0.2rem;">اسم العميل / المركز:</label>
+                    <label style="font-size: 0.75rem; font-weight: 800; color: var(--color-text-secondary); display: block; margin-bottom: 0.2rem;">اسم العميل / المركز:</label>
                     <input type="text" id="inp-cust-name" value="{{ $custName }}" oninput="updateFieldLive('customer_name', this.value)" class="form-control text-xs font-bold" style="width: 100%; padding: 0.4rem; border-radius: 6px; border: 1px solid #cbd5e1;">
                 </div>
 
                 <div>
-                    <label style="font-size: 0.75rem; font-weight: 800; color: #334155; display: block; margin-bottom: 0.2rem;">رقم هاتف العميل:</label>
+                    <label style="font-size: 0.75rem; font-weight: 800; color: var(--color-text-secondary); display: block; margin-bottom: 0.2rem;">رقم هاتف العميل:</label>
                     <input type="text" id="inp-cust-phone" value="{{ $custPhone }}" oninput="updateFieldLive('customer_phone', this.value)" class="form-control text-xs font-mono" dir="ltr" style="width: 100%; padding: 0.4rem; border-radius: 6px; border: 1px solid #cbd5e1;">
                 </div>
 
                 <div>
-                    <label style="font-size: 0.75rem; font-weight: 800; color: #334155; display: block; margin-bottom: 0.2rem;">عنوان العميل والفرع:</label>
+                    <label style="font-size: 0.75rem; font-weight: 800; color: var(--color-text-secondary); display: block; margin-bottom: 0.2rem;">عنوان العميل والفرع:</label>
                     <input type="text" id="inp-cust-addr" value="{{ $custAddress }}" oninput="updateFieldLive('shipping_address', this.value)" class="form-control text-xs" style="width: 100%; padding: 0.4rem; border-radius: 6px; border: 1px solid #cbd5e1;">
                 </div>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
                     <div>
-                        <label style="font-size: 0.75rem; font-weight: 800; color: #334155; display: block; margin-bottom: 0.2rem;">رقم الفاتورة:</label>
+                        <label style="font-size: 0.75rem; font-weight: 800; color: var(--color-text-secondary); display: block; margin-bottom: 0.2rem;">رقم الفاتورة:</label>
                         <input type="text" id="inp-inv-num" value="{{ $invNum }}" oninput="updateFieldLive('invoice_number', this.value)" class="form-control text-xs font-mono font-bold" style="width: 100%; padding: 0.4rem; border-radius: 6px; border: 1px solid #cbd5e1;">
                     </div>
                     <div>
-                        <label style="font-size: 0.75rem; font-weight: 800; color: #334155; display: block; margin-bottom: 0.2rem;">تاريخ الفاتورة:</label>
+                        <label style="font-size: 0.75rem; font-weight: 800; color: var(--color-text-secondary); display: block; margin-bottom: 0.2rem;">تاريخ الفاتورة:</label>
                         <input type="date" id="inp-inv-date" value="{{ $invDate }}" oninput="updateFieldLive('date', this.value)" class="form-control text-xs font-mono" style="width: 100%; padding: 0.35rem; border-radius: 6px; border: 1px solid #cbd5e1;">
                     </div>
                 </div>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
                     <div>
-                        <label style="font-size: 0.75rem; font-weight: 800; color: #334155; display: block; margin-bottom: 0.2rem;">الخصم الإضافي ({{ currency_code() }}):</label>
+                        <label style="font-size: 0.75rem; font-weight: 800; color: var(--color-text-secondary); display: block; margin-bottom: 0.2rem;">الخصم الإضافي ({{ currency_code() }}):</label>
                         <input type="number" step="0.01" id="inp-discount" value="{{ $discount }}" oninput="updateFinancialsLive()" class="form-control text-xs font-mono font-bold" style="width: 100%; padding: 0.4rem; border-radius: 6px; border: 1px solid #cbd5e1;">
                     </div>
                     <div>
-                        <label style="font-size: 0.75rem; font-weight: 800; color: #334155; display: block; margin-bottom: 0.2rem;">المبلغ المدفوع ({{ currency_code() }}):</label>
+                        <label style="font-size: 0.75rem; font-weight: 800; color: var(--color-text-secondary); display: block; margin-bottom: 0.2rem;">المبلغ المدفوع ({{ currency_code() }}):</label>
                         <input type="number" step="0.01" id="inp-paid" value="{{ $paidAmount }}" oninput="updateFinancialsLive()" class="form-control text-xs font-mono font-bold" style="width: 100%; padding: 0.4rem; border-radius: 6px; border: 1px solid #cbd5e1;">
                     </div>
                 </div>
 
                 <div>
-                    <label style="font-size: 0.75rem; font-weight: 800; color: #334155; display: block; margin-bottom: 0.2rem;">طريقة الدفع الحالية:</label>
+                    <label style="font-size: 0.75rem; font-weight: 800; color: var(--color-text-secondary); display: block; margin-bottom: 0.2rem;">طريقة الدفع الحالية:</label>
                     <select id="inp-pay-method" onchange="updatePaymentMethodLive(this.value)" class="form-control text-xs font-bold" style="width: 100%; padding: 0.4rem; border-radius: 6px; border: 1px solid #cbd5e1;">
                         <option value="bank_transfer" {{ $payMethod === 'bank_transfer' ? 'selected' : '' }}>تحويل بنكي Bank</option>
                         <option value="cash" {{ $payMethod === 'cash' ? 'selected' : '' }}>نقداً Cash</option>
@@ -1319,7 +1321,7 @@
 
             <!-- Drag and Drop Ordering Helper -->
             <div style="border-top: 1px solid rgba(0,0,0,0.08); padding-top: 0.75rem; margin-bottom: 1rem;">
-                <div style="font-weight: 800; font-size: 0.78rem; color: #1e293b; margin-bottom: 0.35rem;">
+                <div style="font-weight: 800; font-size: 0.78rem; color: var(--color-text-primary); margin-bottom: 0.35rem;">
                     <i class="fa-solid fa-up-down-left-right text-indigo-500 mr-1 ml-1"></i>
                     {{ app()->getLocale() === 'ar' ? 'ترتيب أقسام الفاتورة (سحب وإفلات)' : 'Drag & Drop Section Order' }}
                 </div>

@@ -70,7 +70,7 @@
                                 <div>{{ $emp->department?->name_en ?? '—' }}</div>
                                 <div style="font-size: 0.75rem; color: #64748B;">{{ $emp->position?->name_en ?? '—' }}</div>
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; color: #475569;">
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary);">
                                 {{ $emp->workSchedule ? substr($emp->workSchedule->start_time, 0, 5) . '-' . substr($emp->workSchedule->end_time, 0, 5) : '09:00-17:00' }}
                             </td>
                             <td style="padding: 0.75rem 0.5rem; font-family: monospace;">

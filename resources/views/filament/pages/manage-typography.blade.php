@@ -814,7 +814,7 @@
                                 };
                             @endphp
                             <div 
-                                x-show="activeCategory === 'All' || activeCategory === '{{ $catMatch }}'"
+                                x-cloak x-show="activeCategory === 'All' || activeCategory === '{{ $catMatch }}'"
                                 wire:click="selectFont('{{ $key }}')"
                                 @click="loadFont('{{ $key }}')"
                                 :class="primaryFont === '{{ $key }}' ? 'active' : ''"
@@ -847,7 +847,7 @@
 
                                 <div class="bz-card-footer">
                                     <span>Weights: {{ count($font['weights']) }} ({{ min($font['weights']) }}-{{ max($font['weights']) }})</span>
-                                    <span x-show="primaryFont === '{{ $key }}'" style="font-weight: 800; color: #2A8FC2;">
+                                    <span x-cloak x-show="primaryFont === '{{ $key }}'" style="font-weight: 800; color: #2A8FC2;">
                                         ● Selected
                                     </span>
                                 </div>
@@ -931,7 +931,7 @@
                                     </button>
                                     <button 
                                         type="button" 
-                                        style="background: #FFFFFF; color: #0A4F78; border: 1px solid #2A8FC2; font-weight: 700; font-size: 0.75rem; padding: 0.45rem 0.85rem; border-radius: 0.5rem; cursor: pointer;"
+                                        style="background: var(--color-bg-surface); color: #0A4F78; border: 1px solid #2A8FC2; font-weight: 700; font-size: 0.75rem; padding: 0.45rem 0.85rem; border-radius: 0.5rem; cursor: pointer;"
                                     >
                                         تفاصيل المنتج
                                     </button>

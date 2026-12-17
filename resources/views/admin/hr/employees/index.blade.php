@@ -104,18 +104,18 @@
                                 </div>
                             </td>
                             <td style="padding: 0.75rem 0.5rem;">
-                                <div style="font-weight: 600; color: #334155;">{{ $emp->position?->name_en ?? 'Position Unassigned' }}</div>
+                                <div style="font-weight: 600; color: var(--color-text-secondary);">{{ $emp->position?->name_en ?? 'Position Unassigned' }}</div>
                                 <div style="font-size: 0.75rem; color: #64748B;">{{ $emp->department?->name_en ?? 'No Dept' }}</div>
                             </td>
                             <td style="padding: 0.75rem 0.5rem; font-size: 0.8rem;">
                                 <div><i class="fa-solid fa-envelope text-slate-400 mr-1 ml-1 text-xs"></i> {{ $emp->email ?? '—' }}</div>
                                 <div style="color: #64748B;"><i class="fa-solid fa-phone text-slate-400 mr-1 ml-1 text-xs"></i> {{ $emp->phone ?? '—' }}</div>
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; color: #475569;">
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary);">
                                 {{ $emp->location?->name ?? 'Main Branch' }}
                             </td>
                             <td style="padding: 0.75rem 0.5rem;">
-                                <span class="badge" style="background: #F1F5F9; color: #475569; padding: 0.2rem 0.5rem; border-radius: 0.25rem; font-size: 0.7rem; text-transform: capitalize;">
+                                <span class="badge" style="background: var(--color-bg-subtle); color: var(--color-text-secondary); padding: 0.2rem 0.5rem; border-radius: 0.25rem; font-size: 0.7rem; text-transform: capitalize;">
                                     {{ str_replace('_', ' ', $emp->employment_type) }}
                                 </span>
                             </td>

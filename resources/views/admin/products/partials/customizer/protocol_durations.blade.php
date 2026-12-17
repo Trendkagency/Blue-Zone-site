@@ -1,9 +1,10 @@
 @php
     $pdData = $protocolDurationsData ?? [];
-    $headingEn = $pdData['heading_en'] ?? 'SELECT PROTOCOL DURATION:';
-    $headingAr = $pdData['heading_ar'] ?? 'اختر خطة البروتوكول العلاجي:';
-    $subheadingEn = $pdData['subheading_en'] ?? 'Controlled Protocol Pricing';
-    $subheadingAr = $pdData['subheading_ar'] ?? 'تسعير بروتوكولي مدروس';
+    $rawPd = $secData['protocol_durations'] ?? [];
+    $headingEn = $rawPd['heading_en'] ?? ($rawPd['title_en'] ?? '');
+    $headingAr = $rawPd['heading_ar'] ?? ($rawPd['title_ar'] ?? '');
+    $subheadingEn = $rawPd['subheading_en'] ?? ($rawPd['subtitle_en'] ?? '');
+    $subheadingAr = $rawPd['subheading_ar'] ?? ($rawPd['subtitle_ar'] ?? '');
     $tiers = $pdData['tiers'] ?? [];
 @endphp
 
@@ -26,10 +27,18 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-                    <span class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-[10px] font-mono">EN</span>
-                    Heading (EN):
-                </label>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                        <span class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-[10px] font-mono">EN</span>
+                        Heading (EN):
+                    </label>
+                    <button type="button" onclick="(function(){ const el = document.getElementById('inputDurationHeadingEn'); if(el){ el.value = ''; el.dispatchEvent(new Event('change', {bubbles:true})); syncProtocolDurationsPreview(); } })()"
+                            class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[10px] font-bold text-slate-600 dark:text-slate-300 transition-all cursor-pointer flex items-center gap-1 border border-slate-200 dark:border-slate-700"
+                            title="{{ $isAr ? 'استعادة النص الافتراضي' : 'Reset to default heading' }}">
+                        <i class="fa-solid fa-rotate-left text-[9px]"></i>
+                        <span>{{ $isAr ? 'استعادة' : 'Reset' }}</span>
+                    </button>
+                </div>
                 <input type="text" name="section_settings[protocol_durations][heading_en]" 
                        id="inputDurationHeadingEn"
                        value="{{ $headingEn }}" 
@@ -38,10 +47,18 @@
                        class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-mono shadow-inner">
             </div>
             <div>
-                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-                    <span class="px-1.5 py-0.5 rounded bg-teal-500/15 text-teal-600 text-[10px] font-mono">AR</span>
-                    Heading (AR):
-                </label>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                        <span class="px-1.5 py-0.5 rounded bg-teal-500/15 text-teal-600 text-[10px] font-mono">AR</span>
+                        Heading (AR):
+                    </label>
+                    <button type="button" onclick="(function(){ const el = document.getElementById('inputDurationHeadingAr'); if(el){ el.value = ''; el.dispatchEvent(new Event('change', {bubbles:true})); syncProtocolDurationsPreview(); } })()"
+                            class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[10px] font-bold text-slate-600 dark:text-slate-300 transition-all cursor-pointer flex items-center gap-1 border border-slate-200 dark:border-slate-700"
+                            title="{{ $isAr ? 'استعادة النص الافتراضي' : 'Reset to default heading' }}">
+                        <i class="fa-solid fa-rotate-left text-[9px]"></i>
+                        <span>{{ $isAr ? 'استعادة' : 'Reset' }}</span>
+                    </button>
+                </div>
                 <input type="text" name="section_settings[protocol_durations][heading_ar]" 
                        id="inputDurationHeadingAr"
                        value="{{ $headingAr }}" 
@@ -57,6 +74,7 @@
                 </label>
                 <input type="text" name="section_settings[protocol_durations][subheading_en]" 
                        value="{{ $subheadingEn }}" 
+                       oninput="syncProtocolDurationsPreview()"
                        placeholder="Controlled Protocol Pricing"
                        class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-mono shadow-inner">
             </div>
@@ -67,6 +85,7 @@
                 </label>
                 <input type="text" name="section_settings[protocol_durations][subheading_ar]" 
                        value="{{ $subheadingAr }}" 
+                       oninput="syncProtocolDurationsPreview()"
                        dir="rtl" 
                        placeholder="تسعير بروتوكولي مدروس"
                        class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal shadow-inner">
@@ -110,6 +129,7 @@
                                 Tier #{{ $idx + 1 }}
                             </span>
                             <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer">
+                                <input type="hidden" name="section_settings[protocol_durations][tiers][{{ $idx }}][is_recommended]" value="0">
                                 <input type="checkbox" name="section_settings[protocol_durations][tiers][{{ $idx }}][is_recommended]" 
                                        value="1" 
                                        onchange="syncProtocolDurationsPreview()"

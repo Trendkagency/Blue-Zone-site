@@ -35,7 +35,7 @@
         <div style="overflow-x: auto;">
             <table style="width: 100%; border-collapse: collapse; text-align: start; font-size: 0.875rem;">
                 <thead>
-                    <tr style="background: #F8FAFC; border-bottom: 1px solid #E2E8F0; color: #475569;">
+                    <tr style="background: var(--color-bg-subtle); border-bottom: 1px solid #E2E8F0; color: var(--color-text-secondary);">
                         <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.activities.type') }}</th>
                         <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.activities.subject') }}</th>
                         <th style="padding: 0.85rem 1rem; font-weight: 700;">Linked To</th>
@@ -63,12 +63,12 @@
                                 <span style="font-weight: 600;">{{ ucfirst($act->activity_type) }}</span>
                             </td>
                             <td style="padding: 0.85rem 1rem;">
-                                <strong style="color: #0F172A; display: block;">{{ $act->subject }}</strong>
+                                <strong style="color: var(--color-text-primary); display: block;">{{ $act->subject }}</strong>
                                 @if($act->outcome)
                                     <span style="font-size: 0.75rem; color: #059669;">Outcome: {{ $act->outcome }}</span>
                                 @endif
                             </td>
-                            <td style="padding: 0.85rem 1rem; font-size: 0.8rem; color: #334155;">
+                            <td style="padding: 0.85rem 1rem; font-size: 0.8rem; color: var(--color-text-secondary);">
                                 @if($act->customer)
                                     <i class="fa-solid fa-user text-xs mr-1 ml-1 text-sky-400"></i> {{ $act->customer->name }}
                                 @elseif($act->lead)
@@ -79,7 +79,7 @@
                                     Internal
                                 @endif
                             </td>
-                            <td style="padding: 0.85rem 1rem; font-size: 0.8rem; color: #334155;">
+                            <td style="padding: 0.85rem 1rem; font-size: 0.8rem; color: var(--color-text-secondary);">
                                 {{ $act->assignee?->name ?? 'Unassigned' }}
                             </td>
                             <td style="padding: 0.85rem 1rem; font-size: 0.8rem; color: {{ $act->is_overdue ? '#DC2626' : '#334155' }}; font-weight: {{ $act->is_overdue ? '700' : 'normal' }};">

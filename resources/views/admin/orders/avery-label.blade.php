@@ -267,7 +267,7 @@
         <div class="address-grid">
             <!-- Return Address -->
             <div class="from-box">
-                <strong style="color: #031827; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.05em; display: block; margin-bottom: 0.2rem;">SHIP FROM:</strong>
+                <strong style="color: var(--color-text-primary); text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.05em; display: block; margin-bottom: 0.2rem;">SHIP FROM:</strong>
                 BLUE ZONE HQ Central Depot<br>
                 Al-Olaya Towers, King Fahd Rd<br>
                 Riyadh 12213, Saudi Arabia<br>

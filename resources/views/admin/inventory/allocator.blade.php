@@ -16,6 +16,7 @@
     </x-slot>
 
     <!-- Custom Allocator Styles -->
+    @push('styles')
     <style>
         .allocator-kpi-bar {
             display: grid;
@@ -191,6 +192,7 @@
             100% { background-color: transparent; }
         }
     </style>
+    @endpush
 
     <!-- 1. Top KPI & Distribution Capacity Bar -->
     <div class="allocator-kpi-bar">
@@ -543,7 +545,7 @@
 
     <!-- 5. Interactive Drag & Drop Transfer Prompt Modal -->
     <div id="transferPromptModal" class="pos-modal-backdrop" style="display: none; z-index: 10000; position: fixed; inset: 0; background: rgba(10, 17, 40, 0.75); backdrop-filter: blur(5px); align-items: center; justify-content: center; padding: 1rem;">
-        <div class="card" style="max-width: 480px; width: 95%; padding: 1.75rem; border-radius: var(--radius-xl); background: #fff; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); border: 1px solid var(--color-border);">
+        <div class="card" style="max-width: 480px; width: 95%; padding: 1.75rem; border-radius: var(--radius-xl); background: var(--color-bg-surface); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); border: 1px solid var(--color-border);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--color-border); padding-bottom: 0.75rem;">
                 <div style="display: flex; align-items: center; gap: 0.5rem;">
                     <i class="fa-solid fa-arrow-right-arrow-left text-primary" style="font-size: 1.15rem;"></i>
@@ -556,7 +558,7 @@
 
             <!-- Product Header Summary -->
             <div style="display: flex; gap: 1rem; align-items: center; background: var(--color-bg-subtle); padding: 0.85rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--color-border); margin-bottom: 1.25rem;">
-                <img id="modalProductImg" src="" alt="Product" style="width: 50px; height: 50px; border-radius: var(--radius-md); object-fit: cover; background: #fff;">
+                <img id="modalProductImg" src="" alt="Product" style="width: 50px; height: 50px; border-radius: var(--radius-md); object-fit: cover; background: var(--color-bg-surface);">
                 <div style="flex: 1; min-width: 0;">
                     <h4 id="modalProductName" style="margin: 0; font-size: 0.95rem; font-weight: 800;"></h4>
                     <div style="display: flex; gap: 0.5rem; margin-top: 0.25rem; font-size: 0.75rem;" class="text-muted">
@@ -630,7 +632,7 @@
 
     <!-- 6. Batch Ratio Split & Rebalance Modal -->
     <div id="batchSplitModal" class="pos-modal-backdrop" style="display: none; z-index: 10000; position: fixed; inset: 0; background: rgba(10, 17, 40, 0.75); backdrop-filter: blur(5px); align-items: center; justify-content: center; padding: 1rem;">
-        <div class="card" style="max-width: 520px; width: 95%; padding: 1.75rem; border-radius: var(--radius-xl); background: #fff; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); border: 1px solid var(--color-border);">
+        <div class="card" style="max-width: 520px; width: 95%; padding: 1.75rem; border-radius: var(--radius-xl); background: var(--color-bg-surface); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); border: 1px solid var(--color-border);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--color-border); padding-bottom: 0.75rem;">
                 <div style="display: flex; align-items: center; gap: 0.5rem;">
                     <i class="fa-solid fa-chart-pie text-primary" style="font-size: 1.15rem;"></i>

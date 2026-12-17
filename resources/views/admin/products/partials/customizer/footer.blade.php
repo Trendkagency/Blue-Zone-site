@@ -10,13 +10,15 @@
     $showDisclaimer = !empty($fData['show_disclaimer']);
 
     $ctaEnabled = !empty($fData['cta_enabled']);
-    $ctaTitleEn = $fData['cta_title_en'] ?? 'Longevity Medical Consultation & Protocol Guidance';
-    $ctaTitleAr = $fData['cta_title_ar'] ?? 'استشارة صيدلانية متخصصة وتوجيه البروتوكول العلاجي';
-    $ctaDescEn = $fData['cta_desc_en'] ?? 'Speak with our clinical pharmacists regarding synergistic dosing, cold-chain handling, and personalized biomarker protocols.';
-    $ctaDescAr = $fData['cta_desc_ar'] ?? 'تواصل مباشرة مع الصيادلة السريريين المعتمدين لمناقشة تداخلات الجرعات وحفظ سلسلة التبريد وبروتوكولك الخاص.';
-    $ctaBtnTextEn = $fData['cta_btn_text_en'] ?? 'SCHEDULE CLINICAL CONSULT';
-    $ctaBtnTextAr = $fData['cta_btn_text_ar'] ?? 'حجز استشارة صيدلانية';
-    $ctaBtnUrl = $fData['cta_btn_url'] ?? route('customer.pages.contact');
+    $ctaBadgeEn = $fData['cta_badge_en'] ?? '';
+    $ctaBadgeAr = $fData['cta_badge_ar'] ?? '';
+    $ctaTitleEn = $fData['cta_title_en'] ?? '';
+    $ctaTitleAr = $fData['cta_title_ar'] ?? '';
+    $ctaDescEn = $fData['cta_desc_en'] ?? '';
+    $ctaDescAr = $fData['cta_desc_ar'] ?? '';
+    $ctaBtnTextEn = $fData['cta_btn_text_en'] ?? '';
+    $ctaBtnTextAr = $fData['cta_btn_text_ar'] ?? '';
+    $ctaBtnUrl = $fData['cta_btn_url'] ?? '';
 
     $showSocialLinks = !empty($fData['show_social_links']);
     $showExploreLinks = !empty($fData['show_explore_links']);
@@ -89,6 +91,7 @@
 
             <!-- Master CTA Toggle Switch -->
             <label class="relative inline-flex items-center cursor-pointer">
+                <input type="hidden" name="section_settings[footer][cta_enabled]" value="0">
                 <input type="checkbox" name="section_settings[footer][cta_enabled]" value="1" {{ $ctaEnabled ? 'checked' : '' }} class="sr-only peer">
                 <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-emerald-600"></div>
                 <span class="ms-2 text-xs font-black text-slate-700 dark:text-slate-300">{{ $isAr ? 'تفعيل الشريط' : 'Enable CTA' }}</span>
@@ -98,10 +101,30 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                    CTA Eyebrow Badge (EN):
+                </label>
+                <input type="text" name="section_settings[footer][cta_badge_en]" 
+                       value="{{ $ctaBadgeEn }}" 
+                       placeholder="VERIFIED CLINICAL CONSULTATION"
+                       class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white shadow-inner">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                    شارة شريط الاستشارة (AR):
+                </label>
+                <input type="text" name="section_settings[footer][cta_badge_ar]" 
+                       value="{{ $ctaBadgeAr }}" 
+                       dir="rtl"
+                       placeholder="استشارة طبية وصيدلانية معتمدة"
+                       class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white shadow-inner">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     CTA Title (EN):
                 </label>
                 <input type="text" name="section_settings[footer][cta_title_en]" 
                        value="{{ $ctaTitleEn }}" 
+                       placeholder="Longevity Medical Consultation & Protocol Guidance"
                        class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white shadow-inner">
             </div>
             <div>
@@ -111,6 +134,7 @@
                 <input type="text" name="section_settings[footer][cta_title_ar]" 
                        value="{{ $ctaTitleAr }}" 
                        dir="rtl"
+                       placeholder="استشارة صيدلانية متخصصة وتوجيه البروتوكول العلاجي"
                        class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white shadow-inner">
             </div>
 
@@ -180,6 +204,7 @@
             </div>
 
             <label class="relative inline-flex items-center cursor-pointer">
+                <input type="hidden" name="section_settings[footer][show_disclaimer]" value="0">
                 <input type="checkbox" name="section_settings[footer][show_disclaimer]" value="1" {{ $showDisclaimer ? 'checked' : '' }} class="sr-only peer">
                 <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-amber-600"></div>
                 <span class="ms-2 text-xs font-black text-slate-700 dark:text-slate-300">{{ $isAr ? 'إظهار التنبيه' : 'Show' }}</span>
@@ -227,7 +252,8 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
             <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-[#062B49]/30 cursor-pointer hover:bg-slate-100 dark:hover:bg-[#062B49] transition-all">
-                <input type="checkbox" name="section_settings[footer][show_social_links]" value="1" {{ $showSocialLinks ? 'checked' : '' }} class="w-4 h-4 rounded text-[#0A4F78]">
+                <input type="hidden" name="section_settings[footer][show_social_links]" value="0">
+                <input type="checkbox" name="section_settings[footer][show_social_links]" value="1" {{ $showSocialLinks ? 'checked' : '' }} class="w-4 h-4 rounded text-[#0A4F78] dark:text-[#38BDF8]">
                 <div class="text-xs">
                     <span class="font-bold text-slate-800 dark:text-slate-200 block">{{ $isAr ? 'قنوات التواصل' : 'Social Channels' }}</span>
                     <span class="text-[10px] text-slate-500">{{ $isAr ? 'أيقونات السوشيال ميديا' : 'Admin social icons' }}</span>
@@ -235,7 +261,8 @@
             </label>
 
             <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-[#062B49]/30 cursor-pointer hover:bg-slate-100 dark:hover:bg-[#062B49] transition-all">
-                <input type="checkbox" name="section_settings[footer][show_explore_links]" value="1" {{ $showExploreLinks ? 'checked' : '' }} class="w-4 h-4 rounded text-[#0A4F78]">
+                <input type="hidden" name="section_settings[footer][show_explore_links]" value="0">
+                <input type="checkbox" name="section_settings[footer][show_explore_links]" value="1" {{ $showExploreLinks ? 'checked' : '' }} class="w-4 h-4 rounded text-[#0A4F78] dark:text-[#38BDF8]">
                 <div class="text-xs">
                     <span class="font-bold text-slate-800 dark:text-slate-200 block">{{ $isAr ? 'روابط الاستكشاف' : 'Explore Links' }}</span>
                     <span class="text-[10px] text-slate-500">{{ $isAr ? 'عمود استكشف الموقع' : 'Catalog & Journal' }}</span>
@@ -243,7 +270,8 @@
             </label>
 
             <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-[#062B49]/30 cursor-pointer hover:bg-slate-100 dark:hover:bg-[#062B49] transition-all">
-                <input type="checkbox" name="section_settings[footer][show_support_links]" value="1" {{ $showSupportLinks ? 'checked' : '' }} class="w-4 h-4 rounded text-[#0A4F78]">
+                <input type="hidden" name="section_settings[footer][show_support_links]" value="0">
+                <input type="checkbox" name="section_settings[footer][show_support_links]" value="1" {{ $showSupportLinks ? 'checked' : '' }} class="w-4 h-4 rounded text-[#0A4F78] dark:text-[#38BDF8]">
                 <div class="text-xs">
                     <span class="font-bold text-slate-800 dark:text-slate-200 block">{{ $isAr ? 'الدعم والشروط' : 'Support & Legal' }}</span>
                     <span class="text-[10px] text-slate-500">{{ $isAr ? 'سياسة الخصوصية والشروط' : 'Privacy & Policies' }}</span>
@@ -251,7 +279,8 @@
             </label>
 
             <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-[#062B49]/30 cursor-pointer hover:bg-slate-100 dark:hover:bg-[#062B49] transition-all">
-                <input type="checkbox" name="section_settings[footer][show_map_replay]" value="1" {{ $showMapReplay ? 'checked' : '' }} class="w-4 h-4 rounded text-[#0A4F78]">
+                <input type="hidden" name="section_settings[footer][show_map_replay]" value="0">
+                <input type="checkbox" name="section_settings[footer][show_map_replay]" value="1" {{ $showMapReplay ? 'checked' : '' }} class="w-4 h-4 rounded text-[#0A4F78] dark:text-[#38BDF8]">
                 <div class="text-xs">
                     <span class="font-bold text-slate-800 dark:text-slate-200 block">{{ $isAr ? 'زر خريطة العالم' : 'World Map Replay' }}</span>
                     <span class="text-[10px] text-slate-500">{{ $isAr ? 'إعادة عرض المقدمة' : 'Replay interactive map' }}</span>
@@ -265,15 +294,15 @@
             </label>
             <div class="flex items-center gap-2">
                 <label class="inline-flex items-center gap-1.5 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
-                    <input type="radio" name="section_settings[footer][theme]" value="default" {{ $theme === 'default' ? 'checked' : '' }} class="text-[#0A4F78]">
+                    <input type="radio" name="section_settings[footer][theme]" value="default" {{ $theme === 'default' ? 'checked' : '' }} class="text-[#0A4F78] dark:text-[#38BDF8]">
                     <span>{{ $isAr ? 'الافتراضي (حسب الوضع)' : 'Default (Adaptive)' }}</span>
                 </label>
                 <label class="inline-flex items-center gap-1.5 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
-                    <input type="radio" name="section_settings[footer][theme]" value="dark" {{ $theme === 'dark' ? 'checked' : '' }} class="text-[#0A4F78]">
+                    <input type="radio" name="section_settings[footer][theme]" value="dark" {{ $theme === 'dark' ? 'checked' : '' }} class="text-[#0A4F78] dark:text-[#38BDF8]">
                     <span>{{ $isAr ? 'داكن دائم (Dark Navy)' : 'Deep Longevity Navy' }}</span>
                 </label>
                 <label class="inline-flex items-center gap-1.5 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
-                    <input type="radio" name="section_settings[footer][theme]" value="light" {{ $theme === 'light' ? 'checked' : '' }} class="text-[#0A4F78]">
+                    <input type="radio" name="section_settings[footer][theme]" value="light" {{ $theme === 'light' ? 'checked' : '' }} class="text-[#0A4F78] dark:text-[#38BDF8]">
                     <span>{{ $isAr ? 'فاتح دائم (Alabaster)' : 'Clean Alabaster' }}</span>
                 </label>
             </div>

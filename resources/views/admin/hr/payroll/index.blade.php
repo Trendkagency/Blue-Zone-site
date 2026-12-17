@@ -113,7 +113,7 @@
                                     </div>
                                 </div>
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; color: #1E293B; font-weight: 600;">
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-primary); font-weight: 600;">
                                 {{ $rec->period?->name ?? 'Current Period' }}
                             </td>
                             <td style="padding: 0.75rem 0.5rem; font-family: monospace; font-weight: 600;">

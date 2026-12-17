@@ -180,7 +180,7 @@
             </div>
 
             <!-- TAB 1: COUNTRIES TABLE -->
-            <div x-show="activeTab === 'countries'" class="mt-6 space-y-4">
+            <div x-cloak x-show="activeTab === 'countries'" class="mt-6 space-y-4">
                 <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
                     <table class="w-full text-left text-sm text-slate-600 dark:text-slate-300">
                         <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase font-bold text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
@@ -290,7 +290,7 @@
             </div>
 
             <!-- TAB 2: CITIES TABLE -->
-            <div x-show="activeTab === 'cities'" class="mt-6 space-y-4" style="display: none;">
+            <div x-cloak x-show="activeTab === 'cities'" class="mt-6 space-y-4" style="display: none;">
                 <!-- Filter Bar -->
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800">
                     <form method="GET" action="{{ route('admin.settings.geo.index') }}" class="flex items-center gap-3 w-full sm:w-auto">
@@ -416,7 +416,7 @@
         </div>
 
         <!-- ================= MODAL: ADD COUNTRY ================= -->
-        <div x-show="showAddCountryModal" data-bz-modal @click.self="showAddCountryModal = false" @keydown.escape.window="showAddCountryModal = false" class="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md" style="display: none;">
+        <div x-cloak x-show="showAddCountryModal" data-bz-modal @click.self="showAddCountryModal = false" @keydown.escape.window="showAddCountryModal = false" class="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md" style="display: none;">
             <div @click.away="showAddCountryModal = false" class="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl relative max-h-[90vh] overflow-y-auto animate-fadeIn" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
                 <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
                     <div class="flex items-center gap-3">
@@ -483,7 +483,7 @@
         </div>
 
         <!-- ================= MODAL: EDIT COUNTRY ================= -->
-        <div x-show="showEditCountryModal" data-bz-modal @click.self="showEditCountryModal = false" @keydown.escape.window="showEditCountryModal = false" class="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md" style="display: none;">
+        <div x-cloak x-show="showEditCountryModal" data-bz-modal @click.self="showEditCountryModal = false" @keydown.escape.window="showEditCountryModal = false" class="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md" style="display: none;">
             <div @click.away="showEditCountryModal = false" class="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl relative max-h-[90vh] overflow-y-auto animate-fadeIn" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
                 <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
                     <div class="flex items-center gap-3">
@@ -550,7 +550,7 @@
         </div>
 
         <!-- ================= MODAL: ADD CITY ================= -->
-        <div x-show="showAddCityModal" data-bz-modal @click.self="showAddCityModal = false" @keydown.escape.window="showAddCityModal = false" class="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md" style="display: none;">
+        <div x-cloak x-show="showAddCityModal" data-bz-modal @click.self="showAddCityModal = false" @keydown.escape.window="showAddCityModal = false" class="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md" style="display: none;">
             <div @click.away="showAddCityModal = false" class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl relative max-h-[90vh] overflow-y-auto animate-fadeIn" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
                 <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
                     <div class="flex items-center gap-3">
@@ -604,7 +604,7 @@
         </div>
 
         <!-- ================= MODAL: EDIT CITY ================= -->
-        <div x-show="showEditCityModal" data-bz-modal @click.self="showEditCityModal = false" @keydown.escape.window="showEditCityModal = false" class="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md" style="display: none;">
+        <div x-cloak x-show="showEditCityModal" data-bz-modal @click.self="showEditCityModal = false" @keydown.escape.window="showEditCityModal = false" class="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md" style="display: none;">
             <div @click.away="showEditCityModal = false" class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl relative max-h-[90vh] overflow-y-auto animate-fadeIn" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
                 <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
                     <div class="flex items-center gap-3">

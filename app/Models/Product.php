@@ -671,17 +671,73 @@ class Product extends Model implements HasMedia
         $badge = $isRtl && !empty($badgeAr) ? $badgeAr : ($badgeEn ?: $badgeAr);
         $title = $isRtl && !empty($titleAr) ? $titleAr : ($titleEn ?: $titleAr);
 
+        $sanitizer = \App\Services\Product\ProductSectionSettingsService::getInstance();
         $customContentEnabled = !empty($productSettings['custom_content_enabled']);
-        $customContent = $isRtl && !empty($productSettings['custom_content_ar'])
-            ? $productSettings['custom_content_ar']
-            : ($productSettings['custom_content_en'] ?? $productSettings['custom_content_ar'] ?? null);
+        $customContentEnSanitized = $sanitizer->sanitizeRichHtml($productSettings['custom_content_en'] ?? '');
+        $customContentArSanitized = $sanitizer->sanitizeRichHtml($productSettings['custom_content_ar'] ?? '');
+        $customContent = $isRtl && !empty($customContentArSanitized)
+            ? $customContentArSanitized
+            : ($customContentEnSanitized ?: $customContentArSanitized ?: null);
 
         $contentScreenMode = $productSettings['content_screen_mode'] ?? 'unified';
-        $customContentMobileEn = $productSettings['custom_content_mobile_en'] ?? '';
-        $customContentMobileAr = $productSettings['custom_content_mobile_ar'] ?? '';
+        $customContentMobileEn = $sanitizer->sanitizeRichHtml($productSettings['custom_content_mobile_en'] ?? '');
+        $customContentMobileAr = $sanitizer->sanitizeRichHtml($productSettings['custom_content_mobile_ar'] ?? '');
         $customContentMobile = $isRtl && !empty($customContentMobileAr)
             ? $customContentMobileAr
             : ($customContentMobileEn ?: $customContentMobileAr ?: null);
+
+        $loc = function (string $field, string $defaultEn = '', string $defaultAr = '') use ($productSettings, $isRtl): array {
+            $en = trim((string) ($productSettings["{$field}_en"] ?? ''));
+            $ar = trim((string) ($productSettings["{$field}_ar"] ?? ''));
+            $resolvedEn = $en !== '' ? $en : $defaultEn;
+            $resolvedAr = $ar !== '' ? $ar : $defaultAr;
+            $resolved = $isRtl && $resolvedAr !== '' ? $resolvedAr : ($resolvedEn !== '' ? $resolvedEn : $resolvedAr);
+            return [$resolved, $en, $ar];
+        };
+
+        [$subtitle, $subtitleEn, $subtitleAr] = $loc('subtitle');
+        $defaultSectionTags = [
+            'sec1' => ['SECTION 01', 'القسم 01'],
+            'sec2' => ['SECTION 02', 'القسم 02'],
+            'sec3' => ['SECTION 03', 'القسم 03'],
+            'sec4' => ['SECTION 04', 'القسم 04'],
+            'sec5' => ['SECTION 05', 'القسم 05'],
+            'sec6' => ['SECTION 06', 'القسم 06'],
+        ];
+        [$sectionTag, $sectionTagEn, $sectionTagAr] = $loc(
+            'section_tag',
+            $defaultSectionTags[$key][0] ?? '',
+            $defaultSectionTags[$key][1] ?? ''
+        );
+        $defaultPills = [
+            'sec4' => ['Precision Pathways', 'مسارات حيوية دقيقة'],
+            'sec5' => ['cGMP Verified', 'معايير أمان معتمدة'],
+            'sec6' => ['Technical Data', 'بيانات المنتج'],
+        ];
+        [$pillLabel, $pillLabelEn, $pillLabelAr] = $loc(
+            'pill_label',
+            $defaultPills[$key][0] ?? '',
+            $defaultPills[$key][1] ?? ''
+        );
+        $defaultCountLabels = [
+            'sec1' => ['Bio-Actives', 'مركبات نشطة'],
+            'sec2' => ['Core Outcomes', 'محاور رئيسية'],
+        ];
+        [$pillCountLabel, $pillCountLabelEn, $pillCountLabelAr] = $loc(
+            'pill_count_label',
+            $defaultCountLabels[$key][0] ?? '',
+            $defaultCountLabels[$key][1] ?? ''
+        );
+        [$expandAll, $expandAllEn, $expandAllAr] = $loc('expand_all', 'Expand All', 'توسيع الكل');
+        [$collapseAll, $collapseAllEn, $collapseAllAr] = $loc('collapse_all', 'Collapse All', 'طي الكل');
+        [$purityTag, $purityTagEn, $purityTagAr] = $loc('purity_tag', '99%+ PURE', 'نقاء 99%+');
+        [$timelineHeading, $timelineHeadingEn, $timelineHeadingAr] = $loc('timeline_heading', 'Progressive Biological Timeline:', 'مراحل التراكم الحيوي واستجابة الجسم:');
+        [$directiveLabel, $directiveLabelEn, $directiveLabelAr] = $loc('directive_label', 'Primary Administration Directive:', 'الإرشاد السريري المباشر:');
+        [$warningBoxTitle, $warningBoxTitleEn, $warningBoxTitleAr] = $loc('warning_box_title', 'Medical Advisory & Precautions:', 'تنبيه سريري وإرشادات الحفظ:');
+        [$contraindicationsTitle, $contraindicationsTitleEn, $contraindicationsTitleAr] = $loc('contraindications_title', 'Contraindications & Allergens:', 'موانع الاستعمال ومسببات الحساسية:');
+        [$exploreAll, $exploreAllEn, $exploreAllAr] = $loc('explore_all', 'EXPLORE ALL', 'عرض المتجر كاملاً');
+        [$cardGradeLabel, $cardGradeLabelEn, $cardGradeLabelAr] = $loc('card_grade_label', 'Clinical Grade', 'نقاء سريري');
+        [$cardCta, $cardCtaEn, $cardCtaAr] = $loc('card_cta', 'VIEW CLINICAL FILE', 'عرض ملف المستحضر');
 
         $isVisible = $globalEnabled && ($enabledDesktop || $enabledMobile);
 
@@ -698,10 +754,28 @@ class Product extends Model implements HasMedia
         $bundleRaw = (isset($productSettings['bundle']) && is_array($productSettings['bundle'])) ? $productSettings['bundle'] : [];
         $bundleConfig = ($key === 'related') ? [
             'enabled' => !empty($bundleRaw['enabled']),
-            'discount_type' => $bundleRaw['discount_type'] ?? 'percentage',
+            'discount_type' => in_array($bundleRaw['discount_type'] ?? '', ['percentage', 'fixed'], true) ? $bundleRaw['discount_type'] : 'percentage',
             'discount_value' => (float) ($bundleRaw['discount_value'] ?? 15.0),
-            'badge_en' => $bundleRaw['badge_en'] ?? 'Optimal Synergistic Protocol',
-            'badge_ar' => $bundleRaw['badge_ar'] ?? 'البروتوكول التكاملي الموصى به',
+            'badge_en' => $bundleRaw['badge_en'] ?? '',
+            'badge_ar' => $bundleRaw['badge_ar'] ?? '',
+            'synergy_pill_en' => $bundleRaw['synergy_pill_en'] ?? '',
+            'synergy_pill_ar' => $bundleRaw['synergy_pill_ar'] ?? '',
+            'title_en' => $bundleRaw['title_en'] ?? '',
+            'title_ar' => $bundleRaw['title_ar'] ?? '',
+            'subtitle_en' => $bundleRaw['subtitle_en'] ?? '',
+            'subtitle_ar' => $bundleRaw['subtitle_ar'] ?? '',
+            'primary_tag_en' => $bundleRaw['primary_tag_en'] ?? '',
+            'primary_tag_ar' => $bundleRaw['primary_tag_ar'] ?? '',
+            'original_total_label_en' => $bundleRaw['original_total_label_en'] ?? '',
+            'original_total_label_ar' => $bundleRaw['original_total_label_ar'] ?? '',
+            'discount_label_en' => $bundleRaw['discount_label_en'] ?? '',
+            'discount_label_ar' => $bundleRaw['discount_label_ar'] ?? '',
+            'final_price_label_en' => $bundleRaw['final_price_label_en'] ?? '',
+            'final_price_label_ar' => $bundleRaw['final_price_label_ar'] ?? '',
+            'cta_text_en' => $bundleRaw['cta_text_en'] ?? '',
+            'cta_text_ar' => $bundleRaw['cta_text_ar'] ?? '',
+            'cta_subtext_en' => $bundleRaw['cta_subtext_en'] ?? '',
+            'cta_subtext_ar' => $bundleRaw['cta_subtext_ar'] ?? '',
             'product_ids' => array_map('intval', (array) ($bundleRaw['product_ids'] ?? [])),
         ] : null;
 
@@ -717,47 +791,160 @@ class Product extends Model implements HasMedia
             'title' => $title,
             'title_en' => $titleEn,
             'title_ar' => $titleAr,
+            'subtitle' => $subtitle,
+            'subtitle_en' => $subtitleEn,
+            'subtitle_ar' => $subtitleAr,
+            'section_tag' => $sectionTag,
+            'section_tag_en' => $sectionTagEn,
+            'section_tag_ar' => $sectionTagAr,
+            'pill_label' => $pillLabel,
+            'pill_label_en' => $pillLabelEn,
+            'pill_label_ar' => $pillLabelAr,
+            'pill_count_label' => $pillCountLabel,
+            'pill_count_label_en' => $pillCountLabelEn,
+            'pill_count_label_ar' => $pillCountLabelAr,
+            'expand_all' => $expandAll,
+            'expand_all_en' => $expandAllEn,
+            'expand_all_ar' => $expandAllAr,
+            'collapse_all' => $collapseAll,
+            'collapse_all_en' => $collapseAllEn,
+            'collapse_all_ar' => $collapseAllAr,
+            'purity_tag' => $purityTag,
+            'purity_tag_en' => $purityTagEn,
+            'purity_tag_ar' => $purityTagAr,
+            'timeline_heading' => $timelineHeading,
+            'timeline_heading_en' => $timelineHeadingEn,
+            'timeline_heading_ar' => $timelineHeadingAr,
+            'directive_label' => $directiveLabel,
+            'directive_label_en' => $directiveLabelEn,
+            'directive_label_ar' => $directiveLabelAr,
+            'warning_box_title' => $warningBoxTitle,
+            'warning_box_title_en' => $warningBoxTitleEn,
+            'warning_box_title_ar' => $warningBoxTitleAr,
+            'contraindications_title' => $contraindicationsTitle,
+            'contraindications_title_en' => $contraindicationsTitleEn,
+            'contraindications_title_ar' => $contraindicationsTitleAr,
+            'explore_all' => $exploreAll,
+            'explore_all_en' => $exploreAllEn,
+            'explore_all_ar' => $exploreAllAr,
+            'card_grade_label' => $cardGradeLabel,
+            'card_grade_label_en' => $cardGradeLabelEn,
+            'card_grade_label_ar' => $cardGradeLabelAr,
+            'card_cta' => $cardCta,
+            'card_cta_en' => $cardCtaEn,
+            'card_cta_ar' => $cardCtaAr,
             'custom_content_enabled' => $customContentEnabled,
             'content_screen_mode' => $contentScreenMode,
             'custom_content' => $customContent,
-            'custom_content_en' => $productSettings['custom_content_en'] ?? '',
-            'custom_content_ar' => $productSettings['custom_content_ar'] ?? '',
+            'custom_content_en' => $customContentEnSanitized,
+            'custom_content_ar' => $customContentArSanitized,
             'custom_content_mobile' => $customContentMobile,
             'custom_content_mobile_en' => $customContentMobileEn,
             'custom_content_mobile_ar' => $customContentMobileAr,
+            'use_custom_items' => array_key_exists('use_custom_items', $productSettings) ? (bool) $productSettings['use_custom_items'] : !empty($productSettings['items']),
+            'use_custom_benefits' => array_key_exists('use_custom_benefits', $productSettings) ? (bool) $productSettings['use_custom_benefits'] : !empty($productSettings['benefits']),
+            'use_custom_directive' => array_key_exists('use_custom_directive', $productSettings) ? (bool) $productSettings['use_custom_directive'] : (!empty($productSettings['primary_directive_en']) || !empty($productSettings['primary_directive_ar'])),
+            'use_custom_mechanism' => array_key_exists('use_custom_mechanism', $productSettings) ? (bool) $productSettings['use_custom_mechanism'] : (!empty($productSettings['mechanism_en']) || !empty($productSettings['mechanism_ar'])),
+            'use_custom_safety' => array_key_exists('use_custom_safety', $productSettings) ? (bool) $productSettings['use_custom_safety'] : (!empty($productSettings['warnings_en']) || !empty($productSettings['warnings_ar']) || !empty($productSettings['contraindications_en']) || !empty($productSettings['contraindications_ar'])),
             'items' => $productSettings['items'] ?? [],
             'certificates' => $productSettings['certificates'] ?? [],
+            'certificates_customized' => (bool) ($productSettings['certificates_customized'] ?? false),
             'intro_en' => $productSettings['intro_en'] ?? '',
             'intro_ar' => $productSettings['intro_ar'] ?? '',
-            'intro' => $isRtl ? ($productSettings['intro_ar'] ?? $productSettings['intro_en'] ?? '') : ($productSettings['intro_en'] ?? $productSettings['intro_ar'] ?? ''),
+            'intro' => $isRtl ? (($productSettings['intro_ar'] ?? '') ?: ($productSettings['intro_en'] ?? '')) : (($productSettings['intro_en'] ?? '') ?: ($productSettings['intro_ar'] ?? '')),
             'quality_badges' => $productSettings['quality_badges'] ?? [],
+            'quality_badges_customized' => (bool) ($productSettings['quality_badges_customized'] ?? false),
             'benefits' => $productSettings['benefits'] ?? [],
             'phases' => $productSettings['phases'] ?? [],
+            'phases_customized' => (bool) ($productSettings['phases_customized'] ?? false),
             'dose_badge_en' => $productSettings['dose_badge_en'] ?? '',
             'dose_badge_ar' => $productSettings['dose_badge_ar'] ?? '',
-            'dose_badge' => $isRtl ? ($productSettings['dose_badge_ar'] ?? $productSettings['dose_badge_en'] ?? '') : ($productSettings['dose_badge_en'] ?? $productSettings['dose_badge_ar'] ?? ''),
+            'dose_badge' => $isRtl ? (($productSettings['dose_badge_ar'] ?? '') ?: ($productSettings['dose_badge_en'] ?? '')) : (($productSettings['dose_badge_en'] ?? '') ?: ($productSettings['dose_badge_ar'] ?? '')),
             'primary_directive_en' => $productSettings['primary_directive_en'] ?? '',
             'primary_directive_ar' => $productSettings['primary_directive_ar'] ?? '',
-            'primary_directive' => $isRtl ? ($productSettings['primary_directive_ar'] ?? $productSettings['primary_directive_en'] ?? '') : ($productSettings['primary_directive_en'] ?? $productSettings['primary_directive_ar'] ?? ''),
+            'primary_directive' => $isRtl ? (($productSettings['primary_directive_ar'] ?? '') ?: ($productSettings['primary_directive_en'] ?? '')) : (($productSettings['primary_directive_en'] ?? '') ?: ($productSettings['primary_directive_ar'] ?? '')),
             'cards' => $productSettings['cards'] ?? [],
+            'cards_customized' => (bool) ($productSettings['cards_customized'] ?? false),
             'mechanism_en' => $productSettings['mechanism_en'] ?? '',
             'mechanism_ar' => $productSettings['mechanism_ar'] ?? '',
-            'mechanism' => $isRtl ? ($productSettings['mechanism_ar'] ?? $productSettings['mechanism_en'] ?? '') : ($productSettings['mechanism_en'] ?? $productSettings['mechanism_ar'] ?? ''),
+            'mechanism' => $isRtl ? (($productSettings['mechanism_ar'] ?? '') ?: ($productSettings['mechanism_en'] ?? '')) : (($productSettings['mechanism_en'] ?? '') ?: ($productSettings['mechanism_ar'] ?? '')),
             'diagram_image' => $productSettings['diagram_image'] ?? '',
             'pathways' => $productSettings['pathways'] ?? [],
+            'pathways_customized' => (bool) ($productSettings['pathways_customized'] ?? false),
             'research_note_en' => $productSettings['research_note_en'] ?? '',
             'research_note_ar' => $productSettings['research_note_ar'] ?? '',
-            'research_note' => $isRtl ? ($productSettings['research_note_ar'] ?? $productSettings['research_note_en'] ?? '') : ($productSettings['research_note_en'] ?? $productSettings['research_note_ar'] ?? ''),
+            'research_note' => $isRtl ? (($productSettings['research_note_ar'] ?? '') ?: ($productSettings['research_note_en'] ?? '')) : (($productSettings['research_note_en'] ?? '') ?: ($productSettings['research_note_ar'] ?? '')),
             'warnings_en' => $productSettings['warnings_en'] ?? '',
             'warnings_ar' => $productSettings['warnings_ar'] ?? '',
-            'warnings' => $isRtl ? ($productSettings['warnings_ar'] ?? $productSettings['warnings_en'] ?? '') : ($productSettings['warnings_en'] ?? $productSettings['warnings_ar'] ?? ''),
+            'warnings' => $isRtl ? (($productSettings['warnings_ar'] ?? '') ?: ($productSettings['warnings_en'] ?? '')) : (($productSettings['warnings_en'] ?? '') ?: ($productSettings['warnings_ar'] ?? '')),
             'contraindications_en' => $productSettings['contraindications_en'] ?? '',
             'contraindications_ar' => $productSettings['contraindications_ar'] ?? '',
-            'contraindications' => $isRtl ? ($productSettings['contraindications_ar'] ?? $productSettings['contraindications_en'] ?? '') : ($productSettings['contraindications_en'] ?? $productSettings['contraindications_ar'] ?? ''),
+            'contraindications' => $isRtl ? (($productSettings['contraindications_ar'] ?? '') ?: ($productSettings['contraindications_en'] ?? '')) : (($productSettings['contraindications_en'] ?? '') ?: ($productSettings['contraindications_ar'] ?? '')),
             'purity_badges' => $productSettings['purity_badges'] ?? [],
+            'purity_badges_customized' => (bool) ($productSettings['purity_badges_customized'] ?? false),
             'specs' => $productSettings['specs'] ?? [],
             'bundle' => $bundleConfig,
         ];
+    }
+
+    /**
+     * Get Hero Header & Top Navigation Editable Labels Configuration.
+     */
+    public function getHeroHeaderConfig(): array
+    {
+        $settings = is_array($this->section_settings) ? ($this->section_settings['hero_header'] ?? []) : [];
+        $isRtl = app()->getLocale() === 'ar';
+
+        $resolve = function (string $key, string $defEn, string $defAr) use ($settings, $isRtl): array {
+            $en = trim((string) ($settings["{$key}_en"] ?? ''));
+            $ar = trim((string) ($settings["{$key}_ar"] ?? ''));
+            $outEn = $en !== '' ? $en : $defEn;
+            $outAr = $ar !== '' ? $ar : $defAr;
+            return [$isRtl ? $outAr : $outEn, $en, $ar];
+        };
+
+        [$back, $backEn, $backAr] = $resolve('back_to_products', 'BACK TO PRODUCTS', 'العودة لكتالوج المستحضرات');
+        [$home, $homeEn, $homeAr] = $resolve('breadcrumb_home', 'HOME', 'الرئيسية');
+        [$prods, $prodsEn, $prodsAr] = $resolve('breadcrumb_products', 'PRODUCTS', 'المتجر');
+        [$reviews, $reviewsEn, $reviewsAr] = $resolve('reviews_label', 'Verified Clinical Reviews', 'تقييم سريري معتمد');
+        [$sku, $skuEn, $skuAr] = $resolve('sku_label', 'SKU:', 'رمز المنتج:');
+
+        return [
+            'back_to_products' => $back,
+            'back_to_products_en' => $backEn,
+            'back_to_products_ar' => $backAr,
+            'breadcrumb_home' => $home,
+            'breadcrumb_home_en' => $homeEn,
+            'breadcrumb_home_ar' => $homeAr,
+            'breadcrumb_products' => $prods,
+            'breadcrumb_products_en' => $prodsEn,
+            'breadcrumb_products_ar' => $prodsAr,
+            'reviews_label' => $reviews,
+            'reviews_label_en' => $reviewsEn,
+            'reviews_label_ar' => $reviewsAr,
+            'sku_label' => $sku,
+            'sku_label_en' => $skuEn,
+            'sku_label_ar' => $skuAr,
+        ];
+    }
+
+    /**
+     * Get the ordered list of monograph accordion keys (sec1-sec6) for storefront rendering.
+     */
+    public function getDossierSectionOrder(): array
+    {
+        $default = \App\Services\Product\ProductSectionSettingsService::DEFAULT_DOSSIER_ORDER;
+        $raw = is_array($this->section_settings) ? ($this->section_settings['section_order'] ?? null) : null;
+        if (!is_array($raw) || empty($raw)) {
+            return $default;
+        }
+        $ordered = array_values(array_unique(array_intersect($raw, $default)));
+        foreach ($default as $k) {
+            if (!in_array($k, $ordered, true)) {
+                $ordered[] = $k;
+            }
+        }
+        return $ordered;
     }
 
     /**
@@ -847,16 +1034,28 @@ class Product extends Model implements HasMedia
             $badges = $defaultBadges;
         }
 
+        $titleEn = trim((string) ($settings['title_en'] ?? ''));
+        $titleAr = trim((string) ($settings['title_ar'] ?? ''));
+        $subtitleEn = trim((string) ($settings['subtitle_en'] ?? ''));
+        $subtitleAr = trim((string) ($settings['subtitle_ar'] ?? ''));
+
         return [
             'is_visible' => (bool) $isVisible,
             'responsive_class' => $responsiveClass,
             'enabled_desktop' => (bool) $enabledDesktop,
             'enabled_mobile' => (bool) $enabledMobile,
+            'title' => $isRtl ? ($titleAr ?: $titleEn) : ($titleEn ?: $titleAr),
+            'title_en' => $titleEn,
+            'title_ar' => $titleAr,
+            'subtitle' => $isRtl ? ($subtitleAr ?: $subtitleEn) : ($subtitleEn ?: $subtitleAr),
+            'subtitle_en' => $subtitleEn,
+            'subtitle_ar' => $subtitleAr,
             'watermark_enabled' => (bool) $watermarkEnabled,
             'watermark_en' => $watermarkEn,
             'watermark_ar' => $watermarkAr,
             'watermark' => $isRtl && !empty($watermarkAr) ? $watermarkAr : $watermarkEn,
             'badges' => is_array($badges) ? array_values($badges) : [],
+            'badges_customized' => !empty($settings['badges_customized']) || array_key_exists('badges', $settings),
         ];
     }
 
@@ -889,13 +1088,20 @@ class Product extends Model implements HasMedia
         $guaranteeTitleEn = !empty($settings['guarantee_title_en']) ? $settings['guarantee_title_en'] : 'Satisfaction Guarantee:';
         $guaranteeTitleAr = !empty($settings['guarantee_title_ar']) ? $settings['guarantee_title_ar'] : 'ضمان الرضا الطبي:';
 
+        $qtyLabelEn = !empty($settings['qty_label_en']) ? $settings['qty_label_en'] : 'QUANTITY:';
+        $qtyLabelAr = !empty($settings['qty_label_ar']) ? $settings['qty_label_ar'] : 'الكمية:';
+        $showBuyNow = !empty($settings['show_buy_now']);
+
+        $trustBadgesCustomized = !empty($settings['trust_badges_customized']) || array_key_exists('trust_badges', $settings);
         $trustBadges = $settings['trust_badges'] ?? null;
-        if (!is_array($trustBadges) || empty($trustBadges)) {
+        if (!$trustBadgesCustomized && (!is_array($trustBadges) || empty($trustBadges))) {
             $trustBadges = [
                 ['icon' => 'fa-check-double', 'text_en' => 'Triple HPLC Assayed', 'text_ar' => 'فحص HPLC ثلاثي'],
                 ['icon' => 'fa-shield-virus', 'text_en' => 'Heavy Metal Screened', 'text_ar' => 'خالٍ من الملوثات والسموم'],
                 ['icon' => 'fa-dna', 'text_en' => '100% Non-GMO & Vegan', 'text_ar' => 'نباتي غير معدل وراثياً'],
             ];
+        } elseif (!is_array($trustBadges)) {
+            $trustBadges = [];
         }
 
         return [
@@ -907,9 +1113,13 @@ class Product extends Model implements HasMedia
             'save_badge' => $isRtl ? $saveBadgeAr : $saveBadgeEn,
             'save_badge_en' => $saveBadgeEn,
             'save_badge_ar' => $saveBadgeAr,
+            'qty_label' => $isRtl ? $qtyLabelAr : $qtyLabelEn,
+            'qty_label_en' => $settings['qty_label_en'] ?? '',
+            'qty_label_ar' => $settings['qty_label_ar'] ?? '',
             'btn_add_cart' => $isRtl ? $btnAddCartAr : $btnAddCartEn,
             'btn_add_cart_en' => $btnAddCartEn,
             'btn_add_cart_ar' => $btnAddCartAr,
+            'show_buy_now' => $showBuyNow,
             'btn_buy_now' => $isRtl ? $btnBuyNowAr : $btnBuyNowEn,
             'btn_buy_now_en' => $btnBuyNowEn,
             'btn_buy_now_ar' => $btnBuyNowAr,
@@ -924,6 +1134,7 @@ class Product extends Model implements HasMedia
             'guarantee_title_en' => $guaranteeTitleEn,
             'guarantee_title_ar' => $guaranteeTitleAr,
             'trust_badges' => array_values($trustBadges),
+            'trust_badges_customized' => $trustBadgesCustomized,
         ];
     }
 
@@ -949,11 +1160,15 @@ class Product extends Model implements HasMedia
             $responsiveClass = 'block md:hidden';
         }
 
-        $headingEn = !empty($settings['heading_en']) ? $settings['heading_en'] : 'SELECT PROTOCOL DURATION:';
-        $headingAr = !empty($settings['heading_ar']) ? $settings['heading_ar'] : 'اختر خطة البروتوكول العلاجي:';
+        $rawHeadingEn = trim((string) ($settings['heading_en'] ?? ($settings['title_en'] ?? '')));
+        $rawHeadingAr = trim((string) ($settings['heading_ar'] ?? ($settings['title_ar'] ?? '')));
+        $headingEn = $rawHeadingEn !== '' ? $rawHeadingEn : 'SELECT PROTOCOL DURATION:';
+        $headingAr = $rawHeadingAr !== '' ? $rawHeadingAr : 'اختر خطة البروتوكول العلاجي:';
 
-        $subheadingEn = !empty($settings['subheading_en']) ? $settings['subheading_en'] : 'Controlled Protocol Pricing';
-        $subheadingAr = !empty($settings['subheading_ar']) ? $settings['subheading_ar'] : 'تسعير بروتوكولي مدروس';
+        $rawSubheadingEn = trim((string) ($settings['subheading_en'] ?? ($settings['subtitle_en'] ?? '')));
+        $rawSubheadingAr = trim((string) ($settings['subheading_ar'] ?? ($settings['subtitle_ar'] ?? '')));
+        $subheadingEn = $rawSubheadingEn !== '' ? $rawSubheadingEn : 'Controlled Protocol Pricing';
+        $subheadingAr = $rawSubheadingAr !== '' ? $rawSubheadingAr : 'تسعير بروتوكولي مدروس';
 
         $tiers = $settings['tiers'] ?? null;
         if ($tiers === null) {
@@ -1031,6 +1246,12 @@ class Product extends Model implements HasMedia
             'responsive_class' => $responsiveClass,
             'enabled_desktop' => (bool) $enabledDesktop,
             'enabled_mobile' => (bool) $enabledMobile,
+            'title' => $isRtl ? $headingAr : $headingEn,
+            'title_en' => $headingEn,
+            'title_ar' => $headingAr,
+            'subtitle' => $isRtl ? $subheadingAr : $subheadingEn,
+            'subtitle_en' => $subheadingEn,
+            'subtitle_ar' => $subheadingAr,
             'heading' => $isRtl ? $headingAr : $headingEn,
             'heading_en' => $headingEn,
             'heading_ar' => $headingAr,
@@ -1082,6 +1303,12 @@ class Product extends Model implements HasMedia
             $responsiveClass = 'block md:hidden';
         }
 
+        // Custom section title overrides
+        $titleEn = trim((string) ($settings['title_en'] ?? ''));
+        $titleAr = trim((string) ($settings['title_ar'] ?? ''));
+        $subtitleEn = trim((string) ($settings['subtitle_en'] ?? ''));
+        $subtitleAr = trim((string) ($settings['subtitle_ar'] ?? ''));
+
         // Custom mission/tagline text
         $taglineEn = trim($settings['tagline_en'] ?? '');
         $taglineAr = trim($settings['tagline_ar'] ?? '');
@@ -1094,6 +1321,9 @@ class Product extends Model implements HasMedia
 
         // Custom CTA Banner (e.g. Longevity Consultation, Support Hotline, etc.)
         $ctaEnabled = !empty($settings['cta_enabled']);
+        $ctaBadgeEn = trim($settings['cta_badge_en'] ?? '');
+        $ctaBadgeAr = trim($settings['cta_badge_ar'] ?? '');
+        $ctaBadge = $isRtl && !empty($ctaBadgeAr) ? $ctaBadgeAr : ($ctaBadgeEn ?: $ctaBadgeAr);
         $ctaTitleEn = trim($settings['cta_title_en'] ?? '');
         $ctaTitleAr = trim($settings['cta_title_ar'] ?? '');
         $ctaTitle = $isRtl && !empty($ctaTitleAr) ? $ctaTitleAr : ($ctaTitleEn ?: $ctaTitleAr);
@@ -1117,6 +1347,12 @@ class Product extends Model implements HasMedia
             'enabled_desktop' => $enabledDesktop,
             'enabled_mobile' => $enabledMobile,
             'responsive_class' => $responsiveClass,
+            'title' => $isRtl ? ($titleAr ?: $titleEn) : ($titleEn ?: $titleAr),
+            'title_en' => $titleEn,
+            'title_ar' => $titleAr,
+            'subtitle' => $isRtl ? ($subtitleAr ?: $subtitleEn) : ($subtitleEn ?: $subtitleAr),
+            'subtitle_en' => $subtitleEn,
+            'subtitle_ar' => $subtitleAr,
             'tagline' => $tagline,
             'tagline_en' => $taglineEn,
             'tagline_ar' => $taglineAr,
@@ -1124,6 +1360,9 @@ class Product extends Model implements HasMedia
             'disclaimer_en' => $disclaimerEn,
             'disclaimer_ar' => $disclaimerAr,
             'cta_enabled' => $ctaEnabled,
+            'cta_badge' => $ctaBadge,
+            'cta_badge_en' => $ctaBadgeEn,
+            'cta_badge_ar' => $ctaBadgeAr,
             'cta_title' => $ctaTitle,
             'cta_title_en' => $ctaTitleEn,
             'cta_title_ar' => $ctaTitleAr,
@@ -1180,9 +1419,20 @@ class Product extends Model implements HasMedia
         $savingsPercentage = $totalOriginalPrice > 0 ? round(($discountAmount / $totalOriginalPrice) * 100) : 0;
 
         $isRtl = app()->getLocale() === 'ar';
-        $badge = $isRtl && !empty($bundle['badge_ar'])
-            ? $bundle['badge_ar']
-            : (!empty($bundle['badge_en']) ? $bundle['badge_en'] : ($isRtl ? "وفر {$savingsPercentage}% مع البروتوكول" : "Save {$savingsPercentage}% with Protocol"));
+        $bLoc = function (string $key, string $defEn, string $defAr) use ($bundle, $isRtl): string {
+            $en = trim((string) ($bundle["{$key}_en"] ?? ''));
+            $ar = trim((string) ($bundle["{$key}_ar"] ?? ''));
+            if ($isRtl) {
+                return $ar !== '' ? $ar : ($en !== '' ? $en : $defAr);
+            }
+            return $en !== '' ? $en : ($ar !== '' ? $ar : $defEn);
+        };
+
+        $badge = $bLoc(
+            'badge',
+            "Save {$savingsPercentage}% with Protocol",
+            "وفر {$savingsPercentage}% مع البروتوكول"
+        );
 
         return [
             'enabled' => true,
@@ -1196,6 +1446,19 @@ class Product extends Model implements HasMedia
             'discount_type' => $discountType,
             'discount_value' => $discountValue,
             'badge' => $badge,
+            'synergy_pill' => $bLoc('synergy_pill', 'Clinically Validated Synergy', 'تكامل حيوي موثق سريرياً'),
+            'title' => $bLoc('title', 'Recommended Synergistic Protocol Bundle', 'بروتوكول التكامل الحيوي الموصى به (خصم تلقائي)'),
+            'subtitle' => $bLoc(
+                'subtitle',
+                'Achieve enhanced metabolic longevity and bio-cellular efficacy by combining complementary formulations together at a controlled protocol discount.',
+                'احصل على أقصى توافر حيوي ونتائج ممتدة عبر دمج المستحضرات التكميلية المتوافقة مع هذا المستحضر بخصم منسق خاص.'
+            ),
+            'primary_tag' => $bLoc('primary_tag', 'PRIMARY', 'المستحضر الأساسي'),
+            'original_total_label' => $bLoc('original_total_label', 'Original Total:', 'المجموع الأصلي للمستحضرات:'),
+            'discount_label' => $bLoc('discount_label', 'Protocol Bundle Savings:', 'خصم باقة البروتوكول:'),
+            'final_price_label' => $bLoc('final_price_label', 'Bundle Price:', 'السعر النهائي للباقة:'),
+            'cta_text' => $bLoc('cta_text', '', ''),
+            'cta_subtext' => $bLoc('cta_subtext', 'Controlled discount applied instantly', 'تطبق نسبة الخصم تلقائياً عند الدفع'),
         ];
     }
 
@@ -1208,10 +1471,4 @@ class Product extends Model implements HasMedia
 
         $this->addMediaCollection('documents');
     }
-
-
-    public function reviews($products): HasMany
-    {
-    }
-
 }

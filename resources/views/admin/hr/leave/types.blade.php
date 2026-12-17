@@ -31,7 +31,7 @@
                         {{ $lt->is_paid ? 'Paid' : 'Unpaid' }}
                     </span>
                 </div>
-                <div style="font-size: 1.8rem; font-weight: 800; color: #1E293B; margin: 0.5rem 0;">
+                <div style="font-size: 1.8rem; font-weight: 800; color: var(--color-text-primary); margin: 0.5rem 0;">
                     {{ $lt->annual_days }} <span style="font-size: 0.85rem; font-weight: 600; color: #64748B;">days / year</span>
                 </div>
                 <div style="font-size: 0.8rem; color: #64748B; display: flex; flex-direction: column; gap: 0.25rem; border-top: 1px solid #F1F5F9; padding-top: 0.5rem;">
@@ -46,7 +46,7 @@
 
     <!-- Add Type Modal -->
     <div class="bz-inline-modal" data-bz-modal id="addTypeModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
-        <div style="background: #ffffff; border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 450px;">
+        <div style="background: var(--color-bg-surface); border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 450px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
                 <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">Add Leave Type</h3>
                 <button type="button" onclick="document.getElementById('addTypeModal').style.display='none'" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">&times;</button>

@@ -5,7 +5,7 @@
     <!-- Visual Pipeline Progress Bar -->
     <div class="card" style="padding: 1.25rem; border-radius: 0.75rem; background: var(--card-bg, #ffffff); border: 1px solid var(--border-color, #E2E8F0); margin-bottom: 1.5rem;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-            <div style="font-weight: 700; font-size: 0.95rem; color: #0F172A;">
+            <div style="font-weight: 700; font-size: 0.95rem; color: var(--color-text-primary);">
                 <i class="fa-solid fa-route text-indigo-500 mr-2 ml-2"></i> {{ $opportunity->pipeline?->name }}
             </div>
             <div>
@@ -55,7 +55,7 @@
                 </div>
                 <div style="display: flex; justify-content: space-between;">
                     <span style="color: #64748B;">{{ __('crm.opportunities.customer') }}:</span>
-                    <span style="font-weight: 600; color: #0F172A;">
+                    <span style="font-weight: 600; color: var(--color-text-primary);">
                         @if($opportunity->customer)
                             <a href="{{ route('admin.customers.crm-360', $opportunity->customer_id) }}" style="color: #0284C7; text-decoration: none;">
                                 {{ $opportunity->customer->name }}
@@ -67,25 +67,25 @@
                 </div>
                 <div style="display: flex; justify-content: space-between;">
                     <span style="color: #64748B;">{{ __('crm.opportunities.company') }}:</span>
-                    <span style="font-weight: 600; color: #0F172A;">
+                    <span style="font-weight: 600; color: var(--color-text-primary);">
                         {{ $opportunity->company?->name ?? 'Individual' }}
                     </span>
                 </div>
                 <div style="display: flex; justify-content: space-between;">
                     <span style="color: #64748B;">{{ __('crm.opportunities.owner') }}:</span>
-                    <span style="font-weight: 600; color: #0F172A;">
+                    <span style="font-weight: 600; color: var(--color-text-primary);">
                         {{ $opportunity->owner?->name ?? 'Unassigned' }}
                     </span>
                 </div>
                 <div style="display: flex; justify-content: space-between;">
                     <span style="color: #64748B;">{{ __('crm.opportunities.expected_close') }}:</span>
-                    <span style="font-weight: 600; color: #0F172A;">
+                    <span style="font-weight: 600; color: var(--color-text-primary);">
                         {{ $opportunity->expected_close_date?->format('Y-m-d') ?? 'N/A' }}
                     </span>
                 </div>
                 <div style="display: flex; justify-content: space-between;">
                     <span style="color: #64748B;">{{ __('crm.leads.campaign') }}:</span>
-                    <span style="font-weight: 600; color: #0F172A;">
+                    <span style="font-weight: 600; color: var(--color-text-primary);">
                         {{ $opportunity->campaign?->name ?? 'Direct' }}
                     </span>
                 </div>
@@ -94,7 +94,7 @@
             @if($opportunity->description)
                 <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid #F1F5F9;">
                     <span style="font-size: 0.8rem; font-weight: 700; color: #64748B;">Deal Notes / Scope:</span>
-                    <p style="font-size: 0.85rem; color: #334155; margin: 0.35rem 0 0;">{{ $opportunity->description }}</p>
+                    <p style="font-size: 0.85rem; color: var(--color-text-secondary); margin: 0.35rem 0 0;">{{ $opportunity->description }}</p>
                 </div>
             @endif
         </div>
@@ -112,9 +112,9 @@
                 </div>
 
                 @forelse($opportunity->activities as $act)
-                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.75rem; border-radius: 0.5rem; background: #F8FAFC; border: 1px solid #E2E8F0; margin-bottom: 0.5rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.75rem; border-radius: 0.5rem; background: var(--color-bg-subtle); border: 1px solid #E2E8F0; margin-bottom: 0.5rem;">
                         <div>
-                            <span style="font-weight: 700; font-size: 0.85rem; color: #0F172A;">{{ $act->subject }}</span>
+                            <span style="font-weight: 700; font-size: 0.85rem; color: var(--color-text-primary);">{{ $act->subject }}</span>
                             <div style="font-size: 0.75rem; color: #64748B;">
                                 Due: {{ $act->due_at?->format('Y-m-d H:i') ?? 'N/A' }} &bull; {{ $act->assignee?->name ?? 'Staff' }}
                             </div>

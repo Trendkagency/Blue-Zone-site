@@ -5,7 +5,7 @@
     <!-- Header -->
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; background: var(--card-bg, #ffffff); padding: 1rem 1.25rem; border-radius: 0.75rem; border: 1px solid var(--border-color, #E2E8F0);">
         <div>
-            <strong style="font-size: 1.1rem; color: #0F172A;">{{ $segment->name }}</strong>
+            <strong style="font-size: 1.1rem; color: var(--color-text-primary);">{{ $segment->name }}</strong>
             <p style="margin: 0.25rem 0 0; font-size: 0.85rem; color: #64748B;">{{ $segment->description }}</p>
         </div>
         <div style="font-size: 1.25rem; font-weight: 800; color: #0284C7;">
@@ -18,7 +18,7 @@
         <div style="overflow-x: auto;">
             <table style="width: 100%; border-collapse: collapse; text-align: start; font-size: 0.875rem;">
                 <thead>
-                    <tr style="background: #F8FAFC; border-bottom: 1px solid #E2E8F0; color: #475569;">
+                    <tr style="background: var(--color-bg-subtle); border-bottom: 1px solid #E2E8F0; color: var(--color-text-secondary);">
                         <th style="padding: 0.85rem 1rem; font-weight: 700;">Customer</th>
                         <th style="padding: 0.85rem 1rem; font-weight: 700;">Phone / Email</th>
                         <th style="padding: 0.85rem 1rem; font-weight: 700;">Total Orders</th>
@@ -31,7 +31,7 @@
                     @forelse($customers as $c)
                         <tr style="border-bottom: 1px solid #F1F5F9;">
                             <td style="padding: 0.85rem 1rem;">
-                                <strong style="color: #0F172A;">{{ $c->name }}</strong>
+                                <strong style="color: var(--color-text-primary);">{{ $c->name }}</strong>
                             </td>
                             <td style="padding: 0.85rem 1rem; font-size: 0.8rem; color: #64748B;">
                                 {{ $c->phone ?? $c->email }}

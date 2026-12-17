@@ -66,11 +66,23 @@
                     {{ $isAr ? 'يمكنك إنشاء أسئلة شائعة مخصصة لهذا المنتج أو بطاقات إرشادية' : 'Create FAQs or informative highlight sections' }}
                 </p>
             </div>
-            <button type="button" onclick="addCustomBlockRow('faq')" 
-                    class="px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-black transition-all flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
-                <i class="fa-solid fa-plus text-[10px]"></i>
-                <span>{{ $isAr ? 'إضافة قسم أسئلة شائعة (FAQ)' : 'Add FAQ Block' }}</span>
-            </button>
+            <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" onclick="addCustomBlockRow('faq')" 
+                        class="px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-black transition-all flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
+                    <i class="fa-solid fa-plus text-[10px]"></i>
+                    <span>{{ $isAr ? 'إضافة أسئلة شائعة (FAQ)' : 'Add FAQ Block' }}</span>
+                </button>
+                <button type="button" onclick="addCustomBlockRow('rich_text')" 
+                        class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-black transition-all flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
+                    <i class="fa-solid fa-align-left text-[10px]"></i>
+                    <span>{{ $isAr ? 'إضافة محتوى نصي' : 'Add Rich Text' }}</span>
+                </button>
+                <button type="button" onclick="addCustomBlockRow('features_grid')" 
+                        class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black transition-all flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
+                    <i class="fa-solid fa-grid-2 text-[10px]"></i>
+                    <span>{{ $isAr ? 'إضافة بطاقات مميزات' : 'Add Features Grid' }}</span>
+                </button>
+            </div>
         </div>
 
         <div class="space-y-4" id="customBlocksContainer">
@@ -79,11 +91,26 @@
                     <input type="hidden" name="section_settings[custom_blocks][{{ $bIdx }}][id]" value="{{ $blk['id'] ?? ('cb_'.$bIdx) }}">
                     <input type="hidden" name="section_settings[custom_blocks][{{ $bIdx }}][type]" value="{{ $blk['type'] ?? 'faq' }}">
 
-                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-                        <div class="flex items-center gap-2">
+                    @php
+                        $blkType = $blk['type'] ?? 'faq';
+                        $blkDesktop = !array_key_exists('enabled_desktop', $blk) || (bool) $blk['enabled_desktop'];
+                        $blkMobile = !array_key_exists('enabled_mobile', $blk) || (bool) $blk['enabled_mobile'];
+                    @endphp
+                    <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+                        <div class="flex items-center gap-2 flex-wrap">
                             <span class="px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-300 font-mono text-[10px] font-black uppercase">
-                                {{ strtoupper($blk['type'] ?? 'FAQ') }} BLOCK #{{ $bIdx + 1 }}
+                                {{ strtoupper($blkType) }} BLOCK #{{ $bIdx + 1 }}
                             </span>
+                            <label class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 dark:text-slate-300 cursor-pointer">
+                                <input type="hidden" name="section_settings[custom_blocks][{{ $bIdx }}][enabled_desktop]" value="0">
+                                <input type="checkbox" name="section_settings[custom_blocks][{{ $bIdx }}][enabled_desktop]" value="1" {{ $blkDesktop ? 'checked' : '' }} class="w-3.5 h-3.5 rounded text-purple-600">
+                                <span>Desktop</span>
+                            </label>
+                            <label class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 dark:text-slate-300 cursor-pointer">
+                                <input type="hidden" name="section_settings[custom_blocks][{{ $bIdx }}][enabled_mobile]" value="0">
+                                <input type="checkbox" name="section_settings[custom_blocks][{{ $bIdx }}][enabled_mobile]" value="1" {{ $blkMobile ? 'checked' : '' }} class="w-3.5 h-3.5 rounded text-purple-600">
+                                <span>Mobile</span>
+                            </label>
                         </div>
                         <button type="button" onclick="this.closest('.custom-block-row').remove()" 
                                 class="text-rose-500 hover:text-rose-700 text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer">
@@ -95,18 +122,73 @@
                         <div>
                             <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Block Title (EN):</label>
                             <input type="text" name="section_settings[custom_blocks][{{ $bIdx }}][title_en]" 
-                                   value="{{ $blk['title_en'] ?? 'Frequently Asked Questions' }}" 
+                                   value="{{ $blk['title_en'] ?? '' }}" 
+                                   placeholder="Frequently Asked Questions"
                                    class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-bold">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">عنوان القسم (AR):</label>
                             <input type="text" name="section_settings[custom_blocks][{{ $bIdx }}][title_ar]" 
-                                   value="{{ $blk['title_ar'] ?? 'الأسئلة الشائعة حول المستحضر' }}" 
+                                   value="{{ $blk['title_ar'] ?? '' }}" 
+                                   placeholder="الأسئلة الشائعة حول المستحضر"
                                    dir="rtl" 
                                    class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal font-bold">
                         </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Subtitle (EN):</label>
+                            <input type="text" name="section_settings[custom_blocks][{{ $bIdx }}][subtitle_en]" 
+                                   value="{{ $blk['subtitle_en'] ?? '' }}" 
+                                   placeholder="Optional subtitle..."
+                                   class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">العنوان الفرعي (AR):</label>
+                            <input type="text" name="section_settings[custom_blocks][{{ $bIdx }}][subtitle_ar]" 
+                                   value="{{ $blk['subtitle_ar'] ?? '' }}" 
+                                   dir="rtl"
+                                   placeholder="عنوان فرعي اختياري..."
+                                   class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal">
+                        </div>
                     </div>
 
+                    @if($blkType === 'rich_text')
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Rich Content (EN):</label>
+                                <textarea name="section_settings[custom_blocks][{{ $bIdx }}][content_en]" rows="4" class="w-full p-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white">{{ $blk['content_en'] ?? '' }}</textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">المحتوى النصي (AR):</label>
+                                <textarea name="section_settings[custom_blocks][{{ $bIdx }}][content_ar]" rows="4" dir="rtl" class="w-full p-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal">{{ $blk['content_ar'] ?? '' }}</textarea>
+                            </div>
+                        </div>
+                    @elseif($blkType === 'features_grid')
+                        <div class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">{{ $isAr ? 'عناصر شبكة المميزات:' : 'Feature Grid Items:' }}</span>
+                                <button type="button" onclick="addFeatureItemToBlock({{ $bIdx }})" class="text-xs font-bold text-emerald-600 hover:underline flex items-center gap-1 cursor-pointer">
+                                    <i class="fa-solid fa-plus text-[10px]"></i> <span>{{ $isAr ? 'إضافة ميزة' : 'Add Feature' }}</span>
+                                </button>
+                            </div>
+                            <div class="space-y-3" id="featureItemsContainer-{{ $bIdx }}">
+                                @foreach(($blk['items'] ?? []) as $iIdx => $it)
+                                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 space-y-2 feature-item-row">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-[10px] font-mono text-slate-400 font-bold">Feature #{{ $iIdx + 1 }}</span>
+                                            <button type="button" onclick="this.closest('.feature-item-row').remove()" class="text-rose-500 text-xs"><i class="fa-solid fa-times"></i></button>
+                                        </div>
+                                        <input type="hidden" name="section_settings[custom_blocks][{{ $bIdx }}][items][{{ $iIdx }}][icon]" value="{{ $it['icon'] ?? 'fa-circle-check' }}">
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                            <input type="text" name="section_settings[custom_blocks][{{ $bIdx }}][items][{{ $iIdx }}][title_en]" value="{{ $it['title_en'] ?? '' }}" placeholder="Feature Title (EN)" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-bold">
+                                            <input type="text" name="section_settings[custom_blocks][{{ $bIdx }}][items][{{ $iIdx }}][title_ar]" value="{{ $it['title_ar'] ?? '' }}" dir="rtl" placeholder="عنوان الميزة (AR)" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-tajawal font-bold">
+                                            <textarea name="section_settings[custom_blocks][{{ $bIdx }}][items][{{ $iIdx }}][description_en]" rows="2" placeholder="Description (EN)" class="w-full p-2 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white">{{ $it['description_en'] ?? '' }}</textarea>
+                                            <textarea name="section_settings[custom_blocks][{{ $bIdx }}][items][{{ $iIdx }}][description_ar]" rows="2" dir="rtl" placeholder="الوصف (AR)" class="w-full p-2 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-tajawal">{{ $it['description_ar'] ?? '' }}</textarea>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @else
                     <!-- Items Repeater for FAQ -->
                     <div class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-3">
                         <div class="flex items-center justify-between">
@@ -131,11 +213,11 @@
                                     </div>
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                         <input type="text" name="section_settings[custom_blocks][{{ $bIdx }}][items][{{ $iIdx }}][question_en]" 
-                                               value="{{ $it['question_en'] ?? '' }}" 
+                                               value="{{ $it['question_en'] ?? ($it['q_en'] ?? '') }}" 
                                                placeholder="Question (EN)" 
                                                class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-bold">
                                         <input type="text" name="section_settings[custom_blocks][{{ $bIdx }}][items][{{ $iIdx }}][question_ar]" 
-                                               value="{{ $it['question_ar'] ?? '' }}" 
+                                               value="{{ $it['question_ar'] ?? ($it['q_ar'] ?? '') }}" 
                                                dir="rtl" 
                                                placeholder="السؤال (AR)" 
                                                class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-tajawal font-bold">
@@ -144,17 +226,18 @@
                                         <textarea name="section_settings[custom_blocks][{{ $bIdx }}][items][{{ $iIdx }}][answer_en]" 
                                                   rows="2" 
                                                   placeholder="Answer (EN)" 
-                                                  class="w-full p-2 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white">{{ $it['answer_en'] ?? '' }}</textarea>
+                                                  class="w-full p-2 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white">{{ $it['answer_en'] ?? ($it['a_en'] ?? '') }}</textarea>
                                         <textarea name="section_settings[custom_blocks][{{ $bIdx }}][items][{{ $iIdx }}][answer_ar]" 
                                                   rows="2" 
                                                   dir="rtl" 
                                                   placeholder="الإجابة (AR)" 
-                                                  class="w-full p-2 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-tajawal">{{ $it['answer_ar'] ?? '' }}</textarea>
+                                                  class="w-full p-2 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-tajawal">{{ $it['answer_ar'] ?? ($it['a_ar'] ?? '') }}</textarea>
                                     </div>
                                 </div>
                             @endforeach
                         </div>
                     </div>
+                    @endif
                 </div>
             @empty
                 <div class="text-center p-6 text-xs text-slate-400 bg-white dark:bg-[#031827] rounded-2xl border border-dashed border-slate-300 dark:border-slate-700" id="noBlocksNotice">

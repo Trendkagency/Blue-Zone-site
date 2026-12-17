@@ -28,7 +28,7 @@
             @endif
 
             <!-- Bin Transfer Modal -->
-            <div x-show="transferOpen" data-bz-modal @click.self="transferOpen = false" @keydown.escape.window="transferOpen = false" class="fixed inset-0 z-[100000] overflow-y-auto flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" style="display: none;">
+            <div x-cloak x-show="transferOpen" data-bz-modal @click.self="transferOpen = false" @keydown.escape.window="transferOpen = false" class="fixed inset-0 z-[100000] overflow-y-auto flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" style="display: none;">
                 <div class="card max-w-md w-full p-6 shadow-2xl space-y-4" @click.away="transferOpen = false">
                     <h3 class="text-base font-bold text-slate-800 dark:text-white border-b border-gray-100 dark:border-gray-800 pb-2">
                         {{ app()->getLocale() === 'ar' ? 'نقل التشغيلة بين المستودعات' : 'Transfer Batch to New Location' }}
@@ -67,7 +67,7 @@
             </div>
 
             <!-- Stock Adjustment Modal -->
-            <div x-show="adjustOpen" data-bz-modal @click.self="adjustOpen = false" @keydown.escape.window="adjustOpen = false" class="fixed inset-0 z-[100000] overflow-y-auto flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" style="display: none;">
+            <div x-cloak x-show="adjustOpen" data-bz-modal @click.self="adjustOpen = false" @keydown.escape.window="adjustOpen = false" class="fixed inset-0 z-[100000] overflow-y-auto flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" style="display: none;">
                 <div class="card max-w-md w-full p-6 shadow-2xl space-y-4" @click.away="adjustOpen = false">
                     <h3 class="text-base font-bold text-slate-800 dark:text-white border-b border-gray-100 dark:border-gray-800 pb-2">
                         {{ app()->getLocale() === 'ar' ? 'تسوية جردية للتشغيلة' : 'Batch Inventory Adjustment' }}

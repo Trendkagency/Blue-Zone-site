@@ -1,3 +1,4 @@
+@layer components {
 .pagination-container {
   display: flex;
   align-items: center;
@@ -51,13 +52,14 @@
 }
 
 .pagination-item.active .pagination-link {
-  background: var(--color-primary);
+  background: var(--color-primary-bg);
   color: #FFFFFF;
-  border-color: var(--color-primary);
+  border-color: var(--color-primary-bg);
 }
 
 .pagination-item.disabled .pagination-link {
   opacity: 0.4;
   pointer-events: none;
   cursor: not-allowed;
+}
 }

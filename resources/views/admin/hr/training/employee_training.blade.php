@@ -50,7 +50,7 @@
                                 </a>
                                 <span style="font-size: 0.75rem; color: #64748B; display: block;">{{ $item->employee?->department?->name }}</span>
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; font-weight: 600; color: #0F172A;">
+                            <td style="padding: 0.75rem 0.5rem; font-weight: 600; color: var(--color-text-primary);">
                                 {{ $item->program?->name ?? 'Specialized Course' }}
                             </td>
                             <td style="padding: 0.75rem 0.5rem; color: #64748B;">
@@ -86,7 +86,7 @@
 
     <!-- Enroll Modal -->
     <div class="bz-inline-modal" data-bz-modal id="assignTrainingModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
-        <div style="background: #ffffff; border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 480px;">
+        <div style="background: var(--color-bg-surface); border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 480px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
                 <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">{{ app()->getLocale() === 'ar' ? 'تسجيل موظف في دورة' : 'Enroll Employee into Course' }}</h3>
                 <button type="button" onclick="document.getElementById('assignTrainingModal').style.display='none'" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">&times;</button>

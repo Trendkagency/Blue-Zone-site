@@ -8,6 +8,7 @@
 <!-- Bottom Spacer to prevent content clipping behind floating bar -->
 <div style="height: 5.5rem;"></div>
 
+@pushOnce('styles')
 <style>
     .wizard-step-pane {
         padding-bottom: 7.5rem !important;
@@ -36,6 +37,7 @@
         }
     }
 </style>
+@endPushOnce
 
 <!-- ==========================================================
      PERSISTENT FLOATING REAL-TIME WIZARD ACTION BAR
@@ -360,6 +362,9 @@
 
         try {
             const formData = new FormData(form);
+            if (typeof window.bzPackSectionSettingsPayload === 'function') {
+                window.bzPackSectionSettingsPayload(form, formData, false);
+            }
             formData.delete('_method');
             formData.append('step', currentStep);
             formData.append('_token', '{{ csrf_token() }}');
@@ -491,10 +496,13 @@
     }
     window.bindAllNumberInputs = bindAllNumberInputs;
 
-    // Submit final form (Step 7)
+    // Submit final form (Step 7) — packs section_settings_json to avoid max_input_vars truncation
     function submitFinalProductForm() {
         const form = document.getElementById(bzFormId);
         if (form) {
+            if (typeof window.bzPackSectionSettingsPayload === 'function') {
+                window.bzPackSectionSettingsPayload(form, null, true);
+            }
             form.submit();
         }
     }
@@ -539,6 +547,16 @@
     document.addEventListener('DOMContentLoaded', () => {
         setupRealTimeAutosave();
         bindAllNumberInputs();
+
+        // Also pack section_settings_json on any native form submit (e.g. #btnSubmitForm or Enter)
+        const form = document.getElementById(bzFormId);
+        if (form) {
+            form.addEventListener('submit', () => {
+                if (typeof window.bzPackSectionSettingsPayload === 'function') {
+                    window.bzPackSectionSettingsPayload(form, null, true);
+                }
+            });
+        }
 
         const originalSetStep = window.setStep;
         if (typeof originalSetStep === 'function') {

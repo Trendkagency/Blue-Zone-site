@@ -86,35 +86,35 @@
                 <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.875rem;">
                     <div style="display: flex; justify-content: space-between;">
                         <span style="color: #64748B;">{{ __('crm.leads.email') }}:</span>
-                        <span style="font-weight: 600; color: #0F172A;">{{ $lead->email ?? 'N/A' }}</span>
+                        <span style="font-weight: 600; color: var(--color-text-primary);">{{ $lead->email ?? 'N/A' }}</span>
                     </div>
                     <div style="display: flex; justify-content: space-between;">
                         <span style="color: #64748B;">{{ __('crm.leads.phone') }}:</span>
-                        <span style="font-weight: 600; color: #0F172A;">{{ $lead->phone ?? 'N/A' }}</span>
+                        <span style="font-weight: 600; color: var(--color-text-primary);">{{ $lead->phone ?? 'N/A' }}</span>
                     </div>
                     <div style="display: flex; justify-content: space-between;">
                         <span style="color: #64748B;">{{ __('crm.leads.company_name') }}:</span>
-                        <span style="font-weight: 600; color: #0F172A;">{{ $lead->company_name ?? 'Individual' }}</span>
+                        <span style="font-weight: 600; color: var(--color-text-primary);">{{ $lead->company_name ?? 'Individual' }}</span>
                     </div>
                     <div style="display: flex; justify-content: space-between;">
                         <span style="color: #64748B;">{{ __('crm.leads.job_title') }}:</span>
-                        <span style="font-weight: 600; color: #0F172A;">{{ $lead->job_title ?? 'N/A' }}</span>
+                        <span style="font-weight: 600; color: var(--color-text-primary);">{{ $lead->job_title ?? 'N/A' }}</span>
                     </div>
                     <div style="display: flex; justify-content: space-between;">
                         <span style="color: #64748B;">{{ __('app.country') ?? 'Country' }}:</span>
-                        <span style="font-weight: 600; color: #0F172A;">{{ $lead->country?->name_en ?? 'N/A' }}</span>
+                        <span style="font-weight: 600; color: var(--color-text-primary);">{{ $lead->country?->name_en ?? 'N/A' }}</span>
                     </div>
                     <div style="display: flex; justify-content: space-between;">
                         <span style="color: #64748B;">{{ __('crm.leads.source') }}:</span>
-                        <span style="font-weight: 600; color: #0F172A;">{{ $lead->source?->name ?? 'Direct' }}</span>
+                        <span style="font-weight: 600; color: var(--color-text-primary);">{{ $lead->source?->name ?? 'Direct' }}</span>
                     </div>
                     <div style="display: flex; justify-content: space-between;">
                         <span style="color: #64748B;">{{ __('crm.leads.campaign') }}:</span>
-                        <span style="font-weight: 600; color: #0F172A;">{{ $lead->campaign?->name ?? 'Organic' }}</span>
+                        <span style="font-weight: 600; color: var(--color-text-primary);">{{ $lead->campaign?->name ?? 'Organic' }}</span>
                     </div>
                     <div style="display: flex; justify-content: space-between;">
                         <span style="color: #64748B;">{{ __('crm.leads.owner') }}:</span>
-                        <span style="font-weight: 600; color: #0F172A;">{{ $lead->owner?->name ?? 'Unassigned' }}</span>
+                        <span style="font-weight: 600; color: var(--color-text-primary);">{{ $lead->owner?->name ?? 'Unassigned' }}</span>
                     </div>
                     <div style="display: flex; justify-content: space-between;">
                         <span style="color: #64748B;">{{ __('crm.leads.estimated_value') }}:</span>
@@ -131,7 +131,7 @@
                 @if($lead->notes)
                     <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #F1F5F9;">
                         <span style="font-size: 0.8rem; font-weight: 700; color: #64748B;">Initial Notes:</span>
-                        <p style="font-size: 0.85rem; color: #334155; margin: 0.35rem 0 0;">{{ $lead->notes }}</p>
+                        <p style="font-size: 0.85rem; color: var(--color-text-secondary); margin: 0.35rem 0 0;">{{ $lead->notes }}</p>
                     </div>
                 @endif
             </div>
@@ -155,9 +155,9 @@
                 @else
                     <div style="display: flex; flex-direction: column; gap: 0.75rem;">
                         @foreach($lead->activities as $act)
-                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.75rem; border-radius: 0.5rem; background: #F8FAFC; border: 1px solid #E2E8F0;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.75rem; border-radius: 0.5rem; background: var(--color-bg-subtle); border: 1px solid #E2E8F0;">
                                 <div>
-                                    <span style="font-weight: 700; font-size: 0.85rem; color: #0F172A;">{{ $act->subject }}</span>
+                                    <span style="font-weight: 700; font-size: 0.85rem; color: var(--color-text-primary);">{{ $act->subject }}</span>
                                     <div style="font-size: 0.75rem; color: #64748B;">
                                         Due: {{ $act->due_at?->format('Y-m-d H:i') ?? 'N/A' }} &bull; Assigned: {{ $act->assignee?->name ?? 'N/A' }}
                                     </div>
@@ -193,9 +193,9 @@
 
     <!-- Convert Lead Modal -->
     <div class="bz-inline-modal" data-bz-modal id="convertLeadModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 50; padding: 1rem;">
-        <div style="background: #ffffff; border-radius: 0.75rem; max-width: 500px; width: 100%; padding: 1.5rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);">
+        <div style="background: var(--color-bg-surface); border-radius: 0.75rem; max-width: 500px; width: 100%; padding: 1.5rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid #E2E8F0; padding-bottom: 0.5rem;">
-                <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0; color: #0F172A;">
+                <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0; color: var(--color-text-primary);">
                     <i class="fa-solid fa-award text-emerald-500 mr-1.5 ml-1.5"></i> {{ __('crm.leads.convert_modal_title') }}
                 </h3>
                 <button type="button" onclick="document.getElementById('convertLeadModal').style.display='none'" style="background: none; border: none; font-size: 1.25rem; cursor: pointer; color: #64748B;">&times;</button>
@@ -218,7 +218,7 @@
                     </label>
                 </div>
 
-                <div id="oppFields" style="background: #F8FAFC; padding: 1rem; border-radius: 0.5rem; border: 1px solid #E2E8F0; margin-bottom: 1.25rem;">
+                <div id="oppFields" style="background: var(--color-bg-subtle); padding: 1rem; border-radius: 0.5rem; border: 1px solid #E2E8F0; margin-bottom: 1.25rem;">
                     <div style="margin-bottom: 0.75rem;">
                         <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.25rem;">{{ __('crm.leads.opp_name') }}</label>
                         <input type="text" name="opportunity_name" value="Deal: {{ $lead->full_name }}" class="form-input" style="width: 100%; padding: 0.45rem 0.65rem; font-size: 0.85rem; border-radius: 0.35rem; border: 1px solid #CBD5E1;">

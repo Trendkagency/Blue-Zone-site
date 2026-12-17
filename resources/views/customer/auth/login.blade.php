@@ -72,7 +72,7 @@
 
             <div class="flex items-center justify-between pt-1">
                 <label class="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" name="remember" value="1" class="rounded border-[#0A4F78]/30 text-[#0A4F78] focus:ring-[#2A8FC2]" checked>
+                    <input type="checkbox" name="remember" value="1" class="rounded border-[#0A4F78]/30 text-[#0A4F78] focus:ring-[#2A8FC2] dark:text-[#38BDF8]" checked>
                     <span class="text-xs font-bold text-[#031827]/70 dark:text-[#F6F5EF]/70">Remember this device</span>
                 </label>
 

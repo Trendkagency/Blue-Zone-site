@@ -187,7 +187,7 @@
 
             <!-- Dynamic BOM Formulation Breakdown Card (Shown when product is selected) -->
             <div 
-                x-show="getCurrentProduct() && getCurrentProduct().recipes && getCurrentProduct().recipes.length > 0" 
+                x-cloak x-show="getCurrentProduct() && getCurrentProduct().recipes && getCurrentProduct().recipes.length > 0" 
                 class="card p-5 border border-emerald-100 dark:border-emerald-950 bg-emerald-50/20 dark:bg-emerald-950/10 shadow-sm space-y-3"
                 style="display: none;"
             >
@@ -235,7 +235,7 @@
 
             <!-- Warning if product has NO recipe items -->
             <div 
-                x-show="getCurrentProduct() && (!getCurrentProduct().recipes || getCurrentProduct().recipes.length === 0)" 
+                x-cloak x-show="getCurrentProduct() && (!getCurrentProduct().recipes || getCurrentProduct().recipes.length === 0)" 
                 class="card p-4 border border-amber-200 dark:border-amber-900/50 bg-amber-50/50 dark:bg-amber-950/20 text-xs text-amber-800 dark:text-amber-300 space-y-1.5"
                 style="display: none;"
             >

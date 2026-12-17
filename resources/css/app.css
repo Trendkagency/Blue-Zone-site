@@ -4,6 +4,8 @@
 
 @source "../../app/Services";
 @source "../../resources/views";
+@source "../../resources/js";
+@source "../../public/js";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -16,6 +18,24 @@
   --color-leaf-green: #B8D98A;
   --color-off-white: #F6F5EF;
   --color-warm-sand: #E8DCC4;
+
+  /* MR Portal & Public Verification Brand Palette */
+  --color-bz-50: #f0f7fb;
+  --color-bz-100: #dfedf6;
+  --color-bz-500: #2a8fc2;
+  --color-bz-600: #0a4f78;
+  --color-bz-700: #083f61;
+  --color-bz-800: #062b49;
+  --color-bz-900: #031827;
+  --color-bz-950: #02101c;
+  --color-bz-navy: #031827;
+  --color-bz-dark: #062035;
+  --color-bz-surface: #0A2942;
+  --color-bz-ocean: #0A4F78;
+  --color-bz-cyan: #00D2D3;
+  --color-bz-sky: #38BDF8;
+  --color-bz-emerald: #10B981;
+  --color-bz-gold: #F59E0B;
 
   --font-cairo: var(--font-family-base), 'Mont Blanc', 'Montserrat', 'Tajawal', 'Cairo', sans-serif;
   --font-primary: var(--font-family-base), 'Mont Blanc', 'Montserrat', 'Tajawal', 'Cairo', sans-serif;

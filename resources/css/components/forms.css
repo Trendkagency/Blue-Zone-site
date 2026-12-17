@@ -1,3 +1,4 @@
+@layer components {
 .form-group {
   margin-bottom: 1.25rem;
   display: flex;
@@ -61,7 +62,13 @@ html.dark .form-textarea:focus {
 html.dark .form-control::placeholder,
 html.dark .form-input::placeholder,
 html.dark .form-textarea::placeholder {
-  color: #64748B;
+  color: #94A3B8;
+}
+
+html.dark select option,
+html.dark .form-select option {
+  background-color: #031827;
+  color: #F8FAFC;
 }
 
 .form-control:focus,
@@ -119,8 +126,8 @@ html.dark .form-textarea::placeholder {
 }
 
 .form-check-input:checked {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
+  background-color: var(--color-primary-bg);
+  border-color: var(--color-primary-bg);
 }
 
 .form-check-input:checked::before {
@@ -179,7 +186,7 @@ html.dark .form-textarea::placeholder {
 }
 
 input:checked + .toggle-slider {
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-bg);
 }
 
 input:checked + .toggle-slider:before {
@@ -203,4 +210,5 @@ input:checked + .toggle-slider:before {
 
 .search-input {
   padding-inline-start: 2.5rem !important;
+}
 }

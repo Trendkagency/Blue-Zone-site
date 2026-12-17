@@ -4,34 +4,65 @@
     $warningsAr = $sec5Conf['warnings_ar'] ?? '';
     $contraEn = $sec5Conf['contraindications_en'] ?? '';
     $contraAr = $sec5Conf['contraindications_ar'] ?? '';
+    $useCustomSafety = array_key_exists('use_custom_safety', $sec5Conf)
+        ? (bool) $sec5Conf['use_custom_safety']
+        : ($warningsEn !== '' || $warningsAr !== '' || $contraEn !== '' || $contraAr !== '');
 
-    $sec5PurityBadges = $sec5Conf['purity_badges'] ?? null;
-    if (!is_array($sec5PurityBadges) || empty($sec5PurityBadges)) {
-        $sec5PurityBadges = [
-            ['icon' => 'fa-ban', 'text_en' => 'Gluten-Free', 'text_ar' => 'خالٍ من الجلوتين'],
-            ['icon' => 'fa-leaf', 'text_en' => 'Soy-Free', 'text_ar' => 'خالٍ من الصويا'],
-            ['icon' => 'fa-droplet-slash', 'text_en' => '100% Vegan', 'text_ar' => 'خالٍ من المشتقات الحيوانية'],
-            ['icon' => 'fa-flask', 'text_en' => 'No Preservatives', 'text_ar' => 'دون مواد حافظة'],
-        ];
-    }
+    $sec5PurityBadges = is_array($sec5Conf['purity_badges'] ?? null) ? $sec5Conf['purity_badges'] : [];
 @endphp
 
 <div class="space-y-6">
     <!-- 1. WARNINGS & DIRECTIVES -->
     <div class="p-5 rounded-2xl bg-white dark:bg-[#031827] border-2 border-emerald-500/30 shadow-sm space-y-5">
-        <div class="flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
-            <span class="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center text-sm font-black">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-            </span>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+            <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center text-sm font-black">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </span>
+                <div>
+                    <h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">
+                        {{ $isAr ? 'إرشادات السلامة الصيدلانية، التحذيرات وموانع الاستعمال' : 'Safety Profile, Warnings & Contraindications' }}
+                    </h4>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                        {{ $isAr ? 'افتراضياً يقرأ من تحذيرات وموانع Step 5. فعّل التخصيص إذا أردت عرض نص مختلف.' : 'Inherits Step 5 Warnings & Contraindications by default. Enable override for custom text.' }}
+                    </p>
+                </div>
+            </div>
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs font-bold text-emerald-700 dark:text-emerald-300 cursor-pointer shrink-0">
+                <input type="hidden" name="section_settings[sec5][use_custom_safety]" value="0">
+                <input type="checkbox" name="section_settings[sec5][use_custom_safety]" value="1" {{ $useCustomSafety ? 'checked' : '' }} class="w-4 h-4 rounded text-emerald-600">
+                <span>{{ $isAr ? 'تخصيص مختلف عن Step 5' : 'Override Step 5' }}</span>
+            </label>
+        </div>
+
+        <!-- Editable Box & Pill Labels -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             <div>
-                <h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">
-                    {{ $isAr ? 'إرشادات السلامة الصيدلانية، التحذيرات وموانع الاستعمال' : 'Safety Profile, Warnings & Contraindications' }}
-                </h4>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400">
-                    {{ $isAr ? 'تنبيهات الاستخدام، إرشادات الحوامل والمرضعات، وتعارض الأدوية' : 'Pharmacovigilance directives, pregnancy advisories, and medical contraindications' }}
-                </p>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Header Pill Badge (EN):</label>
+                <input type="text" name="section_settings[sec5][pill_label_en]" value="{{ $sec5Conf['pill_label_en'] ?? '' }}" placeholder="cGMP Verified" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-mono">
+            </div>
+            <div>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">شارة الرأس الجانبية (AR):</label>
+                <input type="text" name="section_settings[sec5][pill_label_ar]" value="{{ $sec5Conf['pill_label_ar'] ?? '' }}" dir="rtl" placeholder="معايير أمان معتمدة" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal">
+            </div>
+            <div>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Warning Box Title (EN):</label>
+                <input type="text" name="section_settings[sec5][warning_box_title_en]" value="{{ $sec5Conf['warning_box_title_en'] ?? '' }}" placeholder="Medical Advisory & Precautions:" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-bold">
+            </div>
+            <div>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">عنوان صندوق التحذير (AR):</label>
+                <input type="text" name="section_settings[sec5][warning_box_title_ar]" value="{{ $sec5Conf['warning_box_title_ar'] ?? '' }}" dir="rtl" placeholder="تنبيه سريري وإرشادات الحفظ:" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal font-bold">
+            </div>
+            <div>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Contraindications Box Title (EN):</label>
+                <input type="text" name="section_settings[sec5][contraindications_title_en]" value="{{ $sec5Conf['contraindications_title_en'] ?? '' }}" placeholder="Contraindications & Allergens:" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-bold">
+            </div>
+            <div>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">عنوان صندوق موانع الاستعمال (AR):</label>
+                <input type="text" name="section_settings[sec5][contraindications_title_ar]" value="{{ $sec5Conf['contraindications_title_ar'] ?? '' }}" dir="rtl" placeholder="موانع الاستعمال ومسببات الحساسية:" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal font-bold">
             </div>
         </div>
+        <input type="hidden" name="section_settings[sec5][purity_badges_present]" value="1">
 
         <!-- Warnings Row -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">

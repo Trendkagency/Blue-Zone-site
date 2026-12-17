@@ -40,14 +40,14 @@
                                 </a>
                                 <span style="font-size: 0.75rem; color: #64748B; display: block;">{{ $cert->employee?->department?->name }}</span>
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; font-weight: 600; color: #0F172A;">
+                            <td style="padding: 0.75rem 0.5rem; font-weight: 600; color: var(--color-text-primary);">
                                 {{ $cert->program?->name ?? 'Professional Course' }}
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; font-family: monospace; font-weight: 700; color: #475569;">
+                            <td style="padding: 0.75rem 0.5rem; font-family: monospace; font-weight: 700; color: var(--color-text-secondary);">
                                 {{ $cert->certificate_number ?? 'CERT-'.str_pad($cert->id, 5, '0', STR_PAD_LEFT) }}
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155;">{{ $cert->issue_date ?? '—' }}</td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155;">{{ $cert->expiry_date ?? 'Permanent' }}</td>
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary);">{{ $cert->issue_date ?? '—' }}</td>
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary);">{{ $cert->expiry_date ?? 'Permanent' }}</td>
                         </tr>
                     @empty
                         <tr>

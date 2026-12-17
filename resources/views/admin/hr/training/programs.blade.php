@@ -45,18 +45,18 @@
                     @forelse($programs as $prog)
                         <tr style="border-bottom: 1px solid #F1F5F9;">
                             <td style="padding: 0.75rem 0.5rem;">
-                                <div style="font-weight: 700; color: #0F172A; font-size: 0.95rem;">{{ $prog->name }}</div>
+                                <div style="font-weight: 700; color: var(--color-text-primary); font-size: 0.95rem;">{{ $prog->name }}</div>
                                 <span style="font-size: 0.75rem; color: #64748B;">{{ $prog->description }}</span>
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155;">
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary);">
                                 <strong>{{ $prog->provider ?? 'Blue Zone Academy' }}</strong>
                                 <span style="font-size: 0.75rem; color: #64748B; display: block;">{{ $prog->trainer ? 'By ' . $prog->trainer : '' }}</span>
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155;">
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary);">
                                 <span>{{ $prog->duration ?? '30 Hours' }}</span>
                                 <span style="font-size: 0.75rem; color: #64748B; display: block;">{{ $prog->start_date }} &ndash; {{ $prog->end_date }}</span>
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; font-family: monospace; font-weight: 600; color: #334155;">
+                            <td style="padding: 0.75rem 0.5rem; font-family: monospace; font-weight: 600; color: var(--color-text-secondary);">
                                 {{ $prog->cost ? number_format($prog->cost, 2) . ' ' . (function_exists('currency_code') ? currency_code() : 'SAR') : 'Sponsored' }}
                             </td>
                             <td style="padding: 0.75rem 0.5rem;">
@@ -88,7 +88,7 @@
 
     <!-- Create Program Modal -->
     <div class="bz-inline-modal" data-bz-modal id="newProgramModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
-        <div style="background: #ffffff; border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 480px;">
+        <div style="background: var(--color-bg-surface); border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 480px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
                 <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">{{ app()->getLocale() === 'ar' ? 'إضافة برنامج تدريبي' : 'New Training Program' }}</h3>
                 <button type="button" onclick="document.getElementById('newProgramModal').style.display='none'" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">&times;</button>

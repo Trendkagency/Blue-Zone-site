@@ -590,7 +590,7 @@
                                                {{ $isEnabled ? 'checked' : '' }} 
                                                style="opacity: 0; width: 0; height: 0;">
                                         <span class="slider-round" style="position: absolute; cursor: pointer; inset: 0; background-color: {{ $isEnabled ? '#10B981' : '#cbd5e1' }}; transition: .3s; border-radius: 34px;">
-                                            <span class="slider-dot" style="position: absolute; height: 16px; width: 16px; left: {{ $isEnabled ? '23px' : '3px' }}; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,0.3);"></span>
+                                            <span class="slider-dot" style="position: absolute; height: 16px; width: 16px; left: {{ $isEnabled ? '23px' : '3px' }}; bottom: 3px; background-color: var(--color-bg-surface); transition: .3s; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,0.3);"></span>
                                         </span>
                                     </label>
                                 </div>
@@ -1713,6 +1713,7 @@
             <input type="hidden" name="font_letter_spacing" id="bz_input_font_letter_spacing" value="{{ $settings['font_letter_spacing'] ?? $activeConfig['font_letter_spacing'] }}">
 
             <div class="bz-typo-container">
+                @push('styles')
                 <style>
                     .bz-typo-container {
                         display: flex;
@@ -2027,6 +2028,7 @@
                         100% { transform: scale(0.9); opacity: 0.7; }
                     }
                 </style>
+                @endpush
 
                 <!-- Hero Section with Action Toolbar -->
                 <div class="bz-typo-hero">
@@ -2112,7 +2114,7 @@
 
                             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem;">
                                 <div>
-                                    <label style="display: block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: #475569; margin-bottom: 0.4rem;">
+                                    <label style="display: block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 0.4rem;">
                                         {{ app()->getLocale() == 'ar' ? 'الخط الأساسي للنصوص (Primary Body Font)' : 'Primary Body Font' }}
                                     </label>
                                     <select id="bz_select_primary" class="form-input" style="font-weight: 700; width: 100%;" onchange="BzTypography.setPrimaryFont(this.value)">
@@ -2125,7 +2127,7 @@
                                 </div>
 
                                 <div>
-                                    <label style="display: block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: #475569; margin-bottom: 0.4rem;">
+                                    <label style="display: block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 0.4rem;">
                                         {{ app()->getLocale() == 'ar' ? 'خط العناوين والهوية (Headings & Brand Font)' : 'Headings & Brand Font' }}
                                     </label>
                                     <select id="bz_select_headings" class="form-input" style="font-weight: 700; width: 100%;" onchange="BzTypography.setHeadingFont(this.value)">
@@ -2142,7 +2144,7 @@
                             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem;">
                                 <!-- Base Size -->
                                 <div>
-                                    <label style="display: block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: #475569; margin-bottom: 0.4rem;">
+                                    <label style="display: block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 0.4rem;">
                                         {{ app()->getLocale() == 'ar' ? 'حجم الخط الأساسي' : 'Base Font Size' }}
                                     </label>
                                     <div class="bz-btn-group-5" id="group_sizes">
@@ -2156,7 +2158,7 @@
 
                                 <!-- Headings Weight -->
                                 <div>
-                                    <label style="display: block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: #475569; margin-bottom: 0.4rem;">
+                                    <label style="display: block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 0.4rem;">
                                         {{ app()->getLocale() == 'ar' ? 'سُمك العناوين' : 'Headings Weight' }}
                                     </label>
                                     <div class="bz-btn-group-5" id="group_hweight">
@@ -2170,7 +2172,7 @@
 
                                 <!-- Body Weight -->
                                 <div>
-                                    <label style="display: block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: #475569; margin-bottom: 0.4rem;">
+                                    <label style="display: block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 0.4rem;">
                                         {{ app()->getLocale() == 'ar' ? 'سُمك نصوص المحتوى' : 'Body Text Weight' }}
                                     </label>
                                     <div class="bz-btn-group-3" id="group_bweight">
@@ -2184,7 +2186,7 @@
 
                                 <!-- Letter Spacing -->
                                 <div>
-                                    <label style="display: block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: #475569; margin-bottom: 0.4rem;">
+                                    <label style="display: block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 0.4rem;">
                                         {{ app()->getLocale() == 'ar' ? 'تباعد الحروف اللاتينية' : 'Letter Spacing' }}
                                     </label>
                                     <div class="bz-btn-group-3" id="group_spacing">
@@ -2236,15 +2238,15 @@
                                     >
                                         <div>
                                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                                                <div style="font-size: 0.925rem; font-weight: 800; color: #0F172A;">
+                                                <div style="font-size: 0.925rem; font-weight: 800; color: var(--color-text-primary);">
                                                     {{ $fMeta['name'] }}
                                                 </div>
-                                                <span style="font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 9999px; background: #F1F5F9; color: #64748B;">
+                                                <span style="font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 9999px; background: var(--color-bg-subtle); color: #64748B;">
                                                     {{ $fMeta['category'] }}
                                                 </span>
                                             </div>
 
-                                            <div style="font-family: '{{ $fKey }}', 'Mont Blanc', 'Montserrat', 'Tajawal', 'Cairo', sans-serif; font-size: 1.05rem; font-weight: 700; color: #1E293B; margin-bottom: 0.35rem; line-height: 1.3;">
+                                            <div style="font-family: '{{ $fKey }}', 'Mont Blanc', 'Montserrat', 'Tajawal', 'Cairo', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--color-text-primary); margin-bottom: 0.35rem; line-height: 1.3;">
                                                 {{ $fMeta['preview_ar'] }}
                                             </div>
 
@@ -2324,7 +2326,7 @@
                                                 font-family: '{{ $settings['font_heading_family'] ?? $activeConfig['font_heading_family'] }}', '{{ $settings['font_family'] ?? $activeConfig['font_family'] }}', 'Mont Blanc', 'Montserrat', 'Tajawal', 'Cairo', sans-serif; 
                                                 font-weight: {{ $settings['font_weight_headings'] ?? $activeConfig['font_weight_headings'] }};
                                                 font-size: 1.2rem;
-                                                color: #0F172A;
+                                                color: var(--color-text-primary);
                                                 line-height: 1.35;
                                             "
                                         >
@@ -2337,7 +2339,7 @@
                                         <span style="font-size: 0.65rem; font-weight: 800; text-transform: uppercase; color: #94A3B8; letter-spacing: 0.05em; display: block; margin-bottom: 0.2rem;">
                                             Body Typography
                                         </span>
-                                        <p style="margin: 0; font-size: 0.95rem; color: #334155; line-height: 1.6;">
+                                        <p style="margin: 0; font-size: 0.95rem; color: var(--color-text-secondary); line-height: 1.6;">
                                             نظام رقمي متكامل يربط إدارة المخزون والمبيعات وتجربة العميل بأعلى معايير الجودة والأداء.
                                         </p>
                                         <p style="margin: 0.4rem 0 0 0; font-size: 0.85rem; color: #64748B; line-height: 1.5;">
@@ -2359,7 +2361,7 @@
                                             </button>
                                             <button 
                                                 type="button" 
-                                                style="background: #FFFFFF; color: #0A4F78; border: 1px solid #2A8FC2; font-weight: 700; font-size: 0.775rem; padding: 0.5rem 0.95rem; border-radius: 0.5rem; cursor: pointer;"
+                                                style="background: var(--color-bg-surface); color: #0A4F78; border: 1px solid #2A8FC2; font-weight: 700; font-size: 0.775rem; padding: 0.5rem 0.95rem; border-radius: 0.5rem; cursor: pointer;"
                                             >
                                                 تفاصيل المنتج
                                             </button>
@@ -2370,9 +2372,9 @@
                                     </div>
 
                                     <!-- E-commerce Price Card Preview -->
-                                    <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 0.75rem; padding: 0.85rem 1rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);">
+                                    <div style="background: var(--color-bg-surface); border: 1px solid #E2E8F0; border-radius: 0.75rem; padding: 0.85rem 1rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);">
                                         <div>
-                                            <div style="font-size: 0.85rem; font-weight: 800; color: #0F172A;">
+                                            <div style="font-size: 0.85rem; font-weight: 800; color: var(--color-text-primary);">
                                                 NMN Longevity Complex 500mg
                                             </div>
                                             <div style="font-size: 0.725rem; color: #94A3B8; margin-top: 0.15rem;">
@@ -3375,7 +3377,7 @@
                 <!-- Document Type Switcher (Sales Invoice vs Purchase Invoice) -->
                 <div style="display: flex; gap: 0.75rem; margin-bottom: 2rem; border-bottom: 2px solid var(--color-border); padding-bottom: 1.25rem; flex-wrap: wrap;">
                     <button type="button" id="tab-btn-inv-sales" onclick="switchInvoiceStudioDocType('sales')" class="invoice-doctype-btn active"
-                            style="display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1.4rem; border-radius: var(--radius-md); font-weight: 800; font-size: 0.92rem; border: 2px solid var(--color-primary); background: var(--color-primary); color: #fff; cursor: pointer; transition: all 0.2s ease;">
+                            style="display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1.4rem; border-radius: var(--radius-md); font-weight: 800; font-size: 0.92rem; border: 2px solid var(--color-primary); background: var(--color-primary-bg); color: #fff; cursor: pointer; transition: all 0.2s ease;">
                         <i class="fa-solid fa-file-invoice-dollar"></i>
                         <span>{{ app()->getLocale() === 'ar' ? 'فاتورة مبيعات ضريبية' : 'Sales Tax Invoice' }}</span>
                         <span class="badge" style="background: rgba(255,255,255,0.25); color: #fff; font-size: 0.72rem; padding: 0.2rem 0.5rem; border-radius: 999px;">11 {{ app()->getLocale() === 'ar' ? 'أعمدة' : 'Cols' }}</span>
@@ -3522,7 +3524,7 @@
                                                {{ !empty($colData['visible']) ? 'checked' : '' }} 
                                                style="opacity: 0; width: 0; height: 0; position: absolute;">
                                         <span class="slider-round" style="position: absolute; cursor: pointer; inset: 0; background-color: {{ !empty($colData['visible']) ? '#10B981' : '#cbd5e1' }}; transition: all .25s ease; border-radius: 9999px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.15);">
-                                            <span class="slider-dot" style="position: absolute; height: 18px; width: 18px; left: {{ !empty($colData['visible']) ? '23px' : '3px' }}; bottom: 3px; background-color: #ffffff; transition: all .25s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.25);"></span>
+                                            <span class="slider-dot" style="position: absolute; height: 18px; width: 18px; left: {{ !empty($colData['visible']) ? '23px' : '3px' }}; bottom: 3px; background-color: var(--color-bg-surface); transition: all .25s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.25);"></span>
                                         </span>
                                     </label>
                                     <div>
@@ -3578,7 +3580,7 @@
                                         <span class="order-handle-icon text-muted" style="cursor: grab; font-size: 1.1rem; width: 24px; text-align: center;">
                                             <i class="fa-solid fa-grip-vertical"></i>
                                         </span>
-                                        <span class="badge font-mono sec-order-num" style="background: var(--color-primary); color: #fff; font-weight: 800; font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: var(--radius-sm);">
+                                        <span class="badge font-mono sec-order-num" style="background: var(--color-primary-bg); color: #fff; font-weight: 800; font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: var(--radius-sm);">
                                             {{ $sIdx + 1 }}
                                         </span>
                                         <i class="fa-solid {{ $sectionMeta[$sKey]['icon'] }} text-primary" style="font-size: 1rem;"></i>
@@ -3623,7 +3625,7 @@
 
                     <div style="border: 2px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: #e2e8f0; padding: 1rem; box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);">
                         <iframe id="invoiceLivePreviewIframe" src="{{ route('admin.settings.invoice-template.preview') }}" 
-                                style="width: 100%; height: 850px; border: none; background: #ffffff; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);"></iframe>
+                                style="width: 100%; height: 850px; border: none; background: var(--color-bg-surface); border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);"></iframe>
                     </div>
                 </div>
             </div>
@@ -3764,7 +3766,7 @@
                                                {{ !empty($colData['visible']) ? 'checked' : '' }} 
                                                style="opacity: 0; width: 0; height: 0; position: absolute;">
                                         <span class="slider-round" style="position: absolute; cursor: pointer; inset: 0; background-color: {{ !empty($colData['visible']) ? '#0284C7' : '#cbd5e1' }}; transition: all .25s ease; border-radius: 9999px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.15);">
-                                            <span class="slider-dot" style="position: absolute; height: 18px; width: 18px; left: {{ !empty($colData['visible']) ? '23px' : '3px' }}; bottom: 3px; background-color: #ffffff; transition: all .25s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.25);"></span>
+                                            <span class="slider-dot" style="position: absolute; height: 18px; width: 18px; left: {{ !empty($colData['visible']) ? '23px' : '3px' }}; bottom: 3px; background-color: var(--color-bg-surface); transition: all .25s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.25);"></span>
                                         </span>
                                     </label>
                                     <div>
@@ -3865,7 +3867,7 @@
 
                     <div style="border: 2px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: #e2e8f0; padding: 1rem; box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);">
                         <iframe id="purchaseInvoiceLivePreviewIframe" src="{{ route('admin.settings.purchase-invoice-template.preview') }}" 
-                                style="width: 100%; height: 850px; border: none; background: #ffffff; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);"></iframe>
+                                style="width: 100%; height: 850px; border: none; background: var(--color-bg-surface); border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);"></iframe>
                     </div>
                 </div>
             </div>

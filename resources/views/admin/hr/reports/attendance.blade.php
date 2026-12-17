@@ -21,15 +21,15 @@
 
     <!-- Stats Bar -->
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
-        <div class="card" style="padding: 1rem; border-radius: 0.5rem; background: #ffffff; border: 1px solid #E2E8F0; text-align: center;">
+        <div class="card" style="padding: 1rem; border-radius: 0.5rem; background: var(--color-bg-surface); border: 1px solid #E2E8F0; text-align: center;">
             <span style="font-size: 0.75rem; color: #64748B; font-weight: 600; display: block;">{{ app()->getLocale() === 'ar' ? 'حاضر (Present)' : 'Present' }}</span>
             <strong style="font-size: 1.25rem; color: #166534;">{{ $stats['present'] ?? 0 }}</strong>
         </div>
-        <div class="card" style="padding: 1rem; border-radius: 0.5rem; background: #ffffff; border: 1px solid #E2E8F0; text-align: center;">
+        <div class="card" style="padding: 1rem; border-radius: 0.5rem; background: var(--color-bg-surface); border: 1px solid #E2E8F0; text-align: center;">
             <span style="font-size: 0.75rem; color: #64748B; font-weight: 600; display: block;">{{ app()->getLocale() === 'ar' ? 'متأخر (Late)' : 'Late' }}</span>
             <strong style="font-size: 1.25rem; color: #D97706;">{{ $stats['late'] ?? 0 }}</strong>
         </div>
-        <div class="card" style="padding: 1rem; border-radius: 0.5rem; background: #ffffff; border: 1px solid #E2E8F0; text-align: center;">
+        <div class="card" style="padding: 1rem; border-radius: 0.5rem; background: var(--color-bg-surface); border: 1px solid #E2E8F0; text-align: center;">
             <span style="font-size: 0.75rem; color: #64748B; font-weight: 600; display: block;">{{ app()->getLocale() === 'ar' ? 'غائب (Absent)' : 'Absent' }}</span>
             <strong style="font-size: 1.25rem; color: #DC2626;">{{ $stats['absent'] ?? 0 }}</strong>
         </div>
@@ -72,14 +72,14 @@
                 <tbody>
                     @forelse($records as $rec)
                         <tr style="border-bottom: 1px solid #F1F5F9;">
-                            <td style="padding: 0.75rem 0.5rem; font-weight: 600; color: #334155;">{{ $rec->attendance_date }}</td>
+                            <td style="padding: 0.75rem 0.5rem; font-weight: 600; color: var(--color-text-secondary);">{{ $rec->attendance_date }}</td>
                             <td style="padding: 0.75rem 0.5rem;">
                                 <a href="{{ route('admin.hr.employees.show', $rec->employee_id) }}" style="color: #0284C7; font-weight: 700; text-decoration: none;">
                                     {{ $rec->employee?->full_name ?? 'N/A' }}
                                 </a>
                                 <span style="font-size: 0.75rem; color: #64748B; display: block;">{{ $rec->employee?->employee_number }}</span>
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155;">{{ $rec->employee?->department?->name }}</td>
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary);">{{ $rec->employee?->department?->name }}</td>
                             <td style="padding: 0.75rem 0.5rem; font-family: monospace; color: #059669;">{{ $rec->check_in ?? '—' }}</td>
                             <td style="padding: 0.75rem 0.5rem; font-family: monospace; color: #0284C7;">{{ $rec->check_out ?? '—' }}</td>
                             <td style="padding: 0.75rem 0.5rem; font-family: monospace; font-weight: 600;">

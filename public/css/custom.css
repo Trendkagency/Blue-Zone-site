@@ -2280,16 +2280,14 @@ html.dark .table td {
   border: 1px solid #E2E8F0 !important;
   border-radius: 1rem !important;
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.02) !important;
-  transition: all 0.2s ease !important;
   position: relative !important;
 }
 
+html.dark .page-header,
 .dark .page-header {
-  background: rgba(15, 23, 42, 0.75) !important;
-  border-color: rgba(255, 255, 255, 0.08) !important;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25), 0 2px 4px -2px rgba(0, 0, 0, 0.15) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
+  background: #062B49 !important;
+  border-color: #1A4E7A !important;
+  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.35), 0 2px 4px -2px rgba(0, 0, 0, 0.2) !important;
 }
 
 .page-header-title-group {
@@ -2323,6 +2321,7 @@ html.dark .table td {
   border: 1px solid rgba(10, 79, 120, 0.18) !important;
 }
 
+html.dark .page-header-badge,
 .dark .page-header-badge {
   background: rgba(56, 189, 248, 0.12) !important;
   color: #38BDF8 !important;
@@ -2342,6 +2341,7 @@ html.dark .table td {
   flex-wrap: wrap !important;
 }
 
+html.dark .page-title,
 .dark .page-title {
   color: #F8FAFC !important;
 }
@@ -2354,8 +2354,9 @@ html.dark .table td {
   max-width: 850px !important;
 }
 
+html.dark .page-subtitle,
 .dark .page-subtitle {
-  color: #94A3B8 !important;
+  color: #CBD5E1 !important;
 }
 
 .page-header-actions {

@@ -1,3 +1,4 @@
+@layer components {
 .btn {
   display: inline-flex;
   align-items: center;
@@ -7,7 +8,7 @@
   font-size: 0.9375rem;
   padding: 0.625rem 1.25rem;
   border-radius: var(--radius-md);
-  transition: all var(--transition-normal);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
   cursor: pointer;
   white-space: nowrap;
   user-select: none;
@@ -55,6 +56,18 @@
   background-color: var(--color-border);
 }
 
+html.dark .btn-secondary {
+  background-color: #0E3B61;
+  color: #F8FAFC;
+  border-color: #255D8A;
+}
+
+html.dark .btn-secondary:hover {
+  background-color: #154B78;
+  color: #FFFFFF;
+  border-color: #38BDF8;
+}
+
 /* Outline Button */
 .btn-outline {
   background: transparent;
@@ -63,7 +76,20 @@
 }
 
 .btn-outline:hover {
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-bg);
+  border-color: var(--color-primary-bg);
+  color: #FFFFFF;
+}
+
+html.dark .btn-outline {
+  background: transparent;
+  color: #38BDF8;
+  border-color: #38BDF8;
+}
+
+html.dark .btn-outline:hover {
+  background-color: #0284C7;
+  border-color: #0284C7;
   color: #FFFFFF;
 }
 
@@ -96,6 +122,15 @@
 .btn-ghost:hover {
   background-color: var(--color-bg-subtle);
   color: var(--color-text-primary);
+}
+
+html.dark .btn-ghost {
+  color: #E2E8F0;
+}
+
+html.dark .btn-ghost:hover {
+  background-color: rgba(56, 189, 248, 0.14);
+  color: #FFFFFF;
 }
 
 /* Sizes */
@@ -177,5 +212,6 @@ html.dark .btn-action-secondary:hover {
   color: #FFFFFF !important;
   box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5) !important;
   transform: translateY(-1px);
+}
 }
 

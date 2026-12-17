@@ -37,10 +37,10 @@
                                 </a>
                                 <span style="font-size: 0.75rem; color: #64748B; display: block;">{{ $sug->employee?->department?->name }}</span>
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; font-weight: 700; color: #0F172A;">
+                            <td style="padding: 0.75rem 0.5rem; font-weight: 700; color: var(--color-text-primary);">
                                 {{ $sug->subject }}
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; color: #475569; max-width: 320px;">
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary); max-width: 320px;">
                                 {{ $sug->description }}
                             </td>
                             <td style="padding: 0.75rem 0.5rem; color: #64748B;">

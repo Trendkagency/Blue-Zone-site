@@ -27,18 +27,27 @@
                 const savedTheme = localStorage.getItem('bluezone_theme') || localStorage.getItem('bz_theme');
                 if (savedTheme === 'dark') {
                     document.documentElement.classList.add('dark');
+                    document.documentElement.style.colorScheme = 'dark';
                 } else {
                     document.documentElement.classList.remove('dark');
+                    document.documentElement.style.colorScheme = 'light';
                 }
             } catch(e) {}
         })();
     </script>
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+    @stack('styles')
 </head>
 <body class="{{ $bodyClass ?? '' }}">
     {{ $slot }}
 
     <!-- Enterprise Searchable Select Component (BZ-Select) -->
     <script src="{{ asset('js/bz-select.js') }}?v={{ file_exists(public_path('js/bz-select.js')) ? filemtime(public_path('js/bz-select.js')) : time() }}"></script>
+
+    <!-- Theme Engine (Zero-Lag View Transitions) -->
+    <script defer src="{{ asset('js/theme.js') }}?v={{ file_exists(public_path('js/theme.js')) ? filemtime(public_path('js/theme.js')) : time() }}"></script>
 
     @stack('scripts')
 </body>

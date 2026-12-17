@@ -54,12 +54,12 @@
                     @forelse($periods as $period)
                         <tr style="border-bottom: 1px solid #F1F5F9;">
                             <td style="padding: 0.75rem 0.5rem;">
-                                <div style="font-weight: 700; color: #0F172A; font-size: 0.95rem;">{{ $period->name }}</div>
+                                <div style="font-weight: 700; color: var(--color-text-primary); font-size: 0.95rem;">{{ $period->name }}</div>
                                 <span style="font-size: 0.75rem; color: #64748B;">ID: #{{ $period->id }}</span>
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155;">{{ $period->start_date }}</td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155;">{{ $period->end_date }}</td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155;">{{ $period->payment_date ?? '—' }}</td>
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary);">{{ $period->start_date }}</td>
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary);">{{ $period->end_date }}</td>
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary);">{{ $period->payment_date ?? '—' }}</td>
                             <td style="padding: 0.75rem 0.5rem;">
                                 <span style="font-weight: 700; color: #0284C7; background: #E0F2FE; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.8rem;">
                                     {{ $period->records_count }} {{ app()->getLocale() === 'ar' ? 'موظف' : 'slips' }}
@@ -130,9 +130,9 @@
 
     <!-- Initialize New Period Modal -->
     <div class="bz-inline-modal" data-bz-modal id="newPeriodModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
-        <div style="background: #ffffff; border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 480px;">
+        <div style="background: var(--color-bg-surface); border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 480px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0; color: #0F172A;">
+                <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0; color: var(--color-text-primary);">
                     <i class="fa-solid fa-calendar-plus text-indigo-500 mr-2"></i> {{ app()->getLocale() === 'ar' ? 'تهيئة دورة رواتب جديدة' : 'Initialize New Payroll Period' }}
                 </h3>
                 <button type="button" onclick="document.getElementById('newPeriodModal').style.display='none'" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">&times;</button>

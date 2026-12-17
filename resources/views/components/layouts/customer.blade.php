@@ -234,12 +234,12 @@
                             d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                     </svg>
                     <span
-                        class="cart-badge-count absolute top-1 right-1 w-4 h-4 rounded-full bg-[#67B34A] text-[#031827] text-[10px] font-black hidden items-center justify-center">0</span>
+                        class="cart-badge-count absolute top-1 right-1 w-4 h-4 rounded-full bg-[#67B34A] text-[#031827] text-[10px] font-black hidden items-center justify-center dark:text-slate-50">0</span>
                 </button>
 
                 <!-- Theme Toggle -->
                 <button type="button"
-                    onclick="if(window.BLUEZONE_THEME){BLUEZONE_THEME.toggle();}else{toggleTheme();}" data-theme-toggle
+                    onclick="if(window.BLUEZONE_THEME){BLUEZONE_THEME.toggle(event);}else{toggleTheme(event);}" data-theme-toggle
                     aria-label="Switch between light and dark mode"
                     class="p-2 rounded-full text-[#031827] dark:text-[#F6F5EF] hover:bg-[#0A4F78]/10 dark:hover:bg-[#0A4F78]/30 transition-colors cursor-pointer"
                     title="Switch Theme">
@@ -248,7 +248,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                     </svg>
-                    <svg class="w-5 h-5 block dark:hidden text-[#031827]" fill="none" stroke="currentColor"
+                    <svg class="w-5 h-5 block dark:hidden text-[#031827] dark:text-slate-50" fill="none" stroke="currentColor"
                         viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
@@ -450,7 +450,7 @@
 
                 <!-- Mobile Theme Toggle -->
                 <button type="button"
-                    onclick="if(window.BLUEZONE_THEME){BLUEZONE_THEME.toggle();}else{toggleTheme();}" data-theme-toggle
+                    onclick="if(window.BLUEZONE_THEME){BLUEZONE_THEME.toggle(event);}else{toggleTheme(event);}" data-theme-toggle
                     class="w-full py-2.5 px-3 rounded-xl border border-[#0A4F78]/20 bg-white/50 dark:bg-[#062B49]/50 text-xs font-extrabold uppercase tracking-widest text-[#031827] dark:text-[#F6F5EF] flex justify-between items-center hover:bg-[#0A4F78]/10 cursor-pointer transition-colors"
                     title="Switch Theme">
                     <span class="flex items-center gap-2">
@@ -470,7 +470,7 @@
                         <i class="fa-solid fa-cart-shopping text-[#0A4F78] dark:text-[#2A8FC2]"></i>
                         <span>{{ app()->getLocale() === 'ar' ? 'سلة المشتريات' : 'SHOPPING CART' }}</span>
                         <span
-                            class="cart-badge-count px-2 py-0.5 rounded-full bg-[#67B34A] text-[#031827] text-[10px] font-black hidden items-center justify-center">0</span>
+                            class="cart-badge-count px-2 py-0.5 rounded-full bg-[#67B34A] text-[#031827] text-[10px] font-black hidden items-center justify-center dark:text-slate-50">0</span>
                     </span>
                     <i class="fa-solid fa-arrow-right text-[#0A4F78] dark:text-[#2A8FC2] rtl:rotate-180 text-xs"></i>
                 </button>
@@ -504,52 +504,6 @@
     @if ($footerVisible)
     <footer role="contentinfo"
         class="{{ $footerThemeClasses }} pt-16 pb-12 transition-colors duration-300 {{ $footerResponsiveClass }}">
-        <style>
-            /* Bulletproof High-Contrast Footer Typography (Immune to External/Stale CSS Caches) */
-            footer[role="contentinfo"] p {
-                color: #1E293B !important;
-                opacity: 1 !important;
-            }
-            footer[role="contentinfo"] h3,
-            footer[role="contentinfo"] h4 {
-                color: #0A4F78 !important;
-                opacity: 1 !important;
-            }
-            footer[role="contentinfo"] a:not(.bz-footer-social-link):not(.btn) {
-                color: #031827 !important;
-                opacity: 0.95 !important;
-                display: inline-block !important;
-                transition: all 0.2s ease !important;
-            }
-            footer[role="contentinfo"] a:not(.bz-footer-social-link):not(.btn):hover {
-                color: #0A4F78 !important;
-                opacity: 1 !important;
-                transform: translateX(3px) !important;
-            }
-            [dir="rtl"] footer[role="contentinfo"] a:not(.bz-footer-social-link):not(.btn):hover {
-                transform: translateX(-3px) !important;
-            }
-            .dark footer[role="contentinfo"] p,
-            html.dark footer[role="contentinfo"] p {
-                color: #E2E8F0 !important;
-            }
-            .dark footer[role="contentinfo"] h3,
-            .dark footer[role="contentinfo"] h4,
-            html.dark footer[role="contentinfo"] h3,
-            html.dark footer[role="contentinfo"] h4 {
-                color: #2A8FC2 !important;
-            }
-            .dark footer[role="contentinfo"] a:not(.bz-footer-social-link):not(.btn),
-            html.dark footer[role="contentinfo"] a:not(.bz-footer-social-link):not(.btn) {
-                color: #F6F5EF !important;
-                opacity: 0.9 !important;
-            }
-            .dark footer[role="contentinfo"] a:not(.bz-footer-social-link):not(.btn):hover,
-            html.dark footer[role="contentinfo"] a:not(.bz-footer-social-link):not(.btn):hover {
-                color: #38BDF8 !important;
-                opacity: 1 !important;
-            }
-        </style>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Optional Clinical Consultation & Protocol Support Banner -->
             @if(!empty($footerConfig['cta_enabled']))
@@ -558,7 +512,7 @@
                         <div class="space-y-2 text-center md:text-start">
                             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-black uppercase tracking-wider border border-emerald-500/30">
                                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                                <span>{{ app()->getLocale() === 'ar' ? 'استشارة طبية وصيدلانية معتمدة' : 'VERIFIED CLINICAL CONSULTATION' }}</span>
+                                <span>{{ !empty($footerConfig['cta_badge']) ? $footerConfig['cta_badge'] : (app()->getLocale() === 'ar' ? 'استشارة طبية وصيدلانية معتمدة' : 'VERIFIED CLINICAL CONSULTATION') }}</span>
                             </div>
                             <h3 class="text-xl sm:text-2xl font-black text-white tracking-wide">
                                 {{ $footerConfig['cta_title'] ?? (app()->getLocale() === 'ar' ? 'استشارة صيدلانية متخصصة وتوجيه البروتوكول العلاجي' : 'Longevity Medical Consultation & Protocol Guidance') }}
@@ -569,7 +523,7 @@
                         </div>
                         <div class="shrink-0">
                             <a href="{{ !empty($footerConfig['cta_btn_url']) ? $footerConfig['cta_btn_url'] : route('customer.pages.contact') }}"
-                               class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#67B34A] hover:bg-[#589c3f] text-[#031827] font-black text-xs uppercase tracking-widest shadow-lg hover:shadow-emerald-500/25 transition-all transform hover:-translate-y-0.5">
+                               class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#67B34A] hover:bg-[#589c3f] text-[#031827] font-black text-xs uppercase tracking-widest shadow-lg hover:shadow-emerald-500/25 transition-all transform hover:-translate-y-0.5 dark:text-slate-50">
                                 <i class="fa-solid fa-calendar-check"></i>
                                 <span>{{ $footerConfig['cta_btn_text'] ?? (app()->getLocale() === 'ar' ? 'حجز استشارة صيدلانية' : 'SCHEDULE CLINICAL CONSULT') }}</span>
                             </a>

@@ -179,6 +179,7 @@
 </section>
 
 <!-- Scoped Styles for New Arrivals Swiper -->
+@pushOnce('styles')
 <style>
   .new-arrivals-swiper {
     user-select: none;
@@ -217,6 +218,7 @@
     box-shadow: 0 2px 8px rgba(103, 179, 74, 0.4);
   }
 </style>
+@endPushOnce
 
 <!-- Script for Infinite Mouse-Draggable New Arrivals Slider -->
 <script>

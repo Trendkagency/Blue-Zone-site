@@ -462,14 +462,16 @@
                     </tr>
                 @endif
                 @php
-                    $qNet = max(0, (float) $quotation->subtotal - (float) $quotation->discount);
-                    $qRate = ($qNet > 0 && (float) $quotation->tax > 0)
-                        ? \App\Services\TaxService::formatRate(round(((float) $quotation->tax / $qNet) * 100, 2))
-                        : ((float) $quotation->tax == 0 ? '0' : \App\Services\TaxService::formatRate());
+                    $qEffectiveVatRate = $quotation->effectiveVatRate();
+                    $qRate = \App\Services\TaxService::formatRate($qEffectiveVatRate);
+                    $qVatModeLabel = $quotation->vatModeLabel();
                 @endphp
                 <tr>
-                    <td>{{ \App\Services\TaxService::getVatLabel((float) $qRate) }}:</td>
-                    <td>{{ number_format($quotation->tax, 2) }} {{ currency_symbol($quotation->currency ?? null) }}</td>
+                    <td>
+                        {{ \App\Services\TaxService::getVatLabel($qEffectiveVatRate) }}:
+                        <div style="font-size: 0.7rem; color: #0A4F78; font-weight: 600;">{{ $qVatModeLabel }}</div>
+                    </td>
+                    <td style="vertical-align: top;">{{ number_format($quotation->tax, 2) }} {{ currency_symbol($quotation->currency ?? null) }}</td>
                 </tr>
                 <tr class="grand-total">
                     <td>{{ app()->getLocale() == 'ar' ? 'المجموع الإجمالي:' : 'Grand Total:' }}</td>

@@ -106,9 +106,9 @@
             @else
                 <div style="display: flex; flex-direction: column; gap: 0.75rem;">
                     @foreach($recentLeads as $lead)
-                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 0.75rem; border-radius: 0.5rem; background: #F8FAFC; border: 1px solid #E2E8F0;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 0.75rem; border-radius: 0.5rem; background: var(--color-bg-subtle); border: 1px solid #E2E8F0;">
                             <div>
-                                <a href="{{ route('admin.crm.leads.show', $lead->id) }}" style="font-weight: 700; font-size: 0.9rem; text-decoration: none; color: #0F172A;">
+                                <a href="{{ route('admin.crm.leads.show', $lead->id) }}" style="font-weight: 700; font-size: 0.9rem; text-decoration: none; color: var(--color-text-primary);">
                                     {{ $lead->full_name }}
                                 </a>
                                 <div style="font-size: 0.75rem; color: #64748B;">
@@ -148,9 +148,9 @@
             @else
                 <div style="display: flex; flex-direction: column; gap: 0.75rem;">
                     @foreach($todayTasks as $task)
-                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 0.75rem; border-radius: 0.5rem; background: #F8FAFC; border: 1px solid #E2E8F0;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 0.75rem; border-radius: 0.5rem; background: var(--color-bg-subtle); border: 1px solid #E2E8F0;">
                             <div>
-                                <div style="font-weight: 700; font-size: 0.85rem; color: #0F172A;">
+                                <div style="font-weight: 700; font-size: 0.85rem; color: var(--color-text-primary);">
                                     <i class="fa-solid fa-tag text-xs text-sky-400 mr-1 ml-1"></i> {{ $task->subject }}
                                 </div>
                                 <div style="font-size: 0.75rem; color: #64748B;">
@@ -180,11 +180,11 @@
             <div style="display: flex; flex-direction: column; gap: 0.75rem;">
                 @forelse($topSources as $source)
                     <div style="display: flex; align-items: center; justify-content: space-between;">
-                        <span style="font-size: 0.85rem; font-weight: 600; color: #334155;">
+                        <span style="font-size: 0.85rem; font-weight: 600; color: var(--color-text-secondary);">
                             <span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: {{ $source->color ?? '#0284C7' }}; margin-right: 0.4rem; margin-left: 0.4rem;"></span>
                             {{ app()->getLocale() === 'ar' ? ($source->name_ar ?: $source->name_en) : ($source->name_en ?: $source->name_ar) }}
                         </span>
-                        <span style="font-weight: 700; font-size: 0.85rem; color: #0F172A; background: #F1F5F9; padding: 0.15rem 0.5rem; border-radius: 0.35rem;">
+                        <span style="font-weight: 700; font-size: 0.85rem; color: var(--color-text-primary); background: var(--color-bg-subtle); padding: 0.15rem 0.5rem; border-radius: 0.35rem;">
                             {{ $source->count }}
                         </span>
                     </div>
@@ -206,9 +206,9 @@
             </div>
             <div style="display: flex; flex-direction: column; gap: 0.75rem;">
                 @forelse($topCampaigns as $camp)
-                    <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 0.75rem; border-radius: 0.5rem; background: #F8FAFC; border: 1px solid #E2E8F0;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 0.75rem; border-radius: 0.5rem; background: var(--color-bg-subtle); border: 1px solid #E2E8F0;">
                         <div>
-                            <div style="font-weight: 700; font-size: 0.85rem; color: #0F172A;">
+                            <div style="font-weight: 700; font-size: 0.85rem; color: var(--color-text-primary);">
                                 {{ $camp->name }}
                             </div>
                             <div style="font-size: 0.75rem; color: #64748B;">

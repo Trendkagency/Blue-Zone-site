@@ -33,7 +33,7 @@
                     (AR)</a>
             @endif
             <span>•</span>
-            <button type="button" onclick="toggleTheme()" style="color: inherit;">🌓
+            <button type="button" onclick="toggleTheme(event)" data-theme-toggle style="color: inherit;">🌓
                 {{ __('app.theme.title') }}</button>
             <span>•</span>
             <a href="{{ route('customer.home') }}" style="color: inherit;">{{ __('app.nav.home') }}</a>

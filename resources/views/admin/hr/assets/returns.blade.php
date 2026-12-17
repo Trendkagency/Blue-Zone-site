@@ -41,13 +41,13 @@
                                 <span style="font-size: 0.75rem; color: #64748B; display: block;">{{ $item->employee?->department?->name }}</span>
                             </td>
                             <td style="padding: 0.75rem 0.5rem;">
-                                <strong style="color: #0F172A;">{{ $item->asset?->name }}</strong>
+                                <strong style="color: var(--color-text-primary);">{{ $item->asset?->name }}</strong>
                                 <span style="font-size: 0.75rem; color: #64748B; display: block; font-family: monospace;">{{ $item->asset?->asset_code }}</span>
                             </td>
                             <td style="padding: 0.75rem 0.5rem; color: #64748B;">{{ $item->assigned_at }}</td>
                             <td style="padding: 0.75rem 0.5rem; color: #059669; font-weight: 700;">{{ $item->returned_at }}</td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155;">
-                                <span style="background: #F1F5F9; padding: 0.2rem 0.5rem; border-radius: 0.25rem; font-weight: 600;">
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary);">
+                                <span style="background: var(--color-bg-subtle); padding: 0.2rem 0.5rem; border-radius: 0.25rem; font-weight: 600;">
                                     {{ $item->condition_on_return ?? 'Inspected & Cleared' }}
                                 </span>
                             </td>

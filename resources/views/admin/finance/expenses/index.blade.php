@@ -259,7 +259,7 @@
         >
             <!-- Semi-transparent backdrop to view underlying figures while positioning -->
             <div 
-                x-show="isOpen"
+                x-cloak x-show="isOpen"
                 x-transition:enter="transition ease-out duration-200"
                 x-transition:enter-start="opacity-0"
                 x-transition:enter-end="opacity-100"
@@ -273,7 +273,7 @@
             <!-- Floating Draggable Modal Window -->
             <div 
                 x-ref="modalBox"
-                x-show="isOpen"
+                x-cloak x-show="isOpen"
                 x-transition:enter="transition cubic-bezier(0.16, 1, 0.3, 1) duration-300"
                 x-transition:enter-start="opacity-0 scale-95"
                 x-transition:enter-end="opacity-100 scale-100"

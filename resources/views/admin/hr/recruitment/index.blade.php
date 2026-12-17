@@ -53,9 +53,9 @@
             </div>
             <div style="display: flex; flex-direction: column; gap: 0.75rem;">
                 @forelse($activeVacancies as $vac)
-                    <div style="padding: 0.75rem; background: #F8FAFC; border-radius: 0.5rem; border: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="padding: 0.75rem; background: var(--color-bg-subtle); border-radius: 0.5rem; border: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center;">
                         <div>
-                            <div style="font-weight: 700; font-size: 0.9rem; color: #1E293B;">{{ $vac->title_en }}</div>
+                            <div style="font-weight: 700; font-size: 0.9rem; color: var(--color-text-primary);">{{ $vac->title_en }}</div>
                             <div style="font-size: 0.75rem; color: #64748B;">
                                 {{ $vac->department?->name_en }} &bull; {{ $vac->openings }} openings
                             </div>
@@ -80,9 +80,9 @@
             </div>
             <div style="display: flex; flex-direction: column; gap: 0.75rem;">
                 @forelse($recentCandidates as $cand)
-                    <div style="padding: 0.75rem; background: #F8FAFC; border-radius: 0.5rem; border: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="padding: 0.75rem; background: var(--color-bg-subtle); border-radius: 0.5rem; border: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center;">
                         <div>
-                            <div style="font-weight: 700; font-size: 0.9rem; color: #1E293B;">{{ $cand->first_name }} {{ $cand->last_name }}</div>
+                            <div style="font-weight: 700; font-size: 0.9rem; color: var(--color-text-primary);">{{ $cand->first_name }} {{ $cand->last_name }}</div>
                             <div style="font-size: 0.75rem; color: #64748B;">{{ $cand->vacancy?->title_en ?? 'General' }} &bull; {{ $cand->phone }}</div>
                         </div>
                         <span class="badge" style="background: #E0E7FF; color: #3730A3; padding: 0.2rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700;">

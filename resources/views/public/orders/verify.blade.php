@@ -109,31 +109,8 @@
         })();
     </script>
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        'bz-navy': '#031827',
-                        'bz-dark': '#062035',
-                        'bz-surface': '#0A2942',
-                        'bz-ocean': '#0A4F78',
-                        'bz-cyan': '#00D2D3',
-                        'bz-sky': '#38BDF8',
-                        'bz-emerald': '#10B981',
-                        'bz-gold': '#F59E0B',
-                    },
-                    fontFamily: {
-                        sans: ['{{ $isAr ? "Cairo" : "Inter" }}', 'sans-serif'],
-                        mono: ['Consolas', 'Monaco', 'Courier New', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Compiled Tailwind CSS via Vite -->
+    @vite(['resources/css/app.css'])
 
     <!-- Dedicated Resilient CSS Stylesheet (Guarantee Zero Layout Shift) -->
     <style>
@@ -688,7 +665,7 @@
 
                     <div class="flex items-center gap-4">
                         <!-- QR Code Frame -->
-                        <div class="w-28 h-28 rounded-2xl bg-white p-2 border-2 border-slate-200 dark:border-slate-700 shadow-md flex-shrink-0 flex items-center justify-center">
+                        <div class="w-28 h-28 rounded-2xl bg-white p-2 border-2 border-slate-200 dark:border-slate-700 shadow-md flex-shrink-0 flex items-center justify-center dark:bg-[#062B49]">
                             <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data={{ urlencode($verificationUrl) }}" alt="Order Verification QR" class="w-full h-full object-contain">
                         </div>
 

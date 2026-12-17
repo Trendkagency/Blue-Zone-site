@@ -41,9 +41,9 @@
                                 </a>
                                 <span style="font-size: 0.75rem; color: #64748B; display: block;">{{ $req->employee?->employee_number }}</span>
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155;">{{ $req->employee?->department?->name }}</td>
-                            <td style="padding: 0.75rem 0.5rem; font-weight: 600; color: #0F172A;">{{ $req->leaveType?->name ?? 'Annual' }}</td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155;">{{ $req->start_date }} &ndash; {{ $req->end_date }}</td>
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary);">{{ $req->employee?->department?->name }}</td>
+                            <td style="padding: 0.75rem 0.5rem; font-weight: 600; color: var(--color-text-primary);">{{ $req->leaveType?->name ?? 'Annual' }}</td>
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary);">{{ $req->start_date }} &ndash; {{ $req->end_date }}</td>
                             <td style="padding: 0.75rem 0.5rem;">
                                 <strong style="color: #0284C7; font-family: monospace; font-size: 0.9rem;">{{ $req->total_days }} days</strong>
                             </td>

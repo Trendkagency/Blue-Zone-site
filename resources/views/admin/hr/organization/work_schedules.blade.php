@@ -35,19 +35,19 @@
                 </div>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1rem; font-size: 0.85rem;">
-                    <div style="background: #F8FAFC; padding: 0.5rem; border-radius: 0.375rem;">
+                    <div style="background: var(--color-bg-subtle); padding: 0.5rem; border-radius: 0.375rem;">
                         <span style="color: #64748B; font-size: 0.75rem; display: block;">Shift Hours</span>
                         <strong>{{ substr($sched->start_time, 0, 5) }} &ndash; {{ substr($sched->end_time, 0, 5) }}</strong>
                     </div>
-                    <div style="background: #F8FAFC; padding: 0.5rem; border-radius: 0.375rem;">
+                    <div style="background: var(--color-bg-subtle); padding: 0.5rem; border-radius: 0.375rem;">
                         <span style="color: #64748B; font-size: 0.75rem; display: block;">Working Hours</span>
                         <strong>{{ $sched->working_hours }} hrs / day</strong>
                     </div>
-                    <div style="background: #F8FAFC; padding: 0.5rem; border-radius: 0.375rem;">
+                    <div style="background: var(--color-bg-subtle); padding: 0.5rem; border-radius: 0.375rem;">
                         <span style="color: #64748B; font-size: 0.75rem; display: block;">Grace Period</span>
                         <strong>{{ $sched->grace_minutes }} mins</strong>
                     </div>
-                    <div style="background: #F8FAFC; padding: 0.5rem; border-radius: 0.375rem;">
+                    <div style="background: var(--color-bg-subtle); padding: 0.5rem; border-radius: 0.375rem;">
                         <span style="color: #64748B; font-size: 0.75rem; display: block;">Break Time</span>
                         <strong>{{ $sched->break_minutes }} mins</strong>
                     </div>
@@ -67,7 +67,7 @@
                 </div>
             </div>
         @empty
-            <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; background: #ffffff; border-radius: 0.75rem; border: 1px dashed #CBD5E1;">
+            <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; background: var(--color-bg-surface); border-radius: 0.75rem; border: 1px dashed #CBD5E1;">
                 <i class="fa-solid fa-calendar-xmark text-3xl text-slate-300 mb-2"></i>
                 <p style="color: #64748B; margin: 0;">No work schedules established yet.</p>
             </div>
@@ -76,7 +76,7 @@
 
     <!-- Add Schedule Modal -->
     <div class="bz-inline-modal" data-bz-modal id="addSchedModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
-        <div style="background: #ffffff; border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 500px;">
+        <div style="background: var(--color-bg-surface); border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 500px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
                 <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">Add Work Schedule</h3>
                 <button type="button" onclick="document.getElementById('addSchedModal').style.display='none'" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">&times;</button>

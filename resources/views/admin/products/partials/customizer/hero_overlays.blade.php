@@ -1,12 +1,73 @@
 @php
     $hoData = $heroOverlaysData ?? [];
+    $hhData = $secData['hero_header'] ?? [];
     $watermarkEnabled = !isset($hoData['watermark_enabled']) || (bool) $hoData['watermark_enabled'];
-    $watermarkEn = $hoData['watermark_en'] ?? 'A Sharper You';
-    $watermarkAr = $hoData['watermark_ar'] ?? 'نسخة أكثر صفاءً وتركيزاً';
+    $watermarkEn = $secData['hero_overlays']['watermark_en'] ?? ($hoData['watermark_en'] ?? '');
+    $watermarkAr = $secData['hero_overlays']['watermark_ar'] ?? ($hoData['watermark_ar'] ?? '');
     $badges = $hoData['badges'] ?? [];
 @endphp
 
 <div class="space-y-6">
+    <!-- Hero Navigation, Breadcrumb & Rating Labels (Per-Product Editable Texts) -->
+    <div class="p-5 rounded-2xl bg-white dark:bg-[#031827] border-2 border-slate-200 dark:border-slate-700/80 shadow-sm space-y-4">
+        <div class="flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+            <span class="w-8 h-8 rounded-xl bg-sky-500/10 text-sky-600 flex items-center justify-center text-sm font-black">
+                <i class="fa-solid fa-compass"></i>
+            </span>
+            <div>
+                <h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">
+                    {{ $isAr ? 'نصوص شريط التنقل والتقييم أعلى الصفحة (Hero Navigation & Labels)' : 'Hero Navigation, Breadcrumbs & Rating Labels' }}
+                </h4>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                    {{ $isAr ? 'تعديل نصوص زر العودة، مسار التنقل (Breadcrumb)، نص التقييمات، وملصق SKU — اتركها فارغة للنص الافتراضي' : 'Override Back button, Breadcrumbs, Verified Reviews text, and SKU label (leave blank for defaults)' }}
+                </p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Back Button (EN):</label>
+                <input type="text" name="section_settings[hero_header][back_to_products_en]" value="{{ $hhData['back_to_products_en'] ?? '' }}" placeholder="BACK TO PRODUCTS" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-mono">
+            </div>
+            <div>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">زر العودة للمتجر (AR):</label>
+                <input type="text" name="section_settings[hero_header][back_to_products_ar]" value="{{ $hhData['back_to_products_ar'] ?? '' }}" dir="rtl" placeholder="العودة لكتالوج المستحضرات" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal">
+            </div>
+            <div>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Breadcrumb Home (EN):</label>
+                <input type="text" name="section_settings[hero_header][breadcrumb_home_en]" value="{{ $hhData['breadcrumb_home_en'] ?? '' }}" placeholder="HOME" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-mono">
+            </div>
+            <div>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">مسار الرئيسية (AR):</label>
+                <input type="text" name="section_settings[hero_header][breadcrumb_home_ar]" value="{{ $hhData['breadcrumb_home_ar'] ?? '' }}" dir="rtl" placeholder="الرئيسية" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal">
+            </div>
+            <div>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Breadcrumb Catalog (EN):</label>
+                <input type="text" name="section_settings[hero_header][breadcrumb_products_en]" value="{{ $hhData['breadcrumb_products_en'] ?? '' }}" placeholder="PRODUCTS" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-mono">
+            </div>
+            <div>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">مسار المتجر (AR):</label>
+                <input type="text" name="section_settings[hero_header][breadcrumb_products_ar]" value="{{ $hhData['breadcrumb_products_ar'] ?? '' }}" dir="rtl" placeholder="المتجر" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal">
+            </div>
+            <div>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Reviews Label (EN):</label>
+                <input type="text" name="section_settings[hero_header][reviews_label_en]" value="{{ $hhData['reviews_label_en'] ?? '' }}" placeholder="Verified Clinical Reviews" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white">
+            </div>
+            <div>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">نص التقييمات (AR):</label>
+                <input type="text" name="section_settings[hero_header][reviews_label_ar]" value="{{ $hhData['reviews_label_ar'] ?? '' }}" dir="rtl" placeholder="تقييم سريري معتمد" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal">
+            </div>
+            <div>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">SKU Prefix Label (EN):</label>
+                <input type="text" name="section_settings[hero_header][sku_label_en]" value="{{ $hhData['sku_label_en'] ?? '' }}" placeholder="SKU:" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-mono">
+            </div>
+            <div>
+                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">ملصق الرمز (AR):</label>
+                <input type="text" name="section_settings[hero_header][sku_label_ar]" value="{{ $hhData['sku_label_ar'] ?? '' }}" dir="rtl" placeholder="رمز المنتج:" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal">
+            </div>
+        </div>
+    </div>
+
     <!-- Watermark Settings Box -->
     <div class="p-5 rounded-2xl bg-white dark:bg-[#031827] border-2 border-slate-200 dark:border-slate-700/80 shadow-sm space-y-4">
         <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">

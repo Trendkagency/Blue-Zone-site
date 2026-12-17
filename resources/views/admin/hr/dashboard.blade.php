@@ -234,7 +234,7 @@
                 <span style="font-size: 0.8rem; font-weight: 600; color: #64748B;">{{ __('hr.resigned_employees') }}</span>
                 <i class="fa-solid fa-door-open text-slate-400 text-lg"></i>
             </div>
-            <div style="font-size: 1.6rem; font-weight: 800; color: #475569;">{{ $resignedEmployees }}</div>
+            <div style="font-size: 1.6rem; font-weight: 800; color: var(--color-text-secondary);">{{ $resignedEmployees }}</div>
             <div style="font-size: 0.75rem; color: #64748B; margin-top: 0.25rem;">Completed offboardings</div>
         </div>
 
@@ -257,7 +257,7 @@
                 <h3 style="font-size: 0.95rem; font-weight: 700; margin: 0; color: var(--text-color, #1E293B);">
                     <i class="fa-solid fa-sitemap text-sky-500 mr-2 ml-2"></i> Employees by Department
                 </h3>
-                <span class="badge" style="font-size: 0.75rem; background: #F1F5F9; color: #475569; padding: 0.2rem 0.5rem; border-radius: 0.25rem;">Active</span>
+                <span class="badge" style="font-size: 0.75rem; background: var(--color-bg-subtle); color: var(--color-text-secondary); padding: 0.2rem 0.5rem; border-radius: 0.25rem;">Active</span>
             </div>
             <div style="display: flex; flex-direction: column; gap: 0.75rem;">
                 @forelse($departmentsChart as $dept)

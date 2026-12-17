@@ -1,22 +1,26 @@
 @php
+    $bbRaw = $secData['buy_box'] ?? [];
     $bbData = $buyBoxData ?? [];
-    $stockStatusEn = $bbData['stock_status_en'] ?? 'In Stock • Cold-Chain Ready';
-    $stockStatusAr = $bbData['stock_status_ar'] ?? 'متوفر في المستودع • جاهز للشحن المبرد';
-    $saveBadgeEn = $bbData['save_badge_en'] ?? 'SAVE 15% TODAY';
-    $saveBadgeAr = $bbData['save_badge_ar'] ?? 'وفّر 15% اليوم';
+    $stockStatusEn = $bbRaw['stock_status_en'] ?? '';
+    $stockStatusAr = $bbRaw['stock_status_ar'] ?? '';
+    $saveBadgeEn = $bbRaw['save_badge_en'] ?? '';
+    $saveBadgeAr = $bbRaw['save_badge_ar'] ?? '';
+    $qtyLabelEn = $bbRaw['qty_label_en'] ?? '';
+    $qtyLabelAr = $bbRaw['qty_label_ar'] ?? '';
 
-    $btnAddCartEn = $bbData['btn_add_cart_en'] ?? 'ADD TO CLINICAL PROTOCOL';
-    $btnAddCartAr = $bbData['btn_add_cart_ar'] ?? 'إضافة إلى السلة والبروتوكول';
-    $btnBuyNowEn = $bbData['btn_buy_now_en'] ?? 'ORDER & INSTANT CHECKOUT';
-    $btnBuyNowAr = $bbData['btn_buy_now_ar'] ?? 'طلب المستحضر والشراء السريع';
-    $ctaSubtextEn = $bbData['cta_subtext_en'] ?? 'Clinically Verified Formulation • 100% Purity';
-    $ctaSubtextAr = $bbData['cta_subtext_ar'] ?? 'تركيبة سريرية موثقة • نقاء دوائي 100%';
+    $btnAddCartEn = $bbRaw['btn_add_cart_en'] ?? '';
+    $btnAddCartAr = $bbRaw['btn_add_cart_ar'] ?? '';
+    $showBuyNow = !empty($bbRaw['show_buy_now']);
+    $btnBuyNowEn = $bbRaw['btn_buy_now_en'] ?? '';
+    $btnBuyNowAr = $bbRaw['btn_buy_now_ar'] ?? '';
+    $ctaSubtextEn = $bbRaw['cta_subtext_en'] ?? '';
+    $ctaSubtextAr = $bbRaw['cta_subtext_ar'] ?? '';
 
     $guaranteeDays = $bbData['guarantee_days'] ?? 30;
-    $guaranteeTitleEn = $bbData['guarantee_title_en'] ?? 'Satisfaction Guarantee:';
-    $guaranteeTitleAr = $bbData['guarantee_title_ar'] ?? 'ضمان الرضا الطبي:';
-    $guaranteeTextEn = $bbData['guarantee_text_en'] ?? '30-Day Clinical Refund';
-    $guaranteeTextAr = $bbData['guarantee_text_ar'] ?? '30 يوماً استرداد كامل';
+    $guaranteeTitleEn = $bbRaw['guarantee_title_en'] ?? '';
+    $guaranteeTitleAr = $bbRaw['guarantee_title_ar'] ?? '';
+    $guaranteeTextEn = $bbRaw['guarantee_text_en'] ?? '';
+    $guaranteeTextAr = $bbRaw['guarantee_text_ar'] ?? '';
 
     $trustBadges = $bbData['trust_badges'] ?? [];
 @endphp
@@ -89,6 +93,14 @@
                        placeholder="وفّر 15% اليوم"
                        class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal shadow-inner">
             </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Quantity Label (EN):</label>
+                <input type="text" name="section_settings[buy_box][qty_label_en]" value="{{ $qtyLabelEn }}" placeholder="QUANTITY:" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-mono shadow-inner">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">نص الكمية (AR):</label>
+                <input type="text" name="section_settings[buy_box][qty_label_ar]" value="{{ $qtyLabelAr }}" dir="rtl" placeholder="الكمية:" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal shadow-inner">
+            </div>
         </div>
     </div>
 
@@ -131,6 +143,16 @@
                        dir="rtl" 
                        placeholder="إضافة إلى السلة والبروتوكول"
                        class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal font-bold shadow-inner">
+            </div>
+            <div class="sm:col-span-2 flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-[#062B49]/50 border border-slate-200 dark:border-slate-700">
+                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">
+                    {{ $isAr ? 'إظهار زر «الشراء السريع المباشر» بجانب زر السلة' : 'Show secondary "Instant Buy Now" button beside Add to Cart' }}
+                </span>
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                    <input type="hidden" name="section_settings[buy_box][show_buy_now]" value="0">
+                    <input type="checkbox" name="section_settings[buy_box][show_buy_now]" value="1" {{ $showBuyNow ? 'checked' : '' }} class="w-4 h-4 rounded text-emerald-600">
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-300">{{ $isAr ? 'تفعيل' : 'Enable' }}</span>
+                </label>
             </div>
             <div>
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
@@ -259,6 +281,7 @@
         </div>
 
         <div class="space-y-3" id="trustBadgesList">
+            <input type="hidden" name="section_settings[buy_box][trust_badges_present]" value="1">
             @foreach($trustBadges as $idx => $tb)
                 <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 trust-badge-row" data-index="{{ $idx }}">
                     <input type="hidden" name="section_settings[buy_box][trust_badges][{{ $idx }}][icon]" value="{{ $tb['icon'] ?? 'fa-check-double' }}">

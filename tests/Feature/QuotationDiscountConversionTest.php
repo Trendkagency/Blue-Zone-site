@@ -260,4 +260,98 @@ class QuotationDiscountConversionTest extends TestCase
         $this->assertEquals(59.15, (float) $order->tax);
         $this->assertEquals(481.65, (float) $order->total);
     }
+
+    public function test_product_unit_price_is_locked_server_side_while_custom_service_stays_editable_and_vat_modes_work(): void
+    {
+        Setting::set('tax_percentage', '15', 'tax', 'float');
+        Setting::set('currency', 'EGP', 'general', 'string');
+
+        // Attempt to tamper product unit_price (send 1.00 instead of DB 450.00), add custom service at 100.00, VAT before discount
+        $res = $this->actingAs($this->admin, 'web')->post(route('admin.sales.quotations.store'), [
+            'customer_id' => $this->customer->id,
+            'customer_name' => $this->customer->name,
+            'date' => now()->toDateString(),
+            'vat_enabled' => 1,
+            'vat_mode' => 'before_discount',
+            'vat_rate' => 14,
+            'extra_discount_type' => 'fixed',
+            'extra_discount_value' => 50,
+            'items' => [
+                [
+                    'product_id' => $this->product->id,
+                    'item_name' => 'Blue Joint',
+                    'item_type' => 'product',
+                    'quantity' => 2,
+                    'unit_price' => 1.00, // tampered! Must be locked to 450.00
+                    'discount_type' => 'percentage',
+                    'discount' => 10,
+                    'disc_2' => 0,
+                ],
+                [
+                    'product_id' => null,
+                    'item_name' => 'Clinical Consultation',
+                    'item_type' => 'service',
+                    'quantity' => 1,
+                    'unit_price' => 100.00, // custom service allowed
+                    'discount_type' => 'fixed',
+                    'discount' => 0,
+                    'disc_2' => 0,
+                ],
+            ],
+        ]);
+
+        $res->assertRedirect();
+        $res->assertSessionHasNoErrors();
+
+        $quotation = Quotation::with('items')->latest('id')->firstOrFail();
+        $productItem = $quotation->items->firstWhere('product_id', $this->product->id);
+        $serviceItem = $quotation->items->firstWhere('product_id', null);
+
+        $this->assertEquals(450.00, (float) $productItem->unit_price);
+        $this->assertEquals(100.00, (float) $serviceItem->unit_price);
+        $this->assertTrue((bool) $quotation->vat_enabled);
+        $this->assertSame('before_discount', $quotation->vat_mode);
+        $this->assertEquals(14.00, (float) $quotation->vat_rate);
+
+        // Gross = 900 + 100 = 1000; Line disc = 90; Extra = 50 -> Total disc = 140; VAT 14% on 1000 = 140; Total = 860 + 140 = 1000
+        $this->assertEquals(1000.00, (float) $quotation->subtotal);
+        $this->assertEquals(140.00, (float) $quotation->discount);
+        $this->assertEquals(140.00, (float) $quotation->tax);
+        $this->assertEquals(1000.00, (float) $quotation->total);
+
+        // Update catalog product price to 500.00 and edit quotation WITHOUT use_current_price -> snapshot (450.00) must remain frozen
+        $this->product->update(['price' => 500.00]);
+
+        $editRes = $this->actingAs($this->admin, 'web')->put(route('admin.sales.quotations.update', $quotation->id), [
+            'customer_id' => $this->customer->id,
+            'customer_name' => $this->customer->name,
+            'date' => now()->toDateString(),
+            'vat_enabled' => 0,
+            'vat_mode' => 'after_discount',
+            'vat_rate' => 14,
+            'extra_discount_type' => 'fixed',
+            'extra_discount_value' => 0,
+            'items' => [
+                [
+                    'quotation_item_id' => $productItem->id,
+                    'use_current_price' => 0,
+                    'product_id' => $this->product->id,
+                    'item_name' => 'Blue Joint',
+                    'item_type' => 'product',
+                    'quantity' => 1,
+                    'unit_price' => 999.00, // ignored — snapshot 450.00 kept
+                    'discount_type' => 'fixed',
+                    'discount' => 0,
+                    'disc_2' => 0,
+                ],
+            ],
+        ]);
+
+        $editRes->assertRedirect();
+        $quotation->refresh()->load('items');
+        $this->assertEquals(450.00, (float) $quotation->items->first()->unit_price);
+        $this->assertFalse((bool) $quotation->vat_enabled);
+        $this->assertEquals(0.00, (float) $quotation->tax);
+        $this->assertEquals(450.00, (float) $quotation->total);
+    }
 }

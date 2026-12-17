@@ -20,48 +20,14 @@
         })();
     </script>
 
-    <!-- Suppress Tailwind CDN production warning in browser console -->
-    <script>
-        (function() {
-            const originalWarn = console.warn;
-            console.warn = function(...args) {
-                if (args[0] && typeof args[0] === 'string' && args[0].includes('cdn.tailwindcss.com should not be used in production')) {
-                    return;
-                }
-                originalWarn.apply(console, args);
-            };
-        })();
-    </script>
+    <!-- Compiled Tailwind CSS via Vite -->
+    @vite(['resources/css/app.css'])
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        bz: {
-                            50: '#f0f7fb',
-                            100: '#dfedf6',
-                            500: '#2a8fc2',
-                            600: '#0a4f78',
-                            700: '#083f61',
-                            800: '#062b49',
-                            900: '#031827',
-                            950: '#02101c',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    
-    <!-- Google Fonts & Font Awesome -->
+    <!-- Google Fonts & Local Font Awesome -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="{{ asset('vendor/fontawesome/css/all.min.css') }}" />
 
     <style>
         html, body {
@@ -170,7 +136,7 @@
                     </button>
 
                     <!-- Theme Mode Toggle Button (Light/Dark) -->
-                    <button type="button" onclick="toggleTheme()" id="theme-toggle-btn" class="w-8 h-8 sm:w-auto p-1.5 sm:px-3 sm:py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-200 transition text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm" title="Toggle Light/Dark Theme">
+                    <button type="button" onclick="toggleTheme(event)" id="theme-toggle-btn" class="w-8 h-8 sm:w-auto p-1.5 sm:px-3 sm:py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-200 transition text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm" title="Toggle Light/Dark Theme">
                         <i id="theme-toggle-icon" class="fa-solid fa-sun text-amber-500 text-xs sm:text-sm"></i>
                         <span id="theme-toggle-text" class="hidden md:inline text-[11px]">Light Mode</span>
                     </button>
@@ -1681,11 +1647,89 @@
             applyTheme(isLight ? 'light' : 'dark');
         }
 
-        function toggleTheme() {
-            const isDark = document.documentElement.classList.contains('dark');
+        let mrThemeTransition = null;
+        let mrThemeCleanupTimer = null;
+
+        function clearMrThemeSwitching() {
+            if (mrThemeCleanupTimer !== null) {
+                clearTimeout(mrThemeCleanupTimer);
+                mrThemeCleanupTimer = null;
+            }
+            document.documentElement.classList.remove('bz-theme-switching');
+        }
+
+        function toggleTheme(evt) {
+            const root = document.documentElement;
+            const isDark = root.classList.contains('dark');
             const targetTheme = isDark ? 'light' : 'dark';
+            const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            const persistTheme = function() {
+                try { localStorage.setItem('bz_mr_theme', targetTheme); } catch (_) {}
+            };
+
+            if (typeof document.startViewTransition === 'function' && !prefersReducedMotion) {
+                if (mrThemeTransition && typeof mrThemeTransition.skipTransition === 'function') {
+                    try { mrThemeTransition.skipTransition(); } catch (_) {}
+                }
+                clearMrThemeSwitching();
+
+                const e = evt || window.event;
+                let x = Math.round(window.innerWidth / 2);
+                let y = 0;
+                if (e && typeof e.clientX === 'number' && typeof e.clientY === 'number' && (e.clientX !== 0 || e.clientY !== 0)) {
+                    x = e.clientX;
+                    y = e.clientY;
+                } else {
+                    const btn = document.getElementById('theme-toggle-btn');
+                    if (btn) {
+                        const rect = btn.getBoundingClientRect();
+                        x = rect.left + rect.width / 2;
+                        y = rect.top + rect.height / 2;
+                    }
+                }
+                const endRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+                root.classList.add('bz-theme-switching');
+                mrThemeCleanupTimer = setTimeout(clearMrThemeSwitching, 750);
+
+                const transition = document.startViewTransition(() => {
+                    applyTheme(targetTheme);
+                });
+                mrThemeTransition = transition;
+
+                transition.ready.then(() => {
+                    document.documentElement.animate(
+                        {
+                            clipPath: [
+                                `circle(0px at ${x}px ${y}px)`,
+                                `circle(${endRadius}px at ${x}px ${y}px)`
+                            ]
+                        },
+                        {
+                            duration: 420,
+                            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                            pseudoElement: '::view-transition-new(root)'
+                        }
+                    );
+                }).catch(() => {});
+
+                transition.finished.finally(() => {
+                    if (mrThemeTransition === transition) mrThemeTransition = null;
+                    clearMrThemeSwitching();
+                });
+
+                requestAnimationFrame(persistTheme);
+                return;
+            }
+
+            clearMrThemeSwitching();
+            root.classList.add('bz-theme-switching');
             applyTheme(targetTheme);
-            localStorage.setItem('bz_mr_theme', targetTheme);
+            void root.offsetHeight;
+            mrThemeCleanupTimer = setTimeout(clearMrThemeSwitching, 120);
+            requestAnimationFrame(() => requestAnimationFrame(clearMrThemeSwitching));
+            persistTheme();
         }
 
         function applyTheme(theme) {
@@ -1696,11 +1740,13 @@
             if (theme === 'dark') {
                 document.documentElement.classList.add('dark');
                 document.documentElement.classList.remove('light');
+                document.documentElement.style.colorScheme = 'dark';
                 if (icon) icon.className = 'fa-solid fa-sun text-amber-400 text-sm';
                 if (text) text.innerText = isAr ? 'الوضع النهاري' : 'Light Mode';
             } else {
                 document.documentElement.classList.remove('dark');
                 document.documentElement.classList.add('light');
+                document.documentElement.style.colorScheme = 'light';
                 if (icon) icon.className = 'fa-solid fa-moon text-indigo-600 text-sm';
                 if (text) text.innerText = isAr ? 'الوضع الليلي' : 'Dark Mode';
             }

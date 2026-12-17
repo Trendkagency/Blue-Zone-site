@@ -17,8 +17,8 @@
             'has_custom_content' => false,
             'default_badge_en' => '',
             'default_badge_ar' => '',
-            'default_title_en' => '',
-            'default_title_ar' => '',
+            'default_title_en' => 'Hero Visual Overlays & Watermark Studio',
+            'default_title_ar' => 'شارات المعرض الصوري والعلامة المائية العائمة',
             'description_en' => 'Dynamic floating badges (HPLC seal, clinical benefits) and stylized background watermark on the hero product image.',
             'description_ar' => 'الشارات العائمة التفاعلية فوق صورة المنتج (ختم النقاء HPLC، الفوائد الطبية) والعلامة المائية الخلفية.',
         ],
@@ -165,10 +165,10 @@
             'has_open_state' => true,
             'default_open' => false,
             'has_custom_content' => true,
-            'default_badge_en' => $detailsSettings['pdetail_sec6_badge_en'] ?? 'cGMP Certified Formulations',
-            'default_badge_ar' => $detailsSettings['pdetail_sec6_badge_ar'] ?? 'الاعتمادات الدوائية الموثقة',
-            'default_title_en' => $detailsSettings['pdetail_sec6_title_en'] ?? 'Bio-Certifications & Quality Assurances',
-            'default_title_ar' => $detailsSettings['pdetail_sec6_title_ar'] ?? 'شهادات الجودة، الاعتمادات الدوائية وتراخيص cGMP',
+            'default_badge_en' => $detailsSettings['pdetail_sec6_badge_en'] ?? 'Batch Certification',
+            'default_badge_ar' => $detailsSettings['pdetail_sec6_badge_ar'] ?? 'بيانات التوثيق والضمان',
+            'default_title_en' => $detailsSettings['pdetail_sec6_title_en'] ?? 'Monograph & Supply Specifications',
+            'default_title_ar' => $detailsSettings['pdetail_sec6_title_ar'] ?? 'المواصفات الفنية، التعبئة وضمان النقاء',
             'description_en' => 'Displays ISO/cGMP certification badges, third-party lab assay reports, and quality audits.',
             'description_ar' => 'يعرض شهادات الاعتماد العالمية، معايير cGMP، واختبارات النقاء المخبرية.',
         ],
@@ -185,8 +185,8 @@
             'has_custom_content' => false,
             'default_badge_en' => '',
             'default_badge_ar' => '',
-            'default_title_en' => '',
-            'default_title_ar' => '',
+            'default_title_en' => $detailsSettings['pdetail_buy_box_title_en'] ?? 'Order & Quick Checkout',
+            'default_title_ar' => $detailsSettings['pdetail_buy_box_title_ar'] ?? 'طلب المستحضر والشراء السريع',
             'description_en' => 'The primary commercial action area: dynamic pricing, quantity selector, add-to-cart, and stock status.',
             'description_ar' => 'منطقة الطلب المباشر: التسعير، محدد الكمية، وزر الإضافة لسلة التسوق.',
         ],
@@ -221,8 +221,8 @@
             'has_custom_content' => false,
             'default_badge_en' => '',
             'default_badge_ar' => '',
-            'default_title_en' => '',
-            'default_title_ar' => '',
+            'default_title_en' => 'Storefront Footer & Regulatory Trust Studio',
+            'default_title_ar' => 'تذييل صفحة المنتج وشريط الاستشارة والإخلاء الطبي',
             'description_en' => 'Controls footer visibility on the product page, custom brand mission tagline, medical disclaimer, and optional consultation CTA banner.',
             'description_ar' => 'التحكم في ظهور الفوتر بصفحة المنتج، صياغة رسالة العلامة التجارية المخصصة، إخلاء المسؤولية الطبية، وشريط الاستشارة السريرية.',
         ],
@@ -242,6 +242,7 @@
     $footerData = $prodModel ? $prodModel->getFooterConfig() : [];
 @endphp
 
+@pushOnce('styles')
 <style>
     /* ==========================================================
        BLUE ZONE DUAL-PANE SECTION CUSTOMIZER & BUNDLE STUDIO
@@ -424,6 +425,7 @@
         border: 8px solid #062B49;
     }
 </style>
+@endPushOnce
 
 <div class="space-y-6 pb-40">
     <!-- ==========================================================
@@ -557,10 +559,19 @@
                     $contentMobileEn = $sConf['custom_content_mobile_en'] ?? '';
                     $contentMobileAr = $sConf['custom_content_mobile_ar'] ?? '';
 
-                    $titleEn = $sConf['title_en'] ?? '';
-                    $titleAr = $sConf['title_ar'] ?? '';
+                    $titleEn = $sConf['title_en'] ?? ($sKey === 'protocol_durations' ? ($sConf['heading_en'] ?? '') : '');
+                    $titleAr = $sConf['title_ar'] ?? ($sKey === 'protocol_durations' ? ($sConf['heading_ar'] ?? '') : '');
+                    $subtitleEn = $sConf['subtitle_en'] ?? ($sKey === 'protocol_durations' ? ($sConf['subheading_en'] ?? '') : '');
+                    $subtitleAr = $sConf['subtitle_ar'] ?? ($sKey === 'protocol_durations' ? ($sConf['subheading_ar'] ?? '') : '');
                     $badgeEn = $sConf['badge_en'] ?? '';
                     $badgeAr = $sConf['badge_ar'] ?? '';
+                    $hasCustomTitle = trim((string) $titleEn) !== '' || trim((string) $titleAr) !== '';
+                    $cardDisplayTitle = $isAr
+                        ? (trim((string) $titleAr) !== '' ? $titleAr : (trim((string) $titleEn) !== '' ? $titleEn : $sDef['name_ar']))
+                        : (trim((string) $titleEn) !== '' ? $titleEn : (trim((string) $titleAr) !== '' ? $titleAr : $sDef['name_en']));
+                    $cardDisplaySubtitle = $isAr
+                        ? (trim((string) $subtitleAr) !== '' ? $subtitleAr : (trim((string) $subtitleEn) !== '' ? $subtitleEn : $sDef['description_ar']))
+                        : (trim((string) $subtitleEn) !== '' ? $subtitleEn : (trim((string) $subtitleAr) !== '' ? $subtitleAr : $sDef['description_en']));
 
                     // Protocol Bundle Data for section 'related'
                     $bundleConf = ($sKey === 'related') ? ($sConf['bundle'] ?? []) : [];
@@ -606,6 +617,12 @@
                                             {{ $sKey }}
                                         </span>
 
+                                        <span id="card-custom-title-pill-{{ $sKey }}"
+                                              class="{{ $hasCustomTitle ? 'inline-flex' : 'hidden' }} items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-[10px] font-black tracking-wide">
+                                            <i class="fa-solid fa-pen-nib text-[8px]"></i>
+                                            <span>{{ $isAr ? 'عنوان مخصص' : 'Custom Title' }}</span>
+                                        </span>
+
                                         @if($sKey === 'related' && $bundleEnabled)
                                             <span class="px-2.5 py-0.5 rounded-full bg-pink-500/15 text-pink-600 dark:text-pink-400 border border-pink-500/30 text-[10px] font-black tracking-wide flex items-center gap-1">
                                                 <i class="fa-solid fa-sparkles text-[8px]"></i>
@@ -614,12 +631,22 @@
                                         @endif
                                     </div>
 
-                                    <!-- Section Title (Bold, High-Contrast, Senior Design) -->
-                                    <h3 class="text-base sm:text-lg font-black text-[#031827] dark:text-[#F6F5EF] tracking-tight leading-snug break-words">
-                                        {{ $isAr ? $sDef['name_ar'] : $sDef['name_en'] }}
+                                    <!-- Section Title (Live-Synced Custom Title or System Default) -->
+                                    <h3 id="card-title-{{ $sKey }}"
+                                        data-default-en="{{ $sDef['name_en'] }}"
+                                        data-default-ar="{{ $sDef['name_ar'] }}"
+                                        class="text-base sm:text-lg font-black text-[#031827] dark:text-[#F6F5EF] tracking-tight leading-snug break-words">
+                                        {{ $cardDisplayTitle }}
                                     </h3>
-                                    <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed hidden sm:block font-medium">
-                                        {{ $isAr ? $sDef['description_ar'] : $sDef['description_en'] }}
+                                    <div id="card-default-title-hint-{{ $sKey }}"
+                                         class="{{ $hasCustomTitle ? 'block' : 'hidden' }} text-[10px] font-mono text-slate-400 dark:text-slate-500 mt-0.5">
+                                        {{ $isAr ? 'القسم الافتراضي: ' . $sDef['name_ar'] : 'Default slot: ' . $sDef['name_en'] }}
+                                    </div>
+                                    <p id="card-subtitle-{{ $sKey }}"
+                                       data-default-en="{{ $sDef['description_en'] }}"
+                                       data-default-ar="{{ $sDef['description_ar'] }}"
+                                       class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed hidden sm:block font-medium">
+                                        {{ $cardDisplaySubtitle }}
                                     </p>
                                 </div>
                             </div>
@@ -881,6 +908,85 @@
                                                class="w-full px-4 py-2.5 text-xs font-tajawal font-bold rounded-xl border-2 border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white focus:border-[#67B34A] focus:ring-4 focus:ring-[#67B34A]/15 transition-all outline-none shadow-inner">
                                     </div>
                                 </div>
+
+                                <!-- Subtitle & Section Tag Overrides (EN / AR) -->
+                                @php
+                                    $secRawConf = $secData[$sKey] ?? [];
+                                @endphp
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                                            {{ $isAr ? 'العنوان الفرعي للقسم (EN):' : 'Section Subtitle (EN):' }}
+                                        </label>
+                                        <input type="text" name="section_settings[{{ $sKey }}][subtitle_en]"
+                                               value="{{ $secRawConf['subtitle_en'] ?? '' }}"
+                                               placeholder="Optional section subtitle..."
+                                               class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                                            {{ $isAr ? 'العنوان الفرعي للقسم (AR):' : 'Section Subtitle (AR):' }}
+                                        </label>
+                                        <input type="text" name="section_settings[{{ $sKey }}][subtitle_ar]"
+                                               value="{{ $secRawConf['subtitle_ar'] ?? '' }}"
+                                               dir="rtl"
+                                               placeholder="عنوان فرعي اختياري للقسم..."
+                                               class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal">
+                                    </div>
+                                    @if(in_array($sKey, ['sec1','sec2','sec3','sec4','sec5','sec6'], true))
+                                        <div>
+                                            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Section Tag (EN):</label>
+                                            <input type="text" name="section_settings[{{ $sKey }}][section_tag_en]" value="{{ $secRawConf['section_tag_en'] ?? '' }}" placeholder="SECTION {{ $sDef['num'] }}" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-mono">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">وسم القسم (AR):</label>
+                                            <input type="text" name="section_settings[{{ $sKey }}][section_tag_ar]" value="{{ $secRawConf['section_tag_ar'] ?? '' }}" dir="rtl" placeholder="القسم {{ $sDef['num'] }}" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal">
+                                        </div>
+                                    @endif
+                                    @if($sKey === 'dossier')
+                                        <div>
+                                            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Expand All Button (EN):</label>
+                                            <input type="text" name="section_settings[dossier][expand_all_en]" value="{{ $secRawConf['expand_all_en'] ?? '' }}" placeholder="Expand All" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">زر توسيع الكل (AR):</label>
+                                            <input type="text" name="section_settings[dossier][expand_all_ar]" value="{{ $secRawConf['expand_all_ar'] ?? '' }}" dir="rtl" placeholder="توسيع الكل" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">Collapse All Button (EN):</label>
+                                            <input type="text" name="section_settings[dossier][collapse_all_en]" value="{{ $secRawConf['collapse_all_en'] ?? '' }}" placeholder="Collapse All" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">زر طي الكل (AR):</label>
+                                            <input type="text" name="section_settings[dossier][collapse_all_ar]" value="{{ $secRawConf['collapse_all_ar'] ?? '' }}" dir="rtl" placeholder="طي الكل" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal">
+                                        </div>
+                                    @endif
+                                </div>
+
+                                @if(!empty($sDef['has_custom_content']))
+                                    @php
+                                        $ccEnabled = !empty($secRawConf['custom_content_enabled']);
+                                    @endphp
+                                    <div class="mt-3 p-4 rounded-2xl bg-white dark:bg-[#031827] border border-slate-200 dark:border-slate-700 space-y-3">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="text-xs font-black text-slate-800 dark:text-slate-200">
+                                                <i class="fa-solid fa-code text-sky-500 mr-1"></i>
+                                                {{ $isAr ? 'محتوى نصي مخصص بديل للقسم (Custom Rich Content Override)' : 'Bespoke Custom Rich Content Override' }}
+                                            </span>
+                                            <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-300 cursor-pointer">
+                                                <input type="hidden" name="section_settings[{{ $sKey }}][custom_content_enabled]" value="0">
+                                                <input type="checkbox" name="section_settings[{{ $sKey }}][custom_content_enabled]" value="1" {{ $ccEnabled ? 'checked' : '' }} class="w-4 h-4 rounded text-sky-600">
+                                                <span>{{ $isAr ? 'تفعيل المحتوى البديل' : 'Enable Override' }}</span>
+                                            </label>
+                                        </div>
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                            <textarea name="section_settings[{{ $sKey }}][custom_content_en]" rows="2" placeholder="Custom HTML/Text content (EN)..." class="w-full p-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white">{{ $secRawConf['custom_content_en'] ?? '' }}</textarea>
+                                            <textarea name="section_settings[{{ $sKey }}][custom_content_ar]" rows="2" dir="rtl" placeholder="محتوى نصي مخصص (AR)..." class="w-full p-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal">{{ $secRawConf['custom_content_ar'] ?? '' }}</textarea>
+                                            <textarea name="section_settings[{{ $sKey }}][custom_content_mobile_en]" rows="2" placeholder="Optional Mobile-only Content (EN)..." class="w-full p-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white">{{ $secRawConf['custom_content_mobile_en'] ?? '' }}</textarea>
+                                            <textarea name="section_settings[{{ $sKey }}][custom_content_mobile_ar]" rows="2" dir="rtl" placeholder="محتوى مخصص للموبايل فقط اختياري (AR)..." class="w-full p-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal">{{ $secRawConf['custom_content_mobile_ar'] ?? '' }}</textarea>
+                                        </div>
+                                    </div>
+                                @endif
                             </div>
                         @endif
 
@@ -1014,7 +1120,11 @@
                                             </div>
                                         </div>
 
-                                        <!-- Promotional Badges Row (EN & AR) -->
+                                        <!-- Promotional Badges & Editable Bundle/Related Labels (EN & AR) -->
+                                        @php
+                                            $relRaw = $secData['related'] ?? [];
+                                            $bRawEdit = $relRaw['bundle'] ?? [];
+                                        @endphp
                                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                             <div class="space-y-1.5">
                                                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">
@@ -1023,7 +1133,7 @@
                                                 </label>
                                                 <input type="text" name="section_settings[related][bundle][badge_en]" 
                                                        id="inputBundleBadgeEn"
-                                                       value="{{ $bundleBadgeEn }}" 
+                                                       value="{{ $bRawEdit['badge_en'] ?? '' }}" 
                                                        placeholder="Optimal Synergistic Protocol"
                                                        class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-[#031827] dark:text-white font-mono">
                                             </div>
@@ -1034,11 +1144,27 @@
                                                 </label>
                                                 <input type="text" name="section_settings[related][bundle][badge_ar]" 
                                                        id="inputBundleBadgeAr"
-                                                       value="{{ $bundleBadgeAr }}" 
+                                                       value="{{ $bRawEdit['badge_ar'] ?? '' }}" 
                                                        dir="rtl"
                                                        placeholder="البروتوكول التكاملي الموصى به"
                                                        class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-[#031827] dark:text-white font-tajawal">
                                             </div>
+                                            <input type="text" name="section_settings[related][bundle][synergy_pill_en]" value="{{ $bRawEdit['synergy_pill_en'] ?? '' }}" placeholder="Synergy Pill (EN): Clinically Validated Synergy" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-[#031827] dark:text-white">
+                                            <input type="text" name="section_settings[related][bundle][synergy_pill_ar]" value="{{ $bRawEdit['synergy_pill_ar'] ?? '' }}" dir="rtl" placeholder="شارة التكامل (AR): تكامل حيوي موثق سريرياً" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-[#031827] dark:text-white font-tajawal">
+                                            <input type="text" name="section_settings[related][bundle][title_en]" value="{{ $bRawEdit['title_en'] ?? '' }}" placeholder="Bundle Title (EN): Recommended Synergistic Protocol Bundle" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-[#031827] dark:text-white font-bold">
+                                            <input type="text" name="section_settings[related][bundle][title_ar]" value="{{ $bRawEdit['title_ar'] ?? '' }}" dir="rtl" placeholder="عنوان الباقة (AR): بروتوكول التكامل الحيوي الموصى به" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-[#031827] dark:text-white font-tajawal font-bold">
+                                            <input type="text" name="section_settings[related][bundle][subtitle_en]" value="{{ $bRawEdit['subtitle_en'] ?? '' }}" placeholder="Bundle Subtitle (EN)..." class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-[#031827] dark:text-white">
+                                            <input type="text" name="section_settings[related][bundle][subtitle_ar]" value="{{ $bRawEdit['subtitle_ar'] ?? '' }}" dir="rtl" placeholder="وصف الباقة (AR)..." class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-[#031827] dark:text-white font-tajawal">
+                                            <input type="text" name="section_settings[related][bundle][cta_text_en]" value="{{ $bRawEdit['cta_text_en'] ?? '' }}" placeholder="Bundle CTA Button (EN): Add Complete Protocol to Cart" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-[#031827] dark:text-white">
+                                            <input type="text" name="section_settings[related][bundle][cta_text_ar]" value="{{ $bRawEdit['cta_text_ar'] ?? '' }}" dir="rtl" placeholder="نص زر الباقة (AR): إضافة البروتوكول التكاملي بالكامل للسلة" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-[#031827] dark:text-white font-tajawal">
+                                            <input type="text" name="section_settings[related][bundle][cta_subtext_en]" value="{{ $bRawEdit['cta_subtext_en'] ?? '' }}" placeholder="Bundle Subtext (EN): Controlled discount applied instantly" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-[#031827] dark:text-white">
+                                            <input type="text" name="section_settings[related][bundle][cta_subtext_ar]" value="{{ $bRawEdit['cta_subtext_ar'] ?? '' }}" dir="rtl" placeholder="نص التطمين (AR): تطبق نسبة الخصم تلقائياً عند الدفع" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-[#031827] dark:text-white font-tajawal">
+                                            <input type="text" name="section_settings[related][explore_all_en]" value="{{ $relRaw['explore_all_en'] ?? '' }}" placeholder="Explore All Link (EN): EXPLORE ALL" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-[#031827] dark:text-white">
+                                            <input type="text" name="section_settings[related][explore_all_ar]" value="{{ $relRaw['explore_all_ar'] ?? '' }}" dir="rtl" placeholder="رابط عرض المتجر (AR): عرض المتجر كاملاً" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-[#031827] dark:text-white font-tajawal">
+                                            <input type="text" name="section_settings[related][card_grade_label_en]" value="{{ $relRaw['card_grade_label_en'] ?? '' }}" placeholder="Card Grade Tag (EN): Clinical Grade" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-[#031827] dark:text-white">
+                                            <input type="text" name="section_settings[related][card_grade_label_ar]" value="{{ $relRaw['card_grade_label_ar'] ?? '' }}" dir="rtl" placeholder="وسم الجودة بالبطاقة (AR): نقاء سريري" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-[#031827] dark:text-white font-tajawal">
+                                            <input type="text" name="section_settings[related][card_cta_en]" value="{{ $relRaw['card_cta_en'] ?? '' }}" placeholder="Card CTA Button (EN): VIEW CLINICAL FILE" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-[#031827] dark:text-white">
+                                            <input type="text" name="section_settings[related][card_cta_ar]" value="{{ $relRaw['card_cta_ar'] ?? '' }}" dir="rtl" placeholder="زر بطاقة المنتج (AR): عرض ملف المستحضر" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-[#031827] dark:text-white font-tajawal">
                                         </div>
 
                                         <!-- Complementary Products Multi-Selector -->
@@ -1172,33 +1298,48 @@
             <div class="rounded-3xl bg-white dark:bg-[#031827] border border-slate-200/90 dark:border-slate-800 shadow-xl overflow-hidden">
                 
                 <!-- Studio Header & Viewport Mode Switcher -->
-                <div class="p-4 text-white flex items-center justify-between border-b border-white/10"
+                <div class="p-4 text-white flex items-center justify-between gap-2 flex-wrap border-b border-white/10"
                      style="background: linear-gradient(90deg, #031827 0%, #0A4F78 100%); color: #FFFFFF;">
-                    <div class="flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-[#67B34A] bz-live-dot"></span>
-                        <h4 class="text-xs font-black tracking-wider uppercase" style="color: #FFFFFF; margin: 0;">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#67B34A] bz-live-dot shrink-0"></span>
+                        <h4 class="text-xs font-black tracking-wider uppercase truncate" style="color: #FFFFFF; margin: 0;">
                             {{ $isAr ? 'معاينة حية للمتجر' : 'Live Storefront Simulator' }}
                         </h4>
+                        <span id="simSyncStatusBadge"
+                              class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-mono font-bold"
+                              style="background: rgba(103, 179, 74, 0.22); color: #B8D98A; border: 1px solid rgba(103, 179, 74, 0.4);">
+                            <i class="fa-solid fa-bolt text-[8px]"></i>
+                            <span id="simSyncStatusText">{{ $isAr ? 'مزامنة فورية' : 'Live' }}</span>
+                        </span>
                     </div>
 
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-1.5 flex-wrap">
                         <!-- Preview Device Toggle -->
                         <div class="inline-flex rounded-lg p-0.5" style="background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.2);">
                             <button type="button" onclick="setStudioPreviewMode('desktop')" id="btnPreviewDesktop"
-                                    class="px-2.5 py-1 rounded-md text-[10px] font-bold text-white bg-white/20 transition-all flex items-center gap-1">
+                                    class="px-2.5 py-1 rounded-md text-[10px] font-bold text-white bg-white/20 transition-all flex items-center gap-1 cursor-pointer">
                                 <i class="fa-solid fa-display"></i>
                                 <span>Desktop</span>
                             </button>
                             <button type="button" onclick="setStudioPreviewMode('mobile')" id="btnPreviewMobile"
-                                    class="px-2.5 py-1 rounded-md text-[10px] font-bold text-white/80 hover:text-white transition-all flex items-center gap-1">
+                                    class="px-2.5 py-1 rounded-md text-[10px] font-bold text-white/80 hover:text-white transition-all flex items-center gap-1 cursor-pointer">
                                 <i class="fa-solid fa-mobile-screen"></i>
                                 <span>Mobile</span>
                             </button>
                         </div>
 
+                        <!-- Expand / Collapse All Simulator Sections -->
+                        <button type="button" onclick="toggleAllSimAccordions()" id="btnSimExpandAll"
+                                class="px-2 py-1 rounded-lg text-[10px] font-bold text-white transition-all cursor-pointer flex items-center gap-1"
+                                style="background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25);"
+                                title="{{ $isAr ? 'توسيع أو طي جميع الأقسام في المعاينة' : 'Expand or collapse all sections in simulator' }}">
+                            <i class="fa-solid fa-angles-down text-[9px]" id="iconSimExpandAll"></i>
+                            <span id="labelSimExpandAll">{{ $isAr ? 'فتح الكل' : 'Open All' }}</span>
+                        </button>
+
                         <!-- Language Switch -->
                         <button type="button" onclick="toggleStudioPreviewLang()" id="btnPreviewLang"
-                                class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold text-white transition-all"
+                                class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold text-white transition-all cursor-pointer"
                                 style="background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25);">
                             {{ $isAr ? 'AR' : 'EN' }}
                         </button>
@@ -1206,27 +1347,38 @@
                 </div>
 
                 <!-- Simulator Screen Body -->
-                <div class="p-4 sm:p-5 bg-slate-50 dark:bg-[#02131F] max-h-[750px] overflow-y-auto space-y-4" id="previewDeviceBody">
+                <div class="p-4 sm:p-5 bg-slate-50 dark:bg-[#02131F] max-h-[750px] overflow-y-auto space-y-3.5" id="previewDeviceBody" dir="{{ $isAr ? 'rtl' : 'ltr' }}">
                     
+                    <!-- Simulated Hero Top Bar (Breadcrumbs & Back Button) -->
+                    <div id="simHeroHeaderBar" class="hidden px-3 py-2 rounded-xl bg-white/80 dark:bg-[#062B49]/80 border border-slate-200/70 dark:border-slate-800 text-[9px] font-mono text-slate-500 dark:text-slate-400 flex items-center justify-between gap-2 flex-wrap"></div>
+
                     <!-- Simulated Product Header Capsule -->
-                    <div class="p-4 rounded-2xl bg-white dark:bg-[#062B49] border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-3">
-                        <div class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 overflow-hidden border shrink-0">
-                            @php
-                                $simImg = is_array($product) ? ($product['image'] ?? null) : ($product->image ?? null);
-                            @endphp
-                            <img src="{{ $simImg ? asset($simImg) : asset('image.jpg') }}" alt="" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='{{ asset('image.jpg') }}';">
+                    <div class="p-4 rounded-2xl bg-white dark:bg-[#062B49] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-2.5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 overflow-hidden border shrink-0">
+                                @php
+                                    $simImg = is_array($product) ? ($product['image'] ?? null) : ($product->image ?? null);
+                                @endphp
+                                <img src="{{ $simImg ? asset($simImg) : asset('image.jpg') }}" alt="" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='{{ asset('image.jpg') }}';">
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="text-[10px] font-mono text-[#0A4F78] dark:text-[#2A8FC2] font-black uppercase tracking-wider truncate" id="simProductCategory">
+                                        {{ (is_array($product) ? ($product['category_name_en'] ?? null) : ($product->category->name_en ?? null)) ?: 'CELLULAR LONGEVITY' }}
+                                    </div>
+                                    <span class="text-[9px] font-mono text-slate-400 shrink-0" id="simProductSku">
+                                        {{ is_array($product) ? ($product['sku'] ?? '') : ($product->sku ?? '') }}
+                                    </span>
+                                </div>
+                                <div class="text-xs font-black text-slate-900 dark:text-white truncate" id="simProductName">
+                                    {{ $currentProductName }}
+                                </div>
+                                <div class="text-xs font-mono font-bold text-[#67B34A]" id="simProductPrice">
+                                    @currency($currentProductPrice)
+                                </div>
+                            </div>
                         </div>
-                        <div class="min-w-0 flex-1">
-                            <div class="text-[10px] font-mono text-[#0A4F78] dark:text-[#2A8FC2] font-black uppercase tracking-wider">
-                                {{ (is_array($product) ? ($product['category_name_en'] ?? null) : ($product->category->name_en ?? null)) ?: 'CELLULAR LONGEVITY' }}
-                            </div>
-                            <div class="text-xs font-black text-slate-900 dark:text-white truncate" id="simProductName">
-                                {{ $currentProductName }}
-                            </div>
-                            <div class="text-xs font-mono font-bold text-[#67B34A]">
-                                @currency($currentProductPrice)
-                            </div>
-                        </div>
+                        <div id="simHeroBadgesBar" class="hidden pt-2 border-t border-slate-100 dark:border-slate-800/70 flex flex-wrap items-center gap-1.5"></div>
                     </div>
 
                     <!-- Simulated Accordion Sections List -->
@@ -1237,89 +1389,67 @@
                                 $enDesktop = array_key_exists('enabled_desktop', $sConf) ? (bool) $sConf['enabled_desktop'] : true;
                                 $enMobile = array_key_exists('enabled_mobile', $sConf) ? (bool) $sConf['enabled_mobile'] : true;
                                 $defOpen = array_key_exists('default_open', $sConf) ? (bool) $sConf['default_open'] : ($sDef['default_open'] ?? false);
-                                $tTitle = !empty($sConf['title_' . app()->getLocale()])
-                                    ? $sConf['title_' . app()->getLocale()]
-                                    : (!empty($sConf['title_en'])
-                                        ? $sConf['title_en']
-                                        : ($sDef['default_title_' . app()->getLocale()] ?? $sDef['default_title_en'] ?? ucfirst(str_replace('_', ' ', $sKey))));
+                                $defaultSimTitleEn = !empty($sDef['default_title_en']) ? $sDef['default_title_en'] : $sDef['name_en'];
+                                $defaultSimTitleAr = !empty($sDef['default_title_ar']) ? $sDef['default_title_ar'] : $sDef['name_ar'];
+                                $simTitleEnVal = !empty($sConf['title_en']) ? $sConf['title_en'] : ($sKey === 'protocol_durations' ? ($sConf['heading_en'] ?? '') : '');
+                                $simTitleArVal = !empty($sConf['title_ar']) ? $sConf['title_ar'] : ($sKey === 'protocol_durations' ? ($sConf['heading_ar'] ?? '') : '');
+                                $tTitle = app()->getLocale() === 'ar'
+                                    ? (!empty($simTitleArVal) ? $simTitleArVal : (!empty($simTitleEnVal) ? $simTitleEnVal : $defaultSimTitleAr))
+                                    : (!empty($simTitleEnVal) ? $simTitleEnVal : (!empty($simTitleArVal) ? $simTitleArVal : $defaultSimTitleEn));
+                                $simDrawerOpen = $defOpen || in_array($sKey, ['buy_box', 'sec1'], true);
                             @endphp
                             <div class="sim-section-card rounded-xl bg-white dark:bg-[#062B49] border border-slate-200/70 dark:border-slate-800 overflow-hidden transition-all duration-200"
                                  id="sim-sec-{{ $sKey }}"
+                                 data-section-key="{{ $sKey }}"
                                  data-desktop="{{ $enDesktop ? '1' : '0' }}"
-                                 data-mobile="{{ $enMobile ? '1' : '0' }}">
+                                 data-mobile="{{ $enMobile ? '1' : '0' }}"
+                                 data-default-title-en="{{ $defaultSimTitleEn }}"
+                                 data-default-title-ar="{{ $defaultSimTitleAr }}"
+                                 data-default-badge-en="{{ $sDef['default_badge_en'] ?? '' }}"
+                                 data-default-badge-ar="{{ $sDef['default_badge_ar'] ?? '' }}">
                                 
-                                <div class="p-3 flex items-center justify-between cursor-pointer select-none"
+                                <div class="p-3 flex items-center justify-between gap-2 cursor-pointer select-none"
                                      onclick="toggleSimAccordion('{{ $sKey }}')">
-                                    <div class="flex items-center gap-2.5 min-w-0">
+                                    <div class="flex items-center gap-2.5 min-w-0 flex-1">
                                         <span class="w-6 h-6 rounded-lg flex items-center justify-center text-[11px] shrink-0" 
                                               style="background-color: {{ $sDef['color_light'] }}; color: {{ $sDef['color'] }};">
                                             <i class="fa-solid {{ $sDef['icon'] }}"></i>
                                         </span>
                                         <div class="min-w-0 flex-1">
+                                            <div class="text-[9px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400 truncate hidden" id="sim-badge-{{ $sKey }}"></div>
                                             <div class="text-xs font-black text-slate-900 dark:text-white truncate" id="sim-title-{{ $sKey }}">
                                                 {{ $tTitle }}
                                             </div>
+                                            <div class="text-[9px] text-slate-500 dark:text-slate-400 truncate hidden" id="sim-subtitle-{{ $sKey }}"></div>
                                         </div>
                                     </div>
 
                                     <div class="flex items-center gap-1.5 shrink-0">
+                                        <span id="sim-open-badge-{{ $sKey }}" class="{{ $defOpen ? 'inline-block' : 'hidden' }} text-[8px] font-mono px-1.5 py-0.5 rounded bg-violet-500/15 text-violet-600 dark:text-violet-300 font-bold">
+                                            OPEN
+                                        </span>
                                         <span class="sim-hidden-badge hidden text-[9px] font-mono px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-500 font-bold">
                                             HIDDEN
                                         </span>
-                                        <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-200 {{ $defOpen ? 'rotate-180' : '' }}" id="sim-chevron-{{ $sKey }}"></i>
+                                        <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-200 {{ $simDrawerOpen ? 'rotate-180' : '' }}" id="sim-chevron-{{ $sKey }}"></i>
                                     </div>
                                 </div>
 
-                                <div class="sim-drawer {{ $defOpen ? 'block' : 'hidden' }} px-3 pb-3 pt-1 border-t border-slate-100 dark:border-slate-800/60 text-[10px] text-slate-500 dark:text-slate-400 space-y-1.5" id="sim-drawer-{{ $sKey }}">
-                                    @if($sKey === 'buy_box')
-                                        <div class="flex items-center gap-2">
-                                            <span class="px-2 py-1 rounded bg-[#0A4F78] text-white font-bold flex-1 text-center">Add to Cart</span>
-                                            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono">Qty: 1</span>
-                                        </div>
-                                    @elseif($sKey === 'related')
-                                        <!-- Mini Protocol Bundle Preview in Simulator -->
-                                        <div class="p-2.5 rounded-lg bg-pink-500/10 border border-pink-500/25 space-y-1.5 {{ $bundleEnabled ? 'block' : 'hidden' }}" id="simBundlePreviewBox">
-                                            <div class="flex items-center justify-between text-[10px] font-bold text-pink-600 dark:text-pink-400">
-                                                <span id="simBundleBadgeText">{{ $bundleBadgeEn }}</span>
-                                                <span class="font-mono" id="simBundleSaveBadge">SAVE 15%</span>
-                                            </div>
-                                            <div class="text-[9px] text-slate-500 dark:text-slate-400">
-                                                1-Click Add Protocol with Complementary Formulations
-                                            </div>
-                                        </div>
-                                        <div class="text-[9px] text-slate-400 italic">
-                                            Renders complementary formulations catalog grid.
-                                        </div>
-                                    @else
-                                        @php
-                                            $sHasCustom = !empty($sConf['custom_content_enabled']);
-                                            $sCustomEn = $sConf['custom_content_en'] ?? '';
-                                            $sCustomAr = $sConf['custom_content_ar'] ?? '';
-                                            $sCustomText = app()->getLocale() === 'ar' ? ($sCustomAr ?: $sCustomEn) : ($sCustomEn ?: $sCustomAr);
-                                        @endphp
-                                        <div class="text-[10px] leading-relaxed text-slate-600 dark:text-slate-300" id="sim-content-{{ $sKey }}">
-                                            @if($sHasCustom && !empty($sCustomText))
-                                                <div class="p-2 rounded-lg bg-amber-500/10 border border-amber-500/25 space-y-1">
-                                                    <span class="font-bold text-amber-600 dark:text-amber-400 block text-[9px] uppercase tracking-wider">
-                                                        <i class="fa-solid fa-wand-magic-sparkles mr-1 ml-1"></i> {{ $isAr ? 'عناصر مخصصة نشطة' : 'Bespoke Elements Active' }}
-                                                    </span>
-                                                    <div class="line-clamp-2 text-[9px] font-mono text-slate-500 dark:text-slate-400">
-                                                        {{ strip_tags($sCustomText) }}
-                                                    </div>
-                                                </div>
-                                            @else
-                                                {{ $sDef['description_en'] }}
-                                            @endif
-                                        </div>
-                                    @endif
+                                <div class="sim-drawer {{ $simDrawerOpen ? 'block' : 'hidden' }} px-3 pb-3 pt-2 border-t border-slate-100 dark:border-slate-800/60 text-[10px] text-slate-600 dark:text-slate-300 space-y-1.5" id="sim-drawer-{{ $sKey }}">
+                                    <div class="text-[10px] leading-relaxed text-slate-600 dark:text-slate-300 space-y-2" id="sim-content-{{ $sKey }}">
+                                        {{ $isAr ? $sDef['description_ar'] : $sDef['description_en'] }}
+                                    </div>
                                 </div>
                             </div>
                         @endforeach
                     </div>
 
+                    <!-- Simulated Modular Custom Blocks (FAQs, Rich Text, Features Grid) -->
+                    <div class="space-y-2.5" id="simCustomBlocksList"></div>
+
                     <div class="text-center pt-2 text-[10px] text-slate-400 font-mono">
                         <i class="fa-solid fa-bolt text-amber-500 mr-1 ml-1"></i>
-                        {{ $isAr ? 'التعديلات على اليسار تنعكس فورياً في هذه المعاينة.' : 'Live instant synchronization with edits.' }}
+                        {{ $isAr ? 'جميع التعديلات على اليسار تنعكس فورياً في هذه المعاينة.' : 'All edits on the left reflect instantaneously here.' }}
                     </div>
 
                 </div>
@@ -1365,6 +1495,24 @@
 
         // Update Header Status Badge
         updateCardStatusChip(secKey);
+
+        // If "Open by Default" toggle changed, reflect immediately in simulator drawer
+        if (type === 'open') {
+            const simDrawer = document.getElementById('sim-drawer-' + secKey);
+            const simChevron = document.getElementById('sim-chevron-' + secKey);
+            const simOpenBadge = document.getElementById('sim-open-badge-' + secKey);
+            if (simDrawer) {
+                simDrawer.classList.toggle('hidden', !isChecked);
+                simDrawer.classList.toggle('block', isChecked);
+            }
+            if (simChevron) {
+                simChevron.classList.toggle('rotate-180', isChecked);
+            }
+            if (simOpenBadge) {
+                simOpenBadge.classList.toggle('hidden', !isChecked);
+                simOpenBadge.classList.toggle('inline-block', isChecked);
+            }
+        }
 
         // Update Simulator Sync
         syncSimulatorCard(secKey);
@@ -1577,17 +1725,14 @@
 
     // Reset Title/Badge to Default Value
     function resetFieldToDefault(fieldType, secKey, defaultValue) {
-        if (fieldType === 'title_en') {
-            const input = document.getElementById('input-title-en-' + secKey);
+        // Empty override = storefront falls back to the system default title
+        if (fieldType === 'title_en' || fieldType === 'title_ar') {
+            const lang = fieldType === 'title_en' ? 'en' : 'ar';
+            const input = document.getElementById('input-title-' + lang + '-' + secKey);
             if (input) {
-                input.value = defaultValue;
-                syncPreviewTitle(secKey, defaultValue, 'en');
-            }
-        } else if (fieldType === 'title_ar') {
-            const input = document.getElementById('input-title-ar-' + secKey);
-            if (input) {
-                input.value = defaultValue;
-                syncPreviewTitle(secKey, defaultValue, 'ar');
+                input.value = '';
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+                syncPreviewTitle(secKey, '', lang);
             }
         }
     }
@@ -1736,10 +1881,714 @@
     }
 
     // ==========================================================
-    // STICKY SIMULATOR CONTROLLER & REAL-TIME REFLECTION
+    // STICKY SIMULATOR CONTROLLER & REAL-TIME REFLECTION ENGINE
     // ==========================================================
     let activeStudioMode = 'desktop';
     let activeStudioLang = '{{ app()->getLocale() }}';
+    const bzAdminIsAr = {{ $isAr ? 'true' : 'false' }};
+    let bzAllSimExpanded = false;
+    let bzLivePreviewDebounce = null;
+
+    @php
+        $bzSectionMetaPayload = collect($sections)->map(function ($def, $k) {
+            return [
+                'key' => $k,
+                'name_en' => $def['name_en'] ?? '',
+                'name_ar' => $def['name_ar'] ?? '',
+                'default_title_en' => !empty($def['default_title_en']) ? $def['default_title_en'] : ($def['name_en'] ?? ''),
+                'default_title_ar' => !empty($def['default_title_ar']) ? $def['default_title_ar'] : ($def['name_ar'] ?? ''),
+                'default_badge_en' => $def['default_badge_en'] ?? '',
+                'default_badge_ar' => $def['default_badge_ar'] ?? '',
+                'description_en' => $def['description_en'] ?? '',
+                'description_ar' => $def['description_ar'] ?? '',
+                'color' => $def['color'] ?? '#0A4F78',
+                'color_light' => $def['color_light'] ?? 'rgba(10, 79, 120, 0.12)',
+                'icon' => $def['icon'] ?? 'fa-layer-group',
+                'num' => $def['num'] ?? '',
+            ];
+        })->toArray();
+
+        $bzProductFallbacksPayload = [
+            'name_en' => is_array($product) ? ($product['name_en'] ?? 'New Formulation') : ($product->name_en ?? 'New Formulation'),
+            'name_ar' => is_array($product) ? ($product['name_ar'] ?? '') : ($product->name_ar ?? ''),
+            'sku' => is_array($product) ? ($product['sku'] ?? '') : ($product->sku ?? ''),
+            'price' => (float) (is_array($product) ? ($product['price'] ?? 68.0) : ($product->price ?? 68.0)),
+            'sale_price' => is_array($product) ? ($product['sale_price'] ?? null) : ($product->sale_price ?? null),
+            'package_size' => is_array($product) ? ($product['product_size'] ?? '60 Capsules') : ($product->product_size ?? '60 Capsules'),
+            'usage_en' => is_array($product) ? ($product['usage_en'] ?? '') : ($product->usage_en ?? ''),
+            'usage_ar' => is_array($product) ? ($product['usage_ar'] ?? '') : ($product->usage_ar ?? ''),
+            'clinical_mechanism' => is_array($product) ? ($product['clinical_mechanism'] ?? '') : ($product->clinical_mechanism ?? ''),
+            'warnings' => is_array($product) ? ($product['warnings'] ?? '') : ($product->warnings ?? ''),
+            'contraindications' => is_array($product) ? ($product['contraindications'] ?? '') : ($product->contraindications ?? ''),
+            'benefits_en' => is_array($product) ? ($product['benefits_en'] ?? []) : ($product->benefits_en ?? []),
+            'benefits_ar' => is_array($product) ? ($product['benefits_ar'] ?? []) : ($product->benefits_ar ?? []),
+            'ingredients' => is_array($product) ? ($product['ingredients'] ?? []) : ($product->ingredients ?? []),
+            'currency_symbol' => currency_symbol(),
+        ];
+    @endphp
+    const bzSectionMeta = @json($bzSectionMetaPayload);
+    const bzProductFallbacks = @json($bzProductFallbacksPayload);
+
+    function bzEscapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
+    function bzSanitizePreviewHtml(html) {
+        if (!html || typeof html !== 'string') return '';
+        try {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString('<div>' + html + '</div>', 'text/html');
+            const root = doc.body.firstElementChild;
+            if (!root) return bzEscapeHtml(html);
+            const forbidden = ['script', 'iframe', 'style', 'object', 'embed', 'svg', 'math', 'form', 'input', 'textarea', 'button', 'meta', 'link'];
+            forbidden.forEach(tag => {
+                root.querySelectorAll(tag).forEach(el => el.remove());
+            });
+            root.querySelectorAll('*').forEach(el => {
+                Array.from(el.attributes).forEach(attr => {
+                    const n = attr.name.toLowerCase();
+                    const v = (attr.value || '').trim().toLowerCase();
+                    if (n.startsWith('on') || n === 'style') {
+                        el.removeAttribute(attr.name);
+                    } else if ((n === 'href' || n === 'src') && (v.startsWith('javascript:') || v.startsWith('data:') || v.startsWith('vbscript:'))) {
+                        el.removeAttribute(attr.name);
+                    }
+                });
+            });
+            return root.innerHTML;
+        } catch (e) {
+            return bzEscapeHtml(html);
+        }
+    }
+
+    function bzBuildSectionSettingsObject(form) {
+        const root = {};
+        if (!form) return root;
+        const fields = form.querySelectorAll('[name^="section_settings["]');
+
+        const setNested = (obj, path, value, isAppend) => {
+            let curr = obj;
+            for (let i = 0; i < path.length - 1; i++) {
+                const key = path[i];
+                const nextKey = path[i + 1];
+                if (curr[key] === undefined || curr[key] === null || typeof curr[key] !== 'object') {
+                    curr[key] = (nextKey === '' || /^\d+$/.test(nextKey)) ? [] : {};
+                }
+                curr = curr[key];
+            }
+            const last = path[path.length - 1];
+            if (isAppend) {
+                if (!Array.isArray(curr[last])) curr[last] = [];
+                curr[last].push(value);
+            } else {
+                curr[last] = value;
+            }
+        };
+
+        fields.forEach((el) => {
+            if (el.disabled) return;
+            const name = el.getAttribute('name');
+            if (!name || !name.startsWith('section_settings[')) return;
+            if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
+
+            const isAppend = name.endsWith('[]');
+            const cleanName = isAppend ? name.slice(0, -2) : name;
+            const matches = [...cleanName.matchAll(/\[([^\]]*)\]/g)].map(m => m[1]);
+            if (matches.length === 0) return;
+
+            setNested(root, matches, el.value, isAppend);
+        });
+
+        return root;
+    }
+
+    function bzCollectLiveSectionSettings() {
+        const container = document.getElementById('customizerSectionCardsContainer');
+        const form = container ? container.closest('form') : (document.getElementById('productEditForm') || document.getElementById('productCreationForm'));
+        return bzBuildSectionSettingsObject(form);
+    }
+
+    function bzIsTruthyFlag(val, defaultVal = false) {
+        if (val === undefined || val === null || val === '') return defaultVal;
+        return val === true || val === 1 || val === '1' || val === 'true' || val === 'on';
+    }
+
+    function bzPickLang(obj, base, lang, fallbackEn = '', fallbackAr = '') {
+        if (!obj || typeof obj !== 'object') {
+            return lang === 'ar' ? (fallbackAr || fallbackEn) : (fallbackEn || fallbackAr);
+        }
+        const en = (obj[base + '_en'] ?? '').toString().trim();
+        const ar = (obj[base + '_ar'] ?? '').toString().trim();
+        if (lang === 'ar') {
+            return ar || en || fallbackAr || fallbackEn;
+        }
+        return en || ar || fallbackEn || fallbackAr;
+    }
+
+    function bzCompactList(arr) {
+        if (!arr) return [];
+        if (Array.isArray(arr)) return arr.filter(x => x !== undefined && x !== null);
+        if (typeof arr === 'object') return Object.values(arr).filter(x => x !== undefined && x !== null);
+        return [];
+    }
+
+    function bzFormatPreviewCurrency(val) {
+        const num = Number(val) || 0;
+        if (window.BLUEZONE_CURRENCY && typeof window.BLUEZONE_CURRENCY.format === 'function') {
+            return window.BLUEZONE_CURRENCY.format(num);
+        }
+        return (bzProductFallbacks.currency_symbol || '$') + ' ' + num.toFixed(2);
+    }
+
+    function bzGetLiveProductBasics() {
+        const form = document.getElementById('customizerSectionCardsContainer')?.closest('form')
+            || document.getElementById('productEditForm')
+            || document.getElementById('productCreationForm');
+        const q = (sel) => form?.querySelector(sel)?.value?.trim() || '';
+        const price = parseFloat(q('input[name="price"]')) || bzProductFallbacks.price || 68.0;
+        const saleRaw = parseFloat(q('input[name="sale_price"]'));
+        const effectivePrice = (!isNaN(saleRaw) && saleRaw > 0 && saleRaw < price) ? saleRaw : price;
+        return {
+            name_en: q('input[name="name_en"]') || bzProductFallbacks.name_en,
+            name_ar: q('input[name="name_ar"]') || bzProductFallbacks.name_ar || q('input[name="name_en"]') || bzProductFallbacks.name_en,
+            sku: q('input[name="sku"]') || bzProductFallbacks.sku || 'BZ-SKU',
+            price,
+            sale_price: (!isNaN(saleRaw) && saleRaw > 0 && saleRaw < price) ? saleRaw : null,
+            effectivePrice,
+            package_size: q('input[name="product_size"]') || bzProductFallbacks.package_size,
+            usage_en: q('textarea[name="usage_en"]') || bzProductFallbacks.usage_en,
+            usage_ar: q('textarea[name="usage_ar"]') || bzProductFallbacks.usage_ar,
+            clinical_mechanism: q('textarea[name="clinical_mechanism"]') || bzProductFallbacks.clinical_mechanism,
+            warnings: q('textarea[name="warnings"]') || bzProductFallbacks.warnings,
+            contraindications: q('textarea[name="contraindications"]') || bzProductFallbacks.contraindications,
+        };
+    }
+
+    function syncAllLeftCardHeaders(data) {
+        const secData = data || bzCollectLiveSectionSettings();
+        Object.keys(bzSectionMeta).forEach((secKey) => {
+            const meta = bzSectionMeta[secKey];
+            const sConf = secData[secKey] || {};
+            const titleEn = ((sConf.title_en ?? '') || (secKey === 'protocol_durations' ? (sConf.heading_en ?? '') : '')).toString().trim();
+            const titleAr = ((sConf.title_ar ?? '') || (secKey === 'protocol_durations' ? (sConf.heading_ar ?? '') : '')).toString().trim();
+            const subEn = ((sConf.subtitle_en ?? '') || (secKey === 'protocol_durations' ? (sConf.subheading_en ?? '') : '')).toString().trim();
+            const subAr = ((sConf.subtitle_ar ?? '') || (secKey === 'protocol_durations' ? (sConf.subheading_ar ?? '') : '')).toString().trim();
+            const hasCustomTitle = titleEn !== '' || titleAr !== '';
+
+            const displayTitle = bzAdminIsAr
+                ? (titleAr || titleEn || meta.name_ar)
+                : (titleEn || titleAr || meta.name_en);
+            const displaySub = bzAdminIsAr
+                ? (subAr || subEn || meta.description_ar)
+                : (subEn || subAr || meta.description_en);
+
+            const titleEl = document.getElementById('card-title-' + secKey);
+            const pillEl = document.getElementById('card-custom-title-pill-' + secKey);
+            const hintEl = document.getElementById('card-default-title-hint-' + secKey);
+            const subEl = document.getElementById('card-subtitle-' + secKey);
+
+            if (titleEl) titleEl.textContent = displayTitle;
+            if (pillEl) {
+                pillEl.classList.toggle('hidden', !hasCustomTitle);
+                pillEl.classList.toggle('inline-flex', hasCustomTitle);
+            }
+            if (hintEl) {
+                hintEl.classList.toggle('hidden', !hasCustomTitle);
+                hintEl.classList.toggle('block', hasCustomTitle);
+            }
+            if (subEl) subEl.textContent = displaySub;
+        });
+    }
+
+    function bzRenderCustomContentBlock(sConf, lang, mode) {
+        const isAr = lang === 'ar';
+        const desktopHtml = isAr ? ((sConf.custom_content_ar || '') || (sConf.custom_content_en || '')) : ((sConf.custom_content_en || '') || (sConf.custom_content_ar || ''));
+        const mobileHtml = isAr ? ((sConf.custom_content_mobile_ar || '') || (sConf.custom_content_mobile_en || '')) : ((sConf.custom_content_mobile_en || '') || (sConf.custom_content_mobile_ar || ''));
+        const activeHtml = (mode === 'mobile' && mobileHtml.trim()) ? mobileHtml : (desktopHtml || mobileHtml);
+        if (!activeHtml.trim()) {
+            return `<div class="p-2 rounded-lg bg-amber-500/10 border border-amber-500/25 text-[9px] text-amber-700 dark:text-amber-300 font-mono">
+                <i class="fa-solid fa-wand-magic-sparkles mr-1 ml-1"></i> ${isAr ? 'وضع المحتوى المخصص مفعل (اكتب محتوى ليظهر هنا)' : 'Custom Rich Content Enabled (enter content to preview)'}
+            </div>`;
+        }
+        const safe = bzSanitizePreviewHtml(activeHtml);
+        const scopeTag = (mode === 'mobile' && mobileHtml.trim())
+            ? (isAr ? 'نسخة الموبايل' : 'MOBILE OVERRIDE')
+            : (isAr ? 'محتوى مخصص نشط' : 'BESPOKE CONTENT LIVE');
+        return `<div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30 space-y-1.5">
+            <div class="flex items-center justify-between text-[9px] font-mono font-bold text-amber-700 dark:text-amber-300 uppercase">
+                <span><i class="fa-solid fa-wand-magic-sparkles mr-1 ml-1"></i> ${scopeTag}</span>
+            </div>
+            <div class="text-[10px] leading-relaxed text-slate-700 dark:text-slate-200 break-words">${safe}</div>
+        </div>`;
+    }
+
+    function bzRenderSectionBodyHtml(secKey, data, lang, mode) {
+        const isAr = lang === 'ar';
+        const sConf = data[secKey] || {};
+        const meta = bzSectionMeta[secKey] || {};
+        const basics = bzGetLiveProductBasics();
+
+        if (['dossier', 'sec1', 'sec2', 'sec3', 'sec4', 'sec5', 'sec6'].includes(secKey) && bzIsTruthyFlag(sConf.custom_content_enabled, false)) {
+            return bzRenderCustomContentBlock(sConf, lang, mode);
+        }
+
+        if (secKey === 'hero_overlays') {
+            const hh = data.hero_header || {};
+            const wmEnabled = bzIsTruthyFlag(sConf.watermark_enabled, true);
+            const wmText = bzPickLang(sConf, 'watermark', lang, 'A Sharper You', 'نسخة أكثر صفاءً');
+            const badges = bzCompactList(sConf.badges).filter(b => (b.text_en || b.text_ar || '').trim() !== '');
+            const backTxt = bzPickLang(hh, 'back_to_products', lang, 'BACK TO PRODUCTS', 'العودة لكتالوج المستحضرات');
+            const revTxt = bzPickLang(hh, 'reviews_label', lang, 'Verified Clinical Reviews', 'تقييم سريري معتمد');
+            const skuLbl = bzPickLang(hh, 'sku_label', lang, 'SKU:', 'رمز المنتج:');
+
+            let html = `<div class="space-y-2">
+                <div class="flex flex-wrap items-center gap-1.5 text-[9px] font-mono">
+                    <span class="px-2 py-0.5 rounded bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20"><i class="fa-solid fa-arrow-left mr-1"></i>${bzEscapeHtml(backTxt)}</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${bzEscapeHtml(skuLbl)} ${bzEscapeHtml(basics.sku)}</span>
+                    <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-700 dark:text-amber-300">★ ${bzEscapeHtml(revTxt)}</span>
+                </div>`;
+            if (wmEnabled) {
+                html += `<div class="px-2.5 py-1.5 rounded-lg bg-slate-100/80 dark:bg-[#031827] border border-dashed border-sky-500/30 text-center text-[10px] font-black tracking-widest uppercase text-slate-400 dark:text-slate-500">${bzEscapeHtml(wmText)}</div>`;
+            }
+            if (badges.length) {
+                html += `<div class="flex flex-wrap gap-1.5">` + badges.map(b => {
+                    const txt = bzPickLang(b, 'text', lang);
+                    return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[9px] font-bold border border-sky-500/25">
+                        <i class="fa-solid ${bzEscapeHtml(b.icon || 'fa-circle-check')} text-[8px]"></i>
+                        <span>${bzEscapeHtml(txt)}</span>
+                        <span class="opacity-60 font-mono text-[8px]">(${bzEscapeHtml(b.position || 'top_right')})</span>
+                    </span>`;
+                }).join('') + `</div>`;
+            } else {
+                html += `<div class="text-[9px] text-slate-400 italic">${isAr ? 'لا توجد شارات عائمة مخصصة حالياً' : 'No custom floating badges configured'}</div>`;
+            }
+            html += `</div>`;
+            return html;
+        }
+
+        if (secKey === 'protocol_durations') {
+            const heading = bzPickLang(sConf, 'heading', lang, 'SELECT PROTOCOL DURATION:', 'اختر خطة البروتوكول العلاجي:');
+            const sub = bzPickLang(sConf, 'subheading', lang, 'Controlled Protocol Pricing', 'تسعير بروتوكولي مدروس');
+            const tiers = bzCompactList(sConf.tiers).filter(t => (t.title_en || t.title_ar || '').trim() !== '');
+            let html = `<div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[9px] font-mono font-black uppercase text-teal-700 dark:text-teal-300">${bzEscapeHtml(heading)}</span>
+                    <span class="text-[9px] text-slate-400">${bzEscapeHtml(sub)}</span>
+                </div>`;
+            if (tiers.length) {
+                html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">` + tiers.map(t => {
+                    const tTitle = bzPickLang(t, 'title', lang);
+                    const mult = Math.max(1, parseInt(t.multiplier, 10) || 1);
+                    const discVal = parseFloat(t.discount_value) || 0;
+                    const baseTotal = basics.effectivePrice * mult;
+                    const finalTotal = Math.max(0, t.discount_type === 'fixed' ? (baseTotal - discVal) : (baseTotal * (1 - Math.min(100, discVal) / 100)));
+                    const badge = bzPickLang(t, 'badge', lang);
+                    const rec = bzIsTruthyFlag(t.is_recommended, false);
+                    return `<div class="p-2 rounded-lg border ${rec ? 'border-teal-500 bg-teal-500/10' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#031827]'} space-y-0.5">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="font-bold text-[10px] text-slate-800 dark:text-white truncate">${bzEscapeHtml(tTitle)}</span>
+                            ${badge ? `<span class="px-1.5 py-0.5 rounded bg-teal-600 text-white text-[8px] font-mono font-bold shrink-0">${bzEscapeHtml(badge)}</span>` : ''}
+                        </div>
+                        <div class="flex items-center justify-between text-[9px] font-mono">
+                            <span class="text-slate-500 dark:text-slate-400">×${mult}</span>
+                            <span class="font-black text-teal-700 dark:text-teal-300">${bzEscapeHtml(bzFormatPreviewCurrency(finalTotal))}</span>
+                        </div>
+                    </div>`;
+                }).join('') + `</div>`;
+            } else {
+                html += `<div class="text-[9px] text-slate-400 italic">${isAr ? 'يستخدم خطط المدة الافتراضية للمتجر' : 'Using default storefront duration tiers'}</div>`;
+            }
+            html += `</div>`;
+            return html;
+        }
+
+        if (secKey === 'dossier') {
+            const expandTxt = bzPickLang(sConf, 'expand_all', lang, 'Expand All', 'توسيع الكل');
+            const collapseTxt = bzPickLang(sConf, 'collapse_all', lang, 'Collapse All', 'طي الكل');
+            return `<div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-[9px] text-slate-500 dark:text-slate-400">${bzEscapeHtml(isAr ? meta.description_ar : meta.description_en)}</span>
+                <div class="flex items-center gap-1 text-[9px] font-bold">
+                    <span class="px-2 py-0.5 rounded border border-sky-500/30 text-sky-700 dark:text-sky-300">${bzEscapeHtml(expandTxt)}</span>
+                    <span class="px-2 py-0.5 rounded border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300">${bzEscapeHtml(collapseTxt)}</span>
+                </div>
+            </div>`;
+        }
+
+        if (secKey === 'sec1') {
+            const tag = bzPickLang(sConf, 'section_tag', lang, 'SECTION 01', 'القسم 01');
+            const countLbl = bzPickLang(sConf, 'pill_count_label', lang, 'Bio-Actives', 'مركبات نشطة');
+            const purityTag = bzPickLang(sConf, 'purity_tag', lang, '99%+ PURE', 'نقاء 99%+');
+            const intro = bzPickLang(sConf, 'intro', lang);
+            const useCustom = bzIsTruthyFlag(sConf.use_custom_items, false);
+            const customItems = bzCompactList(sConf.items).filter(i => (i.compound_en || i.compound_ar || '').trim() !== '');
+            const items = (useCustom && customItems.length) ? customItems : bzCompactList(bzProductFallbacks.ingredients);
+            const qBadges = bzCompactList(sConf.quality_badges).filter(b => (b.text_en || b.text_ar || '').trim() !== '');
+
+            let html = `<div class="space-y-2">
+                <div class="flex items-center justify-between gap-1 text-[9px] font-mono">
+                    <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold">${bzEscapeHtml(tag)}</span>
+                    <span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold">${items.length} ${bzEscapeHtml(countLbl)} · ${bzEscapeHtml(purityTag)}</span>
+                </div>`;
+            if (intro) html += `<p class="text-[10px] text-slate-600 dark:text-slate-300 leading-snug">${bzEscapeHtml(intro)}</p>`;
+            if (items.length) {
+                html += `<div class="grid grid-cols-1 gap-1">` + items.slice(0, 4).map(it => {
+                    const name = isAr ? (it.compound_ar || it.name_ar || it.compound_en || it.name_en || '') : (it.compound_en || it.name_en || it.compound_ar || it.name_ar || '');
+                    const dose = it.potency || it.dose || '';
+                    return `<div class="flex items-center justify-between px-2 py-1 rounded-lg bg-slate-50 dark:bg-[#031827] border border-slate-200/70 dark:border-slate-700/70">
+                        <span class="font-bold text-slate-800 dark:text-slate-100 truncate">${bzEscapeHtml(name)}</span>
+                        ${dose ? `<span class="font-mono text-[9px] text-emerald-600 dark:text-emerald-400 font-bold shrink-0">${bzEscapeHtml(dose)}</span>` : ''}
+                    </div>`;
+                }).join('') + (items.length > 4 ? `<div class="text-[9px] text-slate-400 font-mono">+${items.length - 4} more</div>` : '') + `</div>`;
+            }
+            if (qBadges.length) {
+                html += `<div class="flex flex-wrap gap-1 pt-1 border-t border-slate-100 dark:border-slate-800">` + qBadges.map(qb =>
+                    `<span class="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[9px] font-bold"><i class="fa-solid ${bzEscapeHtml(qb.icon || 'fa-check-double')} mr-0.5"></i> ${bzEscapeHtml(bzPickLang(qb, 'text', lang))}</span>`
+                ).join('') + `</div>`;
+            }
+            html += `</div>`;
+            return html;
+        }
+
+        if (secKey === 'sec2') {
+            const tag = bzPickLang(sConf, 'section_tag', lang, 'SECTION 02', 'القسم 02');
+            const countLbl = bzPickLang(sConf, 'pill_count_label', lang, 'Core Outcomes', 'محاور رئيسية');
+            const intro = bzPickLang(sConf, 'intro', lang);
+            const timelineHead = bzPickLang(sConf, 'timeline_heading', lang, 'Progressive Biological Timeline:', 'مراحل التراكم الحيوي:');
+            const useCustomBen = bzIsTruthyFlag(sConf.use_custom_benefits, false);
+            const customBens = bzCompactList(sConf.benefits).map(b => typeof b === 'string' ? b : bzPickLang(b, 'text', lang)).filter(Boolean);
+            const fallbackBens = isAr ? bzCompactList(bzProductFallbacks.benefits_ar) : bzCompactList(bzProductFallbacks.benefits_en);
+            const benefits = (useCustomBen && customBens.length) ? customBens : fallbackBens;
+            const phases = bzCompactList(sConf.phases).filter(p => (p.title_en || p.title_ar || p.phase_label_en || p.phase_label_ar || '').trim() !== '');
+
+            let html = `<div class="space-y-2">
+                <div class="flex items-center justify-between text-[9px] font-mono">
+                    <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold">${bzEscapeHtml(tag)}</span>
+                    <span class="text-slate-500 dark:text-slate-400 font-bold">${benefits.length} ${bzEscapeHtml(countLbl)}</span>
+                </div>`;
+            if (intro) html += `<p class="text-[10px] text-slate-600 dark:text-slate-300">${bzEscapeHtml(intro)}</p>`;
+            if (benefits.length) {
+                html += `<ul class="space-y-1">` + benefits.slice(0, 4).map(b =>
+                    `<li class="flex items-start gap-1.5 text-[10px] text-slate-700 dark:text-slate-200"><i class="fa-solid fa-check text-emerald-500 mt-0.5 text-[9px]"></i><span>${bzEscapeHtml(b)}</span></li>`
+                ).join('') + `</ul>`;
+            }
+            if (phases.length) {
+                html += `<div class="pt-1 border-t border-slate-100 dark:border-slate-800 space-y-1">
+                    <div class="text-[9px] font-bold text-amber-700 dark:text-amber-300">${bzEscapeHtml(timelineHead)}</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-1">` + phases.slice(0, 3).map(ph =>
+                        `<div class="p-1.5 rounded bg-slate-50 dark:bg-[#031827] border border-slate-200/70 dark:border-slate-700/70">
+                            <div class="text-[8px] font-mono font-bold text-amber-600 dark:text-amber-400 truncate">${bzEscapeHtml(bzPickLang(ph, 'phase_label', lang, ph.phase_label || ''))}</div>
+                            <div class="text-[9px] font-bold text-slate-800 dark:text-white truncate">${bzEscapeHtml(bzPickLang(ph, 'title', lang))}</div>
+                        </div>`
+                    ).join('') + `</div></div>`;
+            }
+            html += `</div>`;
+            return html;
+        }
+
+        if (secKey === 'sec3') {
+            const tag = bzPickLang(sConf, 'section_tag', lang, 'SECTION 03', 'القسم 03');
+            const doseBadge = bzPickLang(sConf, 'dose_badge', lang);
+            const dirLabel = bzPickLang(sConf, 'directive_label', lang, 'Primary Administration Directive:', 'الإرشاد السريري المباشر:');
+            const useCustomDir = bzIsTruthyFlag(sConf.use_custom_directive, false);
+            const customDir = bzPickLang(sConf, 'primary_directive', lang);
+            const dirText = (useCustomDir && customDir) ? customDir : (isAr ? (basics.usage_ar || basics.usage_en) : (basics.usage_en || basics.usage_ar));
+            const cards = bzCompactList(sConf.cards).filter(c => (c.title_en || c.title_ar || '').trim() !== '');
+
+            let html = `<div class="space-y-2">
+                <div class="flex items-center justify-between gap-1 text-[9px] font-mono">
+                    <span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-300 font-bold">${bzEscapeHtml(tag)}</span>
+                    ${doseBadge ? `<span class="px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-700 dark:text-sky-300 font-bold truncate">${bzEscapeHtml(doseBadge)}</span>` : ''}
+                </div>`;
+            if (dirText) {
+                html += `<div class="p-2 rounded-lg bg-sky-500/10 border border-sky-500/20 space-y-0.5">
+                    <div class="text-[9px] font-bold text-sky-700 dark:text-sky-300">${bzEscapeHtml(dirLabel)}</div>
+                    <div class="text-[10px] text-slate-700 dark:text-slate-200 line-clamp-2">${bzEscapeHtml(dirText)}</div>
+                </div>`;
+            }
+            if (cards.length) {
+                html += `<div class="grid grid-cols-2 gap-1">` + cards.slice(0, 4).map(c =>
+                    `<div class="p-1.5 rounded bg-slate-50 dark:bg-[#031827] border border-slate-200/70 dark:border-slate-700/70">
+                        <div class="text-[9px] font-bold text-slate-800 dark:text-white truncate"><i class="fa-solid ${bzEscapeHtml(c.icon || 'fa-circle-check')} text-sky-500 mr-1"></i>${bzEscapeHtml(bzPickLang(c, 'title', lang))}</div>
+                    </div>`
+                ).join('') + `</div>`;
+            }
+            html += `</div>`;
+            return html;
+        }
+
+        if (secKey === 'sec4') {
+            const tag = bzPickLang(sConf, 'section_tag', lang, 'SECTION 04', 'القسم 04');
+            const pill = bzPickLang(sConf, 'pill_label', lang, 'Precision Pathways', 'مسارات حيوية دقيقة');
+            const useCustomMech = bzIsTruthyFlag(sConf.use_custom_mechanism, false);
+            const customMech = bzPickLang(sConf, 'mechanism', lang);
+            const mech = (useCustomMech && customMech) ? customMech : basics.clinical_mechanism;
+            const pathways = bzCompactList(sConf.pathways).filter(p => (p.title_en || p.title_ar || '').trim() !== '');
+            const note = bzPickLang(sConf, 'research_note', lang);
+            const diagram = (sConf.diagram_image || '').trim();
+
+            let html = `<div class="space-y-2">
+                <div class="flex items-center justify-between text-[9px] font-mono">
+                    <span class="px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-700 dark:text-purple-300 font-bold">${bzEscapeHtml(tag)}</span>
+                    <span class="px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-700 dark:text-purple-300 font-bold">${bzEscapeHtml(pill)}</span>
+                </div>`;
+            if (mech) html += `<p class="text-[10px] text-slate-700 dark:text-slate-200 line-clamp-2">${bzEscapeHtml(mech)}</p>`;
+            if (diagram) html += `<div class="text-[9px] font-mono text-purple-600 dark:text-purple-300 truncate"><i class="fa-solid fa-image mr-1"></i>${bzEscapeHtml(diagram)}</div>`;
+            if (pathways.length) {
+                html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-1">` + pathways.slice(0, 4).map(pw =>
+                    `<div class="p-1.5 rounded bg-slate-50 dark:bg-[#031827] border border-purple-500/20">
+                        <div class="text-[9px] font-bold text-slate-800 dark:text-white truncate">${bzEscapeHtml(bzPickLang(pw, 'title', lang))}</div>
+                    </div>`
+                ).join('') + `</div>`;
+            }
+            if (note) html += `<div class="p-1.5 rounded bg-purple-500/10 border border-purple-500/20 text-[9px] text-purple-800 dark:text-purple-200 line-clamp-2">${bzEscapeHtml(note)}</div>`;
+            html += `</div>`;
+            return html;
+        }
+
+        if (secKey === 'sec5') {
+            const tag = bzPickLang(sConf, 'section_tag', lang, 'SECTION 05', 'القسم 05');
+            const pill = bzPickLang(sConf, 'pill_label', lang, 'cGMP Verified', 'معايير أمان معتمدة');
+            const warnTitle = bzPickLang(sConf, 'warning_box_title', lang, 'Medical Advisory & Precautions:', 'تنبيه سريري وإرشادات الحفظ:');
+            const contraTitle = bzPickLang(sConf, 'contraindications_title', lang, 'Contraindications & Allergens:', 'موانع الاستعمال ومسببات الحساسية:');
+            const useCustomSafe = bzIsTruthyFlag(sConf.use_custom_safety, false);
+            const warnTxt = (useCustomSafe && bzPickLang(sConf, 'warnings', lang)) ? bzPickLang(sConf, 'warnings', lang) : basics.warnings;
+            const contraTxt = (useCustomSafe && bzPickLang(sConf, 'contraindications', lang)) ? bzPickLang(sConf, 'contraindications', lang) : basics.contraindications;
+            const pBadges = bzCompactList(sConf.purity_badges).filter(b => (b.text_en || b.text_ar || '').trim() !== '');
+
+            let html = `<div class="space-y-2">
+                <div class="flex items-center justify-between text-[9px] font-mono">
+                    <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold">${bzEscapeHtml(tag)}</span>
+                    <span class="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-bold">${bzEscapeHtml(pill)}</span>
+                </div>`;
+            if (warnTxt) {
+                html += `<div class="p-2 rounded-lg bg-amber-500/10 border border-amber-500/25 space-y-0.5">
+                    <div class="text-[9px] font-bold text-amber-700 dark:text-amber-300">${bzEscapeHtml(warnTitle)}</div>
+                    <div class="text-[10px] text-slate-700 dark:text-slate-200 line-clamp-2">${bzEscapeHtml(warnTxt)}</div>
+                </div>`;
+            }
+            if (contraTxt) {
+                html += `<div class="p-2 rounded-lg bg-rose-500/10 border border-rose-500/25 space-y-0.5">
+                    <div class="text-[9px] font-bold text-rose-700 dark:text-rose-300">${bzEscapeHtml(contraTitle)}</div>
+                    <div class="text-[10px] text-slate-700 dark:text-slate-200 line-clamp-2">${bzEscapeHtml(contraTxt)}</div>
+                </div>`;
+            }
+            if (pBadges.length) {
+                html += `<div class="flex flex-wrap gap-1">` + pBadges.map(pb =>
+                    `<span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#031827] border border-slate-200 dark:border-slate-700 text-[9px] font-bold text-slate-700 dark:text-slate-200">${bzEscapeHtml(bzPickLang(pb, 'text', lang))}</span>`
+                ).join('') + `</div>`;
+            }
+            html += `</div>`;
+            return html;
+        }
+
+        if (secKey === 'sec6') {
+            const tag = bzPickLang(sConf, 'section_tag', lang, 'SECTION 06', 'القسم 06');
+            const pill = bzPickLang(sConf, 'pill_label', lang, 'Technical Data', 'بيانات المنتج');
+            const certs = bzCompactList(sConf.certificates).filter(c => (c.name_en || c.name_ar || '').trim() !== '');
+            const sp = sConf.specs || {};
+            const rows = [
+                [bzPickLang(sp, 'supply_volume_label', lang, 'Supply Volume:', 'حجم العبوة:'), bzPickLang(sp, 'supply_volume', lang, basics.package_size, basics.package_size)],
+                [bzPickLang(sp, 'sku_label', lang, 'Product SKU:', 'رمز المنتج:'), basics.sku],
+                [bzPickLang(sp, 'facility_standards_label', lang, 'Facility:', 'جهة التصنيع:'), bzPickLang(sp, 'facility_standards', lang, 'cGMP & FDA Registered', 'منشأة معتمدة cGMP')],
+                [bzPickLang(sp, 'delivery_matrix_label', lang, 'Matrix:', 'الكبسولة:'), bzPickLang(sp, 'delivery_matrix', lang, 'Enteric Veg Capsule', 'كبسولات نباتية')],
+                [bzPickLang(sp, 'shelf_life_label', lang, 'Shelf Life:', 'الصلاحية:'), bzPickLang(sp, 'shelf_life', lang, '24 Months Unopened', '24 شهراً')],
+            ];
+
+            let html = `<div class="space-y-2">
+                <div class="flex items-center justify-between text-[9px] font-mono">
+                    <span class="px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-bold">${bzEscapeHtml(tag)}</span>
+                    <span class="px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 font-bold">${bzEscapeHtml(pill)}</span>
+                </div>`;
+            if (certs.length) {
+                html += `<div class="flex flex-wrap gap-1">` + certs.map(c =>
+                    `<span class="px-2 py-0.5 rounded bg-indigo-500/10 border border-indigo-500/20 text-[9px] font-bold text-indigo-700 dark:text-indigo-300"><i class="fa-solid ${bzEscapeHtml(c.icon || 'fa-award')} mr-0.5"></i> ${bzEscapeHtml(bzPickLang(c, 'name', lang))}${c.standard ? ' · ' + bzEscapeHtml(c.standard) : ''}</span>`
+                ).join('') + `</div>`;
+            }
+            html += `<div class="grid grid-cols-1 gap-1">` + rows.map(([k, v]) =>
+                `<div class="flex items-center justify-between gap-2 px-2 py-1 rounded bg-slate-50 dark:bg-[#031827] border border-slate-200/70 dark:border-slate-700/70 text-[9px]">
+                    <span class="text-slate-500 dark:text-slate-400 truncate">${bzEscapeHtml(k)}</span>
+                    <span class="font-bold text-slate-800 dark:text-slate-100 truncate">${bzEscapeHtml(v)}</span>
+                </div>`
+            ).join('') + `</div></div>`;
+            return html;
+        }
+
+        if (secKey === 'buy_box') {
+            const stockTxt = bzPickLang(sConf, 'stock_status', lang, 'In Stock • Cold-Chain Ready', 'متوفر • جاهز للشحن المبرد');
+            const saveBadge = bzPickLang(sConf, 'save_badge', lang);
+            const qtyLbl = bzPickLang(sConf, 'qty_label', lang, 'Qty:', 'الكمية:');
+            const addBtn = bzPickLang(sConf, 'btn_add_cart', lang, 'Add to Cart', 'إضافة إلى السلة');
+            const showBuyNow = bzIsTruthyFlag(sConf.show_buy_now, false);
+            const buyNowBtn = bzPickLang(sConf, 'btn_buy_now', lang, 'Instant Buy Now', 'شراء سريع الآن');
+            const ctaSub = bzPickLang(sConf, 'cta_subtext', lang);
+            const guarTitle = bzPickLang(sConf, 'guarantee_title', lang, 'Guarantee:', 'الضمان:');
+            const guarTxt = bzPickLang(sConf, 'guarantee_text', lang, (sConf.guarantee_days || 30) + '-Day Refund', (sConf.guarantee_days || 30) + ' يوماً استرداد');
+            const tBadges = bzCompactList(sConf.trust_badges).filter(b => (b.text_en || b.text_ar || '').trim() !== '');
+
+            let html = `<div class="space-y-2">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="text-[9px] font-bold text-emerald-600 dark:text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>${bzEscapeHtml(stockTxt)}</span>
+                    ${saveBadge ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-600 dark:text-rose-300 text-[9px] font-mono font-bold">${bzEscapeHtml(saveBadge)}</span>` : ''}
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <span id="simCartBtnText" class="px-2.5 py-1.5 rounded-lg bg-[#0A4F78] text-white font-bold flex-1 text-center text-[10px] truncate">${bzEscapeHtml(addBtn)}</span>
+                    <span class="px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-[#031827] border border-slate-200 dark:border-slate-700 font-mono text-[9px] text-slate-700 dark:text-slate-200">${bzEscapeHtml(qtyLbl)} 1</span>
+                </div>`;
+            if (showBuyNow) {
+                html += `<div class="px-2.5 py-1.5 rounded-lg bg-[#67B34A] text-white font-bold text-center text-[10px]">${bzEscapeHtml(buyNowBtn)}</div>`;
+            }
+            if (ctaSub) {
+                html += `<div class="text-[9px] text-center text-slate-500 dark:text-slate-400">${bzEscapeHtml(ctaSub)}</div>`;
+            }
+            html += `<div class="flex items-center justify-between px-2 py-1 rounded bg-emerald-500/10 border border-emerald-500/20 text-[9px]">
+                <span class="text-slate-600 dark:text-slate-300">${bzEscapeHtml(guarTitle)}</span>
+                <span class="font-bold text-emerald-700 dark:text-emerald-300">${bzEscapeHtml(guarTxt)}</span>
+            </div>`;
+            if (tBadges.length) {
+                html += `<div class="flex flex-wrap gap-1">` + tBadges.map(tb =>
+                    `<span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#031827] text-[9px] font-bold text-slate-600 dark:text-slate-300"><i class="fa-solid ${bzEscapeHtml(tb.icon || 'fa-check-double')} text-emerald-500 mr-0.5"></i>${bzEscapeHtml(bzPickLang(tb, 'text', lang))}</span>`
+                ).join('') + `</div>`;
+            }
+            html += `</div>`;
+            return html;
+        }
+
+        if (secKey === 'related') {
+            const b = sConf.bundle || {};
+            const bEnabled = bzIsTruthyFlag(b.enabled, false);
+            const exploreTxt = bzPickLang(sConf, 'explore_all', lang, 'EXPLORE ALL', 'عرض المتجر كاملاً');
+            const gradeLbl = bzPickLang(sConf, 'card_grade_label', lang, 'Clinical Grade', 'نقاء سريري');
+            const cardCta = bzPickLang(sConf, 'card_cta', lang, 'VIEW CLINICAL FILE', 'عرض ملف المستحضر');
+
+            let html = `<div class="space-y-2">`;
+            if (bEnabled) {
+                const bBadge = bzPickLang(b, 'badge', lang, 'Optimal Synergistic Protocol', 'البروتوكول التكاملي الموصى به');
+                const bTitle = bzPickLang(b, 'title', lang, 'Recommended Synergistic Bundle', 'بروتوكول التكامل الحيوي');
+                const bCta = bzPickLang(b, 'cta_text', lang, 'Add Complete Protocol to Cart', 'إضافة البروتوكول بالكامل للسلة');
+                const discVal = parseFloat(b.discount_value) || 0;
+                const saveTxt = (b.discount_type === 'fixed')
+                    ? `SAVE ${bzFormatPreviewCurrency(discVal)}`
+                    : `SAVE ${discVal}%`;
+                const selCount = document.querySelectorAll('input[name="section_settings[related][bundle][product_ids][]"]:checked').length;
+                html += `<div class="p-2.5 rounded-lg bg-pink-500/10 border border-pink-500/30 space-y-1.5" id="simBundlePreviewBox">
+                    <div class="flex items-center justify-between gap-1 text-[9px] font-bold text-pink-600 dark:text-pink-300">
+                        <span id="simBundleBadgeText" class="truncate">${bzEscapeHtml(bBadge)}</span>
+                        <span class="font-mono shrink-0" id="simBundleSaveBadge">${bzEscapeHtml(saveTxt)}</span>
+                    </div>
+                    <div class="text-[10px] font-black text-slate-800 dark:text-white">${bzEscapeHtml(bTitle)} <span class="font-mono text-[9px] text-pink-500">(1 + ${selCount})</span></div>
+                    <div class="px-2 py-1 rounded bg-pink-600 text-white text-center text-[9px] font-bold">${bzEscapeHtml(bCta)}</div>
+                </div>`;
+            }
+            html += `<div class="flex items-center justify-between text-[9px] text-slate-500 dark:text-slate-400">
+                <span>${bzEscapeHtml(gradeLbl)} · ${bzEscapeHtml(cardCta)}</span>
+                <span class="font-mono font-bold text-sky-600 dark:text-sky-400">${bzEscapeHtml(exploreTxt)} →</span>
+            </div></div>`;
+            return html;
+        }
+
+        if (secKey === 'footer') {
+            const tagline = bzPickLang(sConf, 'tagline', lang, 'Science-backed longevity supplements.', 'تركيبات غذائية مدعومة بالأبحاث السريرية.');
+            const ctaEnabled = bzIsTruthyFlag(sConf.cta_enabled, false);
+            const ctaTitle = bzPickLang(sConf, 'cta_title', lang, 'Longevity Medical Consultation', 'استشارة صيدلانية متخصصة');
+            const ctaBtn = bzPickLang(sConf, 'cta_btn_text', lang, 'Consult Pharmacist', 'تواصل مع الصيدلي');
+            const showDisc = bzIsTruthyFlag(sConf.show_disclaimer, true);
+            const discTxt = bzPickLang(sConf, 'disclaimer', lang, 'Dietary supplement. Consult your physician.', 'مكمل غذائي. يرجى استشارة الطبيب.');
+            const theme = sConf.theme || 'default';
+
+            let html = `<div class="space-y-2">
+                <div class="flex items-center justify-between text-[9px] font-mono">
+                    <span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#031827] text-slate-600 dark:text-slate-300">THEME: ${bzEscapeHtml(theme.toUpperCase())}</span>
+                    <div class="flex items-center gap-1">
+                        ${bzIsTruthyFlag(sConf.show_social_links, true) ? '<span class="px-1 py-0.5 rounded bg-sky-500/15 text-sky-600 dark:text-sky-300">Social</span>' : ''}
+                        ${bzIsTruthyFlag(sConf.show_explore_links, true) ? '<span class="px-1 py-0.5 rounded bg-sky-500/15 text-sky-600 dark:text-sky-300">Explore</span>' : ''}
+                        ${bzIsTruthyFlag(sConf.show_support_links, true) ? '<span class="px-1 py-0.5 rounded bg-sky-500/15 text-sky-600 dark:text-sky-300">Support</span>' : ''}
+                    </div>
+                </div>`;
+            if (ctaEnabled) {
+                html += `<div class="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between gap-2">
+                    <span class="text-[9px] font-bold text-emerald-800 dark:text-emerald-200 truncate">${bzEscapeHtml(ctaTitle)}</span>
+                    <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[8px] font-bold shrink-0">${bzEscapeHtml(ctaBtn)}</span>
+                </div>`;
+            }
+            html += `<p class="text-[9px] text-slate-600 dark:text-slate-300 line-clamp-2">${bzEscapeHtml(tagline)}</p>`;
+            if (showDisc) {
+                html += `<div class="p-1.5 rounded bg-amber-500/10 border border-amber-500/20 text-[8px] text-amber-800 dark:text-amber-200 line-clamp-2">${bzEscapeHtml(discTxt)}</div>`;
+            }
+            html += `</div>`;
+            return html;
+        }
+
+        return bzEscapeHtml(isAr ? (meta.description_ar || '') : (meta.description_en || ''));
+    }
+
+    function syncCustomBlocksPreview(data, lang, mode) {
+        const container = document.getElementById('simCustomBlocksList');
+        if (!container) return;
+        const blocks = bzCompactList(data.custom_blocks).filter(b => (b.title_en || b.title_ar || '').trim() !== '');
+        if (!blocks.length) {
+            container.innerHTML = '';
+            return;
+        }
+
+        container.innerHTML = blocks.map((blk, idx) => {
+            const enD = bzIsTruthyFlag(blk.enabled_desktop, true);
+            const enM = bzIsTruthyFlag(blk.enabled_mobile, true);
+            const visible = (mode === 'desktop') ? enD : enM;
+            const title = bzPickLang(blk, 'title', lang, 'Custom Block #' + (idx + 1), 'قسم مخصص #' + (idx + 1));
+            const sub = bzPickLang(blk, 'subtitle', lang);
+            const type = (blk.type || 'faq').toLowerCase();
+            const items = bzCompactList(blk.items);
+            let body = '';
+
+            if (type === 'rich_text') {
+                const raw = lang === 'ar' ? (blk.content_ar || blk.content_en || '') : (blk.content_en || blk.content_ar || '');
+                body = raw.trim()
+                    ? `<div class="text-[10px] text-slate-600 dark:text-slate-300 break-words">${bzSanitizePreviewHtml(raw)}</div>`
+                    : `<div class="text-[9px] text-slate-400 italic">${lang === 'ar' ? 'محتوى نصي فارغ' : 'Empty rich text block'}</div>`;
+            } else if (type === 'features_grid') {
+                body = items.length
+                    ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-1">` + items.slice(0, 4).map(it =>
+                        `<div class="p-1.5 rounded bg-slate-50 dark:bg-[#031827] border border-slate-200/70 dark:border-slate-700/70">
+                            <div class="text-[9px] font-bold text-slate-800 dark:text-white truncate">${bzEscapeHtml(bzPickLang(it, 'title', lang))}</div>
+                            <div class="text-[8px] text-slate-500 dark:text-slate-400 line-clamp-1">${bzEscapeHtml(bzPickLang(it, 'description', lang))}</div>
+                        </div>`
+                    ).join('') + `</div>`
+                    : `<div class="text-[9px] text-slate-400 italic">${lang === 'ar' ? 'لا توجد بطاقات مضافة بعد' : 'No feature cards yet'}</div>`;
+            } else {
+                body = items.length
+                    ? `<div class="space-y-1">` + items.slice(0, 4).map(it => {
+                        const q = lang === 'ar' ? (it.question_ar || it.q_ar || it.question_en || it.q_en || '') : (it.question_en || it.q_en || it.question_ar || it.q_ar || '');
+                        const a = lang === 'ar' ? (it.answer_ar || it.a_ar || it.answer_en || it.a_en || '') : (it.answer_en || it.a_en || it.answer_ar || it.a_ar || '');
+                        return `<div class="p-1.5 rounded bg-slate-50 dark:bg-[#031827] border border-slate-200/70 dark:border-slate-700/70">
+                            <div class="text-[9px] font-bold text-purple-700 dark:text-purple-300">${bzEscapeHtml(q)}</div>
+                            ${a ? `<div class="text-[9px] text-slate-600 dark:text-slate-300 line-clamp-2">${bzEscapeHtml(a)}</div>` : ''}
+                        </div>`;
+                    }).join('') + `</div>`
+                    : `<div class="text-[9px] text-slate-400 italic">${lang === 'ar' ? 'لا توجد أسئلة مضافة بعد' : 'No FAQ items yet'}</div>`;
+            }
+
+            return `<div class="rounded-xl bg-white dark:bg-[#062B49] border border-purple-500/30 overflow-hidden transition-all" style="opacity:${visible ? '1' : '0.4'};filter:${visible ? 'none' : 'grayscale(100%)'};">
+                <div class="p-3 flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800/60">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="w-6 h-6 rounded-lg bg-purple-500/15 text-purple-600 dark:text-purple-300 flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-cubes-stacked"></i></span>
+                        <div class="min-w-0">
+                            <div class="text-[8px] font-mono font-bold uppercase text-purple-600 dark:text-purple-300">${bzEscapeHtml(type)} BLOCK</div>
+                            <div class="text-xs font-black text-slate-900 dark:text-white truncate">${bzEscapeHtml(title)}</div>
+                            ${sub ? `<div class="text-[9px] text-slate-500 dark:text-slate-400 truncate">${bzEscapeHtml(sub)}</div>` : ''}
+                        </div>
+                    </div>
+                    ${!visible ? '<span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-500 font-bold">HIDDEN</span>' : ''}
+                </div>
+                <div class="p-3">${body}</div>
+            </div>`;
+        }).join('');
+    }
 
     function setStudioPreviewMode(mode) {
         activeStudioMode = mode;
@@ -1748,12 +2597,12 @@
         const simBody = document.getElementById('previewDeviceBody');
 
         if (mode === 'desktop') {
-            btnD.className = 'px-2.5 py-1 rounded-md text-[10px] font-bold text-white bg-white/20 transition-all flex items-center gap-1';
-            btnM.className = 'px-2.5 py-1 rounded-md text-[10px] font-bold text-white/70 hover:text-white transition-all flex items-center gap-1';
+            if (btnD) btnD.className = 'px-2.5 py-1 rounded-md text-[10px] font-bold text-white bg-white/20 transition-all flex items-center gap-1 cursor-pointer';
+            if (btnM) btnM.className = 'px-2.5 py-1 rounded-md text-[10px] font-bold text-white/80 hover:text-white transition-all flex items-center gap-1 cursor-pointer';
             simBody?.classList.remove('bz-preview-device', 'is-mobile-mode');
         } else {
-            btnM.className = 'px-2.5 py-1 rounded-md text-[10px] font-bold text-white bg-white/20 transition-all flex items-center gap-1';
-            btnD.className = 'px-2.5 py-1 rounded-md text-[10px] font-bold text-white/70 hover:text-white transition-all flex items-center gap-1';
+            if (btnM) btnM.className = 'px-2.5 py-1 rounded-md text-[10px] font-bold text-white bg-white/20 transition-all flex items-center gap-1 cursor-pointer';
+            if (btnD) btnD.className = 'px-2.5 py-1 rounded-md text-[10px] font-bold text-white/80 hover:text-white transition-all flex items-center gap-1 cursor-pointer';
             simBody?.classList.add('bz-preview-device', 'is-mobile-mode');
         }
 
@@ -1767,14 +2616,33 @@
         triggerStickyPreviewSync();
     }
 
-    function syncSimulatorCard(secKey) {
+    function toggleAllSimAccordions() {
+        bzAllSimExpanded = !bzAllSimExpanded;
+        document.querySelectorAll('#simSectionsList .sim-drawer').forEach(drawer => {
+            drawer.classList.toggle('hidden', !bzAllSimExpanded);
+            drawer.classList.toggle('block', bzAllSimExpanded);
+        });
+        document.querySelectorAll('#simSectionsList [id^="sim-chevron-"]').forEach(icon => {
+            icon.classList.toggle('rotate-180', bzAllSimExpanded);
+        });
+        const iconEl = document.getElementById('iconSimExpandAll');
+        const lblEl = document.getElementById('labelSimExpandAll');
+        if (iconEl) iconEl.className = bzAllSimExpanded ? 'fa-solid fa-angles-up text-[9px]' : 'fa-solid fa-angles-down text-[9px]';
+        if (lblEl) lblEl.textContent = bzAllSimExpanded ? (bzAdminIsAr ? 'طي الكل' : 'Close All') : (bzAdminIsAr ? 'فتح الكل' : 'Open All');
+    }
+
+    function syncSimulatorCard(secKey, liveData = null) {
         const simCard = document.getElementById('sim-sec-' + secKey);
-        const inputDesktop = document.getElementById('input-desktop-' + secKey);
-        const inputMobile = document.getElementById('input-mobile-' + secKey);
         if (!simCard) return;
 
-        const isDesktop = inputDesktop?.checked ?? true;
-        const isMobile = inputMobile?.checked ?? true;
+        const data = liveData || bzCollectLiveSectionSettings();
+        const sConf = data[secKey] || {};
+        const meta = bzSectionMeta[secKey] || {};
+
+        const inputDesktop = document.getElementById('input-desktop-' + secKey);
+        const inputMobile = document.getElementById('input-mobile-' + secKey);
+        const isDesktop = inputDesktop ? inputDesktop.checked : bzIsTruthyFlag(sConf.enabled_desktop, true);
+        const isMobile = inputMobile ? inputMobile.checked : bzIsTruthyFlag(sConf.enabled_mobile, true);
 
         simCard.dataset.desktop = isDesktop ? '1' : '0';
         simCard.dataset.mobile = isMobile ? '1' : '0';
@@ -1791,15 +2659,42 @@
             simCard.style.filter = 'grayscale(100%)';
             if (hiddenBadge) hiddenBadge.classList.remove('hidden');
         }
+
+        const titleSource = secKey === 'protocol_durations'
+            ? { title_en: sConf.title_en || sConf.heading_en || '', title_ar: sConf.title_ar || sConf.heading_ar || '', subtitle_en: sConf.subtitle_en || sConf.subheading_en || '', subtitle_ar: sConf.subtitle_ar || sConf.subheading_ar || '' }
+            : sConf;
+        const resolvedTitle = bzPickLang(titleSource, 'title', activeStudioLang, meta.default_title_en || meta.name_en || secKey, meta.default_title_ar || meta.name_ar || secKey);
+        const resolvedBadge = bzPickLang(sConf, 'badge', activeStudioLang, meta.default_badge_en || '', meta.default_badge_ar || '');
+        const resolvedSub = bzPickLang(titleSource, 'subtitle', activeStudioLang, '', '');
+
+        const simTitle = document.getElementById('sim-title-' + secKey);
+        const simBadge = document.getElementById('sim-badge-' + secKey);
+        const simSub = document.getElementById('sim-subtitle-' + secKey);
+        const simContent = document.getElementById('sim-content-' + secKey);
+
+        if (simTitle) simTitle.textContent = resolvedTitle;
+        if (simBadge) {
+            simBadge.textContent = resolvedBadge;
+            simBadge.classList.toggle('hidden', !resolvedBadge);
+        }
+        if (simSub) {
+            simSub.textContent = resolvedSub;
+            simSub.classList.toggle('hidden', !resolvedSub);
+        }
+        if (simContent) {
+            simContent.innerHTML = bzRenderSectionBodyHtml(secKey, data, activeStudioLang, activeStudioMode);
+        }
     }
 
     function syncPreviewTitle(secKey, title, lang) {
-        if (lang === activeStudioLang) {
-            const simTitle = document.getElementById('sim-title-' + secKey);
-            if (simTitle && title.trim()) {
-                simTitle.textContent = title;
-            }
-        }
+        const data = bzCollectLiveSectionSettings();
+        syncAllLeftCardHeaders(data);
+        syncSimulatorCard(secKey, data);
+    }
+
+    function syncAllPreviewTitles() {
+        const data = bzCollectLiveSectionSettings();
+        syncAllLeftCardHeaders(data);
     }
 
     function toggleSimAccordion(secKey) {
@@ -1818,6 +2713,65 @@
             if (icon) icon.classList.remove('rotate-180');
         }
     }
+
+    function scheduleLivePreviewSync() {
+        clearTimeout(bzLivePreviewDebounce);
+        bzLivePreviewDebounce = setTimeout(() => {
+            triggerStickyPreviewSync();
+        }, 60);
+    }
+
+    window.bzRenderFullStorefrontPreviewHtml = function(lang, mode) {
+        const targetLang = lang || activeStudioLang || 'en';
+        const targetMode = mode || activeStudioMode || 'desktop';
+        const data = bzCollectLiveSectionSettings();
+        const isAr = targetLang === 'ar';
+
+        const cardsHtml = Object.keys(bzSectionMeta).map((secKey) => {
+            const meta = bzSectionMeta[secKey];
+            const sConf = data[secKey] || {};
+            const inputD = document.getElementById('input-desktop-' + secKey);
+            const inputM = document.getElementById('input-mobile-' + secKey);
+            const enD = inputD ? inputD.checked : bzIsTruthyFlag(sConf.enabled_desktop, true);
+            const enM = inputM ? inputM.checked : bzIsTruthyFlag(sConf.enabled_mobile, true);
+            const visible = targetMode === 'desktop' ? enD : enM;
+            const titleSrc = secKey === 'protocol_durations'
+                ? { title_en: sConf.title_en || sConf.heading_en || '', title_ar: sConf.title_ar || sConf.heading_ar || '', subtitle_en: sConf.subtitle_en || sConf.subheading_en || '', subtitle_ar: sConf.subtitle_ar || sConf.subheading_ar || '' }
+                : sConf;
+            const title = bzPickLang(titleSrc, 'title', targetLang, meta.default_title_en || meta.name_en, meta.default_title_ar || meta.name_ar);
+            const badge = bzPickLang(sConf, 'badge', targetLang, meta.default_badge_en || '', meta.default_badge_ar || '');
+            const sub = bzPickLang(titleSrc, 'subtitle', targetLang, '', '');
+            const body = bzRenderSectionBodyHtml(secKey, data, targetLang, targetMode);
+
+            return `<div class="rounded-xl bg-white dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 overflow-hidden" style="opacity:${visible ? '1' : '0.4'};filter:${visible ? 'none' : 'grayscale(100%)'};">
+                <div class="p-3 flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="w-6 h-6 rounded-lg flex items-center justify-center text-[11px] shrink-0" style="background-color:${meta.color_light};color:${meta.color};"><i class="fa-solid ${meta.icon}"></i></span>
+                        <div class="min-w-0">
+                            ${badge ? `<div class="text-[9px] font-mono font-bold uppercase text-slate-400 truncate">${bzEscapeHtml(badge)}</div>` : ''}
+                            <div class="text-xs font-black text-slate-900 dark:text-white truncate">${bzEscapeHtml(title)}</div>
+                            ${sub ? `<div class="text-[9px] text-slate-500 dark:text-slate-400 truncate">${bzEscapeHtml(sub)}</div>` : ''}
+                        </div>
+                    </div>
+                    ${!visible ? `<span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-500 font-bold">${isAr ? 'مخفي' : 'HIDDEN'}</span>` : ''}
+                </div>
+                <div class="p-3 text-[10px]">${body}</div>
+            </div>`;
+        }).join('');
+
+        const blocks = bzCompactList(data.custom_blocks).filter(b => (b.title_en || b.title_ar || '').trim() !== '');
+        const blocksHtml = blocks.map((blk, idx) => {
+            const visible = targetMode === 'desktop' ? bzIsTruthyFlag(blk.enabled_desktop, true) : bzIsTruthyFlag(blk.enabled_mobile, true);
+            const title = bzPickLang(blk, 'title', targetLang, 'Custom Block #' + (idx + 1), 'قسم مخصص #' + (idx + 1));
+            const type = (blk.type || 'faq').toUpperCase();
+            return `<div class="rounded-xl bg-white dark:bg-[#062B49] border border-purple-500/30 p-3" style="opacity:${visible ? '1' : '0.4'};">
+                <div class="text-[9px] font-mono font-bold text-purple-600 dark:text-purple-300">${bzEscapeHtml(type)}</div>
+                <div class="text-xs font-black text-slate-900 dark:text-white">${bzEscapeHtml(title)}</div>
+            </div>`;
+        }).join('');
+
+        return `<div class="space-y-2.5" dir="${isAr ? 'rtl' : 'ltr'}">${cardsHtml}${blocksHtml}</div>`;
+    };
 
     // ==========================================================
     // SECTION CONTENT & VISUAL ELEMENTS STUDIO CONTROLLER
@@ -2326,51 +3280,72 @@
     }
 
     function syncCustomContentToSimulator(secKey, lang) {
-        const simBox = document.getElementById('sim-content-' + secKey);
-        if (!simBox) return;
-
-        const editor = lang === 'ar' 
-            ? document.getElementById('editor-ar-' + secKey) 
-            : document.getElementById('editor-en-' + secKey);
-
-        const val = editor?.value?.trim() || '';
-        const isAr = {{ $isAr ? 'true' : 'false' }};
-
-        if (val) {
-            // Strip tags for clean snippet preview
-            const tmp = document.createElement('div');
-            tmp.innerHTML = val;
-            const cleanText = tmp.textContent || tmp.innerText || '';
-
-            simBox.innerHTML = `
-                <div class="p-2 rounded-lg bg-amber-500/10 border border-amber-500/25 space-y-1">
-                    <span class="font-bold text-amber-600 dark:text-amber-400 block text-[9px] uppercase tracking-wider">
-                        <i class="fa-solid fa-wand-magic-sparkles mr-1 ml-1"></i> ${isAr ? 'عناصر مخصصة نشطة' : 'Bespoke Elements Active'}
-                    </span>
-                    <div class="line-clamp-2 text-[9px] font-mono text-slate-500 dark:text-slate-400">
-                        ${cleanText.substring(0, 100)}...
-                    </div>
-                </div>
-            `;
-        }
+        syncSimulatorCard(secKey);
     }
 
-    function syncAllSimulatorCards() {
+    function syncAllSimulatorCards(liveData = null) {
+        const data = liveData || bzCollectLiveSectionSettings();
+        const simBody = document.getElementById('previewDeviceBody');
+        if (simBody) {
+            simBody.setAttribute('dir', activeStudioLang === 'ar' ? 'rtl' : 'ltr');
+        }
+
+        const basics = bzGetLiveProductBasics();
+        const nameEl = document.getElementById('simProductName');
+        const priceEl = document.getElementById('simProductPrice');
+        const skuEl = document.getElementById('simProductSku');
+        if (nameEl) nameEl.textContent = activeStudioLang === 'ar' ? basics.name_ar : basics.name_en;
+        if (priceEl) priceEl.textContent = bzFormatPreviewCurrency(basics.effectivePrice);
+        if (skuEl) skuEl.textContent = basics.sku;
+
+        const hh = data.hero_header || {};
+        const heroBar = document.getElementById('simHeroHeaderBar');
+        if (heroBar) {
+            const bcHome = bzPickLang(hh, 'breadcrumb_home', activeStudioLang, 'HOME', 'الرئيسية');
+            const bcProd = bzPickLang(hh, 'breadcrumb_products', activeStudioLang, 'PRODUCTS', 'المتجر');
+            const backLbl = bzPickLang(hh, 'back_to_products', activeStudioLang, 'BACK TO PRODUCTS', 'العودة للمتجر');
+            const hasCustomHh = Object.values(hh).some(v => (v || '').toString().trim() !== '');
+            heroBar.classList.toggle('hidden', !hasCustomHh);
+            if (hasCustomHh) {
+                heroBar.innerHTML = `<span>${bzEscapeHtml(bcHome)} / ${bzEscapeHtml(bcProd)}</span><span class="font-bold text-sky-600 dark:text-sky-400">${bzEscapeHtml(backLbl)}</span>`;
+            }
+        }
+
+        const ho = data.hero_overlays || {};
+        const badgesBar = document.getElementById('simHeroBadgesBar');
+        if (badgesBar) {
+            const badges = bzCompactList(ho.badges).filter(b => (b.text_en || b.text_ar || '').trim() !== '');
+            badgesBar.classList.toggle('hidden', badges.length === 0);
+            if (badges.length) {
+                badgesBar.innerHTML = badges.slice(0, 4).map(b =>
+                    `<span class="px-1.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[9px] font-bold">${bzEscapeHtml(bzPickLang(b, 'text', activeStudioLang))}</span>`
+                ).join('');
+            }
+        }
+
+        syncAllLeftCardHeaders(data);
+
         document.querySelectorAll('.sim-section-card').forEach(simCard => {
             const secKey = simCard.id.replace('sim-sec-', '');
-            syncSimulatorCard(secKey);
+            syncSimulatorCard(secKey, data);
         });
+
+        syncCustomBlocksPreview(data, activeStudioLang, activeStudioMode);
         recalculateBundleHUD();
+
+        const syncText = document.getElementById('simSyncStatusText');
+        if (syncText) {
+            const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            syncText.textContent = (bzAdminIsAr ? 'محدّث ' : 'Synced ') + t;
+        }
     }
 
     // ==========================================================
     // REPEATERS & DYNAMIC CONTROLS ENGINE
     // ==========================================================
     function triggerStickyPreviewSync() {
-        syncAllSimulatorCards();
-        syncHeroOverlaysPreview();
-        syncProtocolDurationsPreview();
-        syncBuyBoxPreview();
+        const data = bzCollectLiveSectionSettings();
+        syncAllSimulatorCards(data);
     }
 
     function handleSimpleSwitch(checkbox) {
@@ -2786,7 +3761,7 @@
         container.appendChild(div);
     }
 
-    // Custom Modular Blocks Manager
+    // Custom Modular Blocks Manager (supports faq, rich_text, features_grid)
     function addCustomBlockRow(type) {
         const container = document.getElementById('customBlocksContainer');
         if (!container) return;
@@ -2796,42 +3771,167 @@
         const div = document.createElement('div');
         div.className = 'p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#031827] border-2 border-purple-500/30 space-y-4 custom-block-row';
         div.dataset.index = nextIdx;
+
+        const defaultTitles = {
+            faq: { en: 'Frequently Asked Questions', ar: 'الأسئلة الشائعة حول المستحضر' },
+            rich_text: { en: 'Clinical Information Note', ar: 'معلومة طبية إضافية' },
+            features_grid: { en: 'Key Formulation Highlights', ar: 'أبرز مميزات التركيبة' },
+        };
+        const dt = defaultTitles[type] || defaultTitles.faq;
+
+        let bodyHtml = '';
+        if (type === 'rich_text') {
+            bodyHtml = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+                    <textarea name="section_settings[custom_blocks][${nextIdx}][content_en]" rows="4" placeholder="Rich Content (EN)..." class="w-full p-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white"></textarea>
+                    <textarea name="section_settings[custom_blocks][${nextIdx}][content_ar]" rows="4" dir="rtl" placeholder="المحتوى النصي (AR)..." class="w-full p-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal"></textarea>
+                </div>
+            `;
+        } else if (type === 'features_grid') {
+            bodyHtml = `
+                <div class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Feature Grid Items:</span>
+                        <button type="button" onclick="addFeatureItemToBlock(${nextIdx})" class="text-xs font-bold text-emerald-600 hover:underline flex items-center gap-1 cursor-pointer">
+                            <i class="fa-solid fa-plus text-[10px]"></i> <span>Add Feature</span>
+                        </button>
+                    </div>
+                    <div class="space-y-3" id="featureItemsContainer-${nextIdx}"></div>
+                </div>
+            `;
+        } else {
+            bodyHtml = `
+                <div class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Question & Answer Items:</span>
+                        <button type="button" onclick="addFaqItemToBlock(${nextIdx})" class="text-xs font-bold text-purple-600 dark:text-purple-400 hover:underline flex items-center gap-1 cursor-pointer">
+                            <i class="fa-solid fa-plus text-[10px]"></i> <span>Add Question</span>
+                        </button>
+                    </div>
+                    <div class="space-y-3" id="faqItemsContainer-${nextIdx}"></div>
+                </div>
+            `;
+        }
+
         div.innerHTML = `
             <input type="hidden" name="section_settings[custom_blocks][${nextIdx}][id]" value="cb_${nextIdx}">
             <input type="hidden" name="section_settings[custom_blocks][${nextIdx}][type]" value="${type}">
-            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div class="flex items-center gap-2">
-                    <span class="px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-300 font-mono text-[10px] font-black uppercase">
-                        ${type.toUpperCase()} BLOCK
-                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-300 font-mono text-[10px] font-black uppercase">${type.toUpperCase()} BLOCK</span>
+                    <label class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 dark:text-slate-300"><input type="hidden" name="section_settings[custom_blocks][${nextIdx}][enabled_desktop]" value="0"><input type="checkbox" name="section_settings[custom_blocks][${nextIdx}][enabled_desktop]" value="1" checked class="w-3.5 h-3.5 rounded"> Desktop</label>
+                    <label class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 dark:text-slate-300"><input type="hidden" name="section_settings[custom_blocks][${nextIdx}][enabled_mobile]" value="0"><input type="checkbox" name="section_settings[custom_blocks][${nextIdx}][enabled_mobile]" value="1" checked class="w-3.5 h-3.5 rounded"> Mobile</label>
                 </div>
-                <button type="button" onclick="this.closest('.custom-block-row').remove()" class="text-rose-500 hover:text-rose-700 text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer">
+                <button type="button" onclick="this.closest('.custom-block-row').remove()" class="text-rose-500 hover:text-rose-700 text-xs font-bold flex items-center gap-1 cursor-pointer">
                     <i class="fa-solid fa-trash-can text-[10px]"></i> <span>Delete Block</span>
                 </button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Block Title (EN):</label>
-                    <input type="text" name="section_settings[custom_blocks][${nextIdx}][title_en]" value="Frequently Asked Questions" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-bold">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">عنوان القسم (AR):</label>
-                    <input type="text" name="section_settings[custom_blocks][${nextIdx}][title_ar]" value="الأسئلة الشائعة حول المستحضر" dir="rtl" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal font-bold">
-                </div>
+                <input type="text" name="section_settings[custom_blocks][${nextIdx}][title_en]" value="${dt.en}" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-bold">
+                <input type="text" name="section_settings[custom_blocks][${nextIdx}][title_ar]" value="${dt.ar}" dir="rtl" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal font-bold">
+                <input type="text" name="section_settings[custom_blocks][${nextIdx}][subtitle_en]" value="" placeholder="Optional subtitle (EN)" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white">
+                <input type="text" name="section_settings[custom_blocks][${nextIdx}][subtitle_ar]" value="" dir="rtl" placeholder="عنوان فرعي اختياري (AR)" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal">
             </div>
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-3">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Question & Answer Items:</span>
-                    <button type="button" onclick="addFaqItemToBlock(${nextIdx})" class="text-xs font-bold text-purple-600 dark:text-purple-400 hover:underline flex items-center gap-1 cursor-pointer">
-                        <i class="fa-solid fa-plus text-[10px]"></i> <span>Add Question</span>
-                    </button>
-                </div>
-                <div class="space-y-3" id="faqItemsContainer-${nextIdx}"></div>
+            ${bodyHtml}
+        `;
+        container.appendChild(div);
+        if (type === 'faq') addFaqItemToBlock(nextIdx);
+        if (type === 'features_grid') addFeatureItemToBlock(nextIdx);
+    }
+
+    function addFeatureItemToBlock(blockIdx) {
+        const container = document.getElementById(`featureItemsContainer-${blockIdx}`);
+        if (!container) return;
+        const nextItemIdx = container.querySelectorAll('.feature-item-row').length + Math.floor(Math.random() * 1000);
+        const div = document.createElement('div');
+        div.className = 'p-3 rounded-xl bg-slate-50 dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 space-y-2 feature-item-row';
+        div.innerHTML = `
+            <div class="flex items-center justify-between"><span class="text-[10px] font-mono text-slate-400 font-bold">Feature Item</span><button type="button" onclick="this.closest('.feature-item-row').remove()" class="text-rose-500 text-xs"><i class="fa-solid fa-times"></i></button></div>
+            <input type="hidden" name="section_settings[custom_blocks][${blockIdx}][items][${nextItemIdx}][icon]" value="fa-circle-check">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input type="text" name="section_settings[custom_blocks][${blockIdx}][items][${nextItemIdx}][title_en]" value="" placeholder="Feature Title (EN)" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-bold">
+                <input type="text" name="section_settings[custom_blocks][${blockIdx}][items][${nextItemIdx}][title_ar]" value="" dir="rtl" placeholder="عنوان الميزة (AR)" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-tajawal font-bold">
+                <textarea name="section_settings[custom_blocks][${blockIdx}][items][${nextItemIdx}][description_en]" rows="2" placeholder="Description (EN)" class="w-full p-2 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white"></textarea>
+                <textarea name="section_settings[custom_blocks][${blockIdx}][items][${nextItemIdx}][description_ar]" rows="2" dir="rtl" placeholder="الوصف (AR)" class="w-full p-2 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-tajawal"></textarea>
             </div>
         `;
         container.appendChild(div);
-        addFaqItemToBlock(nextIdx);
     }
+
+    function addSec1QualityBadgeRow() {
+        const container = document.getElementById('sec1QualityBadgesList');
+        if (!container) return;
+        const nextIdx = container.querySelectorAll('.quality-badge-row').length + Math.floor(Math.random() * 1000);
+        const div = document.createElement('div');
+        div.className = 'p-3 rounded-xl bg-slate-50 dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 quality-badge-row';
+        div.innerHTML = `
+            <input type="text" name="section_settings[sec1][quality_badges][${nextIdx}][icon]" value="fa-check-double" placeholder="fa-check-double" class="sm:w-36 px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-mono">
+            <input type="text" name="section_settings[sec1][quality_badges][${nextIdx}][text_en]" value="" placeholder="Quality Standard (EN)" class="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-bold">
+            <input type="text" name="section_settings[sec1][quality_badges][${nextIdx}][text_ar]" value="" dir="rtl" placeholder="معيار الجودة (AR)" class="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-tajawal font-bold">
+            <button type="button" onclick="this.closest('.quality-badge-row').remove()" class="w-8 h-8 rounded-lg bg-rose-500/10 text-rose-600 flex items-center justify-center shrink-0 cursor-pointer"><i class="fa-solid fa-trash-can text-xs"></i></button>
+        `;
+        container.appendChild(div);
+    }
+
+    function addSec2PhaseRow() {
+        const container = document.getElementById('sec2PhasesList');
+        if (!container) return;
+        const nextIdx = container.querySelectorAll('.phase-card-row').length + Math.floor(Math.random() * 1000);
+        const div = document.createElement('div');
+        div.className = 'p-4 rounded-xl bg-slate-50 dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 space-y-3 phase-card-row';
+        div.innerHTML = `
+            <div class="flex justify-end"><button type="button" onclick="this.closest('.phase-card-row').remove()" class="text-rose-500 hover:text-rose-700 text-xs font-bold cursor-pointer"><i class="fa-solid fa-trash-can"></i></button></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input type="text" name="section_settings[sec2][phases][${nextIdx}][phase_label_en]" value="" placeholder="Phase Label (EN)" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-mono font-bold">
+                <input type="text" name="section_settings[sec2][phases][${nextIdx}][phase_label_ar]" value="" dir="rtl" placeholder="رمز المرحلة (AR)" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-tajawal font-bold">
+                <input type="text" name="section_settings[sec2][phases][${nextIdx}][title_en]" value="" placeholder="Phase Title (EN)" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-bold">
+                <input type="text" name="section_settings[sec2][phases][${nextIdx}][title_ar]" value="" dir="rtl" placeholder="عنوان المرحلة (AR)" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-tajawal font-bold">
+                <textarea name="section_settings[sec2][phases][${nextIdx}][description_en]" rows="2" placeholder="Description (EN)" class="w-full p-2 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white"></textarea>
+                <textarea name="section_settings[sec2][phases][${nextIdx}][description_ar]" rows="2" dir="rtl" placeholder="الوصف (AR)" class="w-full p-2 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] dark:text-white font-tajawal"></textarea>
+            </div>
+        `;
+        container.appendChild(div);
+    }
+
+    /**
+     * Pack all section_settings[...] form controls into a single JSON hidden field
+     * (`section_settings_json`) to eliminate PHP max_input_vars=1000 silent truncation.
+     */
+    window.bzPackSectionSettingsPayload = function(form, formData = null, disableRawInputs = false) {
+        if (!form) return;
+        const fields = form.querySelectorAll('[name^="section_settings["]');
+        const root = bzBuildSectionSettingsObject(form);
+
+        const jsonStr = JSON.stringify(root);
+        const hiddenInput = form.querySelector('input[name="section_settings_json"]');
+        if (hiddenInput) {
+            hiddenInput.value = jsonStr;
+        }
+
+        if (formData) {
+            for (const key of Array.from(formData.keys())) {
+                if (key.startsWith('section_settings[')) {
+                    formData.delete(key);
+                }
+            }
+            formData.set('section_settings_json', jsonStr);
+        }
+
+        if (disableRawInputs) {
+            fields.forEach((el) => {
+                el.dataset.bzWasDisabled = el.disabled ? '1' : '0';
+                el.disabled = true;
+            });
+            // Re-enable shortly after submit in case submission is cancelled/prevented
+            setTimeout(() => {
+                fields.forEach((el) => {
+                    if (el.dataset.bzWasDisabled === '0') {
+                        el.disabled = false;
+                    }
+                });
+            }, 3000);
+        }
+    };
 
     function addFaqItemToBlock(blockIdx) {
         const container = document.getElementById(`faqItemsContainer-${blockIdx}`);
@@ -2859,22 +3959,37 @@
         container.appendChild(div);
     }
 
-    function syncHeroOverlaysPreview() {}
-    function syncProtocolDurationsPreview() {}
-    function syncBuyBoxPreview() {
-        const btnTextEn = document.getElementById('inputBtnCartEn')?.value;
-        const btnTextAr = document.getElementById('inputBtnCartAr')?.value;
-        const isAr = activeStudioLang === 'ar';
-        const simBtn = document.getElementById('simCartBtnText');
-        if (simBtn) {
-            simBtn.textContent = (isAr && btnTextAr) ? btnTextAr : (btnTextEn || 'Add to Cart');
-        }
-    }
+    function syncHeroOverlaysPreview() { scheduleLivePreviewSync(); }
+    function syncProtocolDurationsPreview() { scheduleLivePreviewSync(); }
+    function syncBuyBoxPreview() { scheduleLivePreviewSync(); }
 
-    // Initialize HUD on load
+    // Initialize HUD & Attach Automatic Live Listeners on load
     document.addEventListener('DOMContentLoaded', () => {
-        syncAllSimulatorCards();
         triggerStickyPreviewSync();
+
+        const container = document.getElementById('customizerSectionCardsContainer');
+        const form = container?.closest('form') || document.getElementById('productEditForm') || document.getElementById('productCreationForm');
+
+        if (form) {
+            const onFormFieldChange = (e) => {
+                const name = e.target?.getAttribute?.('name') || '';
+                if (
+                    name.startsWith('section_settings[') ||
+                    ['name_en', 'name_ar', 'price', 'sale_price', 'sku', 'product_size', 'usage_en', 'usage_ar', 'clinical_mechanism', 'warnings', 'contraindications'].includes(name)
+                ) {
+                    scheduleLivePreviewSync();
+                }
+            };
+            form.addEventListener('input', onFormFieldChange);
+            form.addEventListener('change', onFormFieldChange);
+        }
+
+        if (container && typeof MutationObserver !== 'undefined') {
+            const observer = new MutationObserver(() => {
+                scheduleLivePreviewSync();
+            });
+            observer.observe(container, { childList: true, subtree: true });
+        }
     });
 </script>
 

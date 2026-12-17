@@ -354,6 +354,7 @@
         </form>
     </div>
 
+    @push('styles')
     <style>
         .bz-pi-table td {
             vertical-align: middle;
@@ -412,6 +413,7 @@
             }
         }
     </style>
+    @endpush
 
     @php
         $rawMaterialsJson = $rawMaterials->map(fn($r) => [

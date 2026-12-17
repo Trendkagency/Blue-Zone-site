@@ -22,11 +22,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    window.toggleTheme = () => {
+    window.toggleTheme = (evt) => {
         if (window.BLUEZONE_THEME) {
-            return window.BLUEZONE_THEME.toggle();
+            return window.BLUEZONE_THEME.toggle(evt);
         }
-        const isDark = document.documentElement.classList.toggle('dark');
+        const root = document.documentElement;
+        root.classList.add('bz-theme-switching');
+        const isDark = root.classList.toggle('dark');
+        root.style.colorScheme = isDark ? 'dark' : 'light';
+        void root.offsetHeight;
+        requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('bz-theme-switching')));
         const theme = isDark ? 'dark' : 'light';
         try {
             localStorage.setItem(THEME_KEY, theme);

@@ -210,7 +210,7 @@
                             <div>
                                 <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase mb-1 flex items-center justify-between">
                                     <span>{{ app()->getLocale() === 'ar' ? '2. المدينة' : '2. City' }}</span>
-                                    <span x-show="loadingCities" class="text-[10px] text-sky-500 font-normal"><i class="fa-solid fa-spinner fa-spin"></i></span>
+                                    <span x-cloak x-show="loadingCities" class="text-[10px] text-sky-500 font-normal"><i class="fa-solid fa-spinner fa-spin"></i></span>
                                 </label>
                                 <select name="city_id" x-model="cityId" @change="onCityChange()" :disabled="!countryId || loadingCities" class="form-select text-xs w-full rounded-lg disabled:opacity-50">
                                     <option value="">{{ app()->getLocale() === 'ar' ? '-- اختر المدينة --' : '-- Select City --' }}</option>
@@ -224,7 +224,7 @@
                             <div>
                                 <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase mb-1 flex items-center justify-between">
                                     <span>{{ app()->getLocale() === 'ar' ? '3. المنطقة / المربع' : '3. Area' }}</span>
-                                    <span x-show="loadingAreas" class="text-[10px] text-sky-500 font-normal"><i class="fa-solid fa-spinner fa-spin"></i></span>
+                                    <span x-cloak x-show="loadingAreas" class="text-[10px] text-sky-500 font-normal"><i class="fa-solid fa-spinner fa-spin"></i></span>
                                 </label>
                                 <select name="area_id" x-model="areaId" @change="onAreaChange()" :disabled="!cityId || loadingAreas" class="form-select text-xs w-full rounded-lg disabled:opacity-50">
                                     <option value="">{{ app()->getLocale() === 'ar' ? '-- اختر المنطقة --' : '-- Select Area --' }}</option>
@@ -238,7 +238,7 @@
                             <div>
                                 <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase mb-1 flex items-center justify-between">
                                     <span>{{ app()->getLocale() === 'ar' ? '4. البريك / القطاع' : '4. Break' }}</span>
-                                    <span x-show="loadingBreaks" class="text-[10px] text-sky-500 font-normal"><i class="fa-solid fa-spinner fa-spin"></i></span>
+                                    <span x-cloak x-show="loadingBreaks" class="text-[10px] text-sky-500 font-normal"><i class="fa-solid fa-spinner fa-spin"></i></span>
                                 </label>
                                 <select name="break_id" x-model="breakId" :disabled="!areaId || loadingBreaks" class="form-select text-xs w-full rounded-lg disabled:opacity-50">
                                     <option value="">{{ app()->getLocale() === 'ar' ? '-- اختر البريك --' : '-- Select Break --' }}</option>

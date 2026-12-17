@@ -5,44 +5,52 @@
     $diagramImage = $sec4Conf['diagram_image'] ?? '';
     $researchNoteEn = $sec4Conf['research_note_en'] ?? '';
     $researchNoteAr = $sec4Conf['research_note_ar'] ?? '';
+    $useCustomMechanism = array_key_exists('use_custom_mechanism', $sec4Conf)
+        ? (bool) $sec4Conf['use_custom_mechanism']
+        : ($mechanismEn !== '' || $mechanismAr !== '');
 
-    $sec4Pathways = $sec4Conf['pathways'] ?? null;
-    if (!is_array($sec4Pathways) || empty($sec4Pathways)) {
-        $sec4Pathways = [
-            [
-                'icon' => 'fa-microchip',
-                'title_en' => 'Blood-Brain Barrier (BBB) Kinetics:',
-                'title_ar' => 'نفاذية الحاجز الدموي الدماغي (BBB):',
-                'description_en' => 'Phospholipid-conjugated carriers enable efficient transport across the blood-brain barrier for localized neuronal receptor binding.',
-                'description_ar' => 'مركبات الفسفوليبيد المرفقة تمكن الجزيئات الحيوية من عبور الحاجز الدموي الدماغي بكفاءة، مما يوفر تركيزاً نشطاً داخل المشابك العصبية دون فقدان هضمي.'
-            ],
-            [
-                'icon' => 'fa-atom',
-                'title_en' => 'Mitochondrial Redox Equilibrium:',
-                'title_ar' => 'حماية ميتوكوندريا الخلية والتنفس الهوائي:',
-                'description_en' => 'Sustains electron transport chain integrity (Complexes I & III), shielding mitochondrial DNA from premature senescence.',
-                'description_ar' => 'يحمي الإنزيم المساعد CoQ10 وسلسلة مضادات الأكسدة المعقدة من تسرب الإلكترونات والإجهاد التأكسدي، مما يعزز عمر الخلية وقدرتها الإنتاجية.'
-            ],
-        ];
-    }
+    $sec4Pathways = is_array($sec4Conf['pathways'] ?? null) ? $sec4Conf['pathways'] : [];
 @endphp
 
 <div class="space-y-6">
-    <!-- 1. CELLULAR MECHANISM TEXT -->
+    <!-- 1. CELLULAR MECHANISM TEXT & DIAGRAM -->
     <div class="p-5 rounded-2xl bg-white dark:bg-[#031827] border-2 border-purple-500/30 shadow-sm space-y-4">
-        <div class="flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
-            <span class="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-600 flex items-center justify-center text-sm font-black">
-                <i class="fa-solid fa-dna"></i>
-            </span>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+            <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-600 flex items-center justify-center text-sm font-black">
+                    <i class="fa-solid fa-dna"></i>
+                </span>
+                <div>
+                    <h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">
+                        {{ $isAr ? 'الآلية العلمية الدوائية والامتصاص الخلوي (Pharmacokinetics & Mechanism)' : 'Cellular Science & Mechanism of Action' }}
+                    </h4>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                        {{ $isAr ? 'افتراضياً يقرأ من الأبحاث والآلية في Step 5. فعّل التخصيص لعرض نص مختلف في صفحة المنتج.' : 'Inherits Step 5 Science/Mechanism by default. Enable override only for bespoke storefront copy.' }}
+                    </p>
+                </div>
+            </div>
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-purple-500/10 border border-purple-500/30 text-xs font-bold text-purple-700 dark:text-purple-300 cursor-pointer shrink-0">
+                <input type="hidden" name="section_settings[sec4][use_custom_mechanism]" value="0">
+                <input type="checkbox" name="section_settings[sec4][use_custom_mechanism]" value="1" {{ $useCustomMechanism ? 'checked' : '' }} class="w-4 h-4 rounded text-purple-600">
+                <span>{{ $isAr ? 'تخصيص مختلف عن Step 5' : 'Override Step 5' }}</span>
+            </label>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-                <h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">
-                    {{ $isAr ? 'الآلية العلمية الدوائية والامتصاص الخلوي (Pharmacokinetics & Mechanism)' : 'Cellular Science & Mechanism of Action' }}
-                </h4>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400">
-                    {{ $isAr ? 'شرح المسارات الخلوية، إشارات NAD+، والتوافر الحيوي الدقيق للمركبات' : 'Detailed molecular cascade, NAD+ signaling kinetics, and bioavailability pathway' }}
-                </p>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Header Pill Badge (EN):</label>
+                <input type="text" name="section_settings[sec4][pill_label_en]" value="{{ $sec4Conf['pill_label_en'] ?? '' }}" placeholder="Precision Pathways" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-mono">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">شارة الرأس الجانبية (AR):</label>
+                <input type="text" name="section_settings[sec4][pill_label_ar]" value="{{ $sec4Conf['pill_label_ar'] ?? '' }}" dir="rtl" placeholder="مسارات حيوية دقيقة" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal">
+            </div>
+            <div class="md:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Mechanism Diagram Image URL (Optional):</label>
+                <input type="text" name="section_settings[sec4][diagram_image]" value="{{ $diagramImage }}" placeholder="/storage/products/diagrams/pathway.webp" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-mono">
             </div>
         </div>
+        <input type="hidden" name="section_settings[sec4][pathways_present]" value="1">
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>

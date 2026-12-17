@@ -41,10 +41,10 @@
                                 </a>
                                 <span style="font-size: 0.75rem; color: #64748B; display: block;">{{ $tr->employee?->employee_number }}</span>
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; font-weight: 600; color: #0F172A;">
+                            <td style="padding: 0.75rem 0.5rem; font-weight: 600; color: var(--color-text-primary);">
                                 {{ $tr->program?->name ?? 'Course' }}
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155;">{{ $tr->employee?->department?->name }}</td>
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary);">{{ $tr->employee?->department?->name }}</td>
                             <td style="padding: 0.75rem 0.5rem; color: #64748B;">
                                 {{ $tr->assigned_at ? \Carbon\Carbon::parse($tr->assigned_at)->format('Y-m-d') : '—' }}
                             </td>

@@ -244,13 +244,15 @@
                             </div>
                         @endif
                         @php
-                            $qNet = max(0, (float) $quotation->subtotal - (float) $quotation->discount);
-                            $qRate = ($qNet > 0 && (float) $quotation->tax > 0)
-                                ? \App\Services\TaxService::formatRate(round(((float) $quotation->tax / $qNet) * 100, 2))
-                                : ((float) $quotation->tax == 0 ? '0' : \App\Services\TaxService::formatRate());
+                            $qEffectiveVatRate = $quotation->effectiveVatRate();
+                            $qRate = \App\Services\TaxService::formatRate($qEffectiveVatRate);
+                            $qVatModeLabel = $quotation->vatModeLabel();
                         @endphp
-                        <div class="flex justify-between items-center text-slate-600 dark:text-slate-400">
-                            <span>{{ \App\Services\TaxService::getVatLabel((float) $qRate) }}:</span>
+                        <div class="flex justify-between items-start gap-2 text-slate-600 dark:text-slate-400">
+                            <div>
+                                <span>{{ \App\Services\TaxService::getVatLabel($qEffectiveVatRate) }}:</span>
+                                <span class="block text-[10px] font-semibold text-sky-600 dark:text-sky-400 mt-0.5">{{ $qVatModeLabel }}</span>
+                            </div>
                             <span dir="ltr" class="font-mono font-semibold tabular-nums text-slate-900 dark:text-white">{{ number_format($quotation->tax, 2) }} {{ currency_symbol($quotation->currency ?? null) }}</span>
                         </div>
                         <div class="border-t border-slate-200 dark:border-slate-700 pt-3 flex justify-between items-center">

@@ -269,7 +269,7 @@
                                     <!-- Item Selection (Product vs Raw Material) -->
                                     <td>
                                         <!-- Product Selector -->
-                                        <div x-show="item.item_type === 'product'">
+                                        <div x-cloak x-show="item.item_type === 'product'">
                                             <select :name="`items[${index}][product_id]`" :required="item.item_type === 'product'" x-model="item.product_id" @change="onProductSelect(index)" class="form-select text-xs w-full">
                                                 <option value="">{{ app()->getLocale() === 'ar' ? '-- اختر المنتج التجاري --' : '-- Select Finished Product --' }}</option>
                                                 @foreach($products as $prod)
@@ -281,7 +281,7 @@
                                         </div>
 
                                         <!-- Raw Material Selector -->
-                                        <div x-show="item.item_type === 'raw_material'">
+                                        <div x-cloak x-show="item.item_type === 'raw_material'">
                                             <select :name="`items[${index}][raw_material_id]`" :required="item.item_type === 'raw_material'" x-model="item.raw_material_id" @change="onMaterialSelect(index)" class="form-select text-xs w-full">
                                                 <option value="">{{ app()->getLocale() === 'ar' ? '-- اختر المادة الخام --' : '-- Select Raw Material --' }}</option>
                                                 @foreach($materials as $material)
@@ -354,7 +354,7 @@
 
                                     <!-- Remove Action -->
                                     <td style="text-align: center;">
-                                        <button type="button" class="btn btn-ghost btn-xs text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30" @click="removeItem(index)" x-show="items.length > 1">
+                                        <button type="button" class="btn btn-ghost btn-xs text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30" @click="removeItem(index)" x-cloak x-show="items.length > 1">
                                             <i class="fa-solid fa-trash"></i>
                                         </button>
                                     </td>

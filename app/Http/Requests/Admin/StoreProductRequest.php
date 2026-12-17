@@ -15,6 +15,16 @@ class StoreProductRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation(): void
+    {
+        if ($this->has('sale_price')) {
+            $rawSale = $this->input('sale_price');
+            if ($rawSale === '' || $rawSale === null || (is_numeric($rawSale) && (float) $rawSale <= 0)) {
+                $this->merge(['sale_price' => null]);
+            }
+        }
+    }
+
     /**
      * Get the validation rules that apply to the request.
      *
@@ -80,11 +90,14 @@ class StoreProductRequest extends FormRequest
 
             // Step 6: Page & Section Customizer
             'section_settings' => ['nullable', 'array'],
+            'section_settings_json' => ['nullable', 'string'],
 
             // Step 7: Inventory & Controls
             'stock_online' => ['required', 'integer', 'min:0'],
             'low_stock_threshold' => ['required', 'integer', 'min:1'],
             'shelf_life_months' => ['nullable', 'integer', 'min:1', 'max:120'],
+            'rating' => ['nullable', 'numeric', 'min:0', 'max:5'],
+            'reviews_count' => ['nullable', 'integer', 'min:0'],
             'initial_batch_number' => ['nullable', 'string', 'max:100'],
             'manufacture_date' => ['nullable', 'date'],
             'expiry_date' => ['nullable', 'date'],

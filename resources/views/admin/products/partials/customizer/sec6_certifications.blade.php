@@ -1,13 +1,6 @@
 @php
     $sec6Conf = $secData['sec6'] ?? [];
-    $sec6Certs = $sec6Conf['certificates'] ?? null;
-    if (!is_array($sec6Certs) || empty($sec6Certs)) {
-        $sec6Certs = [
-            ['icon' => 'fa-award', 'name_en' => 'cGMP Manufacturing Facility', 'name_ar' => 'منشأة معتمدة وفق معايير cGMP', 'standard' => 'FDA 21 CFR Part 111'],
-            ['icon' => 'fa-check-double', 'name_en' => 'Triple HPLC Assay Tested', 'name_ar' => 'فحص كيميائي ونقاء HPLC ثلاثي', 'standard' => 'ISO/IEC 17025 Verified'],
-            ['icon' => 'fa-leaf', 'name_en' => '100% Non-GMO & Heavy Metal Free', 'name_ar' => 'خالٍ من التعديل الوراثي والمعادن الثقيلة', 'standard' => 'USP Monograph Standard'],
-        ];
-    }
+    $sec6Certs = is_array($sec6Conf['certificates'] ?? null) ? $sec6Conf['certificates'] : [];
 
     $specs = $sec6Conf['specs'] ?? [];
     $supplyEn = $specs['supply_volume_en'] ?? '';
@@ -44,6 +37,7 @@
             </button>
         </div>
 
+        <input type="hidden" name="section_settings[sec6][certificates_present]" value="1">
         <div class="space-y-3" id="sec6CertificatesList">
             @foreach($sec6Certs as $idx => $c)
                 <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 cert-row" data-index="{{ $idx }}">
@@ -169,6 +163,32 @@
                            placeholder="مثال: 60 كبسولة نباتية" 
                            class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal">
                 </div>
+            </div>
+        </div>
+
+        <!-- Editable Spec Row Labels & Pill Text -->
+        <div class="pt-4 border-t border-slate-200 dark:border-slate-700 space-y-3">
+            <h5 class="text-xs font-black text-slate-800 dark:text-slate-200">
+                {{ $isAr ? 'تخصيص عناوين صفوف المواصفات وشارة الرأس (Editable Spec Labels)' : 'Editable Spec Row Labels & Header Pill' }}
+            </h5>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input type="text" name="section_settings[sec6][pill_label_en]" value="{{ $sec6Conf['pill_label_en'] ?? '' }}" placeholder="Pill (EN): Technical Data" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-mono">
+                <input type="text" name="section_settings[sec6][pill_label_ar]" value="{{ $sec6Conf['pill_label_ar'] ?? '' }}" dir="rtl" placeholder="شارة الرأس (AR): بيانات المنتج" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal">
+
+                <input type="text" name="section_settings[sec6][specs][supply_volume_label_en]" value="{{ $specs['supply_volume_label_en'] ?? '' }}" placeholder="Label (EN): Supply Volume:" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white">
+                <input type="text" name="section_settings[sec6][specs][supply_volume_label_ar]" value="{{ $specs['supply_volume_label_ar'] ?? '' }}" dir="rtl" placeholder="عنوان (AR): حجم العبوة والجرعات:" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal">
+
+                <input type="text" name="section_settings[sec6][specs][sku_label_en]" value="{{ $specs['sku_label_en'] ?? '' }}" placeholder="Label (EN): Product SKU:" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white">
+                <input type="text" name="section_settings[sec6][specs][sku_label_ar]" value="{{ $specs['sku_label_ar'] ?? '' }}" dir="rtl" placeholder="عنوان (AR): رمز المنتج SKU:" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal">
+
+                <input type="text" name="section_settings[sec6][specs][facility_standards_label_en]" value="{{ $specs['facility_standards_label_en'] ?? '' }}" placeholder="Label (EN): Facility Standards:" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white">
+                <input type="text" name="section_settings[sec6][specs][facility_standards_label_ar]" value="{{ $specs['facility_standards_label_ar'] ?? '' }}" dir="rtl" placeholder="عنوان (AR): جهة التصنيع المعتمدة:" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal">
+
+                <input type="text" name="section_settings[sec6][specs][delivery_matrix_label_en]" value="{{ $specs['delivery_matrix_label_en'] ?? '' }}" placeholder="Label (EN): Delivery Matrix:" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white">
+                <input type="text" name="section_settings[sec6][specs][delivery_matrix_label_ar]" value="{{ $specs['delivery_matrix_label_ar'] ?? '' }}" dir="rtl" placeholder="عنوان (AR): صيغة الكبسولة:" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal">
+
+                <input type="text" name="section_settings[sec6][specs][shelf_life_label_en]" value="{{ $specs['shelf_life_label_en'] ?? '' }}" placeholder="Label (EN): Shelf Life Stability:" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white">
+                <input type="text" name="section_settings[sec6][specs][shelf_life_label_ar]" value="{{ $specs['shelf_life_label_ar'] ?? '' }}" dir="rtl" placeholder="عنوان (AR): العمر التخزيني:" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal">
             </div>
         </div>
     </div>

@@ -244,7 +244,7 @@
             </h3>
             <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
                 @forelse($employee->leaveBalances as $lb)
-                    <div style="background: #F8FAFC; padding: 1rem; border-radius: 0.5rem; min-width: 160px; border: 1px solid #E2E8F0;">
+                    <div style="background: var(--color-bg-subtle); padding: 1rem; border-radius: 0.5rem; min-width: 160px; border: 1px solid #E2E8F0;">
                         <span style="font-size: 0.75rem; color: #64748B; font-weight: 600;">{{ $lb->leaveType?->name ?? 'Leave' }}</span>
                         <div style="font-size: 1.4rem; font-weight: 800; color: #0284C7;">{{ $lb->remaining_days }} <span style="font-size: 0.8rem; font-weight: 600; color: #64748B;">days left</span></div>
                         <span style="font-size: 0.7rem; color: #94A3B8;">Allocated: {{ $lb->allocated_days }} | Used: {{ $lb->used_days }}</span>
@@ -293,19 +293,19 @@
                 </h3>
             </div>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
-                <div style="background: #F8FAFC; padding: 1rem; border-radius: 0.5rem; border: 1px solid #E2E8F0;">
+                <div style="background: var(--color-bg-subtle); padding: 1rem; border-radius: 0.5rem; border: 1px solid #E2E8F0;">
                     <span style="font-size: 0.75rem; color: #64748B;">Basic Salary</span>
                     <div style="font-size: 1.3rem; font-weight: 800; color: #059669;">{{ number_format($employee->basic_salary, 2) }} {{ currency_code() }}</div>
                 </div>
-                <div style="background: #F8FAFC; padding: 1rem; border-radius: 0.5rem; border: 1px solid #E2E8F0;">
+                <div style="background: var(--color-bg-subtle); padding: 1rem; border-radius: 0.5rem; border: 1px solid #E2E8F0;">
                     <span style="font-size: 0.75rem; color: #64748B;">Housing Allowance</span>
                     <div style="font-size: 1.3rem; font-weight: 800; color: #0284C7;">{{ number_format($employee->housing_allowance, 2) }} {{ currency_code() }}</div>
                 </div>
-                <div style="background: #F8FAFC; padding: 1rem; border-radius: 0.5rem; border: 1px solid #E2E8F0;">
+                <div style="background: var(--color-bg-subtle); padding: 1rem; border-radius: 0.5rem; border: 1px solid #E2E8F0;">
                     <span style="font-size: 0.75rem; color: #64748B;">Transport Allowance</span>
                     <div style="font-size: 1.3rem; font-weight: 800; color: #0284C7;">{{ number_format($employee->transportation_allowance, 2) }} {{ currency_code() }}</div>
                 </div>
-                <div style="background: #F8FAFC; padding: 1rem; border-radius: 0.5rem; border: 1px solid #E2E8F0;">
+                <div style="background: var(--color-bg-subtle); padding: 1rem; border-radius: 0.5rem; border: 1px solid #E2E8F0;">
                     <span style="font-size: 0.75rem; color: #64748B;">Total Gross Monthly</span>
                     <div style="font-size: 1.3rem; font-weight: 800; color: #7C3AED;">{{ number_format($employee->gross_salary, 2) }} {{ currency_code() }}</div>
                 </div>
@@ -462,7 +462,7 @@
                             <td style="padding: 0.5rem; font-weight: 600;">{{ $assign->asset?->name }}</td>
                             <td style="padding: 0.5rem; color: #0284C7;">{{ $assign->asset?->asset_code }}</td>
                             <td style="padding: 0.5rem;">{{ $assign->assigned_at }}</td>
-                            <td style="padding: 0.5rem;"><span class="badge" style="background: #F1F5F9; padding: 0.2rem 0.5rem; border-radius: 0.25rem;">{{ $assign->condition_on_assignment }}</span></td>
+                            <td style="padding: 0.5rem;"><span class="badge" style="background: var(--color-bg-subtle); padding: 0.2rem 0.5rem; border-radius: 0.25rem;">{{ $assign->condition_on_assignment }}</span></td>
                         </tr>
                     @empty
                         <tr><td colspan="4" style="text-align: center; padding: 2rem; color: #94A3B8;">No assets currently in custody.</td></tr>
@@ -499,8 +499,8 @@
                     <div style="position: relative;">
                         <div style="position: absolute; left: -2.6rem; top: 0; width: 18px; height: 18px; border-radius: 50%; background: #0284C7; border: 3px solid #ffffff; box-shadow: 0 0 0 2px #E2E8F0;"></div>
                         <div style="font-size: 0.8rem; color: #64748B; font-weight: 600;">{{ $event['date'] ?? 'N/A' }}</div>
-                        <div style="font-weight: 700; font-size: 0.95rem; color: #1E293B; margin-top: 0.15rem;">{{ $event['title'] ?? 'Event' }}</div>
-                        <div style="font-size: 0.85rem; color: #475569; margin-top: 0.25rem;">{{ $event['description'] ?? '' }}</div>
+                        <div style="font-weight: 700; font-size: 0.95rem; color: var(--color-text-primary); margin-top: 0.15rem;">{{ $event['title'] ?? 'Event' }}</div>
+                        <div style="font-size: 0.85rem; color: var(--color-text-secondary); margin-top: 0.25rem;">{{ $event['description'] ?? '' }}</div>
                     </div>
                 @empty
                     <p style="color: #94A3B8;">No timeline milestones registered.</p>
@@ -511,7 +511,7 @@
 
     <!-- Document Upload Modal -->
     <div class="bz-inline-modal" data-bz-modal id="uploadDocModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
-        <div style="background: #ffffff; border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 500px;">
+        <div style="background: var(--color-bg-surface); border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 500px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
                 <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">Upload Employee Document</h3>
                 <button type="button" onclick="document.getElementById('uploadDocModal').style.display='none'" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">&times;</button>

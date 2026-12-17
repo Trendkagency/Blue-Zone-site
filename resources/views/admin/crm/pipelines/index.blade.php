@@ -31,7 +31,7 @@
             <div class="card" style="padding: 1.5rem; border-radius: 0.75rem; background: var(--card-bg, #ffffff); border: 1px solid var(--border-color, #E2E8F0);">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid #F1F5F9; padding-bottom: 0.75rem;">
                     <div>
-                        <strong style="font-size: 1.1rem; color: #0F172A;">{{ $pipeline->name }}</strong>
+                        <strong style="font-size: 1.1rem; color: var(--color-text-primary);">{{ $pipeline->name }}</strong>
                         <span style="font-size: 0.75rem; color: #64748B; margin-left: 0.5rem; margin-right: 0.5rem;">({{ $pipeline->slug }})</span>
                         @if($pipeline->is_default)
                             <span style="font-size: 0.7rem; font-weight: 700; background: #E0F2FE; color: #0284C7; padding: 0.15rem 0.45rem; border-radius: 0.25rem;">Default</span>
@@ -42,8 +42,8 @@
                 <!-- Stages Grid -->
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-bottom: 1rem;">
                     @foreach($pipeline->stages as $stage)
-                        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-top: 3px solid {{ $stage->color ?? '#0284C7' }}; border-radius: 0.5rem; padding: 0.75rem;">
-                            <div style="font-weight: 700; font-size: 0.85rem; color: #0F172A;">{{ $stage->name }}</div>
+                        <div style="background: var(--color-bg-subtle); border: 1px solid #E2E8F0; border-top: 3px solid {{ $stage->color ?? '#0284C7' }}; border-radius: 0.5rem; padding: 0.75rem;">
+                            <div style="font-weight: 700; font-size: 0.85rem; color: var(--color-text-primary);">{{ $stage->name }}</div>
                             <div style="font-size: 0.75rem; color: #64748B; margin-top: 0.25rem;">
                                 Probability: <strong style="color: #0284C7;">{{ $stage->probability }}%</strong>
                             </div>
@@ -57,9 +57,9 @@
                 </div>
 
                 <!-- Quick Add Stage Form -->
-                <form method="POST" action="{{ route('admin.crm.pipelines.stages.store', $pipeline->id) }}" style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; background: #F1F5F9; padding: 0.75rem; border-radius: 0.5rem;">
+                <form method="POST" action="{{ route('admin.crm.pipelines.stages.store', $pipeline->id) }}" style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; background: var(--color-bg-subtle); padding: 0.75rem; border-radius: 0.5rem;">
                     @csrf
-                    <span style="font-size: 0.8rem; font-weight: 700; color: #475569;">+ Add Stage:</span>
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--color-text-secondary);">+ Add Stage:</span>
                     <input type="text" name="name_en" required placeholder="Stage (EN)" class="form-input" style="padding: 0.35rem 0.55rem; font-size: 0.8rem; border-radius: 0.35rem; border: 1px solid #CBD5E1; width: 140px;">
                     <input type="text" name="name_ar" required placeholder="Stage (AR)" class="form-input" style="padding: 0.35rem 0.55rem; font-size: 0.8rem; border-radius: 0.35rem; border: 1px solid #CBD5E1; width: 140px;">
                     <input type="number" name="probability" required placeholder="Prob %" min="0" max="100" class="form-input" style="padding: 0.35rem 0.55rem; font-size: 0.8rem; border-radius: 0.35rem; border: 1px solid #CBD5E1; width: 80px;">

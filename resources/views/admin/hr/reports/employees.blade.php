@@ -72,21 +72,21 @@
                                 {{ $emp->employee_number }}
                             </td>
                             <td style="padding: 0.75rem 0.5rem;">
-                                <a href="{{ route('admin.hr.employees.show', $emp->id) }}" style="color: #0F172A; font-weight: 700; text-decoration: none;">
+                                <a href="{{ route('admin.hr.employees.show', $emp->id) }}" style="color: var(--color-text-primary); font-weight: 700; text-decoration: none;">
                                     {{ $emp->full_name }}
                                 </a>
                                 <span style="font-size: 0.75rem; color: #64748B; display: block;">{{ $emp->email }}</span>
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155; font-weight: 600;">
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary); font-weight: 600;">
                                 {{ $emp->department?->name ?? '—' }}
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155;">
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary);">
                                 {{ $emp->position?->name ?? '—' }}
                             </td>
                             <td style="padding: 0.75rem 0.5rem; color: #64748B;">
                                 {{ $emp->location?->name ?? 'HQ' }}
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155;">{{ $emp->hire_date }}</td>
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary);">{{ $emp->hire_date }}</td>
                             <td style="padding: 0.75rem 0.5rem;">
                                 <span class="badge" style="background: {{ $emp->employment_status === 'active' ? '#DCFCE7' : '#FEF3C7' }}; color: {{ $emp->employment_status === 'active' ? '#166534' : '#92400E' }}; padding: 0.2rem 0.5rem; border-radius: 999px; font-weight: 700;">
                                     {{ ucfirst(str_replace('_', ' ', $emp->employment_status)) }}

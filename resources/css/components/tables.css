@@ -1,3 +1,4 @@
+@layer components {
 .table-responsive {
   width: 100%;
   max-width: 100%;
@@ -105,4 +106,5 @@
 .action-btn.action-danger:hover {
   background-color: rgba(239, 68, 68, 0.1);
   color: var(--color-danger);
+}
 }

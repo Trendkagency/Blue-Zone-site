@@ -166,7 +166,7 @@
                                            name="payment_method" 
                                            value="stripe" 
                                            checked 
-                                           class="w-4 h-4 text-[#0A4F78] focus:ring-[#0A4F78]" />
+                                           class="w-4 h-4 text-[#0A4F78] focus:ring-[#0A4F78] dark:text-[#38BDF8]" />
                                     <div class="flex-1 min-w-0">
                                         <div class="flex items-center gap-2">
                                             <span class="font-black text-sm text-[#031827] dark:text-[#F6F5EF]">
@@ -192,7 +192,7 @@
                                            name="payment_method" 
                                            value="cod" 
                                            {{ !isset($activeGateways['stripe']) ? 'checked' : '' }}
-                                           class="w-4 h-4 text-[#0A4F78] focus:ring-[#0A4F78]" />
+                                           class="w-4 h-4 text-[#0A4F78] focus:ring-[#0A4F78] dark:text-[#38BDF8]" />
                                     <div class="flex-1 min-w-0">
                                         <div class="flex items-center gap-2">
                                             <span class="font-black text-sm text-[#031827] dark:text-[#F6F5EF]">

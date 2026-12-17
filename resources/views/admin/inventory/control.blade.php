@@ -36,7 +36,7 @@
         <!-- 1. Live Interactive Metric KPI Grid -->
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem;">
             <!-- Total Units in System -->
-            <div class="card" style="padding: 1.25rem; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--color-border); border-inline-start: 4px solid var(--color-primary); box-shadow: 0 2px 8px rgba(10,17,40,0.04);">
+            <div class="card" style="padding: 1.25rem; border-radius: var(--radius-lg); background: var(--color-bg-surface); border: 1px solid var(--color-border); border-inline-start: 4px solid var(--color-primary); box-shadow: 0 2px 8px rgba(10,17,40,0.04);">
                 <div class="text-xs font-bold text-muted" style="text-transform: uppercase; margin-bottom: 0.35rem; display: flex; justify-content: space-between; align-items: center;">
                     <span>{{ app()->getLocale() === 'ar' ? 'إجمالي المخزون بالأسطول' : 'Total System Fleet Units' }}</span>
                     <i class="fa-solid fa-boxes-stacked text-primary" style="font-size: 1.05rem;"></i>
@@ -50,7 +50,7 @@
             </div>
 
             <!-- Online Hub Stock -->
-            <div class="card" style="padding: 1.25rem; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--color-border); border-inline-start: 4px solid #0284c7; box-shadow: 0 2px 8px rgba(10,17,40,0.04);">
+            <div class="card" style="padding: 1.25rem; border-radius: var(--radius-lg); background: var(--color-bg-surface); border: 1px solid var(--color-border); border-inline-start: 4px solid #0284c7; box-shadow: 0 2px 8px rgba(10,17,40,0.04);">
                 <div class="text-xs font-bold text-muted" style="text-transform: uppercase; margin-bottom: 0.35rem; display: flex; justify-content: space-between; align-items: center;">
                     <span>{{ app()->getLocale() === 'ar' ? 'المتجر الإلكتروني (Online)' : 'E-Commerce Online Hub' }}</span>
                     <i class="fa-solid fa-globe text-sky-500" style="font-size: 1.05rem;"></i>
@@ -64,7 +64,7 @@
             </div>
 
             <!-- POS Warehouse Floor Stock -->
-            <div class="card" style="padding: 1.25rem; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--color-border); border-inline-start: 4px solid #10b981; box-shadow: 0 2px 8px rgba(10,17,40,0.04);">
+            <div class="card" style="padding: 1.25rem; border-radius: var(--radius-lg); background: var(--color-bg-surface); border: 1px solid var(--color-border); border-inline-start: 4px solid #10b981; box-shadow: 0 2px 8px rgba(10,17,40,0.04);">
                 <div class="text-xs font-bold text-muted" style="text-transform: uppercase; margin-bottom: 0.35rem; display: flex; justify-content: space-between; align-items: center;">
                     <span>{{ app()->getLocale() === 'ar' ? 'مستودع المعرض (POS)' : 'POS Warehouse Hub' }}</span>
                     <i class="fa-solid fa-store text-emerald-500" style="font-size: 1.05rem;"></i>
@@ -78,7 +78,7 @@
             </div>
 
             <!-- Central Warehouse Buffer Reserve -->
-            <div class="card" style="padding: 1.25rem; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--color-border); border-inline-start: 4px solid #8b5cf6; box-shadow: 0 2px 8px rgba(10,17,40,0.04);">
+            <div class="card" style="padding: 1.25rem; border-radius: var(--radius-lg); background: var(--color-bg-surface); border: 1px solid var(--color-border); border-inline-start: 4px solid #8b5cf6; box-shadow: 0 2px 8px rgba(10,17,40,0.04);">
                 <div class="text-xs font-bold text-muted" style="text-transform: uppercase; margin-bottom: 0.35rem; display: flex; justify-content: space-between; align-items: center;">
                     <span>{{ app()->getLocale() === 'ar' ? 'المستودع المركزي الاحتياطي' : 'Central Warehouse Buffer' }}</span>
                     <i class="fa-solid fa-warehouse text-purple-500" style="font-size: 1.05rem;"></i>
@@ -92,7 +92,7 @@
             </div>
 
             <!-- Stock Alerts -->
-            <div class="card" style="padding: 1.25rem; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--color-border); border-inline-start: 4px solid #f59e0b; box-shadow: 0 2px 8px rgba(10,17,40,0.04);">
+            <div class="card" style="padding: 1.25rem; border-radius: var(--radius-lg); background: var(--color-bg-surface); border: 1px solid var(--color-border); border-inline-start: 4px solid #f59e0b; box-shadow: 0 2px 8px rgba(10,17,40,0.04);">
                 <div class="text-xs font-bold text-muted" style="text-transform: uppercase; margin-bottom: 0.35rem; display: flex; justify-content: space-between; align-items: center;">
                     <span>{{ app()->getLocale() === 'ar' ? 'تنبيهات النواقص والنفاذ' : 'Health Alerts' }}</span>
                     <i class="fa-solid fa-triangle-exclamation text-amber-500" style="font-size: 1.05rem;"></i>
@@ -112,7 +112,7 @@
         </div>
 
         <!-- 2. Real-Time Search, Filter & Quick Action Control Bar -->
-        <div class="card" style="padding: 1.25rem 1.5rem; background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--color-border); box-shadow: 0 4px 15px rgba(0,0,0,0.03);">
+        <div class="card" style="padding: 1.25rem 1.5rem; background: var(--color-bg-surface); border-radius: var(--radius-lg); border: 1px solid var(--color-border); box-shadow: 0 4px 15px rgba(0,0,0,0.03);">
             <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center;">
                 
                 <!-- Search Input with Clear Button -->
@@ -158,7 +158,7 @@
         />
 
         <!-- 3. Master Product Inventory Control Matrix Table -->
-        <div class="card" style="padding: 0; background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--color-border); box-shadow: 0 4px 20px rgba(0,0,0,0.04); overflow: hidden;">
+        <div class="card" style="padding: 0; background: var(--color-bg-surface); border-radius: var(--radius-lg); border: 1px solid var(--color-border); box-shadow: 0 4px 20px rgba(0,0,0,0.04); overflow: hidden;">
             <div style="overflow-x: auto;">
                 <table class="table" style="width: 100%; border-collapse: separate; border-spacing: 0; margin: 0; font-size: 0.875rem;" id="controlProductsTable">
                     <thead>
@@ -236,7 +236,7 @@
                                             {{ $prod['stock_online'] }}
                                         </div>
                                         <!-- Quick Stepper (+ / -) -->
-                                        <div style="display: inline-flex; align-items: center; background: #fff; border: 1px solid var(--color-border); border-radius: 20px; padding: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                                        <div style="display: inline-flex; align-items: center; background: var(--color-bg-surface); border: 1px solid var(--color-border); border-radius: 20px; padding: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
                                             <button type="button" class="btn btn-xs btn-ghost" onclick="quickInlineAdjust({{ $prod['id'] }}, 'online', 'decrease', 1)" title="{{ app()->getLocale() === 'ar' ? 'خصم 1 وحدة' : 'Deduct 1 unit' }}" style="width: 24px; height: 24px; padding: 0; border-radius: 50%; color: #dc2626; font-weight: bold;">-</button>
                                             <button type="button" class="btn btn-xs btn-ghost font-bold" onclick="openQuickAdjustModal({{ $prod['id'] }}, 'online')" title="{{ app()->getLocale() === 'ar' ? 'تعديل كمية مخصصة' : 'Custom Quantity Adjustment' }}" style="font-size: 0.72rem; padding: 0 0.35rem; color: var(--color-text-muted);">
                                                 <i class="fa-solid fa-pen-to-square"></i>
@@ -253,7 +253,7 @@
                                             {{ $prod['stock_offline'] }}
                                         </div>
                                         <!-- Quick Stepper (+ / -) -->
-                                        <div style="display: inline-flex; align-items: center; background: #fff; border: 1px solid var(--color-border); border-radius: 20px; padding: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                                        <div style="display: inline-flex; align-items: center; background: var(--color-bg-surface); border: 1px solid var(--color-border); border-radius: 20px; padding: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
                                             <button type="button" class="btn btn-xs btn-ghost" onclick="quickInlineAdjust({{ $prod['id'] }}, 'offline', 'decrease', 1)" title="{{ app()->getLocale() === 'ar' ? 'خصم 1 وحدة' : 'Deduct 1 unit' }}" style="width: 24px; height: 24px; padding: 0; border-radius: 50%; color: #dc2626; font-weight: bold;">-</button>
                                             <button type="button" class="btn btn-xs btn-ghost font-bold" onclick="openQuickAdjustModal({{ $prod['id'] }}, 'offline')" title="{{ app()->getLocale() === 'ar' ? 'تعديل كمية مخصصة' : 'Custom Quantity Adjustment' }}" style="font-size: 0.72rem; padding: 0 0.35rem; color: var(--color-text-muted);">
                                                 <i class="fa-solid fa-pen-to-square"></i>
@@ -270,7 +270,7 @@
                                             {{ $prod['stock_central'] }}
                                         </div>
                                         <!-- Quick Stepper (+ / -) -->
-                                        <div style="display: inline-flex; align-items: center; background: #fff; border: 1px solid var(--color-border); border-radius: 20px; padding: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                                        <div style="display: inline-flex; align-items: center; background: var(--color-bg-surface); border: 1px solid var(--color-border); border-radius: 20px; padding: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
                                             <button type="button" class="btn btn-xs btn-ghost" onclick="quickInlineAdjust({{ $prod['id'] }}, 'central_wh', 'decrease', 1)" title="{{ app()->getLocale() === 'ar' ? 'خصم 1 وحدة' : 'Deduct 1 unit' }}" style="width: 24px; height: 24px; padding: 0; border-radius: 50%; color: #dc2626; font-weight: bold;">-</button>
                                             <button type="button" class="btn btn-xs btn-ghost font-bold" onclick="openQuickAdjustModal({{ $prod['id'] }}, 'central_wh')" title="{{ app()->getLocale() === 'ar' ? 'تعديل كمية مخصصة' : 'Custom Quantity Adjustment' }}" style="font-size: 0.72rem; padding: 0 0.35rem; color: var(--color-text-muted);">
                                                 <i class="fa-solid fa-pen-to-square"></i>
@@ -337,7 +337,7 @@
 
     <!-- Quick Stepper Adjustment Modal -->
     <div id="quickAdjustModal" class="pos-modal-backdrop" style="display: none; z-index: 10000; position: fixed; inset: 0; background: rgba(10, 17, 40, 0.7); backdrop-filter: blur(5px); align-items: center; justify-content: center; padding: 1rem;">
-        <div class="card" style="max-width: 540px; width: 95%; max-height: 90vh; overflow-y: auto; padding: 1.75rem; border-radius: var(--radius-lg); background: #fff; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); border: 1px solid var(--color-border);">
+        <div class="card" style="max-width: 540px; width: 95%; max-height: 90vh; overflow-y: auto; padding: 1.75rem; border-radius: var(--radius-lg); background: var(--color-bg-surface); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); border: 1px solid var(--color-border);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--color-border); padding-bottom: 0.75rem;">
                 <div style="display: flex; align-items: center; gap: 0.6rem;">
                     <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(10, 79, 120, 0.1); display: flex; align-items: center; justify-content: center; color: var(--color-primary);">
@@ -447,7 +447,7 @@
 
     <!-- Batch Adjust Modal for Multiple Products -->
     <div id="batchAdjustModal" class="pos-modal-backdrop" style="display: none; z-index: 10000; position: fixed; inset: 0; background: rgba(10, 17, 40, 0.7); backdrop-filter: blur(5px); align-items: center; justify-content: center; padding: 1rem;">
-        <div class="card" style="max-width: 580px; width: 95%; max-height: 90vh; overflow-y: auto; padding: 1.75rem; border-radius: var(--radius-lg); background: #fff; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); border: 1px solid var(--color-border);">
+        <div class="card" style="max-width: 580px; width: 95%; max-height: 90vh; overflow-y: auto; padding: 1.75rem; border-radius: var(--radius-lg); background: var(--color-bg-surface); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); border: 1px solid var(--color-border);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--color-border); padding-bottom: 0.75rem;">
                 <div style="display: flex; align-items: center; gap: 0.6rem;">
                     <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(139, 92, 246, 0.1); display: flex; align-items: center; justify-content: center; color: #8b5cf6;">
@@ -535,7 +535,7 @@
 
     <!-- Interactive "How to Use" Guide Modal -->
     <div id="inventoryGuideModal" class="pos-modal-backdrop" style="display: none; z-index: 10000; position: fixed; inset: 0; background: rgba(10, 17, 40, 0.75); backdrop-filter: blur(6px); align-items: center; justify-content: center; padding: 1rem;">
-        <div class="card" style="max-width: 680px; width: 95%; max-height: 90vh; overflow-y: auto; padding: 2rem; border-radius: var(--radius-lg); background: #fff; box-shadow: 0 25px 60px rgba(0,0,0,0.3); border: 1px solid var(--color-border);">
+        <div class="card" style="max-width: 680px; width: 95%; max-height: 90vh; overflow-y: auto; padding: 2rem; border-radius: var(--radius-lg); background: var(--color-bg-surface); box-shadow: 0 25px 60px rgba(0,0,0,0.3); border: 1px solid var(--color-border);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); padding-bottom: 0.85rem;">
                 <div style="display: flex; align-items: center; gap: 0.75rem;">
                     <div style="width: 40px; height: 40px; border-radius: 12px; background: rgba(10, 79, 120, 0.1); display: flex; align-items: center; justify-content: center; color: var(--color-primary);">

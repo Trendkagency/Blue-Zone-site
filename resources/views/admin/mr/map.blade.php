@@ -262,7 +262,7 @@
                 });
 
                 const popupContent = `
-                    <div style="font-family: inherit; font-size: 13px; min-width: 200px; color: #1e293b;">
+                    <div style="font-family: inherit; font-size: 13px; min-width: 200px; color: var(--color-text-primary);">
                         <div style="font-weight: 700; font-size: 14px; margin-bottom: 2px;">
                             ${m.doctor_name}
                             ${m.classification ? '<span style="background: #fef3c7; color: #b45309; padding: 2px 6px; border-radius: 4px; font-size: 11px; margin-left: 4px;">Class ' + m.classification + '</span>' : ''}
@@ -270,7 +270,7 @@
                         <div style="color: #64748b; font-size: 12px; margin-bottom: 6px;">
                             ${m.clinic_name || ''} ${m.specialty ? '• ' + m.specialty : ''}
                         </div>
-                        <div style="background: #f8fafc; padding: 6px 8px; border-radius: 6px; margin-bottom: 6px; border: 1px solid #e2e8f0;">
+                        <div style="background: var(--color-bg-subtle); padding: 6px 8px; border-radius: 6px; margin-bottom: 6px; border: 1px solid #e2e8f0;">
                             <div><strong>MR:</strong> ${m.rep_name}</div>
                             <div><strong>Time:</strong> ${m.time_formatted} (${m.time_ago})</div>
                             <div><strong>Distance:</strong> ${m.distance_m ? m.distance_m + 'm' : 'N/A'}</div>

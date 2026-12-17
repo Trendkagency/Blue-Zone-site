@@ -1,3 +1,4 @@
+@layer components {
 /* Top Announcement Bar */
 .topbar {
   background: var(--bz-deep-navy);
@@ -148,4 +149,5 @@
 
 .dock-item.active, .dock-item:hover {
   color: var(--color-primary);
+}
 }

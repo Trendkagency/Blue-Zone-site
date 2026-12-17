@@ -1057,6 +1057,7 @@
     </div>
 
     <!-- Custom Slim Scrollbar for Dropdown Overflow -->
+    @push('styles')
     <style>
         .bz-select-scroll::-webkit-scrollbar {
             width: 5px;
@@ -1079,6 +1080,7 @@
             background-color: rgba(71, 85, 105, 0.9);
         }
     </style>
+    @endpush
 
     <!-- Interactive Client Engine for Payment Ledger -->
     <script>

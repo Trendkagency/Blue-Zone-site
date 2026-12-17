@@ -21,7 +21,7 @@
 
     <!-- Vacancies Summary -->
     <div class="card" style="padding: 1.25rem; border-radius: 0.75rem; background: var(--card-bg, #ffffff); border: 1px solid var(--border-color, #E2E8F0); margin-bottom: 1.5rem;">
-        <h3 style="font-size: 1rem; font-weight: 700; color: #0F172A; margin: 0 0 1rem;">
+        <h3 style="font-size: 1rem; font-weight: 700; color: var(--color-text-primary); margin: 0 0 1rem;">
             <i class="fa-solid fa-briefcase text-purple-500 mr-1 ml-1"></i> {{ app()->getLocale() === 'ar' ? 'الشواغر الوظيفية المفتوحة ومعدل الإقبال' : 'Open Job Vacancies' }}
         </h3>
         <div class="table-responsive">
@@ -37,7 +37,7 @@
                 <tbody>
                     @forelse($vacancies as $vac)
                         <tr style="border-bottom: 1px solid #F1F5F9;">
-                            <td style="padding: 0.6rem 0.5rem; font-weight: 700; color: #0F172A;">{{ $vac->title }}</td>
+                            <td style="padding: 0.6rem 0.5rem; font-weight: 700; color: var(--color-text-primary);">{{ $vac->title }}</td>
                             <td style="padding: 0.6rem 0.5rem; font-weight: 600;">{{ $vac->openings ?? 1 }}</td>
                             <td style="padding: 0.6rem 0.5rem;">
                                 <span style="background: #F3E8FF; color: #7E22CE; font-weight: 700; font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 999px;">
@@ -62,7 +62,7 @@
 
     <!-- Candidate Pipeline Sample -->
     <div class="card" style="padding: 1.25rem; border-radius: 0.75rem; background: var(--card-bg, #ffffff); border: 1px solid var(--border-color, #E2E8F0);">
-        <h3 style="font-size: 1rem; font-weight: 700; color: #0F172A; margin: 0 0 1rem;">
+        <h3 style="font-size: 1rem; font-weight: 700; color: var(--color-text-primary); margin: 0 0 1rem;">
             <i class="fa-solid fa-user-group text-sky-500 mr-1 ml-1"></i> {{ app()->getLocale() === 'ar' ? 'سجل المرشحين الأخير' : 'Recent Candidate Inflow' }}
         </h3>
         <div class="table-responsive">
@@ -78,8 +78,8 @@
                 <tbody>
                     @forelse($candidates as $cand)
                         <tr style="border-bottom: 1px solid #F1F5F9;">
-                            <td style="padding: 0.6rem 0.5rem; font-weight: 700; color: #0F172A;">{{ $cand->name }}</td>
-                            <td style="padding: 0.6rem 0.5rem; color: #334155;">{{ $cand->applied_position ?? $cand->vacancy?->title }}</td>
+                            <td style="padding: 0.6rem 0.5rem; font-weight: 700; color: var(--color-text-primary);">{{ $cand->name }}</td>
+                            <td style="padding: 0.6rem 0.5rem; color: var(--color-text-secondary);">{{ $cand->applied_position ?? $cand->vacancy?->title }}</td>
                             <td style="padding: 0.6rem 0.5rem; color: #64748B;">{{ $cand->experience ?? '—' }}</td>
                             <td style="padding: 0.6rem 0.5rem;">
                                 <span class="badge" style="background: #E0F2FE; color: #0369A1; padding: 0.15rem 0.5rem; border-radius: 999px; font-weight: 700; font-size: 0.75rem;">

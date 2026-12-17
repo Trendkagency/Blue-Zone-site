@@ -749,7 +749,7 @@
                                 {{ app()->getLocale() === 'ar' ? 'حالة الزيارة' : 'Visit Status' }}
                             </span>
                             <div id="vdm-status-badge">
-                                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700">Planned</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700 dark:text-slate-200">Planned</span>
                             </div>
                         </div>
                         <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#031827]/70 border border-slate-200/80 dark:border-[#15456E]">

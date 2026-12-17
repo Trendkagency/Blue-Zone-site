@@ -47,10 +47,10 @@
                                 <span style="font-size: 0.75rem; color: #64748B; display: block;">{{ $goal->employee?->department?->name }}</span>
                             </td>
                             <td style="padding: 0.75rem 0.5rem;">
-                                <div style="font-weight: 700; color: #0F172A;">{{ $goal->title }}</div>
+                                <div style="font-weight: 700; color: var(--color-text-primary);">{{ $goal->title }}</div>
                                 <span style="font-size: 0.75rem; color: #64748B;">{{ $goal->description }}</span>
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155; font-weight: 600;">
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary); font-weight: 600;">
                                 {{ $goal->target ?? '100%' }}
                             </td>
                             <td style="padding: 0.75rem 0.5rem;">
@@ -87,7 +87,7 @@
 
     <!-- Assign Goal Modal -->
     <div class="bz-inline-modal" data-bz-modal id="newGoalModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
-        <div style="background: #ffffff; border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 480px;">
+        <div style="background: var(--color-bg-surface); border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 480px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
                 <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">{{ app()->getLocale() === 'ar' ? 'تعيين هدف وظيفي جديد' : 'Assign Performance Goal' }}</h3>
                 <button type="button" onclick="document.getElementById('newGoalModal').style.display='none'" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">&times;</button>

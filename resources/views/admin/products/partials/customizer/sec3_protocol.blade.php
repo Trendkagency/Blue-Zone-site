@@ -2,58 +2,50 @@
     $sec3Conf = $secData['sec3'] ?? [];
     $doseBadgeEn = $sec3Conf['dose_badge_en'] ?? '';
     $doseBadgeAr = $sec3Conf['dose_badge_ar'] ?? '';
+    $directiveLabelEn = $sec3Conf['directive_label_en'] ?? '';
+    $directiveLabelAr = $sec3Conf['directive_label_ar'] ?? '';
     $primaryDirectiveEn = $sec3Conf['primary_directive_en'] ?? '';
     $primaryDirectiveAr = $sec3Conf['primary_directive_ar'] ?? '';
+    $useCustomDirective = array_key_exists('use_custom_directive', $sec3Conf)
+        ? (bool) $sec3Conf['use_custom_directive']
+        : ($primaryDirectiveEn !== '' || $primaryDirectiveAr !== '');
 
-    $sec3Cards = $sec3Conf['cards'] ?? null;
-    if (!is_array($sec3Cards) || empty($sec3Cards)) {
-        $sec3Cards = [
-            [
-                'icon' => 'fa-sun',
-                'title_en' => '1. Timing',
-                'title_ar' => '1. التوقيت اليومي',
-                'description_en' => 'Administer each morning to harmonize with your natural circadian cortisol curve.',
-                'description_ar' => 'يُفضل تناوله صباحاً ليتزامن مع إيقاع الساعة البيولوجية للجسم.'
-            ],
-            [
-                'icon' => 'fa-glass-water',
-                'title_en' => '2. Hydration',
-                'title_ar' => '2. السائل الناقل',
-                'description_en' => '250ml mineralized water facilitates rapid gastro-resistant dissolution.',
-                'description_ar' => '250 مل من الماء النقي لتسريع ذوبان الكبسولة المعوية النباتية.'
-            ],
-            [
-                'icon' => 'fa-bottle-droplet',
-                'title_en' => '3. Lipid Synergy',
-                'title_ar' => '3. تعزيز الامتصاص',
-                'description_en' => 'Ingesting with healthy fats boosts lipophilic flavonoid bioavailability by up to 300%.',
-                'description_ar' => 'تناوله مع زيت الزيتون البكر الممتاز يضاعف امتصاص مضادات الأكسدة.'
-            ],
-            [
-                'icon' => 'fa-repeat',
-                'title_en' => '4. Regularity',
-                'title_ar' => '4. الاستمرارية',
-                'description_en' => 'Zero tolerance buildup or dependency. Engineered for uninterrupted daily longevity.',
-                'description_ar' => 'لا يسبب الإدمان أو الاعتمادية، ومصمم للاستخدام اليومي المستمر بأمان.'
-            ],
-        ];
-    }
+    $sec3Cards = is_array($sec3Conf['cards'] ?? null) ? $sec3Conf['cards'] : [];
 @endphp
 
 <div class="space-y-6">
     <!-- 1. PRIMARY DOSAGE & DIRECTIVE STUDIO -->
     <div class="p-5 rounded-2xl bg-white dark:bg-[#031827] border-2 border-sky-500/30 shadow-sm space-y-4">
-        <div class="flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
-            <span class="w-8 h-8 rounded-xl bg-sky-500/10 text-sky-600 flex items-center justify-center text-sm font-black">
-                <i class="fa-solid fa-prescription-bottle"></i>
-            </span>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+            <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-xl bg-sky-500/10 text-sky-600 flex items-center justify-center text-sm font-black">
+                    <i class="fa-solid fa-prescription-bottle"></i>
+                </span>
+                <div>
+                    <h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">
+                        {{ $isAr ? 'الجرعة الأساسية والتوجيه السريري المباشر (Primary Directive)' : 'Dosage Badge & Primary Administration Directive' }}
+                    </h4>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                        {{ $isAr ? 'افتراضياً يقرأ من نص الاستخدام في Step 2. فعّل التخصيص إذا أردت نصاً مختلفاً في صفحة المنتج.' : 'Inherits Step 2 Usage text by default. Enable override for custom directive text.' }}
+                    </p>
+                </div>
+            </div>
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-sky-500/10 border border-sky-500/30 text-xs font-bold text-sky-700 dark:text-sky-300 cursor-pointer shrink-0">
+                <input type="hidden" name="section_settings[sec3][use_custom_directive]" value="0">
+                <input type="checkbox" name="section_settings[sec3][use_custom_directive]" value="1" {{ $useCustomDirective ? 'checked' : '' }} class="w-4 h-4 rounded text-sky-600">
+                <span>{{ $isAr ? 'تخصيص مختلف عن Step 2' : 'Override Step 2' }}</span>
+            </label>
+        </div>
+
+        <!-- Directive Box Heading Labels EN / AR -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-                <h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">
-                    {{ $isAr ? 'الجرعة الأساسية والتوجيه السريري المباشر (Primary Directive)' : 'Dosage Badge & Primary Administration Directive' }}
-                </h4>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400">
-                    {{ $isAr ? 'شارة الجرعة في رأس القسم، ونص التوجيه الطبي المباشر في المربع الإرشادي' : 'Header pill badge dosage and primary clinical directive callout text' }}
-                </p>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Directive Box Title (EN):</label>
+                <input type="text" name="section_settings[sec3][directive_label_en]" value="{{ $directiveLabelEn }}" placeholder="Primary Administration Directive:" class="w-full px-3.5 py-2 text-xs font-bold rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white shadow-inner">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">عنوان صندوق التوجيه (AR):</label>
+                <input type="text" name="section_settings[sec3][directive_label_ar]" value="{{ $directiveLabelAr }}" dir="rtl" placeholder="الإرشاد السريري المباشر:" class="w-full px-3.5 py-2 text-xs font-bold rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white font-tajawal shadow-inner">
             </div>
         </div>
 
@@ -131,6 +123,7 @@
             </button>
         </div>
 
+        <input type="hidden" name="section_settings[sec3][cards_present]" value="1">
         <div class="space-y-4" id="sec3CardsList">
             @foreach($sec3Cards as $idx => $card)
                 <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#062B49] border border-slate-200 dark:border-slate-700 space-y-3 protocol-card-row" data-index="{{ $idx }}">

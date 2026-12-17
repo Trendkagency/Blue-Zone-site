@@ -129,6 +129,7 @@
         ($isRtl ? 'الدعم والدليل الشامل' : 'Support & Guide') => route('admin.guide.index'),
     ]"
 >
+    @push('styles')
     <style>
         .bz-guide-shell {
             font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -497,6 +498,7 @@
             animation: bzFadeScaleIn 0.22s ease-out;
         }
     </style>
+    @endpush
 
     <div class="bz-guide-shell w-full max-w-[1600px] mx-auto space-y-5 sm:space-y-6" dir="{{ $isRtl ? 'rtl' : 'ltr' }}">
 
@@ -1008,7 +1010,7 @@
             </div>
             <div class="flex items-center gap-2">
                 <button type="button" id="lbArchifyBtn" onclick="openArchifyFromLightbox()"
-                    style="background: #38bdf8; color: #031827;"
+                    style="background: #38bdf8; color: var(--color-text-primary);"
                     class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold hover:opacity-90 transition-opacity">
                     <span>فتح المخطط التفاعلي Archify</span>
                 </button>

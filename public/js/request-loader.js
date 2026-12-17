@@ -237,7 +237,9 @@
     let activeRequests = 0;
     let progressTimer = null;
     let currentWidth = 0;
+    let spinnerDelayTimer = null;
     let spinnerSafetyTimer = null;
+    const SPINNER_DELAY_MS = 350;
 
     function getProgressBar() {
         return document.getElementById('bz-request-progress');
@@ -285,13 +287,30 @@
         }
     }
 
-    function showSpinner() {
-        ensureElements();
+    function activateOverlay() {
         const overlay = getSpinnerOverlay();
-        startProgress();
         if (overlay) {
             overlay.classList.add('is-active');
             overlay.setAttribute('aria-hidden', 'false');
+        }
+    }
+
+    function showSpinner(immediate = false) {
+        ensureElements();
+        startProgress();
+
+        if (spinnerDelayTimer) {
+            clearTimeout(spinnerDelayTimer);
+            spinnerDelayTimer = null;
+        }
+
+        if (immediate) {
+            activateOverlay();
+        } else {
+            spinnerDelayTimer = setTimeout(() => {
+                spinnerDelayTimer = null;
+                activateOverlay();
+            }, SPINNER_DELAY_MS);
         }
 
         if (spinnerSafetyTimer) clearTimeout(spinnerSafetyTimer);
@@ -301,6 +320,10 @@
     }
 
     function hideSpinner() {
+        if (spinnerDelayTimer) {
+            clearTimeout(spinnerDelayTimer);
+            spinnerDelayTimer = null;
+        }
         const overlay = getSpinnerOverlay();
         if (overlay) {
             overlay.classList.remove('is-active');

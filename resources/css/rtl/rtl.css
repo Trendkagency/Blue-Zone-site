@@ -1,3 +1,4 @@
+@layer components {
 [dir="rtl"] {
   text-align: right;
 }
@@ -27,4 +28,5 @@
 /* Breadcrumbs arrow flip */
 [dir="rtl"] .breadcrumb-separator {
   transform: rotate(180deg);
+}
 }

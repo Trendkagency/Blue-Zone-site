@@ -54,7 +54,7 @@
                 @endif
 
                 <!-- Theme Toggle Button -->
-                <button type="button" onclick="if(window.BLUEZONE_THEME){BLUEZONE_THEME.toggle();}else{toggleTheme();}" data-theme-toggle class="btn btn-ghost btn-sm" title="Switch Theme">
+                <button type="button" onclick="if(window.BLUEZONE_THEME){BLUEZONE_THEME.toggle(event);}else{toggleTheme(event);}" data-theme-toggle class="btn btn-ghost btn-sm" title="Switch Theme">
                     <span data-theme-label><i class="fa-solid fa-circle-half-stroke"></i></span>
                 </button>
 

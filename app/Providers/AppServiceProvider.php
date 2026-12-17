@@ -71,6 +71,14 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(\App\Services\AccountsReceivableStatementService::class, function () {
             return new \App\Services\AccountsReceivableStatementService();
         });
+
+        // Singleton pattern: Product Section Settings & Transactional Persistence Engines
+        $this->app->singleton(\App\Services\Product\ProductSectionSettingsService::class, function () {
+            return \App\Services\Product\ProductSectionSettingsService::getInstance();
+        });
+        $this->app->singleton(\App\Services\Product\ProductPersistenceService::class, function () {
+            return \App\Services\Product\ProductPersistenceService::getInstance();
+        });
     }
 
     /**

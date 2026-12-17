@@ -57,12 +57,12 @@
                                 <span style="font-size: 0.75rem; color: #64748B; display: block;">{{ $req->employee?->department?->name }}</span>
                             </td>
                             <td style="padding: 0.75rem 0.5rem;">
-                                <span style="background: #F1F5F9; color: #334155; font-weight: 700; font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 999px;">
+                                <span style="background: var(--color-bg-subtle); color: var(--color-text-secondary); font-weight: 700; font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 999px;">
                                     {{ ucfirst(str_replace('_', ' ', $req->request_type)) }}
                                 </span>
                             </td>
                             <td style="padding: 0.75rem 0.5rem; max-width: 320px;">
-                                <strong style="color: #0F172A; display: block;">{{ $req->subject }}</strong>
+                                <strong style="color: var(--color-text-primary); display: block;">{{ $req->subject }}</strong>
                                 <span style="font-size: 0.75rem; color: #64748B;">{{ \Illuminate\Support\Str::limit($req->description, 90) }}</span>
                                 @if($req->admin_response)
                                     <div style="margin-top: 0.25rem; font-size: 0.75rem; color: #0284C7; background: #F0F9FF; padding: 0.2rem 0.4rem; border-radius: 0.25rem;">
@@ -132,7 +132,7 @@
 
     <!-- Submit Request Modal -->
     <div class="bz-inline-modal" data-bz-modal id="newRequestModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
-        <div style="background: #ffffff; border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 480px;">
+        <div style="background: var(--color-bg-surface); border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 480px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
                 <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">{{ app()->getLocale() === 'ar' ? 'تسجيل طلب إداري' : 'Register Employee Request' }}</h3>
                 <button type="button" onclick="document.getElementById('newRequestModal').style.display='none'" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">&times;</button>

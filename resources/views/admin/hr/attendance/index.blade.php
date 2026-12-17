@@ -67,7 +67,7 @@
                 <tbody>
                     @forelse($records as $rec)
                         <tr style="border-bottom: 1px solid #F1F5F9;">
-                            <td style="padding: 0.75rem 0.5rem; font-weight: 600; color: #1E293B;">{{ $rec->attendance_date }}</td>
+                            <td style="padding: 0.75rem 0.5rem; font-weight: 600; color: var(--color-text-primary);">{{ $rec->attendance_date }}</td>
                             <td style="padding: 0.75rem 0.5rem;">
                                 <a href="{{ route('admin.hr.employees.show', $rec->employee_id) }}" style="color: #0284C7; font-weight: 700; text-decoration: none;">
                                     {{ $rec->employee?->full_name ?? 'N/A' }}

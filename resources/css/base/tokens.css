@@ -1,6 +1,8 @@
 :root {
+  color-scheme: light;
   /* Core Blue Zone Brand Palette */
   --bz-deep-navy: #031827;
+  --bz-navy: #031827;
   --bz-dark-navy: #062B49;
   --bz-ocean-blue: #0A4F78;
   --bz-accent-blue: #2A8FC2;
@@ -9,33 +11,51 @@
   --bz-off-white: #F6F5EF;
   --bz-warm-sand: #E8DCC4;
 
-  /* Semantic Theme Tokens - Default Light Mode */
+  /* Semantic Theme Tokens - Default Light Mode (WCAG AA Verified) */
   --color-primary: #0A4F78;
+  --color-primary-bg: #0A4F78;
   --color-primary-hover: #062B49;
-  --color-accent: #2A8FC2;
-  --color-accent-hover: #1E75A1;
-  --color-success: #67B34A;
-  --color-warning: #EAB308;
-  --color-danger: #EF4444;
-  --color-info: #3B82F6;
+  --color-primary-light: rgba(10, 79, 120, 0.12);
+  --color-accent: #1B7AAD;
+  --color-accent-hover: #145E86;
+  --color-success: #4D8736;
+  --color-success-bg: #67B34A;
+  --color-warning: #B45309;
+  --color-danger: #DC2626;
+  --color-info: #2563EB;
 
   --color-bg-body: #F6F5EF;
   --color-bg-surface: #FFFFFF;
   --color-bg-subtle: #EDF2F7;
   --color-bg-card: #FFFFFF;
-  --color-bg-header: rgba(255, 255, 255, 0.92);
+  --color-bg-elevated: #FFFFFF;
+  --color-bg-header: rgba(255, 255, 255, 0.94);
   --color-bg-sidebar: #062B49;
   --color-sidebar-text: #E2E8F0;
   --color-sidebar-hover: #0A4F78;
 
   --color-text-primary: #031827;
-  --color-text-secondary: #4A5568;
-  --color-text-muted: #718096;
+  --color-text-secondary: #334155;
+  --color-text-muted: #52637A;
   --color-text-inverse: #FFFFFF;
+  --color-icon: #334155;
+  --color-icon-muted: #52637A;
 
-  --color-border: #E2E8F0;
-  --color-border-subtle: #EDF2F7;
+  --color-border: #CBD5E1;
+  --color-border-subtle: #E2E8F0;
   --color-border-focus: #2A8FC2;
+
+  /* Canonical Aliases for Legacy / Cross-Module Variables */
+  --color-text: var(--color-text-primary);
+  --color-text-main: var(--color-text-primary);
+  --color-text-emphasis: var(--color-text-primary);
+  --text-color: var(--color-text-primary);
+  --color-surface: var(--color-bg-surface);
+  --card-bg: var(--color-bg-card);
+  --color-bg: var(--color-bg-body);
+  --color-bg-alt: var(--color-bg-subtle);
+  --border-color: var(--color-border);
+  --border-main: var(--color-border);
 
   /* Radii */
   --radius-sm: 0.375rem;
@@ -63,12 +83,26 @@
   --customer-header-height: 80px;
 }
 
-/* Dark Mode Token Overrides */
+/* Dark Mode Token Overrides (Blue Zone Navy Identity + WCAG AA Verified) */
 html.dark {
+  color-scheme: dark;
+  --color-primary: #38BDF8;
+  --color-primary-bg: #0284C7;
+  --color-primary-hover: #7DD3FC;
+  --color-primary-light: rgba(56, 189, 248, 0.16);
+  --color-accent: #38BDF8;
+  --color-accent-hover: #7DD3FC;
+  --color-success: #4ADE80;
+  --color-success-bg: #4D8736;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-info: #60A5FA;
+
   --color-bg-body: #031827;
   --color-bg-surface: #062B49;
-  --color-bg-subtle: #093961;
+  --color-bg-subtle: #0A365A;
   --color-bg-card: #062B49;
+  --color-bg-elevated: #0B3A61;
   --color-bg-header: rgba(6, 43, 73, 0.94);
   --color-bg-sidebar: #031827;
   --color-sidebar-text: #CBD5E1;
@@ -76,15 +110,63 @@ html.dark {
 
   --color-text-primary: #F8FAFC;
   --color-text-secondary: #CBD5E1;
-  --color-text-muted: #849BB0;
+  --color-text-muted: #94A3B8;
   --color-text-inverse: #031827;
+  --color-icon: #CBD5E1;
+  --color-icon-muted: #94A3B8;
 
-  --color-border: #15456E;
-  --color-border-subtle: #0B365B;
-  --color-border-focus: #4FB0E6;
+  --color-border: #1A4E7A;
+  --color-border-subtle: #0F3B61;
+  --color-border-focus: #38BDF8;
+
+  /* Re-bind Canonical Aliases in Dark Scope */
+  --color-text: var(--color-text-primary);
+  --color-text-main: var(--color-text-primary);
+  --color-text-emphasis: var(--color-text-primary);
+  --text-color: var(--color-text-primary);
+  --color-surface: var(--color-bg-surface);
+  --card-bg: var(--color-bg-card);
+  --color-bg: var(--color-bg-body);
+  --color-bg-alt: var(--color-bg-subtle);
+  --border-color: var(--color-border);
+  --border-main: var(--color-border);
 
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
   --shadow-lg: 0 10px 20px -3px rgba(0, 0, 0, 0.6);
   --shadow-xl: 0 20px 30px -5px rgba(0, 0, 0, 0.7);
+}
+
+/* =========================================================================
+   Zero-Lag GPU-Composited Theme Transition Engine (View Transitions API)
+   ========================================================================= */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Suppress chaotic per-element CSS transition storms during atomic theme swap */
+html.bz-theme-switching *,
+html.bz-theme-switching *::before,
+html.bz-theme-switching *::after {
+  transition: none !important;
+  animation-play-state: paused !important;
+}
+
+/* Theme Toggle Icon Polish */
+[data-theme-toggle] i.fa-circle-half-stroke {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark [data-theme-toggle] i.fa-circle-half-stroke {
+  transform: rotate(180deg);
 }

@@ -1,3 +1,4 @@
+@layer components {
 .shop-layout {
   display: grid;
   grid-template-columns: 280px 1fr;
@@ -62,4 +63,5 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 1.75rem;
+}
 }

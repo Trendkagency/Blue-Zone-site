@@ -9,13 +9,13 @@
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
             <!-- Left Column: Personal Details -->
             <div class="card" style="padding: 1.5rem; border-radius: 0.75rem; background: var(--card-bg, #ffffff); border: 1px solid var(--border-color, #E2E8F0);">
-                <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 1px solid #F1F5F9; padding-bottom: 0.5rem; color: #0F172A;">
+                <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 1px solid #F1F5F9; padding-bottom: 0.5rem; color: var(--color-text-primary);">
                     <i class="fa-solid fa-user text-sky-500 mr-2 ml-2"></i> {{ __('crm.leads.full_name') }} & {{ __('crm.leads.email') }}
                 </h3>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
                     <div>
-                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--color-text-secondary);">
                             {{ __('crm.leads.first_name') }} <span style="color: #DC2626;">*</span>
                         </label>
                         <input type="text" name="first_name" value="{{ old('first_name', $lead->first_name) }}" required
@@ -23,7 +23,7 @@
                     </div>
 
                     <div>
-                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--color-text-secondary);">
                             {{ __('crm.leads.last_name') }}
                         </label>
                         <input type="text" name="last_name" value="{{ old('last_name', $lead->last_name) }}"
@@ -32,7 +32,7 @@
                 </div>
 
                 <div style="margin-bottom: 1rem;">
-                    <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155;">
+                    <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--color-text-secondary);">
                         {{ __('crm.leads.email') }}
                     </label>
                     <input type="email" name="email" value="{{ old('email', $lead->email) }}"
@@ -41,7 +41,7 @@
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
                     <div>
-                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--color-text-secondary);">
                             {{ __('crm.leads.phone') }}
                         </label>
                         <input type="text" name="phone" value="{{ old('phone', $lead->phone) }}"
@@ -49,7 +49,7 @@
                     </div>
 
                     <div>
-                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--color-text-secondary);">
                             {{ __('crm.leads.secondary_phone') }}
                         </label>
                         <input type="text" name="secondary_phone" value="{{ old('secondary_phone', $lead->secondary_phone) }}"
@@ -59,7 +59,7 @@
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
                     <div>
-                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--color-text-secondary);">
                             {{ __('crm.leads.company_name') }}
                         </label>
                         <input type="text" name="company_name" value="{{ old('company_name', $lead->company_name) }}"
@@ -67,7 +67,7 @@
                     </div>
 
                     <div>
-                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--color-text-secondary);">
                             {{ __('crm.leads.job_title') }}
                         </label>
                         <input type="text" name="job_title" value="{{ old('job_title', $lead->job_title) }}"
@@ -78,13 +78,13 @@
 
             <!-- Right Column: Status & Parameters -->
             <div class="card" style="padding: 1.5rem; border-radius: 0.75rem; background: var(--card-bg, #ffffff); border: 1px solid var(--border-color, #E2E8F0);">
-                <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 1px solid #F1F5F9; padding-bottom: 0.5rem; color: #0F172A;">
+                <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 1px solid #F1F5F9; padding-bottom: 0.5rem; color: var(--color-text-primary);">
                     <i class="fa-solid fa-sliders text-indigo-500 mr-2 ml-2"></i> {{ __('crm.leads.status') }} & {{ __('crm.leads.owner') }}
                 </h3>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
                     <div>
-                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--color-text-secondary);">
                             {{ __('crm.leads.status') }} <span style="color: #DC2626;">*</span>
                         </label>
                         <select name="status" required class="form-select" style="width: 100%; padding: 0.55rem 0.75rem; border-radius: 0.5rem; border: 1px solid #CBD5E1; font-size: 0.875rem;">
@@ -98,7 +98,7 @@
                     </div>
 
                     <div>
-                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--color-text-secondary);">
                             {{ __('crm.leads.priority') }} <span style="color: #DC2626;">*</span>
                         </label>
                         <select name="priority" required class="form-select" style="width: 100%; padding: 0.55rem 0.75rem; border-radius: 0.5rem; border: 1px solid #CBD5E1; font-size: 0.875rem;">
@@ -112,7 +112,7 @@
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
                     <div>
-                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--color-text-secondary);">
                             {{ __('crm.leads.owner') }}
                         </label>
                         <select name="owner_id" class="form-select" style="width: 100%; padding: 0.55rem 0.75rem; border-radius: 0.5rem; border: 1px solid #CBD5E1; font-size: 0.875rem;">
@@ -126,7 +126,7 @@
                     </div>
 
                     <div>
-                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--color-text-secondary);">
                             {{ __('crm.leads.estimated_value') }} ({{ currency_code() }})
                         </label>
                         <input type="number" step="0.01" name="estimated_value" value="{{ old('estimated_value', $lead->estimated_value) }}"
@@ -136,7 +136,7 @@
                 </div>
 
                 <div style="margin-bottom: 1rem;">
-                    <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155;">
+                    <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--color-text-secondary);">
                         {{ __('crm.leads.next_follow_up') }}
                     </label>
                     <input type="datetime-local" name="next_follow_up_at" 
@@ -145,7 +145,7 @@
                 </div>
 
                 <div style="margin-bottom: 1rem;">
-                    <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155;">
+                    <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--color-text-secondary);">
                         {{ __('crm.opportunities.lost_reason') }}
                     </label>
                     <input type="text" name="lost_reason" value="{{ old('lost_reason', $lead->lost_reason) }}"
@@ -154,7 +154,7 @@
                 </div>
 
                 <div style="margin-bottom: 1rem;">
-                    <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155;">
+                    <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--color-text-secondary);">
                         {{ __('crm.activities.description') }} / Notes
                     </label>
                     <textarea name="notes" rows="3" class="form-textarea" style="width: 100%; padding: 0.55rem 0.75rem; border-radius: 0.5rem; border: 1px solid #CBD5E1; font-size: 0.875rem;">{{ old('notes', $lead->notes) }}</textarea>

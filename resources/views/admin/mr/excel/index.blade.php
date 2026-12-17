@@ -12,6 +12,7 @@
     @endphp
 
     <!-- Custom Styling for the MR Excel Hub (Dark and Light Mode) -->
+    @push('styles')
     <style>
         .mr-tab-btn {
             padding: 0.75rem 1.25rem;
@@ -104,6 +105,7 @@
             background: #06243C;
         }
     </style>
+    @endpush
 
     <!-- Top Action Bar & Template Download Links -->
     <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6">
@@ -283,7 +285,7 @@
         <!-- ==================================================================== -->
         <!-- TAB 1: LIVE IN-BROWSER MANUAL SPREADSHEET GRID                        -->
         <!-- ==================================================================== -->
-        <div x-show="activeTab === 'grid'" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" class="space-y-4">
+        <div x-cloak x-show="activeTab === 'grid'" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" class="space-y-4">
             
             <!-- Grid Toolbar -->
             <div class="p-4 rounded-2xl bg-white dark:bg-[#071F33] border border-slate-200/90 dark:border-[#133957] flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 shadow-xs">
@@ -471,7 +473,7 @@
         <!-- ==================================================================== -->
         <!-- TAB 2: BATCH EXCEL / CSV FILE IMPORT                                  -->
         <!-- ==================================================================== -->
-        <div x-show="activeTab === 'import'" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" class="space-y-6">
+        <div x-cloak x-show="activeTab === 'import'" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" class="space-y-6">
             
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <!-- Main Upload Dropzone Area (2 Columns) -->
@@ -635,7 +637,7 @@
         <!-- ==================================================================== -->
         <!-- TAB 3: MULTI-CRITERIA DYNAMIC EXPORT                                  -->
         <!-- ==================================================================== -->
-        <div x-show="activeTab === 'export'" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" class="space-y-6">
+        <div x-cloak x-show="activeTab === 'export'" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" class="space-y-6">
             
             <form method="GET" action="{{ route('admin.mr.excel.export') }}" class="p-6 rounded-2xl bg-white dark:bg-[#071F33] border border-slate-200/90 dark:border-[#133957] space-y-6 shadow-xs">
                 

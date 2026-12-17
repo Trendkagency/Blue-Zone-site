@@ -63,7 +63,7 @@
                 <tbody>
                     @forelse($payslips as $slip)
                         <tr style="border-bottom: 1px solid #F1F5F9;">
-                            <td style="padding: 0.75rem 0.5rem; font-family: monospace; font-weight: 700; color: #475569;">
+                            <td style="padding: 0.75rem 0.5rem; font-family: monospace; font-weight: 700; color: var(--color-text-secondary);">
                                 {{ $slip->payslip_number ?? 'SLIP-'.str_pad($slip->id, 5, '0', STR_PAD_LEFT) }}
                             </td>
                             <td style="padding: 0.75rem 0.5rem;">
@@ -72,10 +72,10 @@
                                     {{ $slip->employee?->employee_number }} &bull; {{ $slip->employee?->position?->name ?? 'Position' }}
                                 </span>
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155; font-weight: 600;">
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary); font-weight: 600;">
                                 {{ $slip->period?->name ?? 'Period' }}
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; font-family: monospace; font-weight: 600; color: #334155;">
+                            <td style="padding: 0.75rem 0.5rem; font-family: monospace; font-weight: 600; color: var(--color-text-secondary);">
                                 {{ number_format($slip->gross_salary, 2) }}
                             </td>
                             <td style="padding: 0.75rem 0.5rem; font-family: monospace; font-weight: 600; color: #DC2626;">

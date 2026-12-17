@@ -22,7 +22,7 @@
             <div class="card" style="padding: 1.5rem; border-radius: 0.75rem; background: var(--card-bg, #ffffff); border: 1px solid var(--border-color, #E2E8F0); display: flex; flex-direction: column; justify-content: space-between;">
                 <div>
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
-                        <h3 style="font-size: 1.05rem; font-weight: 700; margin: 0; color: #0F172A;">
+                        <h3 style="font-size: 1.05rem; font-weight: 700; margin: 0; color: var(--color-text-primary);">
                             {{ $seg->name }}
                         </h3>
                         <span style="font-size: 0.75rem; font-weight: 700; background: #E0F2FE; color: #0284C7; padding: 0.15rem 0.5rem; border-radius: 9999px;">

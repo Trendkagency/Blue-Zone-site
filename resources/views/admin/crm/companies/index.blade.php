@@ -22,7 +22,7 @@
         <div style="overflow-x: auto;">
             <table style="width: 100%; border-collapse: collapse; text-align: start; font-size: 0.875rem;">
                 <thead>
-                    <tr style="background: #F8FAFC; border-bottom: 1px solid #E2E8F0; color: #475569;">
+                    <tr style="background: var(--color-bg-subtle); border-bottom: 1px solid #E2E8F0; color: var(--color-text-secondary);">
                         <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.companies.company_name') }}</th>
                         <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.companies.industry') }}</th>
                         <th style="padding: 0.85rem 1rem; font-weight: 700;">Contact</th>
@@ -43,16 +43,16 @@
                                     <span style="font-size: 0.75rem; color: #64748B; display: block;">{{ $company->legal_name }}</span>
                                 @endif
                             </td>
-                            <td style="padding: 0.85rem 1rem; font-size: 0.8rem; color: #334155;">
+                            <td style="padding: 0.85rem 1rem; font-size: 0.8rem; color: var(--color-text-secondary);">
                                 {{ $company->industry ?? 'Longevity Healthcare' }}
                             </td>
                             <td style="padding: 0.85rem 1rem; font-size: 0.8rem; color: #64748B;">
                                 {{ $company->phone ?? $company->email ?? 'N/A' }}
                             </td>
-                            <td style="padding: 0.85rem 1rem; font-size: 0.8rem; color: #334155;">
+                            <td style="padding: 0.85rem 1rem; font-size: 0.8rem; color: var(--color-text-secondary);">
                                 {{ $company->country?->name_en ?? 'Saudi Arabia' }}
                             </td>
-                            <td style="padding: 0.85rem 1rem; font-weight: 700; color: #0F172A;">
+                            <td style="padding: 0.85rem 1rem; font-weight: 700; color: var(--color-text-primary);">
                                 {{ $company->opportunities_count }}
                             </td>
                             <td style="padding: 0.85rem 1rem;">

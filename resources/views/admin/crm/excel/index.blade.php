@@ -12,6 +12,7 @@
     @endphp
 
     <!-- Custom Styling for the Excel Hub (Dark and Light Mode Perfected) -->
+    @push('styles')
     <style>
         .excel-tab-btn {
             padding: 0.75rem 1.25rem;
@@ -104,6 +105,7 @@
             background: #0A2942;
         }
     </style>
+    @endpush
 
     <!-- Top Action Bar & Template Download Links -->
     <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6">

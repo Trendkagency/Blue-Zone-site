@@ -155,6 +155,7 @@
     </div>
 </div>
 
+@pushOnce('styles')
 <style>
     /* Dynamic pulsing animation when jumping to an invalid input */
     @keyframes bzValidationPulse {
@@ -184,6 +185,7 @@
         background: rgba(239, 68, 68, 0.06) !important;
     }
 </style>
+@endPushOnce
 
 <script>
     window.bzFieldMap = @json($fieldMap);

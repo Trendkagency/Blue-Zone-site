@@ -73,7 +73,7 @@
             <div style="overflow-x: auto;">
                 <table style="width: 100%; border-collapse: collapse; text-align: start; font-size: 0.875rem;">
                     <thead>
-                        <tr style="background: #F8FAFC; border-bottom: 1px solid #E2E8F0; color: #475569;">
+                        <tr style="background: var(--color-bg-subtle); border-bottom: 1px solid #E2E8F0; color: var(--color-text-secondary);">
                             <th style="padding: 0.85rem 1rem; width: 40px;">
                                 <input type="checkbox" id="selectAllCheckbox" onclick="toggleSelectAll(this)">
                             </th>
@@ -99,7 +99,7 @@
                                     </a>
                                 </td>
                                 <td style="padding: 0.85rem 1rem;">
-                                    <a href="{{ route('admin.crm.leads.show', $lead->id) }}" style="font-weight: 700; color: #0F172A; text-decoration: none; display: block;">
+                                    <a href="{{ route('admin.crm.leads.show', $lead->id) }}" style="font-weight: 700; color: var(--color-text-primary); text-decoration: none; display: block;">
                                         {{ $lead->full_name }}
                                     </a>
                                     <span style="font-size: 0.75rem; color: #64748B;">
@@ -107,7 +107,7 @@
                                     </span>
                                 </td>
                                 <td style="padding: 0.85rem 1rem;">
-                                    <span style="font-size: 0.8rem; font-weight: 600; color: #334155;">
+                                    <span style="font-size: 0.8rem; font-weight: 600; color: var(--color-text-secondary);">
                                         {{ $lead->source?->name ?? 'Direct' }}
                                     </span>
                                 </td>
@@ -131,7 +131,7 @@
                                         <i class="fa-solid fa-flag text-xs mr-1 ml-1"></i> {{ ucfirst($lead->priority) }}
                                     </span>
                                 </td>
-                                <td style="padding: 0.85rem 1rem; font-size: 0.8rem; color: #334155;">
+                                <td style="padding: 0.85rem 1rem; font-size: 0.8rem; color: var(--color-text-secondary);">
                                     {{ $lead->owner?->name ?? 'Unassigned' }}
                                 </td>
                                 <td style="padding: 0.85rem 1rem;">

@@ -18,6 +18,7 @@
         $pageTitle => route('admin.finance.inventory-report'),
     ]"
 >
+    @push('styles')
     <style>
         .inv-sheet-table th,
         .inv-sheet-table td {
@@ -287,6 +288,7 @@
             }
         }
     </style>
+    @endpush
 
     <div class="inv-report-root">
         {{-- Print-Only Official Financial Statement Header --}}
@@ -295,14 +297,14 @@
                 <div style="font-size: 8pt; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #1F4E78;">
                     BLUE ZONE &mdash; BZ-OS FINANCE
                 </div>
-                <div style="font-size: 14pt; font-weight: 900; color: #0F172A; margin-top: 2px;">
+                <div style="font-size: 14pt; font-weight: 900; color: var(--color-text-primary); margin-top: 2px;">
                     {{ $pageTitle }}
                 </div>
-                <div style="font-size: 7.8pt; color: #475569; margin-top: 2px;">
+                <div style="font-size: 7.8pt; color: var(--color-text-secondary); margin-top: 2px;">
                     {{ $pageSubtitle }}
                 </div>
             </div>
-            <div style="text-align: {{ $isAr ? 'left' : 'right' }}; font-size: 7.8pt; color: #334155; line-height: 1.5; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">
+            <div style="text-align: {{ $isAr ? 'left' : 'right' }}; font-size: 7.8pt; color: var(--color-text-secondary); line-height: 1.5; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">
                 <div><strong>{{ $isAr ? 'تاريخ الجرد والتقييم:' : 'As Of:' }}</strong> {{ $report['generated_at'] }}</div>
                 <div><strong>{{ $isAr ? 'العملة والأساس:' : 'Currency & Basis:' }}</strong> {{ $currencyCode }} | {{ $isAr ? 'المخزون المملوك × تكلفة التشغيلات / WAC' : 'Owned Stock × Batch Cost / WAC' }}</div>
                 <div>
@@ -579,15 +581,15 @@
 
         <div class="inv-print-only inv-print-footer">
             <div>
-                <div style="font-size: 7.5pt; font-weight: 700; color: #475569; text-transform: uppercase;">
+                <div style="font-size: 7.5pt; font-weight: 700; color: var(--color-text-secondary); text-transform: uppercase;">
                     {{ $isAr ? 'إعداد (Prepared By)' : 'Prepared By' }}
                 </div>
-                <div style="margin-top: 22px; border-top: 1px solid #94A3B8; padding-top: 3px; font-size: 7.5pt; color: #334155;">
+                <div style="margin-top: 22px; border-top: 1px solid #94A3B8; padding-top: 3px; font-size: 7.5pt; color: var(--color-text-secondary);">
                     {{ auth()->user()?->name ?? '' }}
                 </div>
             </div>
             <div>
-                <div style="font-size: 7.5pt; font-weight: 700; color: #475569; text-transform: uppercase;">
+                <div style="font-size: 7.5pt; font-weight: 700; color: var(--color-text-secondary); text-transform: uppercase;">
                     {{ $isAr ? 'مراجعة المدير المالي (Reviewed By)' : 'Reviewed By (Finance Manager)' }}
                 </div>
                 <div style="margin-top: 22px; border-top: 1px solid #94A3B8; padding-top: 3px; font-size: 7.5pt; color: #64748B;">
@@ -595,7 +597,7 @@
                 </div>
             </div>
             <div>
-                <div style="font-size: 7.5pt; font-weight: 700; color: #475569; text-transform: uppercase;">
+                <div style="font-size: 7.5pt; font-weight: 700; color: var(--color-text-secondary); text-transform: uppercase;">
                     {{ $isAr ? 'اعتماد الإدارة (Approved By)' : 'Approved By (CFO / Director)' }}
                 </div>
                 <div style="margin-top: 22px; border-top: 1px solid #94A3B8; padding-top: 3px; font-size: 7.5pt; color: #64748B;">

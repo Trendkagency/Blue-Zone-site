@@ -49,11 +49,11 @@
                                 </a>
                                 <span style="font-size: 0.75rem; color: #64748B; display: block;">{{ $interview->employee?->department?->name }}</span>
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155; font-weight: 600;">
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary); font-weight: 600;">
                                 {{ $interview->interviewer?->full_name ?? 'HR Lead' }}
                             </td>
                             <td style="padding: 0.75rem 0.5rem; color: #64748B;">{{ $interview->interview_date }}</td>
-                            <td style="padding: 0.75rem 0.5rem; color: #0F172A; font-weight: 600;">
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-primary); font-weight: 600;">
                                 {{ $interview->reason_for_leaving }}
                             </td>
                             <td style="padding: 0.75rem 0.5rem; color: #64748B; max-width: 280px;">
@@ -78,7 +78,7 @@
 
     <!-- Record Exit Interview Modal -->
     <div class="bz-inline-modal" data-bz-modal id="newExitInterviewModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
-        <div style="background: #ffffff; border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;">
+        <div style="background: var(--color-bg-surface); border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
                 <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">{{ app()->getLocale() === 'ar' ? 'توثيق مقابلة نهاية الخدمة' : 'Record Exit Interview' }}</h3>
                 <button type="button" onclick="document.getElementById('newExitInterviewModal').style.display='none'" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">&times;</button>

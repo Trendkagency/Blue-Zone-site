@@ -6,7 +6,10 @@
 ])
 
 <x-layouts.app :title="($title ?? $pageTitle ?? 'Admin') . ' — ' . __('admin.portal_title')">
-    <div class="admin-layout">
+    <div class="admin-layout" id="adminLayout">
+        <script>
+            (function(){try{if(window.innerWidth>=1024&&localStorage.getItem('bz_admin_sidebar_collapsed')==='true'){document.getElementById('adminLayout').classList.add('sidebar-collapsed');}}catch(e){}})();
+        </script>
         <!-- Mobile Sidebar Backdrop -->
         <div id="adminSidebarBackdrop" class="admin-sidebar-backdrop" onclick="toggleAdminSidebar()"></div>
 
@@ -800,7 +803,8 @@
                     <span class="truncate">Bluezone OS • Docs</span>
                 </a>
                 <button type="button"
-                    onclick="if(window.BLUEZONE_THEME){BLUEZONE_THEME.toggle();}else if(typeof toggleTheme==='function'){toggleTheme();}"
+                    onclick="if(window.BLUEZONE_THEME){BLUEZONE_THEME.toggle(event);}else if(typeof toggleTheme==='function'){toggleTheme(event);}"
+                    data-theme-toggle
                     class="w-8 h-8 rounded-lg flex items-center justify-center bg-white/10 hover:bg-white/20 text-slate-100 shrink-0 cursor-pointer"
                     title="{{ __('app.theme.title') }}">
                     <i class="fa-solid fa-circle-half-stroke text-xs"></i>
@@ -881,7 +885,7 @@
 
                     <!-- Theme Toggle -->
                     <button type="button"
-                        onclick="if(window.BLUEZONE_THEME){BLUEZONE_THEME.toggle();}else{toggleTheme();}"
+                        onclick="if(window.BLUEZONE_THEME){BLUEZONE_THEME.toggle(event);}else{toggleTheme(event);}"
                         data-theme-toggle class="btn btn-ghost btn-icon cursor-pointer"
                         title="{{ __('app.theme.title') }}">
                         <i class="fa-solid fa-circle-half-stroke"></i>
@@ -1581,9 +1585,9 @@
         style="position: fixed; top: 1.25rem; right: 1.25rem; z-index: 999999; display: flex; flex-direction: column; gap: 0.75rem; pointer-events: none; max-width: 400px; width: calc(100% - 2.5rem);"
         dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}"></div>
 
-    <!-- Firebase App & Messaging SDKs (v9 Compat) -->
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-messaging-compat.js"></script>
+    <!-- Firebase App & Messaging SDKs (v9 Compat, Deferred to prevent parser blocking) -->
+    <script defer src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/9.23.0/firebase-messaging-compat.js"></script>
 
     <script>
         /* =========================================================================
@@ -1748,406 +1752,8 @@
 
     <!-- =========================================================================
          BlueZone Branded FCM Notification Permission & Browser Settings Modal
+         (Styles compiled in resources/css/layouts/admin.css)
          ========================================================================= -->
-    <style>
-        /* =========================================================================
-           Sidebar Dropdown Accordions & Responsive Desktop Collapse
-           ========================================================================= */
-        .sidebar-dropdown-group {
-            margin-bottom: 0.25rem;
-            border-radius: 0.625rem;
-            transition: all 0.2s ease;
-        }
-
-        .sidebar-dropdown-btn {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0.6875rem 0.875rem;
-            border-radius: 0.5rem;
-            color: #94A3B8;
-            font-size: 0.875rem;
-            font-weight: 600;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            transition: all 0.2s ease-in-out;
-            text-align: start;
-            user-select: none;
-        }
-
-        .sidebar-dropdown-btn:hover {
-            background-color: rgba(255, 255, 255, 0.07);
-            color: #FFFFFF;
-        }
-
-        .sidebar-dropdown-group.is-open .sidebar-dropdown-btn {
-            color: #FFFFFF;
-            background-color: rgba(255, 255, 255, 0.04);
-        }
-
-        .sidebar-dropdown-btn.active-parent {
-            color: #38BDF8;
-            font-weight: 700;
-        }
-
-        .sidebar-dropdown-label {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            min-width: 0;
-        }
-
-        .sidebar-dropdown-meta {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            flex-shrink: 0;
-        }
-
-        .sidebar-dropdown-chevron {
-            font-size: 0.75rem;
-            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            color: #64748B;
-        }
-
-        .sidebar-dropdown-group.is-open .sidebar-dropdown-chevron {
-            transform: rotate(180deg);
-            color: #38BDF8;
-        }
-
-        [dir="rtl"] .sidebar-dropdown-group.is-open .sidebar-dropdown-chevron {
-            transform: rotate(-180deg);
-        }
-
-        /* Submenu Container */
-        .sidebar-submenu {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, padding 0.2s ease;
-            opacity: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 0.15rem;
-            padding-inline-start: 1.25rem;
-            margin-top: 0.1rem;
-            border-inline-start: 2px solid rgba(255, 255, 255, 0.08);
-            margin-inline-start: 1.25rem;
-        }
-
-        .sidebar-dropdown-group.is-open .sidebar-submenu {
-            max-height: 4000px;
-            opacity: 1;
-            padding-top: 0.25rem;
-            padding-bottom: 0.35rem;
-        }
-
-        .sidebar-sublink {
-            display: flex;
-            align-items: center;
-            gap: 0.625rem;
-            padding: 0.45rem 0.75rem;
-            border-radius: 0.4rem;
-            color: #94A3B8;
-            font-size: 0.8125rem;
-            font-weight: 500;
-            text-decoration: none;
-            transition: all 0.15s ease;
-        }
-
-        .sidebar-sublink:hover {
-            color: #FFFFFF;
-            background-color: rgba(255, 255, 255, 0.06);
-            transform: translateX(3px);
-        }
-
-        [dir="rtl"] .sidebar-sublink:hover {
-            transform: translateX(-3px);
-        }
-
-        .sidebar-sublink.active {
-            color: #38BDF8;
-            background: rgba(56, 189, 248, 0.12);
-            font-weight: 700;
-        }
-
-        /* Desktop Collapsible Rail Mode */
-        @media (min-width: 1024px) {
-            .admin-layout.sidebar-collapsed .admin-sidebar {
-                width: 78px !important;
-                min-width: 78px !important;
-                max-width: 78px !important;
-            }
-            
-            .admin-layout.sidebar-collapsed .sidebar-header {
-                padding: 0 0.75rem;
-                justify-content: center;
-            }
-
-            .admin-layout.sidebar-collapsed .sidebar-brand-title,
-            .admin-layout.sidebar-collapsed .sidebar-link span,
-            .admin-layout.sidebar-collapsed .sidebar-dropdown-btn span,
-            .admin-layout.sidebar-collapsed .sidebar-dropdown-meta,
-            .admin-layout.sidebar-collapsed .sidebar-submenu,
-            .admin-layout.sidebar-collapsed .sidebar-footer a span.truncate {
-                display: none !important;
-            }
-
-            .admin-layout.sidebar-collapsed .sidebar-footer {
-                justify-content: center;
-                padding: 0.75rem 0.5rem !important;
-            }
-
-            .admin-layout.sidebar-collapsed .sidebar-link,
-            .admin-layout.sidebar-collapsed .sidebar-dropdown-btn {
-                justify-content: center;
-                padding: 0.75rem 0.5rem;
-            }
-
-            .admin-layout.sidebar-collapsed .sidebar-link-icon {
-                margin: 0;
-                font-size: 1.25rem;
-            }
-        }
-
-        @keyframes bzModalPop {
-            0% {
-                transform: scale(0.93) translateY(10px);
-                opacity: 0;
-            }
-
-            100% {
-                transform: scale(1) translateY(0);
-                opacity: 1;
-            }
-        }
-
-        @keyframes bzBellRing {
-
-            0%,
-            100% {
-                transform: rotate(0deg);
-            }
-
-            10%,
-            30% {
-                transform: rotate(-14deg);
-            }
-
-            20%,
-            40% {
-                transform: rotate(14deg);
-            }
-
-            50% {
-                transform: rotate(0deg);
-            }
-        }
-
-        .bz-fcm-modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(10, 25, 45, 0.78);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            z-index: 100000;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 0.75rem;
-            box-sizing: border-box;
-            overflow-y: auto;
-        }
-
-        @media (min-width: 640px) {
-            .bz-fcm-modal-backdrop {
-                padding: 1.25rem;
-            }
-        }
-
-        .bz-fcm-modal-dialog {
-            background: var(--color-surface, #FFFFFF);
-            color: var(--color-text, #1E293B);
-            border: 1px solid rgba(10, 79, 120, 0.2);
-            border-radius: 1.25rem;
-            max-width: 520px;
-            width: 100%;
-            max-height: calc(100vh - 1.5rem);
-            max-height: calc(100dvh - 1.5rem);
-            box-shadow: 0 25px 50px -12px rgba(10, 79, 120, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.1);
-            overflow-y: auto;
-            overflow-x: hidden;
-            position: relative;
-            box-sizing: border-box;
-            margin: auto;
-            animation: bzModalPop 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        @media (min-width: 640px) {
-            .bz-fcm-modal-dialog {
-                border-radius: 1.5rem;
-                max-height: calc(100vh - 2.5rem);
-                max-height: calc(100dvh - 2.5rem);
-            }
-        }
-
-        .dark .bz-fcm-modal-dialog {
-            background: #0F172A;
-            color: #F8FAFC;
-            border-color: rgba(255, 255, 255, 0.1);
-        }
-
-        .bz-fcm-modal-body {
-            padding: 1.25rem 1rem 1rem 1rem;
-            text-align: start;
-            box-sizing: border-box;
-        }
-
-        @media (min-width: 640px) {
-            .bz-fcm-modal-body {
-                padding: 2rem 2rem 1.75rem 2rem;
-            }
-        }
-
-        .bz-config-card {
-            border: 1.5px solid var(--color-border, #E2E8F0);
-            border-radius: 1rem;
-            padding: 0.875rem 1rem;
-            cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-            display: flex;
-            align-items: flex-start;
-            gap: 0.75rem;
-            background: var(--color-bg-subtle, rgba(0,0,0,0.02));
-            box-sizing: border-box;
-        }
-
-        @media (min-width: 640px) {
-            .bz-config-card {
-                padding: 1rem 1.15rem;
-                gap: 0.875rem;
-            }
-        }
-
-        .dark .bz-config-card {
-            border-color: rgba(255, 255, 255, 0.08);
-            background: rgba(255, 255, 255, 0.03);
-        }
-
-        .bz-config-card:hover {
-            border-color: #0284C7;
-            transform: translateY(-1px);
-        }
-
-        .bz-config-card.selected-allow {
-            border-color: #0284C7;
-            background: rgba(2, 132, 199, 0.06);
-            box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.2);
-        }
-
-        .dark .bz-config-card.selected-allow {
-            background: rgba(2, 132, 199, 0.15);
-            border-color: #38BDF8;
-            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
-        }
-
-        .bz-config-card.selected-deny {
-            border-color: #94A3B8;
-            background: rgba(148, 163, 184, 0.08);
-            box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.2);
-        }
-
-        .dark .bz-config-card.selected-deny {
-            border-color: #64748B;
-            background: rgba(100, 116, 139, 0.15);
-        }
-
-        .bz-sound-config-row {
-            background: var(--color-bg-subtle, rgba(0,0,0,0.03));
-            border: 1.5px solid var(--color-border, #E2E8F0);
-            border-radius: 1rem;
-            padding: 0.85rem 0.95rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-            box-sizing: border-box;
-        }
-
-        @media (min-width: 480px) {
-            .bz-sound-config-row {
-                flex-direction: row;
-                align-items: center;
-                justify-content: space-between;
-                gap: 0.875rem;
-                padding: 0.95rem 1.15rem;
-            }
-        }
-
-        .dark .bz-sound-config-row {
-            border-color: rgba(255, 255, 255, 0.08);
-            background: rgba(255, 255, 255, 0.03);
-        }
-
-        .bz-sound-actions {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.65rem;
-            width: 100%;
-        }
-
-        @media (min-width: 480px) {
-            .bz-sound-actions {
-                justify-content: flex-end;
-                width: auto;
-            }
-        }
-
-        .bz-sound-toggle-track {
-            width: 48px;
-            height: 26px;
-            border-radius: 9999px;
-            background: #CBD5E1;
-            position: relative;
-            cursor: pointer;
-            transition: background-color 0.25s;
-            flex-shrink: 0;
-        }
-
-        .dark .bz-sound-toggle-track {
-            background: #334155;
-        }
-
-        .bz-sound-toggle-track.active {
-            background: linear-gradient(135deg, #0A4F78, #0284C7);
-        }
-
-        .bz-sound-toggle-thumb {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: #FFFFFF;
-            position: absolute;
-            top: 3px;
-            left: 3px;
-            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-        }
-
-        [dir="rtl"] .bz-sound-toggle-thumb {
-            left: auto;
-            right: 3px;
-        }
-
-        .bz-sound-toggle-track.active .bz-sound-toggle-thumb {
-            transform: translateX(22px);
-        }
-
-        [dir="rtl"] .bz-sound-toggle-track.active .bz-sound-toggle-thumb {
-            transform: translateX(-22px);
-        }
-    </style>
 
     <div id="fcmPermissionModal" data-bz-modal class="bz-fcm-modal-backdrop"
         onclick="if(event.target === this) closeFcmPermissionModal(3)">
@@ -2192,7 +1798,7 @@
                     <div id="choiceCardAllow" class="bz-config-card selected-allow" onclick="selectNotificationChoice('allow')">
                         <div style="margin-top: 2px;">
                             <div id="radioIndicatorAllow" style="width: 20px; height: 20px; border-radius: 50%; border: 2px solid #0284C7; display: flex; align-items: center; justify-content: center; background: #0284C7; flex-shrink: 0;">
-                                <div style="width: 8px; height: 8px; border-radius: 50%; background: #FFFFFF;"></div>
+                                <div style="width: 8px; height: 8px; border-radius: 50%; background: var(--color-bg-surface);"></div>
                             </div>
                         </div>
                         <div style="flex: 1; min-width: 0;">
@@ -2860,36 +2466,8 @@
         });
     </script>
 
-    <!-- Global Admin Table Engine & Tools -->
-    <script src="{{ asset('js/admin-table-tools.js') }}"></script>
-    <script src="{{ asset('assets/js/mr-table-sort.js') }}"></script>
-    <style>
-        /* Table Sorting & Enhancements */
-        table.table th[data-sort-dir="asc"],
-        table.table th[data-sort-dir="desc"],
-        table.table th.sorted-asc,
-        table.table th.sorted-desc {
-            background-color: rgba(10, 79, 120, 0.08) !important;
-            color: #0284C7 !important;
-        }
-        .dark table.table th[data-sort-dir="asc"],
-        .dark table.table th[data-sort-dir="desc"],
-        .dark table.table th.sorted-asc,
-        .dark table.table th.sorted-desc {
-            background-color: rgba(2, 132, 199, 0.15) !important;
-            color: #38BDF8 !important;
-        }
-        table.table th:hover .sort-indicator {
-            opacity: 0.9 !important;
-        }
-        .bz-table-toolbar {
-            transition: all 0.2s ease;
-        }
-        .btn-table-action {
-            user-select: none;
-            display: inline-flex;
-            align-items: center;
-        }
-    </style>
+    <!-- Global Admin Table Engine & Tools (Deferred) -->
+    <script defer src="{{ asset('js/admin-table-tools.js') }}"></script>
+    <script defer src="{{ asset('assets/js/mr-table-sort.js') }}"></script>
     <x-employee-self-service-modal />
 </x-layouts.app>

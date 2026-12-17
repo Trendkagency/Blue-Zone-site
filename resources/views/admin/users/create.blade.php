@@ -153,7 +153,7 @@
                     <div class="form-group">
                         <label class="form-label font-bold text-xs mb-1 block text-slate-700 dark:text-slate-300 flex items-center justify-between">
                             <span>{{ app()->getLocale() === 'ar' ? '2. المدينة' : '2. City' }}</span>
-                            <span x-show="loadingCities" class="text-[10px] text-sky-500 font-normal">
+                            <span x-cloak x-show="loadingCities" class="text-[10px] text-sky-500 font-normal">
                                 <i class="fa-solid fa-spinner fa-spin"></i>
                             </span>
                         </label>
@@ -169,7 +169,7 @@
                     <div class="form-group">
                         <label class="form-label font-bold text-xs mb-1 block text-slate-700 dark:text-slate-300 flex items-center justify-between">
                             <span>{{ app()->getLocale() === 'ar' ? '3. المنطقة / المربع' : '3. Area / Territory' }}</span>
-                            <span x-show="loadingAreas" class="text-[10px] text-sky-500 font-normal">
+                            <span x-cloak x-show="loadingAreas" class="text-[10px] text-sky-500 font-normal">
                                 <i class="fa-solid fa-spinner fa-spin"></i>
                             </span>
                         </label>
@@ -185,7 +185,7 @@
                     <div class="form-group">
                         <label class="form-label font-bold text-xs mb-1 block text-slate-700 dark:text-slate-300 flex items-center justify-between">
                             <span>{{ app()->getLocale() === 'ar' ? '4. البريك / القطاع الفرعي' : '4. Break / Sub-Sector' }}</span>
-                            <span x-show="loadingBreaks" class="text-[10px] text-sky-500 font-normal">
+                            <span x-cloak x-show="loadingBreaks" class="text-[10px] text-sky-500 font-normal">
                                 <i class="fa-solid fa-spinner fa-spin"></i>
                             </span>
                         </label>
@@ -195,7 +195,7 @@
                                 <option :value="b.id" :selected="b.id == breakId" x-text="'{{ app()->getLocale() }}' === 'ar' ? (b.name_ar || b.name_en) : (b.name_en || b.name_ar)"></option>
                             </template>
                         </select>
-                        <p class="text-[10px] text-slate-500 mt-1" x-show="areaId && breaks.length === 0 && !loadingBreaks">
+                        <p class="text-[10px] text-slate-500 mt-1" x-cloak x-show="areaId && breaks.length === 0 && !loadingBreaks">
                             {{ app()->getLocale() === 'ar' ? 'لا توجد بريكات مسجلة لهذه المنطقة بعد' : 'No breaks defined for this area yet' }}
                         </p>
                     </div>

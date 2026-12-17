@@ -297,7 +297,7 @@
                                     @endif
                                     @if($isColVisible('batch_expiry'))
                                         <td class="text-center font-mono text-[11px] leading-tight">
-                                            <div class="font-bold text-slate-800">Batch: {{ $batchNo ?: '—' }}</div>
+                                            <div class="font-bold text-slate-800 dark:text-slate-200">Batch: {{ $batchNo ?: '—' }}</div>
                                             <div class="mt-0.5 {{ $expStr ? 'text-slate-700' : 'text-rose-600 font-bold' }}">
                                                 Exp: {{ $expStr ?? 'Not Set' }}
                                             </div>
@@ -567,6 +567,7 @@
         </div>
     </dialog>
 
+    @push('styles')
     <style>
         /* Responsive High-Fidelity Purchase Invoice Styling with Dark & Light Mode */
         .pi-sheet {
@@ -700,6 +701,7 @@
             .pi-bottom-grid { grid-template-columns: 1fr; }
         }
     </style>
+    @endpush
 
     <!-- Edit Batch & Expiry Modal -->
     <div id="batchExpiryModal" data-bz-modal class="fixed inset-0 z-[100000] hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 print:hidden">

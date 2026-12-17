@@ -53,10 +53,10 @@
                                     {{ $rev->employee?->employee_number }} &bull; {{ $rev->employee?->department?->name }}
                                 </span>
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; font-weight: 600; color: #334155;">
+                            <td style="padding: 0.75rem 0.5rem; font-weight: 600; color: var(--color-text-secondary);">
                                 {{ $rev->cycle?->name ?? 'Standard Annual Review' }}
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155;">
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary);">
                                 {{ $rev->reviewer?->full_name ?? 'HR Manager' }}
                             </td>
                             <td style="padding: 0.75rem 0.5rem; color: #64748B; max-width: 250px;">

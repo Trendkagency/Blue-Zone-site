@@ -7,7 +7,7 @@
         <form method="GET" action="{{ route('admin.crm.opportunities.index') }}" style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
             <input type="hidden" name="view" value="{{ $view }}">
             
-            <label style="font-size: 0.85rem; font-weight: 700; color: #334155;">{{ __('crm.leads.pipeline') }}:</label>
+            <label style="font-size: 0.85rem; font-weight: 700; color: var(--color-text-secondary);">{{ __('crm.leads.pipeline') }}:</label>
             <select name="pipeline_id" onchange="this.form.submit()" class="form-select" style="padding: 0.45rem 0.75rem; border-radius: 0.5rem; border: 1px solid #CBD5E1; font-size: 0.875rem;">
                 @foreach($pipelines as $p)
                     <option value="{{ $p->id }}" {{ $selectedPipelineId == $p->id ? 'selected' : '' }}>
@@ -19,7 +19,7 @@
 
         <div style="display: flex; gap: 0.5rem; align-items: center;">
             <!-- View Switcher -->
-            <div style="display: inline-flex; border: 1px solid #CBD5E1; border-radius: 0.5rem; overflow: hidden; background: #ffffff;">
+            <div style="display: inline-flex; border: 1px solid #CBD5E1; border-radius: 0.5rem; overflow: hidden; background: var(--color-bg-surface);">
                 <a href="{{ route('admin.crm.opportunities.index', ['view' => 'kanban', 'pipeline_id' => $selectedPipelineId]) }}" 
                    class="btn btn-xs {{ $view === 'kanban' ? 'btn-primary' : 'btn-ghost' }}" style="border-radius: 0; padding: 0.4rem 0.75rem;">
                     <i class="fa-solid fa-table-columns mr-1 ml-1"></i> {{ __('crm.opportunities.kanban_view') }}
@@ -41,7 +41,7 @@
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; background: var(--card-bg, #ffffff); border: 1px solid var(--border-color, #E2E8F0); padding: 0.85rem 1.25rem; border-radius: 0.75rem; margin-bottom: 1.5rem; font-size: 0.875rem;">
             <div>
                 <span style="color: #64748B;">Total Pipeline Value:</span>
-                <strong style="color: #0F172A; font-size: 1.05rem; margin-left: 0.35rem; margin-right: 0.35rem;">{{ number_format($board['total_value'], 2) }} {{ currency_code() }}</strong>
+                <strong style="color: var(--color-text-primary); font-size: 1.05rem; margin-left: 0.35rem; margin-right: 0.35rem;">{{ number_format($board['total_value'], 2) }} {{ currency_code() }}</strong>
             </div>
             <div>
                 <span style="color: #64748B;">Weighted Forecast:</span>
@@ -60,17 +60,17 @@
                      data-stage-id="{{ $stage->id }}" 
                      ondragover="allowDrop(event)" 
                      ondrop="dropOpportunity(event, {{ $stage->id }})"
-                     style="flex: 0 0 300px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 0.75rem; display: flex; flex-direction: column; max-height: 750px;">
+                     style="flex: 0 0 300px; background: var(--color-bg-subtle); border: 1px solid #E2E8F0; border-radius: 0.75rem; display: flex; flex-direction: column; max-height: 750px;">
                     
                     <!-- Stage Header -->
-                    <div style="padding: 0.85rem 1rem; border-bottom: 2px solid {{ $stage->color ?? '#0284C7' }}; background: #ffffff; border-top-left-radius: 0.75rem; border-top-right-radius: 0.75rem; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="padding: 0.85rem 1rem; border-bottom: 2px solid {{ $stage->color ?? '#0284C7' }}; background: var(--color-bg-surface); border-top-left-radius: 0.75rem; border-top-right-radius: 0.75rem; display: flex; justify-content: space-between; align-items: center;">
                         <div>
-                            <strong style="font-size: 0.9rem; color: #0F172A;">{{ $stage->name }}</strong>
+                            <strong style="font-size: 0.9rem; color: var(--color-text-primary);">{{ $stage->name }}</strong>
                             <div style="font-size: 0.75rem; color: #64748B;">
                                 {{ number_format($stData['total_value'], 2) }} {{ currency_code() }}
                             </div>
                         </div>
-                        <span style="background: #E2E8F0; color: #334155; font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 9999px;">
+                        <span style="background: #E2E8F0; color: var(--color-text-secondary); font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 9999px;">
                             {{ $stData['count'] }}
                         </span>
                     </div>
@@ -82,20 +82,20 @@
                                  id="opp-card-{{ $opp->id }}"
                                  draggable="true" 
                                  ondragstart="dragOpportunity(event, {{ $opp->id }})"
-                                 style="background: #ffffff; border: 1px solid #CBD5E1; border-radius: 0.5rem; padding: 0.85rem; box-shadow: 0 1px 3px 0 rgba(0,0,0,0.05); cursor: grab; transition: transform 0.15s, box-shadow 0.15s;">
+                                 style="background: var(--color-bg-surface); border: 1px solid #CBD5E1; border-radius: 0.5rem; padding: 0.85rem; box-shadow: 0 1px 3px 0 rgba(0,0,0,0.05); cursor: grab; transition: transform 0.15s, box-shadow 0.15s;">
                                 
                                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.35rem;">
                                     <span style="font-size: 0.75rem; font-weight: 700; color: #0284C7;">{{ $opp->opportunity_number }}</span>
-                                    <span style="font-size: 0.7rem; font-weight: 700; color: #64748B; background: #F1F5F9; padding: 0.1rem 0.35rem; border-radius: 0.25rem;">
+                                    <span style="font-size: 0.7rem; font-weight: 700; color: #64748B; background: var(--color-bg-subtle); padding: 0.1rem 0.35rem; border-radius: 0.25rem;">
                                         {{ $opp->probability }}%
                                     </span>
                                 </div>
 
-                                <a href="{{ route('admin.crm.opportunities.show', $opp->id) }}" style="font-weight: 700; font-size: 0.875rem; color: #0F172A; text-decoration: none; display: block; margin-bottom: 0.5rem;">
+                                <a href="{{ route('admin.crm.opportunities.show', $opp->id) }}" style="font-weight: 700; font-size: 0.875rem; color: var(--color-text-primary); text-decoration: none; display: block; margin-bottom: 0.5rem;">
                                     {{ $opp->name }}
                                 </a>
 
-                                <div style="font-size: 0.8rem; color: #475569; margin-bottom: 0.35rem; display: flex; align-items: center; justify-content: space-between;">
+                                <div style="font-size: 0.8rem; color: var(--color-text-secondary); margin-bottom: 0.35rem; display: flex; align-items: center; justify-content: space-between;">
                                     <span style="font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
                                         <i class="fa-solid fa-user text-xs mr-1 ml-1 text-sky-600"></i> {{ $opp->customer?->name ?? $opp->lead?->full_name ?? $opp->company?->name ?? 'Direct Account' }}
                                     </span>
@@ -176,7 +176,7 @@
             <div style="overflow-x: auto;">
                 <table style="width: 100%; border-collapse: collapse; text-align: start; font-size: 0.875rem;">
                     <thead>
-                        <tr style="background: #F8FAFC; border-bottom: 1px solid #E2E8F0; color: #475569;">
+                        <tr style="background: var(--color-bg-subtle); border-bottom: 1px solid #E2E8F0; color: var(--color-text-secondary);">
                             <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.opportunities.deal_number') }}</th>
                             <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.opportunities.name') }}</th>
                             <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.opportunities.customer') }}</th>
@@ -195,10 +195,10 @@
                                         {{ $opp->opportunity_number }}
                                     </a>
                                 </td>
-                                <td style="padding: 0.85rem 1rem; font-weight: 700; color: #0F172A;">
+                                <td style="padding: 0.85rem 1rem; font-weight: 700; color: var(--color-text-primary);">
                                     {{ $opp->name }}
                                 </td>
-                                <td style="padding: 0.85rem 1rem; font-size: 0.8rem; color: #334155;">
+                                <td style="padding: 0.85rem 1rem; font-size: 0.8rem; color: var(--color-text-secondary);">
                                     {{ $opp->customer?->name ?? $opp->company?->name ?? 'Direct' }}
                                 </td>
                                 <td style="padding: 0.85rem 1rem;">
@@ -212,7 +212,7 @@
                                 <td style="padding: 0.85rem 1rem; font-weight: 700; color: #64748B;">
                                     {{ $opp->probability }}%
                                 </td>
-                                <td style="padding: 0.85rem 1rem; font-size: 0.8rem; color: #334155;">
+                                <td style="padding: 0.85rem 1rem; font-size: 0.8rem; color: var(--color-text-secondary);">
                                     {{ $opp->owner?->name ?? 'Unassigned' }}
                                 </td>
                                 <td style="padding: 0.85rem 1rem; text-align: end;">

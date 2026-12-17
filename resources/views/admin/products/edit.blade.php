@@ -69,6 +69,7 @@
     <form method="POST" action="{{ route('admin.products.update', $product['id']) }}" id="productEditForm" enctype="multipart/form-data">
         @csrf
         @method('PUT')
+        <input type="hidden" name="section_settings_json" id="sectionSettingsJsonPayload" value="">
 
         <!-- Top Actions Bar -->
         <x-slot name="actions">
@@ -98,10 +99,10 @@
                             {{ __('admin.products.sections.core_info') }}
                         </h3>
                         <p class="text-xs text-muted" style="margin: 0;">
-                            {{ app()->getLocale() === 'ar' ? 'الخطوة 1 من 6: تحديد المعرفات الأساسية والنظام الحيوي' : 'Step 1 of 6: SKU, Barcode, category classification, and demographic target' }}
+                            {{ app()->getLocale() === 'ar' ? 'الخطوة 1 من 7: تحديد المعرفات الأساسية والنظام الحيوي' : 'Step 1 of 7: SKU, Barcode, category classification, and demographic target' }}
                         </p>
                     </div>
-                    <span class="badge badge-accent">{{ app()->getLocale() === 'ar' ? 'خطوة 1 / 6' : 'Step 1 / 6' }}</span>
+                    <span class="badge badge-accent">{{ app()->getLocale() === 'ar' ? 'خطوة 1 / 7' : 'Step 1 / 7' }}</span>
                 </div>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
@@ -122,7 +123,7 @@
                     </div>
                 </div>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-top: 1rem;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
                     <div>
                         <x-forms.select 
                             name="category_id" 
@@ -139,6 +140,14 @@
                             name="subcategory_en" 
                             :label="__('admin.products.fields.subcategory') . ' (EN)'" 
                             :value="old('subcategory_en', $product['subcategory_en'] ?? 'Nootropics')" 
+                        />
+                    </div>
+                    <div>
+                        <x-forms.input 
+                            name="subcategory_ar" 
+                            :label="(__('admin.products.fields.subcategory') ?: 'التصنيف الفرعي') . ' (AR)'" 
+                            :value="old('subcategory_ar', $product['subcategory_ar'] ?? '')" 
+                            dir="rtl"
                         />
                     </div>
                     <div>
@@ -201,7 +210,7 @@
                             readonly 
                             tabindex="-1"
                             class="form-control" 
-                            style="background: #f8fafc; cursor: not-allowed; color: #475569; font-family: monospace; font-weight: 600; border-color: #cbd5e1; padding-left: 2.5rem;"
+                            style="background: var(--color-bg-subtle); cursor: not-allowed; color: var(--color-text-secondary); font-family: monospace; font-weight: 600; border-color: #cbd5e1; padding-left: 2.5rem;"
                         >
                         <div style="position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: #94a3b8; pointer-events: none;">
                             <i class="fa-solid fa-lock"></i>
@@ -227,10 +236,10 @@
                             {{ __('admin.products.sections.bilingual_desc') }}
                         </h3>
                         <p class="text-xs text-muted" style="margin: 0;">
-                            {{ app()->getLocale() === 'ar' ? 'الخطوة 2 من 6: الأوصاف والمسميات باللغتين العربية والإنجليزية' : 'Step 2 of 6: Commercial and scientific storytelling in Arabic & English' }}
+                            {{ app()->getLocale() === 'ar' ? 'الخطوة 2 من 7: الأوصاف والمسميات باللغتين العربية والإنجليزية' : 'Step 2 of 7: Commercial and scientific storytelling in Arabic & English' }}
                         </p>
                     </div>
-                    <span class="badge badge-accent">{{ app()->getLocale() === 'ar' ? 'خطوة 2 / 6' : 'Step 2 / 6' }}</span>
+                    <span class="badge badge-accent">{{ app()->getLocale() === 'ar' ? 'خطوة 2 / 7' : 'Step 2 / 7' }}</span>
                 </div>
 
                 <!-- Arabic Section -->
@@ -285,7 +294,7 @@
                         :value="old('name_en', $product['name_en'])" 
                         required 
                     />
-                    <div style="margin-top: 0.35rem; display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; color: #64748b; font-family: monospace; background: #f8fafc; padding: 0.35rem 0.65rem; border-radius: 6px; border: 1px solid #e2e8f0;">
+                    <div style="margin-top: 0.35rem; display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; color: #64748b; font-family: monospace; background: var(--color-bg-subtle); padding: 0.35rem 0.65rem; border-radius: 6px; border: 1px solid #e2e8f0;">
                         <span style="display: flex; align-items: center; gap: 0.4rem;">
                             <i class="fa-solid fa-link text-emerald-600"></i>
                             <span class="text-slate-400">{{ url('/products') }}/</span><strong class="text-emerald-700 font-bold">{{ $product['slug'] }}</strong>
@@ -332,10 +341,10 @@
                             {{ __('admin.products.sections.pricing_structure') }}
                         </h3>
                         <p class="text-xs text-muted" style="margin: 0;">
-                            {{ app()->getLocale() === 'ar' ? 'الخطوة 3 من 6: تكلفة الإنتاج، سعر البيع النهائي، واحتساب الضرائب وهوامش الربح' : 'Step 3 of 6: Cost margins, retail pricing, and real-time VAT calculation' }}
+                            {{ app()->getLocale() === 'ar' ? 'الخطوة 3 من 7: تكلفة الإنتاج، سعر البيع النهائي، واحتساب الضرائب وهوامش الربح' : 'Step 3 of 7: Cost margins, retail pricing, and real-time VAT calculation' }}
                         </p>
                     </div>
-                    <span class="badge badge-accent">{{ app()->getLocale() === 'ar' ? 'خطوة 3 / 6' : 'Step 3 / 6' }}</span>
+                    <span class="badge badge-accent">{{ app()->getLocale() === 'ar' ? 'خطوة 3 / 7' : 'Step 3 / 7' }}</span>
                 </div>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem;">
@@ -496,7 +505,7 @@
                             <div style="position: relative; width: 48px; height: 26px;">
                                 <input type="checkbox" id="toggleDiscountEnabled" onchange="handleDiscountToggle(this.checked)" style="opacity: 0; width: 0; height: 0;" {{ old('sale_price', $product['sale_price']) ? 'checked' : '' }}>
                                 <div id="discountToggleTrack" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: {{ old('sale_price', $product['sale_price']) ? '#10b981' : '#cbd5e1' }}; transition: .3s; border-radius: 34px;">
-                                    <div id="discountToggleThumb" style="position: absolute; height: 20px; width: 20px; left: {{ old('sale_price', $product['sale_price']) ? '25px' : '3px' }}; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.2);"></div>
+                                    <div id="discountToggleThumb" style="position: absolute; height: 20px; width: 20px; left: {{ old('sale_price', $product['sale_price']) ? '25px' : '3px' }}; bottom: 3px; background-color: var(--color-bg-surface); transition: .3s; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.2);"></div>
                                 </div>
                             </div>
                         </label>
@@ -512,7 +521,7 @@
                                     {{ app()->getLocale() === 'ar' ? 'نوع الخصم' : 'Discount Calculation Mode' }}
                                 </label>
                                 <div style="display: flex; background: var(--color-bg-surface, #fff); border: 1px solid var(--color-border); border-radius: var(--radius-md, 8px); padding: 3px; gap: 4px;">
-                                    <button type="button" id="btnDiscountModePct" onclick="setDiscountMode('percentage')" class="btn btn-sm" style="flex: 1; border: none; font-size: 0.78rem; font-weight: 700; border-radius: 6px; padding: 0.4rem; background: var(--color-primary); color: #fff;">
+                                    <button type="button" id="btnDiscountModePct" onclick="setDiscountMode('percentage')" class="btn btn-sm" style="flex: 1; border: none; font-size: 0.78rem; font-weight: 700; border-radius: 6px; padding: 0.4rem; background: var(--color-primary-bg); color: #fff;">
                                         <i class="fa-solid fa-percent" style="margin-right: 0.25rem;"></i> {{ app()->getLocale() === 'ar' ? 'نسبة مئوية (%)' : 'Percentage (%)' }}
                                     </button>
                                     <button type="button" id="btnDiscountModeFixed" onclick="setDiscountMode('fixed')" class="btn btn-sm btn-ghost" style="flex: 1; border: none; font-size: 0.78rem; font-weight: 700; border-radius: 6px; padding: 0.4rem; color: var(--color-text-muted);">
@@ -633,10 +642,10 @@
                             {{ __('admin.products.sections.media_upload') }}
                         </h3>
                         <p class="text-xs text-muted" style="margin: 0;">
-                            {{ app()->getLocale() === 'ar' ? 'الخطوة 4 من 6: الصورة الرئيسية ومعرض التغليف والشهادات الحيوية' : 'Step 4 of 6: Primary formulation render, gallery packaging assets, and clinical documents' }}
+                            {{ app()->getLocale() === 'ar' ? 'الخطوة 4 من 7: الصورة الرئيسية ومعرض التغليف والشهادات الحيوية' : 'Step 4 of 7: Primary formulation render, gallery packaging assets, and clinical documents' }}
                         </p>
                     </div>
-                    <span class="badge badge-accent">{{ app()->getLocale() === 'ar' ? 'خطوة 4 / 6' : 'Step 4 / 6' }}</span>
+                    <span class="badge badge-accent">{{ app()->getLocale() === 'ar' ? 'خطوة 4 / 7' : 'Step 4 / 7' }}</span>
                 </div>
 
                 <div class="space-y-8">
@@ -846,7 +855,7 @@
                                : 'Comprehensive bilingual control over the Our Science section on the homepage and the product science details page.' }}
                         </p>
                     </div>
-                    <span class="badge badge-accent">{{ app()->getLocale() === 'ar' ? 'خطوة 5 / 6' : 'Step 5 / 6' }}</span>
+                    <span class="badge badge-accent">{{ app()->getLocale() === 'ar' ? 'خطوة 5 / 7' : 'Step 5 / 7' }}</span>
                 </div>
 
                 <!-- 1. Scientific Dossier / Research Foundation (Bilingual) -->
@@ -1255,7 +1264,7 @@
                         @endif
                     </div>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-top: 1.5rem; border-top: 1px dashed var(--color-border); padding-top: 1rem;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem; border-top: 1px dashed var(--color-border); padding-top: 1rem;">
                         <x-forms.toggle 
                             name="is_featured" 
                             :label="__('admin.products.fields.is_featured')" 
@@ -1269,9 +1278,34 @@
                         />
 
                         <x-forms.toggle 
+                            name="is_new" 
+                            :label="app()->getLocale() === 'ar' ? 'شارة منتج جديد (New Arrival)' : 'New Arrival Badge'" 
+                            :checked="old('is_new', $product['is_new'] ?? false)" 
+                        />
+
+                        <x-forms.toggle 
                             name="enable_backorders" 
                             :label="__('admin.products.fields.enable_backorders')" 
                             :checked="old('enable_backorders', $product['enable_backorders'] ?? false)" 
+                        />
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                        <x-forms.input
+                            name="rating"
+                            type="number"
+                            step="0.05"
+                            min="0"
+                            max="5"
+                            :label="app()->getLocale() === 'ar' ? 'التقييم الظاهر (0 - 5)' : 'Display Rating (0 - 5)'"
+                            :value="old('rating', $product['rating'] ?? '4.95')"
+                        />
+                        <x-forms.input
+                            name="reviews_count"
+                            type="number"
+                            min="0"
+                            :label="app()->getLocale() === 'ar' ? 'عدد التقييمات السريرية' : 'Clinical Reviews Count'"
+                            :value="old('reviews_count', $product['reviews_count'] ?? 340)"
                         />
                     </div>
                 </div>
@@ -1408,6 +1442,7 @@
     {{-- Persistent Floating Real-Time Action Bar --}}
     @include('admin.products.partials.floating_wizard_bar', ['mode' => 'edit', 'productId' => $product['id'], 'formId' => 'productEditForm'])
 
+    @push('styles')
     <style>
         .wizard-step {
             display: flex;
@@ -1469,6 +1504,7 @@
             box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2) !important;
         }
     </style>
+    @endpush
 
     <script>
         let currentStep = 1;
@@ -1931,6 +1967,7 @@
 
         // Live Interactive Product Preview Modal
         let activePrevLang = '{{ app()->getLocale() }}';
+        let activePrevViewport = 'desktop';
 
         function openLiveProductPreview() {
             updateLivePreviewData();
@@ -1955,6 +1992,22 @@
             updateLivePreviewData();
         }
 
+        function switchPreviewViewport(mode) {
+            activePrevViewport = mode;
+            const btnD = document.getElementById('prevViewDesktopBtn');
+            const btnM = document.getElementById('prevViewMobileBtn');
+            if (btnD && btnM) {
+                if (mode === 'mobile') {
+                    btnM.className = 'btn btn-xs btn-primary';
+                    btnD.className = 'btn btn-xs btn-ghost';
+                } else {
+                    btnD.className = 'btn btn-xs btn-primary';
+                    btnM.className = 'btn btn-xs btn-ghost';
+                }
+            }
+            updateLivePreviewData();
+        }
+
         function updateLivePreviewData() {
             const isAr = activePrevLang === 'ar';
             const nameEn = document.querySelector('input[name="name_en"]')?.value || 'BLUE FORMULATION';
@@ -1964,7 +2017,9 @@
             const taglineAr = document.querySelector('input[name="tagline_ar"]')?.value || taglineEn;
             const descEn = document.querySelector('textarea[name="short_description_en"]')?.value || document.querySelector('textarea[name="description_en"]')?.value || 'Bioceutical formulation engineered for optimal longevity and cellular energy.';
             const descAr = document.querySelector('textarea[name="short_description_ar"]')?.value || document.querySelector('textarea[name="description_ar"]')?.value || descEn;
-            const price = parseFloat(document.querySelector('input[name="price"]')?.value) || 68.00;
+            const regularPrice = parseFloat(document.querySelector('input[name="price"]')?.value) || 68.00;
+            const salePriceVal = parseFloat(document.querySelector('input[name="sale_price"]')?.value);
+            const price = (!isNaN(salePriceVal) && salePriceVal > 0 && salePriceVal < regularPrice) ? salePriceVal : regularPrice;
             const stockOnline = parseInt(document.querySelector('input[name="stock_online"]')?.value) || 50;
 
             const title = isAr ? nameAr : nameEn;
@@ -1991,6 +2046,15 @@
                 const fullUrl = existingImg.startsWith('http') ? existingImg : ('/' + existingImg.replace(/^\//, ''));
                 document.getElementById('prevCardImg').src = fullUrl;
                 document.getElementById('prevDossierImg').src = fullUrl;
+            }
+
+            // Live Storefront Sections Preview (Step 6 Studio Changes)
+            const liveSecBox = document.getElementById('prevLiveSectionsContainer');
+            if (liveSecBox && typeof window.bzRenderFullStorefrontPreviewHtml === 'function') {
+                liveSecBox.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+                liveSecBox.style.maxWidth = activePrevViewport === 'mobile' ? '400px' : '100%';
+                liveSecBox.style.margin = activePrevViewport === 'mobile' ? '0 auto' : '0';
+                liveSecBox.innerHTML = window.bzRenderFullStorefrontPreviewHtml(activePrevLang, activePrevViewport);
             }
         }
 
@@ -2488,7 +2552,7 @@
 
     <!-- Stock In / Quick Adjustment Modal -->
     <div id="productStockInModal" class="pos-modal-backdrop" style="display: none; z-index: 10000; position: fixed; inset: 0; background: rgba(10, 17, 40, 0.7); backdrop-filter: blur(5px); align-items: center; justify-content: center; padding: 1rem;">
-        <div class="card" style="max-width: 560px; width: 95%; max-height: 90vh; overflow-y: auto; padding: 1.75rem; border-radius: var(--radius-lg); background: #fff; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); border: 1px solid var(--color-border);">
+        <div class="card" style="max-width: 560px; width: 95%; max-height: 90vh; overflow-y: auto; padding: 1.75rem; border-radius: var(--radius-lg); background: var(--color-bg-surface); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); border: 1px solid var(--color-border);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--color-border); padding-bottom: 0.75rem;">
                 <div style="display: flex; align-items: center; gap: 0.6rem;">
                     <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(16, 185, 129, 0.1); display: flex; align-items: center; justify-content: center; color: var(--color-success);">
@@ -2618,21 +2682,34 @@
     </div>
 
     <!-- Live Product Interactive Preview Modal -->
-    <div id="liveProductPreviewModal" class="pos-modal-backdrop" style="display: none; z-index: 10000; position: fixed; inset: 0; background: rgba(10, 17, 40, 0.7); backdrop-filter: blur(5px); align-items: center; justify-content: center; padding: 1rem;">
-        <div class="card" style="max-width: 620px; width: 92%; max-height: 90vh; overflow-y: auto; padding: 1.75rem; border-radius: var(--radius-lg); background: #fff; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); border: 1px solid var(--color-border);">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--color-border); padding-bottom: 0.75rem;">
+    <div id="liveProductPreviewModal" class="pos-modal-backdrop" style="display: none; z-index: 10000; position: fixed; inset: 0; background: rgba(3, 24, 39, 0.78); backdrop-filter: blur(6px); align-items: center; justify-content: center; padding: 1rem;">
+        <div class="card" style="max-width: 960px; width: 95%; max-height: 92vh; overflow-y: auto; padding: 1.5rem; border-radius: var(--radius-lg); background: var(--color-bg-surface); color: var(--color-text-primary); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.45); border: 1px solid var(--color-border);">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--color-border); padding-bottom: 0.75rem;">
                 <div style="display: flex; align-items: center; gap: 0.5rem;">
                     <i class="fa-solid fa-wand-magic-sparkles text-primary" style="font-size: 1.15rem;"></i>
-                    <h3 style="margin: 0; font-size: 1.1rem; font-weight: 800;">
-                        {{ app()->getLocale() === 'ar' ? 'معاينة بطاقة المنتج الحية' : 'Live Product Card & Dossier Preview' }}
+                    <h3 style="margin: 0; font-size: 1.1rem; font-weight: 800; color: var(--color-text-primary);">
+                        {{ app()->getLocale() === 'ar' ? 'معاينة حية لبطاقة وأقسام صفحة المنتج' : 'Live Product Card & Storefront Sections Preview' }}
                     </h3>
                 </div>
-                <!-- EN / AR Toggle -->
-                <div style="display: flex; gap: 0.35rem; align-items: center;">
+                <!-- Viewport & EN / AR Toggles -->
+                <div style="display: flex; gap: 0.45rem; align-items: center; flex-wrap: wrap;">
+                    <div style="display: flex; background: var(--color-bg-subtle); border: 1px solid var(--color-border); border-radius: 20px; padding: 2px;">
+                        <button type="button" class="btn btn-xs btn-primary" id="prevViewDesktopBtn" onclick="switchPreviewViewport('desktop')" style="border-radius: 18px; font-weight: bold; padding: 0.2rem 0.6rem;">
+                            <i class="fa-solid fa-display"></i> Desktop
+                        </button>
+                        <button type="button" class="btn btn-xs btn-ghost" id="prevViewMobileBtn" onclick="switchPreviewViewport('mobile')" style="border-radius: 18px; font-weight: bold; padding: 0.2rem 0.6rem;">
+                            <i class="fa-solid fa-mobile-screen"></i> Mobile
+                        </button>
+                    </div>
                     <div style="display: flex; background: var(--color-bg-subtle); border: 1px solid var(--color-border); border-radius: 20px; padding: 2px;">
                         <button type="button" class="btn btn-xs {{ app()->getLocale() === 'en' ? 'btn-primary' : 'btn-ghost' }}" id="prevLangEnBtn" onclick="switchPreviewLang('en')" style="border-radius: 18px; font-weight: bold; padding: 0.2rem 0.6rem;">EN</button>
                         <button type="button" class="btn btn-xs {{ app()->getLocale() === 'ar' ? 'btn-primary' : 'btn-ghost' }}" id="prevLangArBtn" onclick="switchPreviewLang('ar')" style="border-radius: 18px; font-weight: bold; padding: 0.2rem 0.6rem;">العربية</button>
                     </div>
+                    @if(!empty($product['slug']))
+                        <a href="{{ route('customer.product.show', $product['slug']) }}" target="_blank" class="btn btn-xs btn-outline" style="border-radius: 18px; font-weight: bold;">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> {{ app()->getLocale() === 'ar' ? 'الصفحة المنشورة' : 'Public Page' }}
+                        </a>
+                    @endif
                     <button type="button" class="btn btn-sm btn-ghost" onclick="closeLiveProductPreview()">✕</button>
                 </div>
             </div>
@@ -2646,11 +2723,11 @@
                         {{ app()->getLocale() === 'ar' ? 'مظهر المنتج في شاشة الكاشير ونقطة البيع (POS Card):' : 'Warehouse POS Counter Card Appearance:' }}
                     </div>
 
-                    <div class="card" style="max-width: 220px; margin: 0 auto; padding: 1rem; text-align: center; border-radius: var(--radius-lg); border: 2px solid var(--color-primary); box-shadow: 0 10px 25px rgba(10,17,40,0.08); background: #fff;">
+                    <div class="card" style="max-width: 220px; margin: 0 auto; padding: 1rem; text-align: center; border-radius: var(--radius-lg); border: 2px solid var(--color-primary); box-shadow: 0 10px 25px rgba(10,17,40,0.08); background: var(--color-bg-card);">
                         <div style="width: 80px; height: 80px; margin: 0 auto 0.5rem auto;">
                             <img id="prevCardImg" src="{{ asset($product['image'] ?? 'assets/products/blue-mind.jpg') }}" alt="Preview" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-md); background: var(--color-bg-subtle);" onerror="this.onerror=null; this.src='{{ asset('image.jpg') }}';">
                         </div>
-                        <div class="font-bold text-xs" id="prevCardTitle" style="margin-bottom: 0.25rem; height: 32px; overflow: hidden; color: var(--color-text-main);">
+                        <div class="font-bold text-xs" id="prevCardTitle" style="margin-bottom: 0.25rem; height: 32px; overflow: hidden; color: var(--color-text-primary);">
                             {{ $product['name_' . app()->getLocale()] ?? $product['name_en'] }}
                         </div>
                         <div class="text-xs text-muted" id="prevCardSku" style="font-family: monospace; font-size: 0.7rem; margin-bottom: 0.4rem;">
@@ -2666,7 +2743,7 @@
                 </div>
 
                 <!-- Storefront Product Dossier Preview -->
-                <div style="background: #fff; padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+                <div style="background: var(--color-bg-card); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
                     <div class="text-xs font-bold text-muted" style="margin-bottom: 0.75rem; text-transform: uppercase;">
                         {{ app()->getLocale() === 'ar' ? 'مظهر تفاصيل المنتج في المتجر والكتالوج (Storefront Dossier):' : 'Storefront Clinical Details Appearance:' }}
                     </div>
@@ -2691,6 +2768,15 @@
                         <div class="text-xs font-bold text-muted" style="margin-bottom: 0.25rem;">{{ app()->getLocale() === 'ar' ? 'الوصف السريع:' : 'Short Description:' }}</div>
                         <p id="prevDossierDesc" class="text-xs text-muted" style="margin: 0; line-height: 1.5;">{{ $product['short_description_' . app()->getLocale()] ?? ($product['short_description_en'] ?? 'Clinical bioceutical formulation engineered for optimal cellular bio-energetics...') }}</p>
                     </div>
+                </div>
+
+                <!-- Live Storefront Sections & Studio Changes Preview -->
+                <div style="background: var(--color-bg-subtle); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+                    <div class="text-xs font-bold text-muted" style="margin-bottom: 0.75rem; text-transform: uppercase; display: flex; align-items: center; justify-content: space-between;">
+                        <span><i class="fa-solid fa-layer-group text-primary"></i> {{ app()->getLocale() === 'ar' ? 'معاينة حية لجميع أقسام صفحة المنتج والتعديلات الحالية:' : 'Live Storefront Sections & Current Studio Edits:' }}</span>
+                        <span class="badge badge-success" style="font-size: 0.65rem;">{{ app()->getLocale() === 'ar' ? 'مباشر قبل الحفظ' : 'Live Unsaved Preview' }}</span>
+                    </div>
+                    <div id="prevLiveSectionsContainer"></div>
                 </div>
             </div>
 

@@ -6,7 +6,7 @@
     <div style="background: var(--card-bg, #ffffff); border: 1px solid var(--border-color, #E2E8F0); padding: 1.25rem 1.5rem; border-radius: 0.75rem; margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
         <div>
             <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.25rem;">
-                <h2 style="font-size: 1.25rem; font-weight: 800; color: #0F172A; margin: 0;">{{ $customer->name }}</h2>
+                <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--color-text-primary); margin: 0;">{{ $customer->name }}</h2>
                 <span style="font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 9999px; background: #FEF3C7; color: #D97706;">
                     {{ $metrics['loyalty_tier'] }} ({{ $metrics['loyalty_points'] }} pts)
                 </span>
@@ -49,7 +49,7 @@
             @foreach($recommendations as $rec)
                 <div style="display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1.25rem; border-radius: 0.5rem; background: {{ $rec['level'] === 'danger' ? '#FEF2F2' : ($rec['level'] === 'warning' ? '#FFFBEB' : ($rec['level'] === 'success' ? '#ECFDF5' : '#EFF6FF')) }}; border: 1px solid {{ $rec['level'] === 'danger' ? '#FCA5A5' : ($rec['level'] === 'warning' ? '#FDE68A' : ($rec['level'] === 'success' ? '#A7F3D0' : '#BFDBFE')) }};">
                     <i class="{{ $rec['icon'] }} {{ $rec['level'] === 'danger' ? 'text-red-600' : ($rec['level'] === 'warning' ? 'text-amber-600' : ($rec['level'] === 'success' ? 'text-emerald-600' : 'text-blue-600')) }} text-lg"></i>
-                    <div style="font-size: 0.875rem; font-weight: 600; color: #0F172A;">
+                    <div style="font-size: 0.875rem; font-weight: 600; color: var(--color-text-primary);">
                         {{ app()->getLocale() === 'ar' ? $rec['text_ar'] : $rec['text_en'] }}
                     </div>
                 </div>
@@ -91,7 +91,7 @@
 
         <div class="card" style="padding: 1.25rem; border-radius: 0.75rem; background: var(--card-bg, #ffffff); border: 1px solid var(--border-color, #E2E8F0);">
             <span style="font-size: 0.8rem; color: #64748B; font-weight: 600;">{{ __('crm.customer_360.reorder_cycle') }}</span>
-            <div style="font-size: 1.75rem; font-weight: 800; color: #0F172A; margin-top: 0.25rem;">
+            <div style="font-size: 1.75rem; font-weight: 800; color: var(--color-text-primary); margin-top: 0.25rem;">
                 {{ $metrics['order_frequency_days'] ? $metrics['order_frequency_days'] . ' days' : 'N/A' }}
             </div>
             <span style="font-size: 0.75rem; color: #64748B;">
@@ -111,7 +111,7 @@
                 </h3>
 
                 @forelse($open_opportunities as $opp)
-                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.75rem; border-radius: 0.5rem; background: #F8FAFC; border: 1px solid #E2E8F0; margin-bottom: 0.5rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.75rem; border-radius: 0.5rem; background: var(--color-bg-subtle); border: 1px solid #E2E8F0; margin-bottom: 0.5rem;">
                         <div>
                             <a href="{{ route('admin.crm.opportunities.show', $opp->id) }}" style="font-weight: 700; font-size: 0.85rem; color: #0284C7; text-decoration: none;">
                                 {{ $opp->name }}
@@ -132,9 +132,9 @@
                 </h3>
 
                 @forelse($pending_activities as $act)
-                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.75rem; border-radius: 0.5rem; background: #F8FAFC; border: 1px solid #E2E8F0; margin-bottom: 0.5rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.75rem; border-radius: 0.5rem; background: var(--color-bg-subtle); border: 1px solid #E2E8F0; margin-bottom: 0.5rem;">
                         <div>
-                            <span style="font-weight: 700; font-size: 0.85rem; color: #0F172A;">{{ $act->subject }}</span>
+                            <span style="font-weight: 700; font-size: 0.85rem; color: var(--color-text-primary);">{{ $act->subject }}</span>
                             <div style="font-size: 0.75rem; color: #64748B;">Due: {{ $act->due_at?->format('Y-m-d') }} &bull; {{ $act->assignee?->name }}</div>
                         </div>
                         <form action="{{ route('admin.crm.activities.complete', $act->id) }}" method="POST" style="margin: 0;">
@@ -167,8 +167,8 @@
                         </div>
 
                         <div>
-                            <strong style="font-size: 0.875rem; color: #0F172A; display: block;">{{ $event['title'] }}</strong>
-                            <p style="font-size: 0.8rem; color: #475569; margin: 0.2rem 0 0.25rem;">{{ $event['details'] }}</p>
+                            <strong style="font-size: 0.875rem; color: var(--color-text-primary); display: block;">{{ $event['title'] }}</strong>
+                            <p style="font-size: 0.8rem; color: var(--color-text-secondary); margin: 0.2rem 0 0.25rem;">{{ $event['details'] }}</p>
                             <span style="font-size: 0.7rem; color: #94A3B8;">
                                 {{ $event['timestamp']?->format('Y-m-d H:i') }} &bull; By {{ $event['actor'] }}
                             </span>

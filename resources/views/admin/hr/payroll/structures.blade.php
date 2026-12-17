@@ -21,7 +21,7 @@
         <!-- Salary Structures -->
         <div class="card" style="padding: 1.25rem; border-radius: 0.75rem; background: var(--card-bg, #ffffff); border: 1px solid var(--border-color, #E2E8F0);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                <h3 style="font-size: 1rem; font-weight: 700; margin: 0; color: #0F172A;">
+                <h3 style="font-size: 1rem; font-weight: 700; margin: 0; color: var(--color-text-primary);">
                     <i class="fa-solid fa-layer-group text-sky-500 mr-1 ml-1"></i> {{ app()->getLocale() === 'ar' ? 'نماذج هياكل الرواتب' : 'Salary Structures' }}
                 </h3>
             </div>
@@ -38,7 +38,7 @@
                     <tbody>
                         @forelse($structures as $struct)
                             <tr style="border-bottom: 1px solid #F1F5F9;">
-                                <td style="padding: 0.6rem 0.5rem; font-weight: 700; color: #0F172A;">
+                                <td style="padding: 0.6rem 0.5rem; font-weight: 700; color: var(--color-text-primary);">
                                     {{ $struct->name }}
                                 </td>
                                 <td style="padding: 0.6rem 0.5rem;">
@@ -70,7 +70,7 @@
         <!-- Components Breakdown -->
         <div class="card" style="padding: 1.25rem; border-radius: 0.75rem; background: var(--card-bg, #ffffff); border: 1px solid var(--border-color, #E2E8F0);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                <h3 style="font-size: 1rem; font-weight: 700; margin: 0; color: #0F172A;">
+                <h3 style="font-size: 1rem; font-weight: 700; margin: 0; color: var(--color-text-primary);">
                     <i class="fa-solid fa-list-check text-indigo-500 mr-1 ml-1"></i> {{ app()->getLocale() === 'ar' ? 'بنود الراتب المعتمدة' : 'Salary Components' }}
                 </h3>
             </div>
@@ -87,7 +87,7 @@
                     <tbody>
                         @forelse($components as $comp)
                             <tr style="border-bottom: 1px solid #F1F5F9;">
-                                <td style="padding: 0.6rem 0.5rem; font-weight: 600; color: #0F172A;">
+                                <td style="padding: 0.6rem 0.5rem; font-weight: 600; color: var(--color-text-primary);">
                                     {{ $comp->name }}
                                 </td>
                                 <td style="padding: 0.6rem 0.5rem;">

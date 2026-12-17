@@ -37,7 +37,7 @@
                     @forelse($candidates as $cand)
                         <tr style="border-bottom: 1px solid #F1F5F9;">
                             <td style="padding: 0.75rem 0.5rem;">
-                                <div style="font-weight: 700; color: #1E293B;">{{ $cand->first_name }} {{ $cand->last_name }}</div>
+                                <div style="font-weight: 700; color: var(--color-text-primary);">{{ $cand->first_name }} {{ $cand->last_name }}</div>
                                 <span style="font-size: 0.75rem; color: #64748B; font-family: monospace;">{{ $cand->candidate_number }}</span>
                             </td>
                             <td style="padding: 0.75rem 0.5rem;">{{ $cand->vacancy?->title_en ?? 'General Pool' }}</td>
@@ -45,7 +45,7 @@
                                 <div>{{ $cand->email }}</div>
                                 <div style="color: #64748B;">{{ $cand->phone }}</div>
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; color: #475569;">{{ $cand->experience_years ? $cand->experience_years . ' yrs' : 'Fresh' }}</td>
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary);">{{ $cand->experience_years ? $cand->experience_years . ' yrs' : 'Fresh' }}</td>
                             <td style="padding: 0.75rem 0.5rem;">
                                 <span class="badge" style="background: #E0E7FF; color: #3730A3; padding: 0.2rem 0.5rem; border-radius: 999px; font-weight: 700; font-size: 0.7rem; text-transform: uppercase;">
                                     {{ str_replace('_', ' ', $cand->status) }}
@@ -78,7 +78,7 @@
 
     <!-- Convert to Employee Modal -->
     <div class="bz-inline-modal" data-bz-modal id="convertModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
-        <div style="background: #ffffff; border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 450px;">
+        <div style="background: var(--color-bg-surface); border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 450px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
                 <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">Hire & Convert Candidate</h3>
                 <button type="button" onclick="document.getElementById('convertModal').style.display='none'" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">&times;</button>
@@ -106,7 +106,7 @@
 
     <!-- Add Candidate Modal -->
     <div class="bz-inline-modal" data-bz-modal id="addCandModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
-        <div style="background: #ffffff; border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 500px;">
+        <div style="background: var(--color-bg-surface); border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 500px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
                 <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">Register New Candidate</h3>
                 <button type="button" onclick="document.getElementById('addCandModal').style.display='none'" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">&times;</button>

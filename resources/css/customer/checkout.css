@@ -1,3 +1,4 @@
+@layer components {
 .checkout-layout {
   display: grid;
   grid-template-columns: 1fr 400px;
@@ -37,7 +38,7 @@
   width: 2rem;
   height: 2rem;
   border-radius: 50%;
-  background: var(--color-primary);
+  background: var(--color-primary-bg);
   color: #FFFFFF;
   display: flex;
   align-items: center;
@@ -67,4 +68,5 @@
 .payment-card-option.selected, .payment-card-option:hover {
   border-color: var(--color-primary);
   background-color: rgba(10, 79, 120, 0.04);
+}
 }

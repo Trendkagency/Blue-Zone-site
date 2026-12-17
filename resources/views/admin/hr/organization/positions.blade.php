@@ -41,9 +41,9 @@
                             <td style="padding: 0.75rem 0.5rem; font-weight: 700; color: #0284C7;">{{ $pos->code }}</td>
                             <td style="padding: 0.75rem 0.5rem; font-weight: 600;">{{ $pos->name_en }}</td>
                             <td style="padding: 0.75rem 0.5rem;">{{ $pos->name_ar }}</td>
-                            <td style="padding: 0.75rem 0.5rem; color: #475569;">{{ $pos->department?->name_en ?? '—' }}</td>
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary);">{{ $pos->department?->name_en ?? '—' }}</td>
                             <td style="padding: 0.75rem 0.5rem;">
-                                <span class="badge" style="background: #F1F5F9; color: #334155; padding: 0.2rem 0.5rem; border-radius: 0.25rem; text-transform: capitalize;">
+                                <span class="badge" style="background: var(--color-bg-subtle); color: var(--color-text-secondary); padding: 0.2rem 0.5rem; border-radius: 0.25rem; text-transform: capitalize;">
                                     {{ $pos->level }}
                                 </span>
                             </td>
@@ -77,7 +77,7 @@
 
     <!-- Add Position Modal -->
     <div class="bz-inline-modal" data-bz-modal id="addPosModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
-        <div style="background: #ffffff; border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 500px;">
+        <div style="background: var(--color-bg-surface); border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 500px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
                 <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">Add Position</h3>
                 <button type="button" onclick="document.getElementById('addPosModal').style.display='none'" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">&times;</button>

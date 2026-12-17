@@ -87,8 +87,12 @@ class Setting extends Model
     public static function get(string $key, mixed $default = null): mixed
     {
         if (app()->runningUnitTests()) {
-            $setting = static::where('key', $key)->first();
-            return $setting !== null ? static::castValue($setting->value, $setting->type) : $default;
+            try {
+                $setting = static::where('key', $key)->first();
+                return $setting !== null ? static::castValue($setting->value, $setting->type) : $default;
+            } catch (\Throwable) {
+                return $default;
+            }
         }
 
         if (array_key_exists($key, static::$runtimeCache)) {

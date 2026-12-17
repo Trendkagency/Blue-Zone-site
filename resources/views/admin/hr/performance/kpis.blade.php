@@ -34,11 +34,11 @@
                 <tbody>
                     @forelse($kpis as $kpi)
                         <tr style="border-bottom: 1px solid #F1F5F9;">
-                            <td style="padding: 0.75rem 0.5rem; font-weight: 700; color: #0F172A;">
+                            <td style="padding: 0.75rem 0.5rem; font-weight: 700; color: var(--color-text-primary);">
                                 {{ $kpi->name }}
                                 <span style="font-size: 0.75rem; color: #64748B; display: block; font-weight: normal;">{{ $kpi->description }}</span>
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155; font-weight: 600;">
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary); font-weight: 600;">
                                 {{ $kpi->department?->name ?? 'All Departments' }}
                             </td>
                             <td style="padding: 0.75rem 0.5rem; color: #64748B;">

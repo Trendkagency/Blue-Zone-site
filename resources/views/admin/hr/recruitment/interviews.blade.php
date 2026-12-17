@@ -40,7 +40,7 @@
                             </td>
                             <td style="padding: 0.75rem 0.5rem; text-transform: uppercase; font-weight: 600; font-size: 0.75rem;">{{ $inv->interview_type }}</td>
                             <td style="padding: 0.75rem 0.5rem;">{{ $inv->interviewer?->full_name ?? 'HR Team' }}</td>
-                            <td style="padding: 0.75rem 0.5rem; font-weight: 600; color: #1E293B;">{{ $inv->scheduled_at }}</td>
+                            <td style="padding: 0.75rem 0.5rem; font-weight: 600; color: var(--color-text-primary);">{{ $inv->scheduled_at }}</td>
                             <td style="padding: 0.75rem 0.5rem; color: #64748B;">{{ $inv->location ?? $inv->meeting_url ?? 'Headquarters' }}</td>
                             <td style="padding: 0.75rem 0.5rem;">
                                 <span class="badge" style="background: #E0F2FE; color: #0369A1; padding: 0.2rem 0.5rem; border-radius: 999px; font-weight: 700;">
@@ -63,7 +63,7 @@
 
     <!-- Schedule Modal -->
     <div class="bz-inline-modal" data-bz-modal id="schedInterviewModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
-        <div style="background: #ffffff; border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 500px;">
+        <div style="background: var(--color-bg-surface); border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 500px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
                 <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">Schedule Interview</h3>
                 <button type="button" onclick="document.getElementById('schedInterviewModal').style.display='none'" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">&times;</button>

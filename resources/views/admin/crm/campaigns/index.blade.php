@@ -4,7 +4,7 @@
 >
     <!-- Top Action Bar -->
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-        <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0; color: #0F172A;">
+        <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0; color: var(--color-text-primary);">
             <i class="fa-solid fa-bullhorn text-purple-500 mr-2 ml-2"></i> All Marketing Channels & Campaigns
         </h3>
         <a href="{{ route('admin.crm.campaigns.create') }}" class="btn btn-primary btn-sm" style="display: inline-flex; align-items: center; gap: 0.4rem;">
@@ -17,7 +17,7 @@
         <div style="overflow-x: auto;">
             <table style="width: 100%; border-collapse: collapse; text-align: start; font-size: 0.875rem;">
                 <thead>
-                    <tr style="background: #F8FAFC; border-bottom: 1px solid #E2E8F0; color: #475569;">
+                    <tr style="background: var(--color-bg-subtle); border-bottom: 1px solid #E2E8F0; color: var(--color-text-secondary);">
                         <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.campaigns.campaign_name') }}</th>
                         <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.campaigns.type') }}</th>
                         <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.campaigns.budget') }}</th>
@@ -40,7 +40,7 @@
                                 @endif
                             </td>
                             <td style="padding: 0.85rem 1rem;">
-                                <span style="font-size: 0.8rem; font-weight: 600; color: #334155;">{{ ucfirst($camp->type) }}</span>
+                                <span style="font-size: 0.8rem; font-weight: 600; color: var(--color-text-secondary);">{{ ucfirst($camp->type) }}</span>
                             </td>
                             <td style="padding: 0.85rem 1rem; font-weight: 600;">
                                 {{ number_format($camp->budget, 2) }} {{ $camp->currency ?? currency_code() }}

@@ -6,7 +6,7 @@
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
         <div class="card" style="padding: 1.25rem; border-radius: 0.75rem; background: var(--card-bg, #ffffff); border: 1px solid var(--border-color, #E2E8F0);">
             <span style="font-size: 0.8rem; color: #64748B; font-weight: 600;">Total Budget</span>
-            <div style="font-size: 1.5rem; font-weight: 800; color: #0F172A; margin-top: 0.35rem;">
+            <div style="font-size: 1.5rem; font-weight: 800; color: var(--color-text-primary); margin-top: 0.35rem;">
                 {{ number_format($campaign->budget, 2) }} {{ $campaign->currency ?? currency_code() }}
             </div>
         </div>

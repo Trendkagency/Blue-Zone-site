@@ -9,6 +9,7 @@ use App\Models\OrderItem;
 use App\Models\Product;
 use App\Models\Quotation;
 use App\Models\QuotationItem;
+use App\Models\Setting;
 use App\Services\CurrencyService;
 use App\Services\DiscountCalculationService;
 use App\Services\FifoAllocationEngine;
@@ -82,6 +83,8 @@ class QuotationController extends Controller
             'products' => $products,
             'nextQuoteNumber' => $nextQuoteNumber,
             'taxRate' => TaxService::getTaxRate(),
+            'configuredTaxRate' => (float) Setting::get('tax_percentage', 15.0),
+            'taxEnabledDefault' => TaxService::isTaxEnabled(),
             'currencyCode' => CurrencyService::code(),
         ]);
     }
@@ -105,14 +108,19 @@ class QuotationController extends Controller
             'extra_discount_value' => 'nullable|numeric|min:0',
             'extra_discount' => 'nullable|numeric|min:0',
             'discount_reason' => 'nullable|string|max:500',
+            'vat_enabled' => 'nullable|boolean',
+            'vat_mode' => 'nullable|string|in:after_discount,before_discount,on_total',
+            'vat_rate' => 'nullable|numeric|min:0|max:100',
             'terms_conditions' => 'nullable|string',
             'notes' => 'nullable|string',
             'items' => 'required|array|min:1',
+            'items.*.quotation_item_id' => 'nullable|integer',
+            'items.*.use_current_price' => 'nullable|boolean',
             'items.*.product_id' => 'nullable|exists:products,id',
             'items.*.item_name' => 'required|string|max:255',
             'items.*.item_type' => 'nullable|string|in:product,service',
             'items.*.quantity' => 'required|integer|min:1',
-            'items.*.unit_price' => 'required|numeric|min:0',
+            'items.*.unit_price' => 'nullable|numeric|min:0',
             'items.*.disc_1' => 'nullable|numeric|min:0|max:100',
             'items.*.disc_2' => 'nullable|numeric|min:0|max:100',
             'items.*.discount_type' => 'nullable|string|in:fixed,percentage',
@@ -126,18 +134,56 @@ class QuotationController extends Controller
      * @param array<string, mixed> $validated
      * @return array{attributes: array<string, mixed>, items: array<int, array<string, mixed>>}
      */
-    protected function buildQuotationData(array $validated): array
+    protected function buildQuotationData(array $validated, ?Quotation $existingQuotation = null): array
     {
         $subtotal = 0.0;
         $lineDiscountTotal = 0.0;
         $itemsData = [];
 
-        $defaultTaxRate = TaxService::getTaxRate();
+        $existingItemsById = $existingQuotation
+            ? $existingQuotation->items->keyBy('id')
+            : collect();
+
+        $vatEnabled = array_key_exists('vat_enabled', $validated) && $validated['vat_enabled'] !== null
+            ? (bool) $validated['vat_enabled']
+            : TaxService::isTaxEnabled();
+
+        $vatMode = in_array($validated['vat_mode'] ?? '', [
+            Quotation::VAT_MODE_AFTER_DISCOUNT,
+            Quotation::VAT_MODE_BEFORE_DISCOUNT,
+            Quotation::VAT_MODE_ON_TOTAL,
+        ], true)
+            ? $validated['vat_mode']
+            : Quotation::VAT_MODE_AFTER_DISCOUNT;
+
+        $vatRate = $vatEnabled
+            ? (array_key_exists('vat_rate', $validated) && $validated['vat_rate'] !== null
+                ? round(min(100.0, max(0.0, (float) $validated['vat_rate'])), 2)
+                : TaxService::getTaxRate())
+            : 0.0;
+
         $discountCalc = DiscountCalculationService::getInstance();
 
         foreach ($validated['items'] as $raw) {
             $qty = (int) $raw['quantity'];
-            $price = (float) $raw['unit_price'];
+            $product = !empty($raw['product_id']) ? Product::find($raw['product_id']) : null;
+
+            // Enforce locked official catalog price for product items; preserve snapshot on edit unless explicitly refreshed
+            if ($product !== null) {
+                $existingRow = !empty($raw['quotation_item_id'])
+                    ? $existingItemsById->get((int) $raw['quotation_item_id'])
+                    : null;
+                $forceCurrent = !empty($raw['use_current_price']);
+
+                if ($existingRow && (int) $existingRow->product_id === (int) $product->id && !$forceCurrent) {
+                    $price = round((float) $existingRow->unit_price, 2);
+                } else {
+                    $price = round((float) $product->price, 2);
+                }
+            } else {
+                $price = round(max(0.0, (float) ($raw['unit_price'] ?? 0)), 2);
+            }
+
             $lineGross = round($qty * $price, 2);
 
             $disc1Input = (float) ($raw['disc_1'] ?? 0);
@@ -178,8 +224,6 @@ class QuotationController extends Controller
             $subtotal += $lineGross;
             $lineDiscountTotal += $itemDiscount;
 
-            $product = !empty($raw['product_id']) ? Product::find($raw['product_id']) : null;
-
             $itemsData[] = [
                 'product_id' => $product?->id,
                 'item_type' => $raw['item_type'] ?? ($product?->type ?? 'product'),
@@ -192,26 +236,23 @@ class QuotationController extends Controller
                 'discount_type' => $itemDiscType,
                 'discount_value' => round($itemDiscVal, 2),
                 'discount' => $itemDiscount,
-                'tax_rate' => $defaultTaxRate,
+                'tax_rate' => $vatEnabled ? $vatRate : 0.00,
                 'total' => $lineSub,
             ];
         }
 
-        $netAfterLineDiscounts = max(0.0, $subtotal - $lineDiscountTotal);
         $extraDiscountType = ($validated['extra_discount_type'] ?? 'fixed') === 'percentage' ? 'percentage' : 'fixed';
         $extraDiscountValue = max(0.0, (float) ($validated['extra_discount_value'] ?? ($validated['extra_discount'] ?? 0)));
 
-        if ($extraDiscountType === 'percentage') {
-            $extraDiscountValue = min(100.0, $extraDiscountValue);
-            $extraDiscountAmount = round($netAfterLineDiscounts * ($extraDiscountValue / 100), 2);
-        } else {
-            $extraDiscountAmount = round(min($extraDiscountValue, $netAfterLineDiscounts), 2);
-        }
-
-        $totalDiscount = round($lineDiscountTotal + $extraDiscountAmount, 2);
-        $taxable = max(0.0, round($subtotal - $totalDiscount, 2));
-        $tax = TaxService::calculateTax($taxable, $defaultTaxRate);
-        $grandTotal = round($taxable + $tax, 2);
+        $totals = $discountCalc->calculateQuotationTotals(
+            $subtotal,
+            $lineDiscountTotal,
+            $extraDiscountType,
+            $extraDiscountValue,
+            $vatEnabled,
+            $vatMode,
+            $vatRate
+        );
 
         return [
             'attributes' => [
@@ -222,15 +263,18 @@ class QuotationController extends Controller
                 'company_name' => $validated['company_name'] ?? null,
                 'date' => $validated['date'],
                 'valid_until' => $validated['valid_until'] ?? now()->addDays(30)->toDateString(),
-                'subtotal' => round($subtotal, 2),
-                'discount' => $totalDiscount,
-                'extra_discount' => $extraDiscountAmount,
-                'extra_discount_type' => $extraDiscountType,
-                'extra_discount_value' => round($extraDiscountValue, 2),
-                'extra_discount_amount' => $extraDiscountAmount,
+                'subtotal' => $totals['subtotal'],
+                'discount' => $totals['total_discount'],
+                'extra_discount' => $totals['extra_discount_amount'],
+                'extra_discount_type' => $totals['extra_discount_type'],
+                'extra_discount_value' => $totals['extra_discount_value'],
+                'extra_discount_amount' => $totals['extra_discount_amount'],
                 'discount_reason' => $validated['discount_reason'] ?? null,
-                'tax' => $tax,
-                'total' => $grandTotal,
+                'vat_enabled' => $totals['vat_enabled'],
+                'vat_mode' => $totals['vat_mode'],
+                'vat_rate' => $totals['vat_rate'],
+                'tax' => $totals['tax'],
+                'total' => $totals['total'],
                 'terms_conditions' => $validated['terms_conditions'] ?? null,
                 'notes' => $validated['notes'] ?? null,
             ],
@@ -293,6 +337,8 @@ class QuotationController extends Controller
             'quotation' => $quotation,
             'customers' => $customers,
             'products' => $products,
+            'configuredTaxRate' => (float) Setting::get('tax_percentage', 15.0),
+            'taxEnabledDefault' => TaxService::isTaxEnabled(),
         ]);
     }
 
@@ -301,7 +347,7 @@ class QuotationController extends Controller
      */
     public function update(Request $request, int $id): RedirectResponse
     {
-        $quotation = Quotation::findOrFail($id);
+        $quotation = Quotation::with('items')->findOrFail($id);
 
         if ($quotation->status === 'Converted') {
             return redirect()->route('admin.sales.quotations.show', $quotation->id)
@@ -314,7 +360,7 @@ class QuotationController extends Controller
 
         DB::beginTransaction();
         try {
-            $built = $this->buildQuotationData($validated);
+            $built = $this->buildQuotationData($validated, $quotation);
             $quotation->update($built['attributes']);
             $quotation->items()->delete();
 
@@ -416,6 +462,10 @@ class QuotationController extends Controller
             $orderCount = Order::whereYear('created_at', $orderYear)->count() + 1;
             $orderNumber = sprintf('ORD-%s-%05d', $orderYear, $orderCount);
 
+            $vatAuditSummary = $quotation->vat_enabled === false
+                ? 'VAT: Exempt'
+                : sprintf('VAT: %s%% (%s)', TaxService::formatRate($quotation->effectiveVatRate()), $quotation->vat_mode ?? Quotation::VAT_MODE_AFTER_DISCOUNT);
+
             $order = Order::create([
                 'order_number' => $orderNumber,
                 'invoice_number' => 'INV-' . strtoupper(bin2hex(random_bytes(3))),
@@ -433,7 +483,7 @@ class QuotationController extends Controller
                 'shipping' => 0.00,
                 'tax' => $quotation->tax,
                 'total' => $quotation->total,
-                'notes' => "Converted from Quotation #{$quotation->quotation_number}. Notes: " . ($quotation->notes ?? 'None'),
+                'notes' => "Converted from Quotation #{$quotation->quotation_number} [{$vatAuditSummary}]. Notes: " . ($quotation->notes ?? 'None'),
             ]);
 
             foreach ($computedItems as $entry) {

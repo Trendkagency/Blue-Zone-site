@@ -5,6 +5,7 @@
         (app()->getLocale() === 'ar' ? 'سلايدر الواجهة الرئيسي' : 'Hero Carousel') => route('admin.hero-slides.index')
     ]">
 
+    @push('styles')
     <style>
         /* Modal Tabs Design System - WCAG AAA Contrast */
         .modal-tab-pill {
@@ -68,6 +69,7 @@
             backdrop-filter: blur(12px) !important;
         }
     </style>
+    @endpush
 
     <!-- ========================================================================= -->
     <!-- HEADER & ACTION BAR -->

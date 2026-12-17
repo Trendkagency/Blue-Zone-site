@@ -853,6 +853,7 @@
     </script>
     @endpush
 
+    @push('styles')
     <style>
         .report-tab-btn {
             background: transparent;
@@ -878,4 +879,5 @@
             background: var(--color-bg-subtle, rgba(0,0,0,0.05));
         }
     </style>
+    @endpush
 </x-layouts.admin>

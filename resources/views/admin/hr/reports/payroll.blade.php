@@ -43,7 +43,7 @@
                         @endphp
                         <tr style="border-bottom: 1px solid #F1F5F9;">
                             <td style="padding: 0.75rem 0.5rem;">
-                                <strong style="color: #0F172A;">{{ $p->name }}</strong>
+                                <strong style="color: var(--color-text-primary);">{{ $p->name }}</strong>
                                 <span style="font-size: 0.75rem; color: #64748B; display: block;">{{ $p->start_date }} &ndash; {{ $p->end_date }}</span>
                             </td>
                             <td style="padding: 0.75rem 0.5rem;">

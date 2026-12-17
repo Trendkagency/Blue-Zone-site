@@ -33,6 +33,7 @@
     <link rel="stylesheet" href="{{ asset('assets/vendor/filepond/filepond-plugin-image-preview.min.css') }}">
     
     <!-- Filament FileUpload Custom Theme -->
+    @pushOnce('styles')
     <style>
         .filepond--root {
             font-family: inherit;
@@ -132,6 +133,7 @@
             padding: 1rem;
         }
     </style>
+    @endPushOnce
 
     <!-- FilePond Scripts & Plugins -->
     <script src="{{ asset('assets/vendor/filepond/filepond-plugin-file-validate-size.min.js') }}"></script>

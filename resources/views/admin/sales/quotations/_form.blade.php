@@ -3,15 +3,38 @@
     $isAr = app()->getLocale() === 'ar';
     $quoteCurrSymbol = currency_symbol($isEdit ? ($quotation->currency ?? null) : null);
     $quoteCurrCode = $isEdit ? ($quotation->currency ?? currency_code()) : currency_code();
-    $vatMultiplier = \App\Services\TaxService::getMultiplier();
-    $vatLabel = \App\Services\TaxService::getVatLabel();
+    $systemConfiguredVatRate = isset($configuredTaxRate)
+        ? (float) $configuredTaxRate
+        : (float) \App\Models\Setting::get('tax_percentage', 15.0);
+    $defaultTaxEnabled = isset($taxEnabledDefault)
+        ? (bool) $taxEnabledDefault
+        : \App\Services\TaxService::isTaxEnabled();
+
+    $initialVatEnabled = old('vat_enabled') !== null
+        ? (bool) ((int) old('vat_enabled'))
+        : ($isEdit ? ($quotation->vat_enabled !== false && ((float) ($quotation->vat_rate ?? 0) > 0 || (float) ($quotation->tax ?? 0) > 0 || $quotation->vat_enabled === true)) : ($defaultTaxEnabled && $systemConfiguredVatRate > 0));
+
+    $initialVatMode = old('vat_mode', $isEdit ? ($quotation->vat_mode ?? \App\Models\Quotation::VAT_MODE_AFTER_DISCOUNT) : \App\Models\Quotation::VAT_MODE_AFTER_DISCOUNT);
+    if (!in_array($initialVatMode, ['after_discount', 'before_discount', 'on_total'], true)) {
+        $initialVatMode = 'after_discount';
+    }
+
+    $initialVatRate = old('vat_rate') !== null
+        ? (float) old('vat_rate')
+        : ($isEdit
+            ? ($quotation->effectiveVatRate() > 0 ? $quotation->effectiveVatRate() : $systemConfiguredVatRate)
+            : $systemConfiguredVatRate);
 
     $initialExtraType = old('extra_discount_type', $isEdit ? ($quotation->extra_discount_type ?? 'fixed') : 'fixed');
     $initialExtraValue = (float) old('extra_discount_value', $isEdit ? ($quotation->extra_discount_value ?? 0) : 0);
 
+    $productPriceMap = $products->pluck('price', 'id')->map(fn ($p) => (float) $p)->all();
+
     $existingItems = old('items');
     if ($existingItems === null && $isEdit && $quotation->items->isNotEmpty()) {
         $existingItems = $quotation->items->map(fn ($it) => [
+            'quotation_item_id' => $it->id,
+            'use_current_price' => 0,
             'product_id' => $it->product_id,
             'item_name' => $it->item_name,
             'item_type' => $it->item_type ?? 'product',
@@ -24,6 +47,8 @@
     }
     if (empty($existingItems)) {
         $existingItems = [[
+            'quotation_item_id' => '',
+            'use_current_price' => 0,
             'product_id' => '',
             'item_name' => '',
             'item_type' => 'product',
@@ -33,6 +58,19 @@
             'discount' => 0,
             'disc_2' => 0,
         ]];
+    }
+
+    $hasOutdatedProductPrices = false;
+    if ($isEdit) {
+        foreach ($existingItems as $chkItem) {
+            $pid = $chkItem['product_id'] ?? null;
+            if ($pid && isset($productPriceMap[$pid])) {
+                if (abs((float) ($chkItem['unit_price'] ?? 0) - (float) $productPriceMap[$pid]) >= 0.01) {
+                    $hasOutdatedProductPrices = true;
+                    break;
+                }
+            }
+        }
     }
 @endphp
 
@@ -137,10 +175,18 @@
             </div>
         </div>
 
-        <button type="button" onclick="addNewLineItem()" class="btn btn-secondary btn-sm text-xs font-bold text-primary rounded-xl px-3.5 py-2 self-start sm:self-auto shrink-0">
-            <i class="fa-solid fa-plus mr-1 ml-1"></i>
-            {{ $isAr ? 'إضافة بند آخر' : 'Add Item' }}
-        </button>
+        <div class="flex items-center gap-2 flex-wrap self-start sm:self-auto shrink-0">
+            @if($isEdit && $hasOutdatedProductPrices)
+                <button type="button" id="btnSyncCatalogPrices" onclick="syncAllCatalogPrices()" class="btn btn-outline btn-sm text-xs font-bold rounded-xl px-3 py-2 border-amber-400 text-amber-700 dark:text-amber-300 dark:border-amber-500/60 hover:bg-amber-50 dark:hover:bg-amber-950/40">
+                    <i class="fa-solid fa-arrows-rotate mr-1 ml-1"></i>
+                    {{ $isAr ? 'تحديث للأسعار الحالية' : 'Sync Current Prices' }}
+                </button>
+            @endif
+            <button type="button" onclick="addNewLineItem()" class="btn btn-secondary btn-sm text-xs font-bold text-primary rounded-xl px-3.5 py-2">
+                <i class="fa-solid fa-plus mr-1 ml-1"></i>
+                {{ $isAr ? 'إضافة بند آخر' : 'Add Item' }}
+            </button>
+        </div>
     </div>
 
     <div class="overflow-x-auto rounded-xl border border-slate-200/80 dark:border-[#0E4A7A]/70">
@@ -162,6 +208,10 @@
                     @php
                         $rowQty = (int) ($rowItem['quantity'] ?? 1);
                         $rowPrice = (float) ($rowItem['unit_price'] ?? 0);
+                        $rowProductId = $rowItem['product_id'] ?? '';
+                        $isProductLocked = !empty($rowProductId);
+                        $rowCatalogPrice = ($isProductLocked && isset($productPriceMap[$rowProductId])) ? (float) $productPriceMap[$rowProductId] : null;
+                        $isPriceDiff = $isEdit && $isProductLocked && $rowCatalogPrice !== null && abs($rowPrice - $rowCatalogPrice) >= 0.01;
                         $rowDiscType = ($rowItem['discount_type'] ?? 'fixed') === 'percentage' ? 'percentage' : 'fixed';
                         $rowDiscVal = (float) ($rowItem['discount'] ?? 0);
                         $rowDisc2 = min(100, max(0, (float) ($rowItem['disc_2'] ?? 0)));
@@ -176,10 +226,12 @@
                     @endphp
                     <tr class="line-item-row hover:bg-slate-50/50 dark:hover:bg-slate-800/20 transition-colors" data-index="{{ $idx }}">
                         <td class="py-2.5 px-3">
+                            <input type="hidden" name="items[{{ $idx }}][quotation_item_id]" value="{{ $rowItem['quotation_item_id'] ?? '' }}" class="item-qid-input">
+                            <input type="hidden" name="items[{{ $idx }}][use_current_price]" value="{{ !empty($rowItem['use_current_price']) ? '1' : '0' }}" class="item-use-current-price-input">
                             <select name="items[{{ $idx }}][product_id]" class="form-select text-xs w-full bg-slate-50 dark:bg-[#041E34] border-slate-200 dark:border-[#0E4A7A] text-slate-900 dark:text-white rounded-lg product-dropdown" onchange="onProductSelect(this)">
                                 <option value="">{{ $isAr ? '-- اختر منتجاً أو خدمة --' : '-- Choose Product/Service --' }}</option>
                                 @foreach($products as $prod)
-                                    <option value="{{ $prod->id }}" data-name="{{ $prod->name_en }}" data-price="{{ $prod->price }}" data-type="{{ $prod->type ?? 'product' }}" data-sku="{{ $prod->sku }}" {{ (string) ($rowItem['product_id'] ?? '') === (string) $prod->id ? 'selected' : '' }}>
+                                    <option value="{{ $prod->id }}" data-name="{{ $prod->name_en }}" data-price="{{ $prod->price }}" data-type="{{ $prod->type ?? 'product' }}" data-sku="{{ $prod->sku }}" {{ (string) $rowProductId === (string) $prod->id ? 'selected' : '' }}>
                                         {{ $isAr ? ($prod->name_ar ?? $prod->name_en) : $prod->name_en }} ({{ $prod->sku }}) - @currency($prod->price)
                                     </option>
                                 @endforeach
@@ -196,7 +248,21 @@
                             <input type="number" name="items[{{ $idx }}][quantity]" min="1" value="{{ $rowQty }}" class="form-control text-xs text-center w-full bg-slate-50 dark:bg-[#041E34] border-slate-200 dark:border-[#0E4A7A] text-slate-900 dark:text-white rounded-lg font-mono font-bold item-qty-input" oninput="recalcRow(this)" required>
                         </td>
                         <td class="py-2.5 px-2.5 text-end">
-                            <input type="number" step="0.01" name="items[{{ $idx }}][unit_price]" min="0" value="{{ number_format($rowPrice, 2, '.', '') }}" class="form-control text-xs text-end w-full bg-slate-50 dark:bg-[#041E34] border-slate-200 dark:border-[#0E4A7A] text-slate-900 dark:text-white rounded-lg font-mono font-bold item-price-input" oninput="recalcRow(this)" required>
+                            <div class="relative flex items-center">
+                                <input type="number" step="0.01" name="items[{{ $idx }}][unit_price]" min="0" value="{{ number_format($rowPrice, 2, '.', '') }}"
+                                    class="form-control text-xs text-end w-full rounded-lg font-mono font-bold item-price-input {{ $isProductLocked ? 'bg-slate-100 dark:bg-[#031827] border-slate-200 dark:border-[#15456E] text-slate-700 dark:text-slate-200 cursor-not-allowed ps-7' : 'bg-slate-50 dark:bg-[#041E34] border-slate-200 dark:border-[#0E4A7A] text-slate-900 dark:text-white' }}"
+                                    {{ $isProductLocked ? 'readonly' : '' }}
+                                    title="{{ $isProductLocked ? ($isAr ? 'سعر المنتج مقفول وفق السعر الرسمي للكتالوج — استخدم خصم 1 أو خصم 2 للتعديل' : 'Locked to official catalog price — use Disc. 1 or Disc. 2') : ($isAr ? 'أدخل سعر الخدمة اليدوي' : 'Enter manual service unit price') }}"
+                                    oninput="recalcRow(this)" required>
+                                <span class="item-price-lock-icon absolute start-2.5 text-[10px] text-slate-400 dark:text-sky-400/80 pointer-events-none {{ $isProductLocked ? '' : 'hidden' }}" title="{{ $isAr ? 'سعر مقفول من الكتالوج' : 'Locked catalog price' }}">
+                                    <i class="fa-solid fa-lock"></i>
+                                </span>
+                            </div>
+                            <div class="item-price-diff-hint text-[10px] font-mono text-amber-600 dark:text-amber-400 mt-0.5 {{ $isPriceDiff ? '' : 'hidden' }}">
+                                @if($isPriceDiff)
+                                    {{ $isAr ? 'الحالي:' : 'Now:' }} {{ number_format($rowCatalogPrice, 2) }} {{ $quoteCurrSymbol }}
+                                @endif
+                            </div>
                         </td>
                         <td class="py-2.5 px-2.5 text-end">
                             <input type="hidden" name="items[{{ $idx }}][discount_type]" value="{{ $rowDiscType }}" class="item-discount-type-input">
@@ -241,7 +307,7 @@
             </button>
         </div>
 
-        <div class="w-full sm:w-96 lg:ms-auto space-y-2.5 bg-slate-50/90 dark:bg-slate-900/50 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 text-xs shadow-xs">
+        <div class="w-full sm:w-[27rem] lg:ms-auto space-y-2.5 bg-slate-50/90 dark:bg-slate-900/50 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 text-xs shadow-xs">
             <div class="flex justify-between items-center text-slate-600 dark:text-slate-400">
                 <span>{{ $isAr ? 'المجموع الفرعي:' : 'Subtotal:' }}</span>
                 <span dir="ltr" class="font-bold font-mono tabular-nums text-slate-900 dark:text-white" id="summarySubtotal">0.00 {{ $quoteCurrSymbol }}</span>
@@ -280,10 +346,43 @@
                 <span>{{ $isAr ? 'إجمالي الخصم:' : 'Discount Total:' }}</span>
                 <span dir="ltr" class="font-bold font-mono tabular-nums text-rose-600 dark:text-rose-400" id="summaryDiscount">-0.00 {{ $quoteCurrSymbol }}</span>
             </div>
-            <div class="flex justify-between items-center text-slate-600 dark:text-slate-400">
-                <span>{{ $vatLabel }}:</span>
-                <span dir="ltr" class="font-bold font-mono tabular-nums text-slate-900 dark:text-white" id="summaryTax">0.00 {{ $quoteCurrSymbol }}</span>
+
+            <!-- Optional Configurable VAT Control Panel -->
+            <div class="pt-2.5 mt-1 border-t border-dashed border-slate-200 dark:border-slate-700/80 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <label for="vatEnabledToggle" class="inline-flex items-center gap-2 cursor-pointer select-none font-bold text-slate-700 dark:text-slate-200">
+                        <input type="hidden" name="vat_enabled" value="0">
+                        <input type="checkbox" name="vat_enabled" id="vatEnabledToggle" value="1" {{ $initialVatEnabled ? 'checked' : '' }} onchange="onVatToggleChange()" class="w-4 h-4 rounded accent-sky-600 cursor-pointer">
+                        <span>{{ $isAr ? 'تفعيل ضريبة القيمة المضافة (VAT)' : 'Enable VAT' }}</span>
+                    </label>
+                    <div id="vatRateControlWrap" class="flex items-center gap-1 {{ $initialVatEnabled ? '' : 'opacity-45 pointer-events-none' }}">
+                        <input type="number" step="0.01" min="0" max="100" name="vat_rate" id="vatRateInput" value="{{ number_format($initialVatRate, 2, '.', '') }}" oninput="recalcGrandTotals()" class="form-control text-xs text-end w-20 py-1 px-2 bg-white dark:bg-[#041E34] border-slate-200 dark:border-[#0E4A7A] text-slate-900 dark:text-white rounded-lg font-mono font-bold">
+                        <span class="font-bold text-slate-500 dark:text-slate-400">%</span>
+                    </div>
+                </div>
+
+                <div id="vatModeControlWrap" class="space-y-1.5 {{ $initialVatEnabled ? '' : 'hidden' }}">
+                    <input type="hidden" name="vat_mode" id="vatModeInput" value="{{ $initialVatMode }}">
+                    <div class="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#041E34] p-1">
+                        <button type="button" id="btnVatModeAfter" onclick="setVatMode('after_discount')" class="px-2 py-1.5 text-[10px] font-bold rounded-lg transition text-center {{ $initialVatMode === 'after_discount' ? 'bg-sky-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800' }}">
+                            {{ $isAr ? 'بعد الخصم' : 'After Disc.' }}
+                        </button>
+                        <button type="button" id="btnVatModeBefore" onclick="setVatMode('before_discount')" class="px-2 py-1.5 text-[10px] font-bold rounded-lg transition text-center {{ $initialVatMode === 'before_discount' ? 'bg-sky-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800' }}">
+                            {{ $isAr ? 'قبل الخصم' : 'Before Disc.' }}
+                        </button>
+                        <button type="button" id="btnVatModeOnTotal" onclick="setVatMode('on_total')" class="px-2 py-1.5 text-[10px] font-bold rounded-lg transition text-center {{ $initialVatMode === 'on_total' ? 'bg-sky-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800' }}">
+                            {{ $isAr ? 'على الإجمالي' : 'On Net Total' }}
+                        </button>
+                    </div>
+                    <p id="vatModeHelpText" class="text-[10px] leading-snug text-slate-500 dark:text-slate-400 m-0"></p>
+                </div>
+
+                <div class="flex justify-between items-center text-slate-600 dark:text-slate-400 pt-0.5">
+                    <span id="summaryTaxLabel">{{ $isAr ? 'ضريبة القيمة المضافة:' : 'VAT:' }}</span>
+                    <span dir="ltr" class="font-bold font-mono tabular-nums text-slate-900 dark:text-white" id="summaryTax">0.00 {{ $quoteCurrSymbol }}</span>
+                </div>
             </div>
+
             <div class="flex justify-between items-center text-sm font-black border-t border-slate-200 dark:border-slate-700 pt-2.5 text-slate-900 dark:text-white">
                 <span>{{ $isAr ? 'الإجمالي النهائي:' : 'Grand Total:' }}</span>
                 <span dir="ltr" class="text-base text-primary font-mono tabular-nums" id="summaryGrandTotal">0.00 {{ $quoteCurrSymbol }}</span>
@@ -331,6 +430,7 @@
     </button>
 </div>
 
+@pushOnce('styles')
 <style>
     .bz-quote-table td {
         vertical-align: middle;
@@ -384,12 +484,26 @@
         }
     }
 </style>
+@endPushOnce
 
 <script>
     let rowIndex = {{ count($existingItems) }};
     const quoteCurrencyCode = @json($quoteCurrCode);
     const quoteCurrencySymbol = @json($quoteCurrSymbol);
-    const quoteVatMultiplier = {{ json_encode((float) $vatMultiplier) }};
+    const systemConfiguredVatRate = {{ json_encode((float) $systemConfiguredVatRate) }};
+    const isArabicLocale = {{ $isAr ? 'true' : 'false' }};
+
+    const vatModeDescriptions = {
+        after_discount: isArabicLocale
+            ? 'أفضل ممارسة: تُحسب الضريبة على الصافي بعد طرح خصم البنود وخصم العرض الإضافي.'
+            : 'Best Practice: VAT is calculated on net after all item & quotation discounts.',
+        before_discount: isArabicLocale
+            ? 'تُحسب الضريبة على إجمالي المجموع الفرعي قبل أي خصومات، ثم تُطرح الخصومات.'
+            : 'VAT is calculated on original gross subtotal before discounts are subtracted.',
+        on_total: isArabicLocale
+            ? 'تُحسب الضريبة على صافي البنود بعد (خصم 1 و 2)، ثم يُخصم خصم العرض من الإجمالي بعد الضريبة.'
+            : 'VAT applies to net items total (after Disc. 1 & 2), then quotation discount deducts from post-VAT total.'
+    };
 
     function autofillCustomerData(select) {
         const opt = select.options[select.selectedIndex];
@@ -399,20 +513,89 @@
         document.getElementById('clientPhone').value = opt.getAttribute('data-phone') || '';
     }
 
+    function setRowPriceLockState(row, locked) {
+        const priceInput = row.querySelector('.item-price-input');
+        const lockIcon = row.querySelector('.item-price-lock-icon');
+        if (!priceInput) return;
+
+        if (locked) {
+            priceInput.readOnly = true;
+            priceInput.classList.remove('bg-slate-50', 'dark:bg-[#041E34]', 'border-slate-200', 'dark:border-[#0E4A7A]', 'text-slate-900', 'dark:text-white');
+            priceInput.classList.add('bg-slate-100', 'dark:bg-[#031827]', 'border-slate-200', 'dark:border-[#15456E]', 'text-slate-700', 'dark:text-slate-200', 'cursor-not-allowed', 'ps-7');
+            priceInput.title = isArabicLocale
+                ? 'سعر المنتج مقفول وفق السعر الرسمي للكتالوج — استخدم خصم 1 أو خصم 2 للتعديل'
+                : 'Locked to official catalog price — use Disc. 1 or Disc. 2';
+            if (lockIcon) lockIcon.classList.remove('hidden');
+        } else {
+            priceInput.readOnly = false;
+            priceInput.classList.remove('bg-slate-100', 'dark:bg-[#031827]', 'dark:border-[#15456E]', 'text-slate-700', 'dark:text-slate-200', 'cursor-not-allowed', 'ps-7');
+            priceInput.classList.add('bg-slate-50', 'dark:bg-[#041E34]', 'border-slate-200', 'dark:border-[#0E4A7A]', 'text-slate-900', 'dark:text-white');
+            priceInput.title = isArabicLocale ? 'أدخل سعر الخدمة اليدوي' : 'Enter manual service unit price';
+            if (lockIcon) lockIcon.classList.add('hidden');
+        }
+    }
+
     function onProductSelect(select) {
         const opt = select.options[select.selectedIndex];
         const row = select.closest('.line-item-row');
-        if (!opt || !opt.value) return;
+        if (!row) return;
 
         const nameInput = row.querySelector('.item-name-input');
         const priceInput = row.querySelector('.item-price-input');
         const typeSelect = row.querySelector('.item-type-select');
+        const qidInput = row.querySelector('.item-qid-input');
+        const useCurrentInput = row.querySelector('.item-use-current-price-input');
+        const diffHint = row.querySelector('.item-price-diff-hint');
 
-        nameInput.value = opt.getAttribute('data-name') || '';
-        priceInput.value = parseFloat(opt.getAttribute('data-price') || 0).toFixed(2);
-        typeSelect.value = opt.getAttribute('data-type') || 'product';
+        if (!opt || !opt.value) {
+            setRowPriceLockState(row, false);
+            if (qidInput) qidInput.value = '';
+            if (useCurrentInput) useCurrentInput.value = '0';
+            if (diffHint) {
+                diffHint.innerText = '';
+                diffHint.classList.add('hidden');
+            }
+            recalcRow(priceInput);
+            return;
+        }
 
+        if (nameInput) nameInput.value = opt.getAttribute('data-name') || '';
+        if (priceInput) priceInput.value = parseFloat(opt.getAttribute('data-price') || 0).toFixed(2);
+        if (typeSelect) typeSelect.value = opt.getAttribute('data-type') || 'product';
+        if (useCurrentInput) useCurrentInput.value = '1';
+        if (diffHint) {
+            diffHint.innerText = '';
+            diffHint.classList.add('hidden');
+        }
+
+        setRowPriceLockState(row, true);
         recalcRow(priceInput);
+    }
+
+    function syncAllCatalogPrices() {
+        document.querySelectorAll('.line-item-row').forEach(row => {
+            const select = row.querySelector('.product-dropdown');
+            const priceInput = row.querySelector('.item-price-input');
+            const useCurrentInput = row.querySelector('.item-use-current-price-input');
+            const diffHint = row.querySelector('.item-price-diff-hint');
+            if (!select || !select.value || !priceInput) return;
+
+            const opt = select.options[select.selectedIndex];
+            if (!opt) return;
+
+            const catalogPrice = parseFloat(opt.getAttribute('data-price') || 0);
+            priceInput.value = catalogPrice.toFixed(2);
+            if (useCurrentInput) useCurrentInput.value = '1';
+            if (diffHint) {
+                diffHint.innerText = '';
+                diffHint.classList.add('hidden');
+            }
+            setRowPriceLockState(row, true);
+            recalcRow(priceInput);
+        });
+
+        const syncBtn = document.getElementById('btnSyncCatalogPrices');
+        if (syncBtn) syncBtn.classList.add('hidden');
     }
 
     function setItemDiscountType(btn, type) {
@@ -505,6 +688,53 @@
         recalcGrandTotals();
     }
 
+    function onVatToggleChange() {
+        const toggle = document.getElementById('vatEnabledToggle');
+        const rateWrap = document.getElementById('vatRateControlWrap');
+        const modeWrap = document.getElementById('vatModeControlWrap');
+        const rateInput = document.getElementById('vatRateInput');
+        const enabled = !!(toggle && toggle.checked);
+
+        if (rateWrap) {
+            rateWrap.classList.toggle('opacity-45', !enabled);
+            rateWrap.classList.toggle('pointer-events-none', !enabled);
+        }
+        if (modeWrap) {
+            modeWrap.classList.toggle('hidden', !enabled);
+        }
+        if (enabled && rateInput && (parseFloat(rateInput.value) || 0) <= 0 && systemConfiguredVatRate > 0) {
+            rateInput.value = systemConfiguredVatRate.toFixed(2);
+        }
+
+        recalcGrandTotals();
+    }
+
+    function setVatMode(mode) {
+        const input = document.getElementById('vatModeInput');
+        if (input) input.value = mode;
+
+        const activeCls = 'px-2 py-1.5 text-[10px] font-bold rounded-lg transition text-center bg-sky-600 text-white shadow-xs';
+        const idleCls = 'px-2 py-1.5 text-[10px] font-bold rounded-lg transition text-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+
+        const btnAfter = document.getElementById('btnVatModeAfter');
+        const btnBefore = document.getElementById('btnVatModeBefore');
+        const btnOnTotal = document.getElementById('btnVatModeOnTotal');
+
+        if (btnAfter) btnAfter.className = mode === 'after_discount' ? activeCls : idleCls;
+        if (btnBefore) btnBefore.className = mode === 'before_discount' ? activeCls : idleCls;
+        if (btnOnTotal) btnOnTotal.className = mode === 'on_total' ? activeCls : idleCls;
+
+        const helpEl = document.getElementById('vatModeHelpText');
+        if (helpEl) helpEl.innerText = vatModeDescriptions[mode] || vatModeDescriptions.after_discount;
+
+        recalcGrandTotals();
+    }
+
+    function formatVatRateDisplay(rate) {
+        const s = (Math.round(rate * 100) / 100).toFixed(2).replace(/\.?0+$/, '');
+        return s === '' ? '0' : s;
+    }
+
     function recalcGrandTotals() {
         let subtotal = 0;
         let lineDiscountTotal = 0;
@@ -515,22 +745,57 @@
             lineDiscountTotal += discAmount;
         });
 
-        const netAfterLines = Math.max(0, subtotal - lineDiscountTotal);
+        subtotal = Math.round(Math.max(0, subtotal) * 100) / 100;
+        lineDiscountTotal = Math.round(Math.min(subtotal, Math.max(0, lineDiscountTotal)) * 100) / 100;
+        const netAfterLines = Math.round(Math.max(0, subtotal - lineDiscountTotal) * 100) / 100;
+
         const extraType = document.getElementById('extraDiscountTypeInput')?.value || 'fixed';
         let extraVal = Math.max(0, parseFloat(document.getElementById('extraDiscountValueInput')?.value) || 0);
+        if (extraType === 'percentage' && extraVal > 100) extraVal = 100;
+
+        const vatEnabled = !!document.getElementById('vatEnabledToggle')?.checked;
+        const vatMode = document.getElementById('vatModeInput')?.value || 'after_discount';
+        const vatRate = vatEnabled
+            ? Math.round(Math.min(100, Math.max(0, parseFloat(document.getElementById('vatRateInput')?.value) || 0)) * 100) / 100
+            : 0;
 
         let extraAmount = 0;
-        if (extraType === 'percentage') {
-            if (extraVal > 100) extraVal = 100;
-            extraAmount = Math.round(netAfterLines * (extraVal / 100) * 100) / 100;
-        } else {
-            extraAmount = Math.round(Math.min(extraVal, netAfterLines) * 100) / 100;
-        }
+        let totalDiscount = 0;
+        let tax = 0;
+        let grandTotal = 0;
 
-        const totalDiscount = Math.round((lineDiscountTotal + extraAmount) * 100) / 100;
-        const taxable = Math.max(0, Math.round((subtotal - totalDiscount) * 100) / 100);
-        const tax = Math.round(taxable * quoteVatMultiplier * 100) / 100;
-        const grandTotal = taxable + tax;
+        if (!vatEnabled || vatRate <= 0) {
+            extraAmount = extraType === 'percentage'
+                ? Math.round(netAfterLines * (extraVal / 100) * 100) / 100
+                : Math.round(Math.min(extraVal, netAfterLines) * 100) / 100;
+            totalDiscount = Math.round((lineDiscountTotal + extraAmount) * 100) / 100;
+            tax = 0;
+            grandTotal = Math.round(Math.max(0, netAfterLines - extraAmount) * 100) / 100;
+        } else if (vatMode === 'on_total') {
+            tax = Math.round(netAfterLines * (vatRate / 100) * 100) / 100;
+            const totalWithVat = Math.round((netAfterLines + tax) * 100) / 100;
+            extraAmount = extraType === 'percentage'
+                ? Math.round(totalWithVat * (extraVal / 100) * 100) / 100
+                : Math.round(Math.min(extraVal, totalWithVat) * 100) / 100;
+            totalDiscount = Math.round((lineDiscountTotal + extraAmount) * 100) / 100;
+            grandTotal = Math.round(Math.max(0, totalWithVat - extraAmount) * 100) / 100;
+        } else if (vatMode === 'before_discount') {
+            extraAmount = extraType === 'percentage'
+                ? Math.round(netAfterLines * (extraVal / 100) * 100) / 100
+                : Math.round(Math.min(extraVal, netAfterLines) * 100) / 100;
+            totalDiscount = Math.round((lineDiscountTotal + extraAmount) * 100) / 100;
+            tax = Math.round(subtotal * (vatRate / 100) * 100) / 100;
+            grandTotal = Math.round((Math.max(0, subtotal - totalDiscount) + tax) * 100) / 100;
+        } else {
+            // Default: after_discount
+            extraAmount = extraType === 'percentage'
+                ? Math.round(netAfterLines * (extraVal / 100) * 100) / 100
+                : Math.round(Math.min(extraVal, netAfterLines) * 100) / 100;
+            totalDiscount = Math.round((lineDiscountTotal + extraAmount) * 100) / 100;
+            const taxable = Math.round(Math.max(0, subtotal - totalDiscount) * 100) / 100;
+            tax = Math.round(taxable * (vatRate / 100) * 100) / 100;
+            grandTotal = Math.round((taxable + tax) * 100) / 100;
+        }
 
         const lineDiscRow = document.getElementById('lineDiscountSummaryRow');
         if (lineDiscRow) {
@@ -542,6 +807,18 @@
         if (removeBtn) {
             removeBtn.classList.toggle('hidden', extraVal <= 0);
             removeBtn.classList.toggle('inline-flex', extraVal > 0);
+        }
+
+        const taxLabelEl = document.getElementById('summaryTaxLabel');
+        if (taxLabelEl) {
+            if (!vatEnabled) {
+                taxLabelEl.innerText = isArabicLocale ? 'ضريبة القيمة المضافة (معطّلة):' : 'VAT (Disabled):';
+            } else {
+                const rateStr = formatVatRateDisplay(vatRate);
+                taxLabelEl.innerText = isArabicLocale
+                    ? `ضريبة القيمة المضافة (${rateStr}%):`
+                    : `VAT (${rateStr}%):`;
+            }
         }
 
         document.getElementById('summarySubtotal').innerText = subtotal.toFixed(2) + ' ' + quoteCurrencySymbol;
@@ -558,6 +835,8 @@
 
         newRow.innerHTML = `
             <td class="py-2.5 px-3">
+                <input type="hidden" name="items[${rowIndex}][quotation_item_id]" value="" class="item-qid-input">
+                <input type="hidden" name="items[${rowIndex}][use_current_price]" value="1" class="item-use-current-price-input">
                 <select name="items[${rowIndex}][product_id]" class="form-select text-xs w-full bg-slate-50 dark:bg-[#041E34] border-slate-200 dark:border-[#0E4A7A] text-slate-900 dark:text-white rounded-lg product-dropdown" onchange="onProductSelect(this)">
                     <option value="">{{ $isAr ? '-- اختر منتجاً أو خدمة --' : '-- Choose Product/Service --' }}</option>
                     @foreach($products as $prod)
@@ -578,7 +857,13 @@
                 <input type="number" name="items[${rowIndex}][quantity]" min="1" value="1" class="form-control text-xs text-center w-full bg-slate-50 dark:bg-[#041E34] border-slate-200 dark:border-[#0E4A7A] text-slate-900 dark:text-white rounded-lg font-mono font-bold item-qty-input" oninput="recalcRow(this)" required>
             </td>
             <td class="py-2.5 px-2.5 text-end">
-                <input type="number" step="0.01" name="items[${rowIndex}][unit_price]" min="0" value="0.00" class="form-control text-xs text-end w-full bg-slate-50 dark:bg-[#041E34] border-slate-200 dark:border-[#0E4A7A] text-slate-900 dark:text-white rounded-lg font-mono font-bold item-price-input" oninput="recalcRow(this)" required>
+                <div class="relative flex items-center">
+                    <input type="number" step="0.01" name="items[${rowIndex}][unit_price]" min="0" value="0.00" class="form-control text-xs text-end w-full bg-slate-50 dark:bg-[#041E34] border-slate-200 dark:border-[#0E4A7A] text-slate-900 dark:text-white rounded-lg font-mono font-bold item-price-input" oninput="recalcRow(this)" required>
+                    <span class="item-price-lock-icon absolute start-2.5 text-[10px] text-slate-400 dark:text-sky-400/80 pointer-events-none hidden" title="{{ $isAr ? 'سعر مقفول من الكتالوج' : 'Locked catalog price' }}">
+                        <i class="fa-solid fa-lock"></i>
+                    </span>
+                </div>
+                <div class="item-price-diff-hint text-[10px] font-mono text-amber-600 dark:text-amber-400 mt-0.5 hidden"></div>
             </td>
             <td class="py-2.5 px-2.5 text-end">
                 <input type="hidden" name="items[${rowIndex}][discount_type]" value="fixed" class="item-discount-type-input">
@@ -622,5 +907,10 @@
         recalcGrandTotals();
     }
 
-    document.addEventListener('DOMContentLoaded', recalcGrandTotals);
+    document.addEventListener('DOMContentLoaded', function () {
+        const initialMode = document.getElementById('vatModeInput')?.value || 'after_discount';
+        const helpEl = document.getElementById('vatModeHelpText');
+        if (helpEl) helpEl.innerText = vatModeDescriptions[initialMode] || vatModeDescriptions.after_discount;
+        recalcGrandTotals();
+    });
 </script>

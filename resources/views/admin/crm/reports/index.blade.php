@@ -6,12 +6,12 @@
     <div style="background: var(--card-bg, #ffffff); border: 1px solid var(--border-color, #E2E8F0); padding: 1rem 1.25rem; border-radius: 0.75rem; margin-bottom: 1.5rem;">
         <form method="GET" action="{{ route('admin.crm.reports.index') }}" style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end;">
             <div>
-                <label style="display: block; font-size: 0.8rem; font-weight: 700; color: #475569; margin-bottom: 0.25rem;">Start Date</label>
+                <label style="display: block; font-size: 0.8rem; font-weight: 700; color: var(--color-text-secondary); margin-bottom: 0.25rem;">Start Date</label>
                 <input type="date" name="start_date" value="{{ $startDate }}" class="form-input" style="padding: 0.45rem 0.65rem; border-radius: 0.35rem; border: 1px solid #CBD5E1; font-size: 0.85rem;">
             </div>
 
             <div>
-                <label style="display: block; font-size: 0.8rem; font-weight: 700; color: #475569; margin-bottom: 0.25rem;">End Date</label>
+                <label style="display: block; font-size: 0.8rem; font-weight: 700; color: var(--color-text-secondary); margin-bottom: 0.25rem;">End Date</label>
                 <input type="date" name="end_date" value="{{ $endDate }}" class="form-input" style="padding: 0.45rem 0.65rem; border-radius: 0.35rem; border: 1px solid #CBD5E1; font-size: 0.85rem;">
             </div>
 
@@ -84,7 +84,7 @@
                 <tbody>
                     @foreach($ownersReport as $rep)
                         <tr style="border-bottom: 1px solid #F1F5F9;">
-                            <td style="padding: 0.75rem; font-weight: 700; color: #0F172A;">
+                            <td style="padding: 0.75rem; font-weight: 700; color: var(--color-text-primary);">
                                 {{ $rep['owner']->name }}
                             </td>
                             <td style="padding: 0.75rem;">{{ $rep['leads_count'] }}</td>
@@ -120,7 +120,7 @@
                 <tbody>
                     @foreach($campaignsReport as $cData)
                         <tr style="border-bottom: 1px solid #F1F5F9;">
-                            <td style="padding: 0.75rem; font-weight: 700; color: #0F172A;">
+                            <td style="padding: 0.75rem; font-weight: 700; color: var(--color-text-primary);">
                                 {{ $cData['campaign']->name }}
                             </td>
                             <td style="padding: 0.75rem;">{{ $cData['leads'] }}</td>

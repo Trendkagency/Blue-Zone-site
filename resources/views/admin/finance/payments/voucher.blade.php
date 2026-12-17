@@ -6,7 +6,7 @@
     <title>{{ app()->getLocale() === 'ar' ? 'سند صرف رسمي' : 'Payment Voucher' }} — {{ $entry->payment_number }}</title>
 
     <link rel="stylesheet" href="{{ asset('vendor/fontawesome/css/all.min.css') }}">
-    <script src="https://cdn.tailwindcss.com"></script>
+    @vite(['resources/css/app.css'])
 
     <style>
         @media print {

@@ -33,7 +33,7 @@
             <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.875rem;">
                 <div style="display: flex; justify-content: space-between;">
                     <span style="color: #64748B;">Legal Name:</span>
-                    <strong style="color: #0F172A;">{{ $company->legal_name ?? $company->name }}</strong>
+                    <strong style="color: var(--color-text-primary);">{{ $company->legal_name ?? $company->name }}</strong>
                 </div>
                 <div style="display: flex; justify-content: space-between;">
                     <span style="color: #64748B;">Email:</span>
@@ -61,7 +61,7 @@
             </h3>
 
             @forelse($company->opportunities as $opp)
-                <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.75rem; border-radius: 0.5rem; background: #F8FAFC; border: 1px solid #E2E8F0; margin-bottom: 0.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.75rem; border-radius: 0.5rem; background: var(--color-bg-subtle); border: 1px solid #E2E8F0; margin-bottom: 0.5rem;">
                     <div>
                         <a href="{{ route('admin.crm.opportunities.show', $opp->id) }}" style="font-weight: 700; font-size: 0.85rem; color: #0284C7; text-decoration: none;">
                             {{ $opp->name }}

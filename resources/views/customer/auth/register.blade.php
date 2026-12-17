@@ -187,7 +187,7 @@
 
             <div class="pt-2">
                 <label class="flex items-start gap-2.5 cursor-pointer">
-                    <input type="checkbox" required checked class="mt-0.5 rounded border-[#0A4F78]/30 text-[#0A4F78] focus:ring-[#2A8FC2]">
+                    <input type="checkbox" required checked class="mt-0.5 rounded border-[#0A4F78]/30 text-[#0A4F78] focus:ring-[#2A8FC2] dark:text-[#38BDF8]">
                     <span class="text-xs text-[#031827]/70 dark:text-[#F6F5EF]/70">
                         {{ app()->getLocale() === 'ar' ? 'أوافق على' : 'I agree to the' }} <a href="{{ route('customer.pages.terms') }}" class="font-bold text-[#0A4F78] dark:text-[#2A8FC2] hover:underline">{{ app()->getLocale() === 'ar' ? 'شروط الخدمة' : 'Terms of Service' }}</a> {{ app()->getLocale() === 'ar' ? 'و' : 'and' }} <a href="{{ route('customer.pages.privacy') }}" class="font-bold text-[#0A4F78] dark:text-[#2A8FC2] hover:underline">{{ app()->getLocale() === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy' }}</a>.
                     </span>

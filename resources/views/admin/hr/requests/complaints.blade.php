@@ -40,10 +40,10 @@
                                 </a>
                                 <span style="font-size: 0.75rem; color: #64748B; display: block;">{{ $comp->employee?->department?->name }}</span>
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; font-weight: 700; color: #0F172A;">
+                            <td style="padding: 0.75rem 0.5rem; font-weight: 700; color: var(--color-text-primary);">
                                 {{ $comp->subject }}
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; color: #475569; max-width: 250px;">
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary); max-width: 250px;">
                                 {{ $comp->description }}
                             </td>
                             <td style="padding: 0.75rem 0.5rem; color: #0284C7; font-size: 0.8rem;">

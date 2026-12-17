@@ -21,6 +21,7 @@
         $pageTitle => route('admin.finance.ar-statement'),
     ]"
 >
+    @push('styles')
     <style>
         .ar-sheet-table th,
         .ar-sheet-table td {
@@ -299,6 +300,7 @@
             }
         }
     </style>
+    @endpush
 
     <div class="ar-report-root">
         {{-- Print-Only Official Statement Letterhead WITH Company Logo --}}
@@ -312,12 +314,12 @@
                     <div style="font-size: 13pt; font-weight: 900; color: #1F4E78; letter-spacing: 0.02em;">
                         Blue Zone Pharmaceuticals
                     </div>
-                    <div style="font-size: 8pt; color: #475569; font-weight: 600;">
+                    <div style="font-size: 8pt; color: var(--color-text-secondary); font-weight: 600;">
                         {{ $isAr ? 'كشف حساب العملاء والذمم المدينة' : 'ACCOUNTS RECEIVABLE & CUSTOMER STATEMENT' }}
                     </div>
                 </div>
             </div>
-            <div style="text-align: {{ $isAr ? 'left' : 'right' }}; font-size: 7.8pt; color: #334155; line-height: 1.5; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">
+            <div style="text-align: {{ $isAr ? 'left' : 'right' }}; font-size: 7.8pt; color: var(--color-text-secondary); line-height: 1.5; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">
                 <div><strong>{{ $isAr ? 'تاريخ الإصدار:' : 'Statement Date:' }}</strong> {{ now()->format('Y-m-d H:i') }}</div>
                 <div><strong>{{ $isAr ? 'العملة:' : 'Currency:' }}</strong> {{ $currencyCode }}</div>
                 <div><strong>{{ $isAr ? 'أعده:' : 'Prepared By:' }}</strong> {{ auth()->user()?->name ?? 'Finance Dept.' }}</div>
@@ -330,16 +332,16 @@
                 <div style="font-size: 7pt; font-weight: 800; text-transform: uppercase; color: #1F4E78; letter-spacing: 0.06em;">
                     {{ $isAr ? 'بيانات العميل / الحساب' : 'Statement For' }}
                 </div>
-                <div style="font-size: 10.5pt; font-weight: 900; color: #0F172A;">
+                <div style="font-size: 10.5pt; font-weight: 900; color: var(--color-text-primary);">
                     {{ $customer['name'] }}
                 </div>
                 @if($customer['phone'] || $customer['email'])
-                    <div style="color: #475569; font-size: 7.8pt;">
+                    <div style="color: var(--color-text-secondary); font-size: 7.8pt;">
                         {{ $customer['phone'] }} {{ $customer['phone'] && $customer['email'] ? '·' : '' }} {{ $customer['email'] }}
                     </div>
                 @endif
                 @if($customer['address'] || $customer['city'])
-                    <div style="color: #475569; font-size: 7.8pt;">
+                    <div style="color: var(--color-text-secondary); font-size: 7.8pt;">
                         {{ trim(($customer['address'] ?? '') . ' ' . ($customer['city'] ?? '')) }}
                     </div>
                 @endif
@@ -775,15 +777,15 @@
         {{-- Print-Only Official Sign-Off Footer --}}
         <div class="ar-print-only ar-print-footer">
             <div>
-                <div style="font-size: 7.5pt; font-weight: 700; color: #475569; text-transform: uppercase;">
+                <div style="font-size: 7.5pt; font-weight: 700; color: var(--color-text-secondary); text-transform: uppercase;">
                     {{ $isAr ? 'إعداد المحاسب (Prepared By)' : 'Prepared By (Accounts Receivable)' }}
                 </div>
-                <div style="margin-top: 24px; border-top: 1px solid #94A3B8; padding-top: 3px; font-size: 7.5pt; color: #334155;">
+                <div style="margin-top: 24px; border-top: 1px solid #94A3B8; padding-top: 3px; font-size: 7.5pt; color: var(--color-text-secondary);">
                     {{ auth()->user()?->name ?? '' }}
                 </div>
             </div>
             <div>
-                <div style="font-size: 7.5pt; font-weight: 700; color: #475569; text-transform: uppercase;">
+                <div style="font-size: 7.5pt; font-weight: 700; color: var(--color-text-secondary); text-transform: uppercase;">
                     {{ $isAr ? 'اعتماد المدير المالي (Finance Manager)' : 'Approved By (Finance Manager)' }}
                 </div>
                 <div style="margin-top: 24px; border-top: 1px solid #94A3B8; padding-top: 3px; font-size: 7.5pt; color: #64748B;">
@@ -791,7 +793,7 @@
                 </div>
             </div>
             <div>
-                <div style="font-size: 7.5pt; font-weight: 700; color: #475569; text-transform: uppercase;">
+                <div style="font-size: 7.5pt; font-weight: 700; color: var(--color-text-secondary); text-transform: uppercase;">
                     {{ $isAr ? 'مطابقة واستلام العميل (Customer Confirmation)' : 'Customer Balance Confirmation' }}
                 </div>
                 <div style="margin-top: 24px; border-top: 1px solid #94A3B8; padding-top: 3px; font-size: 7.5pt; color: #64748B;">

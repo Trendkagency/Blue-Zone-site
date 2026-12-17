@@ -260,7 +260,7 @@
                 <a href="{{ route('customer.product.show', 'blue-metabolic') }}" class="py-2.5 text-center text-xs font-bold rounded-xl border border-[#0A4F78]/20 dark:border-white/20 hover:border-[#0A4F78] dark:hover:border-white text-[#0A4F78] dark:text-white transition-colors">
                   {{ app()->getLocale() === 'ar' ? 'الملف' : 'Monograph' }}
                 </a>
-                <button onclick="if(window.BLUEZONE_CART){window.BLUEZONE_CART.addItem(4, 'BLUE METABOLIC', 52.00, '{{ asset('assets/products/blue-metabolic.webp') }}', 1);}" class="py-2.5 text-center text-xs font-black uppercase rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-900 font-black transition-all shadow-md cursor-pointer">
+                <button onclick="if(window.BLUEZONE_CART){window.BLUEZONE_CART.addItem(4, 'BLUE METABOLIC', 52.00, '{{ asset('assets/products/blue-metabolic.webp') }}', 1);}" class="py-2.5 text-center text-xs font-black uppercase rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-900 font-black transition-all shadow-md cursor-pointer dark:text-slate-50">
                   {{ app()->getLocale() === 'ar' ? 'أضف' : 'Add Prep' }}
                 </button>
               </div>

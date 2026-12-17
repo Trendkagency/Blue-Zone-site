@@ -41,9 +41,9 @@
                                 </a>
                                 <span style="font-size: 0.75rem; color: #64748B; display: block;">{{ $rev->employee?->employee_number }}</span>
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155;">{{ $rev->employee?->department?->name }}</td>
-                            <td style="padding: 0.75rem 0.5rem; font-weight: 600; color: #0F172A;">{{ $rev->cycle?->name ?? 'Standard Cycle' }}</td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155;">{{ $rev->reviewer?->full_name ?? 'HR Lead' }}</td>
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary);">{{ $rev->employee?->department?->name }}</td>
+                            <td style="padding: 0.75rem 0.5rem; font-weight: 600; color: var(--color-text-primary);">{{ $rev->cycle?->name ?? 'Standard Cycle' }}</td>
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary);">{{ $rev->reviewer?->full_name ?? 'HR Lead' }}</td>
                             <td style="padding: 0.75rem 0.5rem; color: #64748B; max-width: 250px;">
                                 {{ \Illuminate\Support\Str::limit($rev->overall_notes ?? 'Performance appraisal completed.', 70) }}
                             </td>

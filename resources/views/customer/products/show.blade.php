@@ -5,9 +5,9 @@
     $pSlug = $isObj ? ($product->slug ?? 'blue-mind') : ($product['slug'] ?? 'blue-mind');
     $pId = $isObj ? ($product->id ?? 1) : ($product['id'] ?? 1);
     
-    $pName = $isObj 
-        ? ($isRtl && !empty($product->name_ar) ? $product->name_ar : ($product->name_en ?? $product->name ?? 'BLUE MIND'))
-        : ($isRtl && !empty($product['name_ar']) ? $product['name_ar'] : ($product['name_en'] ?? $product['name'] ?? 'BLUE MIND'));
+    $pNameEn = $isObj ? ($product->name_en ?? $product->name ?? 'BLUE MIND') : ($product['name_en'] ?? $product['name'] ?? 'BLUE MIND');
+    $pNameAr = $isObj ? ($product->name_ar ?? $pNameEn) : ($product['name_ar'] ?? $pNameEn);
+    $pName = $isRtl && !empty($pNameAr) ? $pNameAr : $pNameEn;
         
     $pTagline = $isObj
         ? ($isRtl && !empty($product->tagline_ar) ? $product->tagline_ar : ($product->tagline_en ?? 'SYNAPTIC PLASTICITY & NEURAL LONGEVITY'))
@@ -90,6 +90,14 @@
     $bundleData = $isObj ? $product->getSynergisticBundle() : null;
 
     // Modular Engine Configurations
+    $heroHeader = $isObj && method_exists($product, 'getHeroHeaderConfig')
+        ? $product->getHeroHeaderConfig()
+        : (new \App\Models\Product())->getHeroHeaderConfig();
+
+    $dossierOrder = $isObj && method_exists($product, 'getDossierSectionOrder')
+        ? $product->getDossierSectionOrder()
+        : \App\Services\Product\ProductSectionSettingsService::DEFAULT_DOSSIER_ORDER;
+
     $heroOverlays = $isObj && method_exists($product, 'getHeroOverlaysConfig') 
         ? $product->getHeroOverlaysConfig() 
         : (new \App\Models\Product())->getHeroOverlaysConfig();
@@ -115,7 +123,9 @@
     $guaranteeText = $buyBoxConf['guarantee_text'];
     $guaranteeTitle = $buyBoxConf['guarantee_title'];
     $trustBadges = $buyBoxConf['trust_badges'];
-    $bundleBtnText = \App\Models\Setting::get('btn_bundle_buy_text_' . ($isRtl ? 'ar' : 'en'), ($isRtl ? 'إضافة البروتوكول التكاملي بالكامل للسلة' : 'Add Complete Protocol to Cart'));
+    $bundleBtnText = !empty($bundleData['cta_text'])
+        ? $bundleData['cta_text']
+        : \App\Models\Setting::get('btn_bundle_buy_text_' . ($isRtl ? 'ar' : 'en'), ($isRtl ? 'إضافة البروتوكول التكاملي بالكامل للسلة' : 'Add Complete Protocol to Cart'));
 
     $pdSettings = [
         'dossier_enabled' => $secDossier['is_visible'],
@@ -200,7 +210,7 @@
         ],
     ];
 
-    if (!empty($sec1['items']) && is_array($sec1['items'])) {
+    if (!empty($sec1['use_custom_items']) && !empty($sec1['items']) && is_array($sec1['items'])) {
         $ingredientsList = array_map(function ($it) use ($isRtl) {
             return [
                 'name_en' => $it['compound_en'] ?? '',
@@ -241,16 +251,32 @@
 
     $benefitsList = !empty($rawBenefits) ? $rawBenefits : $defaultBenefits;
 
+    $activeBenefits = [];
+    if (!empty($sec2['use_custom_benefits']) && !empty($sec2['benefits']) && is_array($sec2['benefits'])) {
+        foreach ($sec2['benefits'] as $b) {
+            $bVal = is_array($b) ? ($isRtl ? ($b['text_ar'] ?? $b['text_en'] ?? '') : ($b['text_en'] ?? $b['text_ar'] ?? '')) : (string) $b;
+            if (!empty($bVal)) {
+                $activeBenefits[] = $bVal;
+            }
+        }
+    }
+    if (empty($activeBenefits)) {
+        $activeBenefits = $benefitsList;
+    }
+
     // Usage & Protocol Resolution
     $usageText = $getVal('usage_en', 'usage_ar') ?: ($isRtl 
         ? 'تناول كبسولتين صباحاً مع 250 مل من الماء النقي، يفضل مع مصدر دهون صحية كزيت الزيتون البكر الممتاز لتعزيز الامتصاص الحيوي للمركبات النشطة.' 
         : 'Take 2 capsules every morning with 250ml of pure mineral water, preferably alongside a healthy fat source such as cold-pressed extra virgin olive oil to maximize phospholipid bioavailability.');
+    $resolvedDirectiveText = (!empty($sec3['use_custom_directive']) && !empty($sec3['primary_directive']))
+        ? $sec3['primary_directive']
+        : $usageText;
 
     $dosageText = $getVal('dosage_en', 'dosage_ar') ?: ($isRtl ? 'كبسولتان نباتيتان يومياً' : '2 Vegetable Capsules Daily');
     $packageSize = $getVal('product_size', 'package_size_ar') ?: ($isRtl ? '60 كبسولة نباتية معوية (تكفي 30 يوماً)' : '60 Enteric Vegetable Capsules (30-Day Supply)');
 
     // Science & Cellular Mechanism Resolution
-    $clinicalMechanism = (!empty($sec4['mechanism'])) 
+    $clinicalMechanism = (!empty($sec4['use_custom_mechanism']) && !empty($sec4['mechanism'])) 
         ? $sec4['mechanism']
         : ($getVal('science_en', 'science_ar') 
             ?: ($isObj ? $product->clinical_mechanism : ($product['professional_info']['clinical_mechanism'] ?? null)));
@@ -262,11 +288,11 @@
     }
 
     // Warnings & Contraindications Resolution
-    $warningsText = (!empty($sec5['warnings']))
+    $warningsText = (!empty($sec5['use_custom_safety']) && !empty($sec5['warnings']))
         ? $sec5['warnings']
         : ($isObj ? ($product->warnings ?? null) : ($product['professional_info']['warnings'] ?? null));
 
-    $contraindicationsText = (!empty($sec5['contraindications']))
+    $contraindicationsText = (!empty($sec5['use_custom_safety']) && !empty($sec5['contraindications']))
         ? $sec5['contraindications']
         : ($isObj ? ($product->contraindications ?? null) : ($product['professional_info']['contraindications'] ?? null));
 
@@ -287,6 +313,7 @@
 
 <x-layouts.customer :title="$pName . ' — ' . __('app.brand_name')" :description="$pShortDesc" :showFooter="!empty($secFooter['is_visible'])" :footerConfig="$secFooter">
     <!-- Inline Scoped CSS for Ultra-Smooth Collapsible Accordion Grid Animations -->
+    @push('styles')
     <style>
         .bz-collapsible-grid {
             display: grid;
@@ -329,6 +356,7 @@
             animation: bzPulseGlow 2.5s infinite ease-in-out;
         }
     </style>
+    @endpush
 
     <div class="py-10 sm:py-16 bg-[#F6F5EF] dark:bg-[#031827] min-h-screen transition-colors">
       <div id="product-detail-container" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
@@ -336,11 +364,11 @@
         <!-- Top Back Navigation & Breadcrumb -->
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-[#0A4F78]/15">
           <a href="{{ route('customer.products') }}" class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#0A4F78] dark:text-[#2A8FC2] hover:text-[#67B34A] transition-colors">
-            <i class="fa-solid fa-arrow-left rtl:rotate-180 mr-1.5 ml-1.5"></i> {{ $isRtl ? 'العودة لكتالوج المستحضرات' : 'BACK TO PRODUCTS' }}
+            <i class="fa-solid fa-arrow-left rtl:rotate-180 mr-1.5 ml-1.5"></i> {{ $heroHeader['back_to_products'] }}
           </a>
           <div class="text-[11px] font-bold uppercase tracking-widest text-[#031827]/60 dark:text-[#F6F5EF]/60">
-            <a href="{{ route('customer.home') }}" class="hover:text-[#0A4F78] dark:hover:text-[#2A8FC2]">{{ $isRtl ? 'الرئيسية' : 'HOME' }}</a> / 
-            <a href="{{ route('customer.products') }}" class="hover:text-[#0A4F78] dark:hover:text-[#2A8FC2]">{{ $isRtl ? 'المتجر' : 'PRODUCTS' }}</a> / 
+            <a href="{{ route('customer.home') }}" class="hover:text-[#0A4F78] dark:hover:text-[#2A8FC2]">{{ $heroHeader['breadcrumb_home'] }}</a> / 
+            <a href="{{ route('customer.products') }}" class="hover:text-[#0A4F78] dark:hover:text-[#2A8FC2]">{{ $heroHeader['breadcrumb_products'] }}</a> / 
             <span class="text-[#0A4F78] dark:text-[#2A8FC2]">{{ $pName }}</span>
           </div>
         </div>
@@ -397,10 +425,54 @@
                   </div>
                 @endif
 
+                <!-- Top Left Badges (Stacked below Category Badge) -->
+                @if(!empty($groupedBadges['top_left']))
+                  <div class="absolute top-14 left-4 rtl:left-auto rtl:right-4 z-20 flex flex-col items-start rtl:items-end gap-1.5 max-w-[48%] pointer-events-auto {{ $heroOverlays['responsive_class'] ?? '' }}">
+                    @foreach($groupedBadges['top_left'] as $bdg)
+                      @php
+                        $bText = $isRtl && !empty($bdg['text_ar']) ? $bdg['text_ar'] : ($bdg['text_en'] ?? '');
+                        $bFull = $isRtl && !empty($bdg['full_ar']) ? $bdg['full_ar'] : ($bdg['full_en'] ?? $bText);
+                      @endphp
+                      @if(!empty($bText))
+                        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#031827]/80 dark:bg-[#031827]/90 backdrop-blur-md border border-white/20 text-[10px] text-white font-mono shadow-md hover:bg-[#031827]/95 transition-all max-w-full" title="{{ $bFull }}">
+                          @if(($bdg['style'] ?? 'pill') === 'pulse_dot')
+                            <span class="w-2 h-2 rounded-full bg-[#67B34A] bz-pulse-dot shrink-0"></span>
+                          @elseif(!empty($bdg['icon']))
+                            <i class="fa-solid {{ $bdg['icon'] }} text-[#67B34A] text-xs shrink-0"></i>
+                          @endif
+                          <span class="truncate max-w-[150px] sm:max-w-[200px]">{{ $bText }}</span>
+                        </div>
+                      @endif
+                    @endforeach
+                  </div>
+                @endif
+
                 <!-- Bottom Left Badges (e.g. HPLC TRIPLE-ASSAYED) -->
                 @if(!empty($groupedBadges['bottom_left']))
                   <div class="absolute bottom-4 left-4 rtl:left-auto rtl:right-4 z-20 flex flex-col items-start rtl:items-end gap-1.5 max-w-[48%] pointer-events-auto {{ $heroOverlays['responsive_class'] ?? '' }}">
                     @foreach($groupedBadges['bottom_left'] as $bdg)
+                      @php
+                        $bText = $isRtl && !empty($bdg['text_ar']) ? $bdg['text_ar'] : ($bdg['text_en'] ?? '');
+                        $bFull = $isRtl && !empty($bdg['full_ar']) ? $bdg['full_ar'] : ($bdg['full_en'] ?? $bText);
+                      @endphp
+                      @if(!empty($bText))
+                        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#031827]/85 backdrop-blur-md border border-white/20 text-[10px] sm:text-[11px] text-white font-mono shadow-md" title="{{ $bFull }}">
+                          @if(($bdg['style'] ?? 'pill') === 'pulse_dot')
+                            <span class="w-2 h-2 rounded-full bg-[#67B34A] bz-pulse-dot shrink-0"></span>
+                          @elseif(!empty($bdg['icon']))
+                            <i class="fa-solid {{ $bdg['icon'] }} text-[#67B34A] shrink-0"></i>
+                          @endif
+                          <span class="truncate">{{ $bText }}</span>
+                        </div>
+                      @endif
+                    @endforeach
+                  </div>
+                @endif
+
+                <!-- Bottom Right Badges + Watermark -->
+                @if(!empty($groupedBadges['bottom_right']))
+                  <div class="absolute bottom-10 right-4 rtl:right-auto rtl:left-4 z-20 flex flex-col items-end rtl:items-start gap-1.5 max-w-[48%] pointer-events-auto {{ $heroOverlays['responsive_class'] ?? '' }}">
+                    @foreach($groupedBadges['bottom_right'] as $bdg)
                       @php
                         $bText = $isRtl && !empty($bdg['text_ar']) ? $bdg['text_ar'] : ($bdg['text_en'] ?? '');
                         $bFull = $isRtl && !empty($bdg['full_ar']) ? $bdg['full_ar'] : ($bdg['full_en'] ?? $bText);
@@ -425,11 +497,16 @@
                     {{ $heroOverlays['watermark'] }}
                   </div>
                 @endif
-              @elseif(!empty($heroOverlays['is_visible']))
-                <!-- Fallback Live Verification Pill only when Hero Overlays is enabled -->
+              @elseif(!empty($heroOverlays['is_visible']) && empty($heroOverlays['badges_customized']))
+                <!-- Fallback Live Verification Pill only when Hero Overlays has never been customized -->
                 <div class="absolute bottom-4 left-4 rtl:left-auto rtl:right-4 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#031827]/85 backdrop-blur-md border border-white/20 text-[10px] sm:text-[11px] text-white font-mono {{ $heroOverlays['responsive_class'] ?? '' }}">
                   <span class="w-2 h-2 rounded-full bg-[#67B34A] bz-pulse-dot"></span>
                   <span>HPLC TRIPLE-ASSAYED</span>
+                </div>
+              @endif
+              @if(!empty($heroOverlays['is_visible']) && empty($heroOverlays['badges']) && !empty($heroOverlays['watermark_enabled']) && !empty($heroOverlays['watermark']))
+                <div class="absolute bottom-4 right-4 rtl:right-auto rtl:left-4 z-10 text-[10px] sm:text-[11px] font-bold text-white/40 tracking-widest font-mono pointer-events-none uppercase {{ $heroOverlays['responsive_class'] ?? '' }}">
+                  {{ $heroOverlays['watermark'] }}
                 </div>
               @endif
             </div>
@@ -481,10 +558,10 @@
                   <span>{{ number_format($pRating, 2) }}</span>
                 </div>
                 <span class="text-xs text-[#031827]/60 dark:text-[#F6F5EF]/60 font-medium">
-                  ({{ $pReviewsCount }}+ {{ $isRtl ? 'تقييم سريري معتمد' : 'Verified Clinical Reviews' }})
+                  ({{ $pReviewsCount }}+ {{ $heroHeader['reviews_label'] }})
                 </span>
                 <span class="text-xs px-2.5 py-0.5 rounded-full bg-[#0A4F78]/10 text-[#0A4F78] dark:bg-[#2A8FC2]/10 dark:text-[#2A8FC2] font-mono font-bold">
-                  SKU: {{ $pSku }}
+                  {{ $heroHeader['sku_label'] }} {{ $pSku }}
                 </span>
               </div>
 
@@ -584,9 +661,20 @@
 
             <!-- Quantity & Actions -->
             <div class="space-y-4 pt-2 border-t border-[#0A4F78]/20">
+              @php
+                $bbRawSettings = ($isObj && is_array($product->section_settings)) ? ($product->section_settings['buy_box'] ?? []) : [];
+                $bbTitleEn = trim((string) ($bbRawSettings['title_en'] ?? ''));
+                $bbTitleAr = trim((string) ($bbRawSettings['title_ar'] ?? ''));
+                $bbCustomTitle = $isRtl ? ($bbTitleAr ?: $bbTitleEn) : ($bbTitleEn ?: $bbTitleAr);
+              @endphp
+              @if($bbCustomTitle !== '')
+                <h2 class="text-lg sm:text-xl font-black text-[#031827] dark:text-[#F6F5EF] tracking-tight pt-2">
+                  {{ $bbCustomTitle }}
+                </h2>
+              @endif
               <div class="flex items-center gap-4">
                 <span class="text-xs font-bold uppercase tracking-wider text-[#031827] dark:text-[#F6F5EF]">
-                  {{ $isRtl ? 'الكمية:' : 'QUANTITY:' }}
+                  {{ $buyBoxConf['qty_label'] }}
                 </span>
                 <div class="flex items-center border border-[#0A4F78]/30 rounded-xl overflow-hidden bg-white dark:bg-[#031827]">
                   <button type="button" onclick="updateQty(-1)" class="px-3.5 py-2.5 cursor-pointer font-bold hover:bg-[#0A4F78]/10 text-[#031827] dark:text-white transition-colors">
@@ -612,6 +700,14 @@
                     <i class="fa-regular fa-heart text-lg"></i>
                   </button>
                 </div>
+
+                @if(!empty($buyBoxConf['show_buy_now']) && !empty($buyBoxConf['btn_buy_now']))
+                  <button type="button" onclick="buyNowSelectedProtocol()"
+                    class="w-full py-3.5 px-6 rounded-2xl bg-[#67B34A] hover:bg-[#589c3f] text-[#031827] text-xs uppercase font-black tracking-widest shadow-md cursor-pointer transition-all active:scale-95 flex items-center justify-center gap-2.5 dark:text-slate-50">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>{{ $buyBoxConf['btn_buy_now'] }}</span>
+                  </button>
+                @endif
 
                 @if(!empty($buyBtnSubtext))
                   <div class="text-[11px] font-mono text-[#67B34A] flex items-center justify-center gap-1.5 pt-0.5">
@@ -658,6 +754,11 @@
               <h2 class="text-2xl sm:text-4xl font-black text-[#031827] dark:text-[#F6F5EF] tracking-tight">
                 {{ $pdSettings['dossier_title'] }}
               </h2>
+              @if(!empty($secDossier['subtitle']))
+                <p class="text-xs sm:text-sm text-[#031827]/70 dark:text-[#F6F5EF]/70 mt-1.5 max-w-2xl">
+                  {{ $secDossier['subtitle'] }}
+                </p>
+              @endif
             </div>
 
             <!-- Accordion Global Actions -->
@@ -665,12 +766,12 @@
               <button type="button" onclick="expandAllProductDetails()" 
                 class="px-3.5 py-2 rounded-xl text-xs font-bold border border-[#0A4F78]/20 dark:border-white/20 hover:bg-[#0A4F78]/10 text-[#0A4F78] dark:text-[#2A8FC2] transition-colors flex items-center gap-1.5 cursor-pointer">
                 <i class="fa-solid fa-angles-down"></i>
-                <span>{{ $isRtl ? 'توسيع الكل' : 'Expand All' }}</span>
+                <span>{{ $secDossier['expand_all'] }}</span>
               </button>
               <button type="button" onclick="collapseAllProductDetails()" 
                 class="px-3.5 py-2 rounded-xl text-xs font-bold border border-[#0A4F78]/20 dark:border-white/20 hover:bg-[#0A4F78]/10 text-[#031827]/70 dark:text-[#F6F5EF]/70 transition-colors flex items-center gap-1.5 cursor-pointer">
                 <i class="fa-solid fa-angles-up"></i>
-                <span>{{ $isRtl ? 'طي الكل' : 'Collapse All' }}</span>
+                <span>{{ $secDossier['collapse_all'] }}</span>
               </button>
             </div>
           </div>
@@ -691,61 +792,35 @@
           @endif
 
           <!-- Quick Navigation Jump Filter Pills -->
+          @php
+            $pillMetaMap = [
+              'sec1' => ['id' => 'accordion-ingredients', 'conf' => $sec1, 'icon' => 'fa-flask-vial text-[#67B34A]', 'fallback' => $isRtl ? 'المكونات الفعالة' : 'Active Compounds'],
+              'sec2' => ['id' => 'accordion-benefits', 'conf' => $sec2, 'icon' => 'fa-bolt text-amber-500', 'fallback' => $isRtl ? 'الفوائد السريرية' : 'Clinical Benefits'],
+              'sec3' => ['id' => 'accordion-usage', 'conf' => $sec3, 'icon' => 'fa-calendar-check text-[#2A8FC2]', 'fallback' => $isRtl ? 'بروتوكول الاستخدام' : 'Usage Protocol'],
+              'sec4' => ['id' => 'accordion-science', 'conf' => $sec4, 'icon' => 'fa-dna text-purple-500', 'fallback' => $isRtl ? 'الآلية العلمية' : 'Cellular Science'],
+              'sec5' => ['id' => 'accordion-safety', 'conf' => $sec5, 'icon' => 'fa-shield-halved text-emerald-600', 'fallback' => $isRtl ? 'السلامة والتحذيرات' : 'Safety & Warnings'],
+              'sec6' => ['id' => 'accordion-specs', 'conf' => $sec6, 'icon' => 'fa-certificate text-indigo-500', 'fallback' => $isRtl ? 'المواصفات والضمان' : 'Monograph & Specs'],
+            ];
+          @endphp
           <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none text-xs font-bold">
-            @if($sec1['is_visible'])
-            <button type="button" onclick="openAndScrollToAccordion('accordion-ingredients')" 
-              class="filter-tab-pill px-4 py-2 rounded-full border border-[#0A4F78]/20 text-[#031827] dark:text-[#F6F5EF] hover:border-[#0A4F78] transition-all shrink-0 flex items-center gap-2 cursor-pointer {{ $sec1['responsive_class'] }}">
-              <i class="fa-solid fa-flask-vial text-[#67B34A]"></i>
-              <span>{{ $sec1['title'] ?: ($isRtl ? 'المكونات الفعالة' : 'Active Compounds') }}</span>
-            </button>
-            @endif
-
-            @if($sec2['is_visible'])
-            <button type="button" onclick="openAndScrollToAccordion('accordion-benefits')" 
-              class="filter-tab-pill px-4 py-2 rounded-full border border-[#0A4F78]/20 text-[#031827] dark:text-[#F6F5EF] hover:border-[#0A4F78] transition-all shrink-0 flex items-center gap-2 cursor-pointer {{ $sec2['responsive_class'] }}">
-              <i class="fa-solid fa-bolt text-amber-500"></i>
-              <span>{{ $sec2['title'] ?: ($isRtl ? 'الفوائد السريرية' : 'Clinical Benefits') }}</span>
-            </button>
-            @endif
-
-            @if($sec3['is_visible'])
-            <button type="button" onclick="openAndScrollToAccordion('accordion-usage')" 
-              class="filter-tab-pill px-4 py-2 rounded-full border border-[#0A4F78]/20 text-[#031827] dark:text-[#F6F5EF] hover:border-[#0A4F78] transition-all shrink-0 flex items-center gap-2 cursor-pointer {{ $sec3['responsive_class'] }}">
-              <i class="fa-solid fa-calendar-check text-[#2A8FC2]"></i>
-              <span>{{ $sec3['title'] ?: ($isRtl ? 'بروتوكول الاستخدام' : 'Usage Protocol') }}</span>
-            </button>
-            @endif
-
-            @if($sec4['is_visible'])
-            <button type="button" onclick="openAndScrollToAccordion('accordion-science')" 
-              class="filter-tab-pill px-4 py-2 rounded-full border border-[#0A4F78]/20 text-[#031827] dark:text-[#F6F5EF] hover:border-[#0A4F78] transition-all shrink-0 flex items-center gap-2 cursor-pointer {{ $sec4['responsive_class'] }}">
-              <i class="fa-solid fa-dna text-purple-500"></i>
-              <span>{{ $sec4['title'] ?: ($isRtl ? 'الآلية العلمية' : 'Cellular Science') }}</span>
-            </button>
-            @endif
-
-            @if($sec5['is_visible'])
-            <button type="button" onclick="openAndScrollToAccordion('accordion-safety')" 
-              class="filter-tab-pill px-4 py-2 rounded-full border border-[#0A4F78]/20 text-[#031827] dark:text-[#F6F5EF] hover:border-[#0A4F78] transition-all shrink-0 flex items-center gap-2 cursor-pointer {{ $sec5['responsive_class'] }}">
-              <i class="fa-solid fa-shield-halved text-emerald-600"></i>
-              <span>{{ $sec5['title'] ?: ($isRtl ? 'السلامة والتحذيرات' : 'Safety & Warnings') }}</span>
-            </button>
-            @endif
-
-            @if($sec6['is_visible'])
-            <button type="button" onclick="openAndScrollToAccordion('accordion-specs')" 
-              class="filter-tab-pill px-4 py-2 rounded-full border border-[#0A4F78]/20 text-[#031827] dark:text-[#F6F5EF] hover:border-[#0A4F78] transition-all shrink-0 flex items-center gap-2 cursor-pointer {{ $sec6['responsive_class'] }}">
-              <i class="fa-solid fa-certificate text-indigo-500"></i>
-              <span>{{ $sec6['title'] ?: ($isRtl ? 'المواصفات والضمان' : 'Monograph & Specs') }}</span>
-            </button>
-            @endif
+            @foreach($dossierOrder as $pillKey)
+              @if(isset($pillMetaMap[$pillKey]) && !empty($pillMetaMap[$pillKey]['conf']['is_visible']))
+                @php $pm = $pillMetaMap[$pillKey]; @endphp
+                <button type="button" onclick="openAndScrollToAccordion('{{ $pm['id'] }}', this)" 
+                  class="filter-tab-pill px-4 py-2 rounded-full border border-[#0A4F78]/20 text-[#031827] dark:text-[#F6F5EF] hover:border-[#0A4F78] transition-all shrink-0 flex items-center gap-2 cursor-pointer {{ $pm['conf']['responsive_class'] }}">
+                  <i class="fa-solid {{ $pm['icon'] }}"></i>
+                  <span>{{ $pm['conf']['title'] ?: $pm['fallback'] }}</span>
+                </button>
+              @endif
+            @endforeach
           </div>
 
-          <!-- THE 6 COLLAPSIBLE ACCORDION ITEMS -->
+          <!-- THE 6 COLLAPSIBLE ACCORDION ITEMS (Dynamic Order) -->
           <div class="space-y-4">
-            
+            @foreach($dossierOrder as $secKey)
+
+            @if($secKey === 'sec1' && $sec1['is_visible'])
             <!-- 1. ACCORDION: ACTIVE BIO-COMPOUNDS & INGREDIENTS -->
-            @if($sec1['is_visible'])
             <div id="accordion-ingredients" class="bz-collapsible-item {{ $sec1['default_open'] ? 'is-open' : '' }} {{ $sec1['responsive_class'] }} rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 transition-all duration-300 overflow-hidden">
               <button type="button" onclick="toggleProductDetailItem('accordion-ingredients')" 
                 class="w-full p-5 sm:p-7 flex justify-between items-center text-left rtl:text-right cursor-pointer select-none group">
@@ -755,18 +830,21 @@
                   </div>
                   <div>
                     <div class="flex items-center gap-2 flex-wrap mb-1">
-                      <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#67B34A]/15 text-[#67B34A] font-extrabold">SECTION 01</span>
+                      <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#67B34A]/15 text-[#67B34A] font-extrabold">{{ $sec1['section_tag'] }}</span>
                       <span class="text-[11px] font-bold text-[#031827]/60 dark:text-[#F6F5EF]/60 uppercase tracking-widest">{{ $sec1['badge'] }}</span>
                     </div>
                     <h3 class="text-lg sm:text-xl font-black text-[#031827] dark:text-[#F6F5EF]">
                       {{ $sec1['title'] }}
                     </h3>
+                    @if(!empty($sec1['subtitle']))
+                      <p class="text-xs text-[#031827]/65 dark:text-[#F6F5EF]/65 mt-0.5">{{ $sec1['subtitle'] }}</p>
+                    @endif
                   </div>
                 </div>
 
                 <div class="flex items-center gap-3">
                   <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-[#0A4F78]/10 text-[#0A4F78] dark:bg-[#2A8FC2]/15 dark:text-[#2A8FC2] text-xs font-bold font-mono">
-                    {{ count($ingredientsList) }} {{ $isRtl ? 'مركبات نشطة' : 'Bio-Actives' }}
+                    {{ count($ingredientsList) }} {{ $sec1['pill_count_label'] }}
                   </span>
                   <span class="bz-chevron-icon w-8 h-8 rounded-full bg-[#0A4F78]/5 dark:bg-white/5 flex items-center justify-center text-sm text-[#0A4F78] dark:text-[#2A8FC2]">
                     <i class="fa-solid fa-chevron-down"></i>
@@ -791,9 +869,9 @@
                     </div>
                   @else
                     <p class="text-xs sm:text-sm text-[#031827]/75 dark:text-[#F6F5EF]/75 leading-relaxed font-medium">
-                      {{ $isRtl 
+                      {{ $sec1['intro'] ?: ($isRtl 
                           ? 'تخضع جميع المواد الفعالة في هذه التركيبة لمعايرة مخبرية دقيقة وفق دستور الأدوية العالمي، لضمان أعلى توافر حيوي وامتصاص خلوي دون أي شوائب اصطناعية.'
-                          : 'Every active bio-compound in this formulation is calibrated to therapeutic clinical thresholds using triple third-party HPLC verification, guaranteeing maximum cellular uptake and batch-to-batch consistency.' }}
+                          : 'Every active bio-compound in this formulation is calibrated to therapeutic clinical thresholds using triple third-party HPLC verification, guaranteeing maximum cellular uptake and batch-to-batch consistency.') }}
                     </p>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -818,27 +896,41 @@
                           </p>
                           <div class="pt-2 border-t border-[#0A4F78]/10 flex items-center justify-between text-[10px] text-[#0A4F78] dark:text-[#2A8FC2] font-mono">
                             <span><i class="fa-solid fa-seedling mr-1 ml-1 text-[#67B34A]"></i> {{ $ingOrigin }}</span>
-                            <span>99%+ PURE</span>
+                            <span>{{ $sec1['purity_tag'] }}</span>
                           </div>
                         </div>
                       @endforeach
                     </div>
 
                     <!-- Quality Standards Badges -->
+                    @php
+                      $sec1QualityBadges = !empty($sec1['quality_badges_customized'])
+                        ? ($sec1['quality_badges'] ?? [])
+                        : (!empty($sec1['quality_badges']) ? $sec1['quality_badges'] : [
+                            ['icon' => 'fa-check-double', 'text_en' => 'Triple HPLC Assayed', 'text_ar' => 'فحص HPLC ثلاثي'],
+                            ['icon' => 'fa-shield-virus', 'text_en' => 'Heavy Metal Screened', 'text_ar' => 'خالٍ من الملوثات والسموم'],
+                            ['icon' => 'fa-dna', 'text_en' => '100% Non-GMO & Vegan', 'text_ar' => 'نباتي غير معدل وراثياً'],
+                            ['icon' => 'fa-snowflake', 'text_en' => 'Nitrogen Flushed', 'text_ar' => 'معبأ بتقنية حفظ النيتروجين'],
+                          ]);
+                    @endphp
+                    @if(!empty($sec1QualityBadges))
                     <div class="p-4 rounded-2xl bg-[#0A4F78]/5 dark:bg-white/5 border border-[#0A4F78]/10 flex flex-wrap gap-4 items-center justify-around text-xs font-bold text-[#0A4F78] dark:text-[#2A8FC2]">
-                      <span><i class="fa-solid fa-check-double text-[#67B34A] mr-1.5 ml-1.5"></i> {{ $isRtl ? 'فحص HPLC ثلاثي' : 'Triple HPLC Assayed' }}</span>
-                      <span><i class="fa-solid fa-shield-virus text-[#67B34A] mr-1.5 ml-1.5"></i> {{ $isRtl ? 'خالٍ من الملوثات والسموم' : 'Heavy Metal Screened' }}</span>
-                      <span><i class="fa-solid fa-dna text-[#67B34A] mr-1.5 ml-1.5"></i> {{ $isRtl ? 'نباتي غير معدل وراثياً' : '100% Non-GMO & Vegan' }}</span>
-                      <span><i class="fa-solid fa-snowflake text-[#67B34A] mr-1.5 ml-1.5"></i> {{ $isRtl ? 'معبأ بتقنية حفظ النيتروجين' : 'Nitrogen Flushed' }}</span>
+                      @foreach($sec1QualityBadges as $qb)
+                        @php $qbText = $isRtl ? ($qb['text_ar'] ?? $qb['text_en'] ?? '') : ($qb['text_en'] ?? $qb['text_ar'] ?? ''); @endphp
+                        @if(!empty($qbText))
+                          <span><i class="fa-solid {{ $qb['icon'] ?? 'fa-check-double' }} text-[#67B34A] mr-1.5 ml-1.5"></i> {{ $qbText }}</span>
+                        @endif
+                      @endforeach
                     </div>
+                    @endif
                   @endif
                 </div>
               </div>
             </div>
             @endif
 
+            @if($secKey === 'sec2' && $sec2['is_visible'])
             <!-- 2. ACCORDION: CLINICAL BENEFITS & TIMELINE -->
-            @if($sec2['is_visible'])
             <div id="accordion-benefits" class="bz-collapsible-item {{ $sec2['default_open'] ? 'is-open' : '' }} {{ $sec2['responsive_class'] }} rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 transition-all duration-300 overflow-hidden">
               <button type="button" onclick="toggleProductDetailItem('accordion-benefits')" 
                 class="w-full p-5 sm:p-7 flex justify-between items-center text-left rtl:text-right cursor-pointer select-none group">
@@ -848,18 +940,21 @@
                   </div>
                   <div>
                     <div class="flex items-center gap-2 flex-wrap mb-1">
-                      <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 font-extrabold">SECTION 02</span>
+                      <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 font-extrabold">{{ $sec2['section_tag'] }}</span>
                       <span class="text-[11px] font-bold text-[#031827]/60 dark:text-[#F6F5EF]/60 uppercase tracking-widest">{{ $sec2['badge'] }}</span>
                     </div>
                     <h3 class="text-lg sm:text-xl font-black text-[#031827] dark:text-[#F6F5EF]">
                       {{ $sec2['title'] }}
                     </h3>
+                    @if(!empty($sec2['subtitle']))
+                      <p class="text-xs text-[#031827]/65 dark:text-[#F6F5EF]/65 mt-0.5">{{ $sec2['subtitle'] }}</p>
+                    @endif
                   </div>
                 </div>
 
                 <div class="flex items-center gap-3">
                   <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs font-bold font-mono">
-                    {{ count($benefitsList) }} {{ $isRtl ? 'محاور رئيسية' : 'Core Outcomes' }}
+                    {{ count($activeBenefits) }} {{ $sec2['pill_count_label'] }}
                   </span>
                   <span class="bz-chevron-icon w-8 h-8 rounded-full bg-[#0A4F78]/5 dark:bg-white/5 flex items-center justify-center text-sm text-[#0A4F78] dark:text-[#2A8FC2]">
                     <i class="fa-solid fa-chevron-down"></i>
@@ -884,41 +979,68 @@
                     </div>
                   @else
                     @php
-                      $activeBenefits = [];
-                      if (!empty($sec2['benefits']) && is_array($sec2['benefits'])) {
-                        foreach ($sec2['benefits'] as $b) {
-                          $bVal = is_array($b) ? ($isRtl ? ($b['text_ar'] ?? $b['text_en'] ?? '') : ($b['text_en'] ?? $b['text_ar'] ?? '')) : (string)$b;
-                          if (!empty($bVal)) $activeBenefits[] = $bVal;
-                        }
-                      }
-                      if (empty($activeBenefits)) {
-                        $activeBenefits = $benefitsList;
-                      }
-
-                      $activePhases = !empty($sec2['phases']) && is_array($sec2['phases']) ? $sec2['phases'] : [
-                        [
-                          'phase_label' => $isRtl ? 'المرحلة 1 · اليوم 1 إلى 7' : 'Phase 1 · Days 1–7',
-                          'title_en' => 'Acute Perfusion & Alertness',
-                          'title_ar' => 'الاستجابة الخلوية الفورية',
-                          'description_en' => 'Immediate microcirculation enhancement and neural stamina without nervous system crash.',
-                          'description_ar' => 'تحسين تدفق الدم الدماغي، رفع مستوى اليقظة، وتحييد بوادر الإجهاد الذهني اليومي.'
-                        ],
-                        [
-                          'phase_label' => $isRtl ? 'المرحلة 2 · اليوم 14 إلى 30' : 'Phase 2 · Days 14–30',
-                          'title_en' => 'Synaptic Consolidation',
-                          'title_ar' => 'تجدد المشابك العصبية',
-                          'description_en' => 'Elevated BDNF growth signaling and sustained neurotransmitter balance for cognitive resilience.',
-                          'description_ar' => 'تحفيز إشارات BDNF، استقرار غشاء الخلايا الفسفوليبيدي، وزيادة كفاءة الذاكرة العاملة.'
-                        ],
-                        [
-                          'phase_label' => $isRtl ? 'المرحلة 3 · اليوم 60 فما فوق' : 'Phase 3 · Days 60+',
-                          'title_en' => 'Deep Cellular Longevity',
-                          'title_ar' => 'حماية طول العمر الخلوي',
-                          'description_en' => 'Mitochondrial resilience and ongoing genomic stability supporting lifelong cognitive health.',
-                          'description_ar' => 'حماية شاملة للميتوكوندريا، ودعم صحة الأوعية الدموية ومرونة الأداء الدماغي الممتد.'
-                        ],
-                      ];
+                      $activePhases = !empty($sec2['phases_customized'])
+                        ? ($sec2['phases'] ?? [])
+                        : (!empty($sec2['phases']) && is_array($sec2['phases']) ? $sec2['phases'] : [
+                          [
+                            'phase_label_en' => 'Phase 1 · Days 1–7',
+                            'phase_label_ar' => 'المرحلة 1 · اليوم 1 إلى 7',
+                            'title_en' => 'Acute Perfusion & Alertness',
+                            'title_ar' => 'الاستجابة الخلوية الفورية',
+                            'description_en' => 'Immediate microcirculation enhancement and neural stamina without nervous system crash.',
+                            'description_ar' => 'تحسين تدفق الدم الدماغي، رفع مستوى اليقظة، وتحييد بوادر الإجهاد الذهني اليومي.'
+                          ],
+                          [
+                            'phase_label_en' => 'Phase 2 · Days 14–30',
+                            'phase_label_ar' => 'المرحلة 2 · اليوم 14 إلى 30',
+                            'title_en' => 'Synaptic Consolidation',
+                            'title_ar' => 'تجدد المشابك العصبية',
+                            'description_en' => 'Elevated BDNF growth signaling and sustained neurotransmitter balance for cognitive resilience.',
+                            'description_ar' => 'تحفيز إشارات BDNF، استقرار غشاء الخلايا الفسفوليبيدي، وزيادة كفاءة الذاكرة العاملة.'
+                          ],
+                          [
+                            'phase_label_en' => 'Phase 3 · Days 60+',
+                            'phase_label_ar' => 'المرحلة 3 · اليوم 60 فما فوق',
+                            'title_en' => 'Deep Cellular Longevity',
+                            'title_ar' => 'حماية طول العمر الخلوي',
+                            'description_en' => 'Mitochondrial resilience and ongoing genomic stability supporting lifelong cognitive health.',
+                            'description_ar' => 'حماية شاملة للميتوكوندريا، ودعم صحة الأوعية الدموية ومرونة الأداء الدماغي الممتد.'
+                          ],
+                        ]);
                     @endphp
+
+                    @if(!empty($sec2['intro']))
+                      <p class="text-xs sm:text-sm text-[#031827]/75 dark:text-[#F6F5EF]/75 leading-relaxed font-medium">
+                        {{ $sec2['intro'] }}
+                      </p>
+                    @endif
+
+                    @if(!empty($sec2['items']) && is_array($sec2['items']))
+                      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        @foreach($sec2['items'] as $bm)
+                          @php
+                            $bmTitle = $isRtl ? ($bm['title_ar'] ?? $bm['title_en'] ?? '') : ($bm['title_en'] ?? $bm['title_ar'] ?? '');
+                            $bmDesc = $isRtl ? ($bm['description_ar'] ?? $bm['description_en'] ?? '') : ($bm['description_en'] ?? $bm['description_ar'] ?? '');
+                          @endphp
+                          @if(!empty($bmTitle))
+                            <div class="p-4 rounded-2xl bg-amber-500/5 dark:bg-[#031827] border border-amber-500/20 space-y-1.5">
+                              <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-black text-[#031827] dark:text-white flex items-center gap-2">
+                                  <i class="fa-solid {{ $bm['icon'] ?? 'fa-heart-pulse' }} text-amber-500"></i>
+                                  <span>{{ $bmTitle }}</span>
+                                </span>
+                                @if(!empty($bm['metric']))
+                                  <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[10px] font-mono font-black">{{ $bm['metric'] }}</span>
+                                @endif
+                              </div>
+                              @if(!empty($bmDesc))
+                                <p class="text-[11px] text-[#031827]/70 dark:text-[#F6F5EF]/70 leading-relaxed">{{ $bmDesc }}</p>
+                              @endif
+                            </div>
+                          @endif
+                        @endforeach
+                      </div>
+                    @endif
 
                     <!-- Bullet list of clinical outcomes -->
                     <div class="space-y-3">
@@ -935,14 +1057,17 @@
                     </div>
 
                     <!-- 3-Phase Cumulative Timeline -->
+                    @if(!empty($activePhases))
                     <div class="space-y-3 pt-2">
                       <span class="text-xs font-extrabold uppercase tracking-widest text-[#0A4F78] dark:text-[#2A8FC2] block">
-                        {{ $isRtl ? 'مراحل التراكم الحيوي واستجابة الجسم:' : 'Progressive Biological Timeline:' }}
+                        {{ $sec2['timeline_heading'] }}
                       </span>
                       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         @foreach($activePhases as $phIdx => $phase)
                           @php
-                            $phLabel = $phase['phase_label'] ?? ('Phase ' . ($phIdx + 1));
+                            $phLabel = $isRtl
+                              ? ($phase['phase_label_ar'] ?? $phase['phase_label'] ?? $phase['phase_label_en'] ?? ('المرحلة ' . ($phIdx + 1)))
+                              : ($phase['phase_label_en'] ?? $phase['phase_label'] ?? $phase['phase_label_ar'] ?? ('Phase ' . ($phIdx + 1)));
                             $phTitle = $isRtl ? ($phase['title_ar'] ?? $phase['title_en'] ?? '') : ($phase['title_en'] ?? $phase['title_ar'] ?? '');
                             $phDesc = $isRtl ? ($phase['description_ar'] ?? $phase['description_en'] ?? '') : ($phase['description_en'] ?? $phase['description_ar'] ?? '');
                             $phColors = ['text-[#67B34A]', 'text-[#2A8FC2]', 'text-[#0A4F78] dark:text-[#67B34A]'];
@@ -958,14 +1083,15 @@
                         @endforeach
                       </div>
                     </div>
+                    @endif
                   @endif
                 </div>
               </div>
             </div>
             @endif
 
+            @if($secKey === 'sec3' && $sec3['is_visible'])
             <!-- 3. ACCORDION: PROTOCOL & USAGE INSTRUCTIONS -->
-            @if($sec3['is_visible'])
             <div id="accordion-usage" class="bz-collapsible-item {{ $sec3['default_open'] ? 'is-open' : '' }} {{ $sec3['responsive_class'] }} rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 transition-all duration-300 overflow-hidden">
               <button type="button" onclick="toggleProductDetailItem('accordion-usage')" 
                 class="w-full p-5 sm:p-7 flex justify-between items-center text-left rtl:text-right cursor-pointer select-none group">
@@ -975,12 +1101,15 @@
                   </div>
                   <div>
                     <div class="flex items-center gap-2 flex-wrap mb-1">
-                      <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#2A8FC2]/15 text-[#2A8FC2] font-extrabold">SECTION 03</span>
+                      <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#2A8FC2]/15 text-[#2A8FC2] font-extrabold">{{ $sec3['section_tag'] }}</span>
                       <span class="text-[11px] font-bold text-[#031827]/60 dark:text-[#F6F5EF]/60 uppercase tracking-widest">{{ $sec3['badge'] }}</span>
                     </div>
                     <h3 class="text-lg sm:text-xl font-black text-[#031827] dark:text-[#F6F5EF]">
                       {{ $sec3['title'] }}
                     </h3>
+                    @if(!empty($sec3['subtitle']))
+                      <p class="text-xs text-[#031827]/65 dark:text-[#F6F5EF]/65 mt-0.5">{{ $sec3['subtitle'] }}</p>
+                    @endif
                   </div>
                 </div>
 
@@ -1012,21 +1141,23 @@
                   @else
                     <div class="p-4 sm:p-6 rounded-2xl bg-[#0A4F78]/5 dark:bg-[#031827] border-inline-start-4 border-primary space-y-2">
                       <span class="text-xs font-extrabold uppercase tracking-wider text-[#0A4F78] dark:text-[#2A8FC2] block">
-                        <i class="fa-solid fa-circle-info mr-1 ml-1"></i> {{ $isRtl ? 'الإرشاد السريري المباشر:' : 'Primary Administration Directive:' }}
+                        <i class="fa-solid fa-circle-info mr-1 ml-1"></i> {{ $sec3['directive_label'] }}
                       </span>
                       <p class="text-xs sm:text-sm text-[#031827] dark:text-[#F6F5EF] font-medium leading-relaxed">
-                        {{ $sec3['primary_directive'] ?: $usageText }}
+                        {{ $resolvedDirectiveText }}
                       </p>
                     </div>
 
                     <!-- Visual Protocol Cards -->
                     @php
-                      $activeProtocolCards = !empty($sec3['cards']) && is_array($sec3['cards']) ? $sec3['cards'] : [
-                        ['icon' => 'fa-sun', 'title_en' => '1. Timing', 'title_ar' => '1. التوقيت اليومي', 'description_en' => 'Administer each morning to harmonize with your natural circadian cortisol curve.', 'description_ar' => 'يُفضل تناوله صباحاً ليتزامن مع إيقاع الساعة البيولوجية للجسم.'],
-                        ['icon' => 'fa-glass-water', 'title_en' => '2. Hydration', 'title_ar' => '2. السائل الناقل', 'description_en' => '250ml mineralized water facilitates rapid gastro-resistant dissolution.', 'description_ar' => '250 مل من الماء النقي لتسريع ذوبان الكبسولة المعوية النباتية.'],
-                        ['icon' => 'fa-bottle-droplet', 'title_en' => '3. Lipid Synergy', 'title_ar' => '3. تعزيز الامتصاص', 'description_en' => 'Ingesting with healthy fats boosts lipophilic flavonoid bioavailability by up to 300%.', 'description_ar' => 'تناوله مع زيت الزيتون البكر الممتاز يضاعف امتصاص مضادات الأكسدة.'],
-                        ['icon' => 'fa-repeat', 'title_en' => '4. Regularity', 'title_ar' => '4. الاستمرارية', 'description_en' => 'Zero tolerance buildup or dependency. Engineered for uninterrupted daily longevity.', 'description_ar' => 'لا يسبب الإدمان أو الاعتمادية، ومصمم للاستخدام اليومي المستمر بأمان.'],
-                      ];
+                      $activeProtocolCards = !empty($sec3['cards_customized'])
+                        ? ($sec3['cards'] ?? [])
+                        : (!empty($sec3['cards']) && is_array($sec3['cards']) ? $sec3['cards'] : [
+                          ['icon' => 'fa-sun', 'title_en' => '1. Timing', 'title_ar' => '1. التوقيت اليومي', 'description_en' => 'Administer each morning to harmonize with your natural circadian cortisol curve.', 'description_ar' => 'يُفضل تناوله صباحاً ليتزامن مع إيقاع الساعة البيولوجية للجسم.'],
+                          ['icon' => 'fa-glass-water', 'title_en' => '2. Hydration', 'title_ar' => '2. السائل الناقل', 'description_en' => '250ml mineralized water facilitates rapid gastro-resistant dissolution.', 'description_ar' => '250 مل من الماء النقي لتسريع ذوبان الكبسولة المعوية النباتية.'],
+                          ['icon' => 'fa-bottle-droplet', 'title_en' => '3. Lipid Synergy', 'title_ar' => '3. تعزيز الامتصاص', 'description_en' => 'Ingesting with healthy fats boosts lipophilic flavonoid bioavailability by up to 300%.', 'description_ar' => 'تناوله مع زيت الزيتون البكر الممتاز يضاعف امتصاص مضادات الأكسدة.'],
+                          ['icon' => 'fa-repeat', 'title_en' => '4. Regularity', 'title_ar' => '4. الاستمرارية', 'description_en' => 'Zero tolerance buildup or dependency. Engineered for uninterrupted daily longevity.', 'description_ar' => 'لا يسبب الإدمان أو الاعتمادية، ومصمم للاستخدام اليومي المستمر بأمان.'],
+                        ]);
                       $cardColorThemes = [
                         0 => ['bg' => 'bg-[#67B34A]/15', 'text' => 'text-[#67B34A]'],
                         1 => ['bg' => 'bg-[#2A8FC2]/15', 'text' => 'text-[#2A8FC2]'],
@@ -1034,6 +1165,7 @@
                         3 => ['bg' => 'bg-purple-500/15', 'text' => 'text-purple-500'],
                       ];
                     @endphp
+                    @if(!empty($activeProtocolCards))
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                       @foreach($activeProtocolCards as $cIdx => $card)
                         @php
@@ -1053,14 +1185,15 @@
                         </div>
                       @endforeach
                     </div>
+                    @endif
                   @endif
                 </div>
               </div>
             </div>
             @endif
 
+            @if($secKey === 'sec4' && $sec4['is_visible'])
             <!-- 4. ACCORDION: CELLULAR SCIENCE & PHARMACOKINETICS -->
-            @if($sec4['is_visible'])
             <div id="accordion-science" class="bz-collapsible-item {{ $sec4['default_open'] ? 'is-open' : '' }} {{ $sec4['responsive_class'] }} rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 transition-all duration-300 overflow-hidden">
               <button type="button" onclick="toggleProductDetailItem('accordion-science')" 
                 class="w-full p-5 sm:p-7 flex justify-between items-center text-left rtl:text-right cursor-pointer select-none group">
@@ -1070,18 +1203,21 @@
                   </div>
                   <div>
                     <div class="flex items-center gap-2 flex-wrap mb-1">
-                      <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-purple-500/15 text-purple-600 dark:text-purple-400 font-extrabold">SECTION 04</span>
+                      <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-purple-500/15 text-purple-600 dark:text-purple-400 font-extrabold">{{ $sec4['section_tag'] }}</span>
                       <span class="text-[11px] font-bold text-[#031827]/60 dark:text-[#F6F5EF]/60 uppercase tracking-widest">{{ $sec4['badge'] }}</span>
                     </div>
                     <h3 class="text-lg sm:text-xl font-black text-[#031827] dark:text-[#F6F5EF]">
                       {{ $sec4['title'] }}
                     </h3>
+                    @if(!empty($sec4['subtitle']))
+                      <p class="text-xs text-[#031827]/65 dark:text-[#F6F5EF]/65 mt-0.5">{{ $sec4['subtitle'] }}</p>
+                    @endif
                   </div>
                 </div>
 
                 <div class="flex items-center gap-3">
                   <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 text-xs font-bold font-mono">
-                    {{ $isRtl ? 'مسارات حيوية دقيقة' : 'Precision Pathways' }}
+                    {{ $sec4['pill_label'] }}
                   </span>
                   <span class="bz-chevron-icon w-8 h-8 rounded-full bg-[#0A4F78]/5 dark:bg-white/5 flex items-center justify-center text-sm text-[#0A4F78] dark:text-[#2A8FC2]">
                     <i class="fa-solid fa-chevron-down"></i>
@@ -1107,27 +1243,36 @@
                   @else
                     <div class="space-y-4">
                       <p class="text-xs sm:text-sm text-[#031827]/85 dark:text-[#F6F5EF]/85 leading-relaxed font-medium">
-                        {{ $sec4['mechanism'] ?: $clinicalMechanism }}
+                        {{ $clinicalMechanism }}
                       </p>
 
+                      @if(!empty($sec4['diagram_image']))
+                        <div class="rounded-2xl overflow-hidden border border-[#0A4F78]/15 bg-[#F6F5EF] dark:bg-[#031827] p-3">
+                          <img src="{{ \App\Models\Product::normalizeUrl($sec4['diagram_image']) }}" alt="{{ $sec4['title'] }}" loading="lazy" decoding="async" class="w-full max-h-96 object-contain rounded-xl mx-auto">
+                        </div>
+                      @endif
+
                       @php
-                        $activePathways = !empty($sec4['pathways']) && is_array($sec4['pathways']) ? $sec4['pathways'] : [
-                          [
-                            'icon' => 'fa-microchip',
-                            'title_en' => 'Blood-Brain Barrier (BBB) Kinetics:',
-                            'title_ar' => 'نفاذية الحاجز الدموي الدماغي (BBB):',
-                            'description_en' => 'Phospholipid-conjugated carriers enable efficient transport across the blood-brain barrier for localized neuronal receptor binding.',
-                            'description_ar' => 'مركبات الفسفوليبيد المرفقة تمكن الجزيئات الحيوية من عبور الحاجز الدموي الدماغي بكفاءة، مما يوفر تركيزاً نشطاً داخل المشابك العصبية دون فقدان هضمي.'
-                          ],
-                          [
-                            'icon' => 'fa-atom',
-                            'title_en' => 'Mitochondrial Redox Equilibrium:',
-                            'title_ar' => 'حماية ميتوكوندريا الخلية والتنفس الهوائي:',
-                            'description_en' => 'Sustains electron transport chain integrity (Complexes I & III), shielding mitochondrial DNA from premature senescence.',
-                            'description_ar' => 'يحمي الإنزيم المساعد CoQ10 وسلسلة مضادات الأكسدة المعقدة من تسرب الإلكترونات والإجهاد التأكسدي، مما يعزز عمر الخلية وقدرتها الإنتاجية.'
-                          ]
-                        ];
+                        $activePathways = !empty($sec4['pathways_customized'])
+                          ? ($sec4['pathways'] ?? [])
+                          : (!empty($sec4['pathways']) && is_array($sec4['pathways']) ? $sec4['pathways'] : [
+                            [
+                              'icon' => 'fa-microchip',
+                              'title_en' => 'Blood-Brain Barrier (BBB) Kinetics:',
+                              'title_ar' => 'نفاذية الحاجز الدموي الدماغي (BBB):',
+                              'description_en' => 'Phospholipid-conjugated carriers enable efficient transport across the blood-brain barrier for localized neuronal receptor binding.',
+                              'description_ar' => 'مركبات الفسفوليبيد المرفقة تمكن الجزيئات الحيوية من عبور الحاجز الدموي الدماغي بكفاءة، مما يوفر تركيزاً نشطاً داخل المشابك العصبية دون فقدان هضمي.'
+                            ],
+                            [
+                              'icon' => 'fa-atom',
+                              'title_en' => 'Mitochondrial Redox Equilibrium:',
+                              'title_ar' => 'حماية ميتوكوندريا الخلية والتنفس الهوائي:',
+                              'description_en' => 'Sustains electron transport chain integrity (Complexes I & III), shielding mitochondrial DNA from premature senescence.',
+                              'description_ar' => 'يحمي الإنزيم المساعد CoQ10 وسلسلة مضادات الأكسدة المعقدة من تسرب الإلكترونات والإجهاد التأكسدي، مما يعزز عمر الخلية وقدرتها الإنتاجية.'
+                            ]
+                          ]);
                       @endphp
+                      @if(!empty($activePathways))
                       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                         @foreach($activePathways as $pwIdx => $pw)
                           @php
@@ -1146,6 +1291,7 @@
                           </div>
                         @endforeach
                       </div>
+                      @endif
 
                       @php
                         $defaultNote = $isRtl 
@@ -1168,8 +1314,8 @@
             </div>
             @endif
 
+            @if($secKey === 'sec5' && $sec5['is_visible'])
             <!-- 5. ACCORDION: SAFETY, WARNINGS & QUALITY CONTROLS -->
-            @if($sec5['is_visible'])
             <div id="accordion-safety" class="bz-collapsible-item {{ $sec5['default_open'] ? 'is-open' : '' }} {{ $sec5['responsive_class'] }} rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 transition-all duration-300 overflow-hidden">
               <button type="button" onclick="toggleProductDetailItem('accordion-safety')" 
                 class="w-full p-5 sm:p-7 flex justify-between items-center text-left rtl:text-right cursor-pointer select-none group">
@@ -1179,18 +1325,21 @@
                   </div>
                   <div>
                     <div class="flex items-center gap-2 flex-wrap mb-1">
-                      <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-extrabold">SECTION 05</span>
+                      <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-extrabold">{{ $sec5['section_tag'] }}</span>
                       <span class="text-[11px] font-bold text-[#031827]/60 dark:text-[#F6F5EF]/60 uppercase tracking-widest">{{ $sec5['badge'] }}</span>
                     </div>
                     <h3 class="text-lg sm:text-xl font-black text-[#031827] dark:text-[#F6F5EF]">
                       {{ $sec5['title'] }}
                     </h3>
+                    @if(!empty($sec5['subtitle']))
+                      <p class="text-xs text-[#031827]/65 dark:text-[#F6F5EF]/65 mt-0.5">{{ $sec5['subtitle'] }}</p>
+                    @endif
                   </div>
                 </div>
 
                 <div class="flex items-center gap-3">
                   <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-bold font-mono">
-                    {{ $isRtl ? 'معايير أمان معتمدة' : 'cGMP Verified' }}
+                    {{ $sec5['pill_label'] }}
                   </span>
                   <span class="bz-chevron-icon w-8 h-8 rounded-full bg-[#0A4F78]/5 dark:bg-white/5 flex items-center justify-center text-sm text-[#0A4F78] dark:text-[#2A8FC2]">
                     <i class="fa-solid fa-chevron-down"></i>
@@ -1218,22 +1367,38 @@
                     <div class="p-4 sm:p-5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-900 dark:text-amber-200 space-y-2">
                       <div class="flex items-center gap-2 text-xs font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wider">
                         <i class="fa-solid fa-triangle-exclamation"></i>
-                        <span>{{ $isRtl ? 'تنبيه سريري وإرشادات الحفظ:' : 'Medical Advisory & Precautions:' }}</span>
+                        <span>{{ $sec5['warning_box_title'] }}</span>
                       </div>
                       <p class="text-xs leading-relaxed">
-                        {{ $sec5['warnings'] ?: $warningsText }}
+                        {{ $warningsText }}
                       </p>
                     </div>
 
+                    @if(!empty($contraindicationsText))
+                    <!-- Rose Contraindications & Allergens Box -->
+                    <div class="p-4 sm:p-5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-900 dark:text-rose-200 space-y-2">
+                      <div class="flex items-center gap-2 text-xs font-bold text-rose-700 dark:text-rose-400 uppercase tracking-wider">
+                        <i class="fa-solid fa-ban"></i>
+                        <span>{{ $sec5['contraindications_title'] }}</span>
+                      </div>
+                      <p class="text-xs leading-relaxed">
+                        {{ $contraindicationsText }}
+                      </p>
+                    </div>
+                    @endif
+
                     <!-- Allergen & Purity Grid -->
                     @php
-                      $activePurityBadges = !empty($sec5['purity_badges']) && is_array($sec5['purity_badges']) ? $sec5['purity_badges'] : [
-                        ['icon' => 'fa-ban', 'text_en' => 'Gluten-Free', 'text_ar' => 'خالٍ من الجلوتين'],
-                        ['icon' => 'fa-leaf', 'text_en' => 'Soy-Free', 'text_ar' => 'خالٍ من الصويا'],
-                        ['icon' => 'fa-droplet-slash', 'text_en' => '100% Vegan', 'text_ar' => 'خالٍ من المشتقات الحيوانية'],
-                        ['icon' => 'fa-flask', 'text_en' => 'No Preservatives', 'text_ar' => 'دون مواد حافظة'],
-                      ];
+                      $activePurityBadges = !empty($sec5['purity_badges_customized'])
+                        ? ($sec5['purity_badges'] ?? [])
+                        : (!empty($sec5['purity_badges']) && is_array($sec5['purity_badges']) ? $sec5['purity_badges'] : [
+                          ['icon' => 'fa-ban', 'text_en' => 'Gluten-Free', 'text_ar' => 'خالٍ من الجلوتين'],
+                          ['icon' => 'fa-leaf', 'text_en' => 'Soy-Free', 'text_ar' => 'خالٍ من الصويا'],
+                          ['icon' => 'fa-droplet-slash', 'text_en' => '100% Vegan', 'text_ar' => 'خالٍ من المشتقات الحيوانية'],
+                          ['icon' => 'fa-flask', 'text_en' => 'No Preservatives', 'text_ar' => 'دون مواد حافظة'],
+                        ]);
                     @endphp
+                    @if(!empty($activePurityBadges))
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-xs font-bold">
                       @foreach($activePurityBadges as $pb)
                         @php
@@ -1246,14 +1411,15 @@
                         </div>
                       @endforeach
                     </div>
+                    @endif
                   @endif
                 </div>
               </div>
             </div>
             @endif
 
+            @if($secKey === 'sec6' && $sec6['is_visible'])
             <!-- 6. ACCORDION: CLINICAL MONOGRAPH & SUPPLY SPECIFICATIONS -->
-            @if($sec6['is_visible'])
             <div id="accordion-specs" class="bz-collapsible-item {{ $sec6['default_open'] ? 'is-open' : '' }} {{ $sec6['responsive_class'] }} rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 transition-all duration-300 overflow-hidden">
               <button type="button" onclick="toggleProductDetailItem('accordion-specs')" 
                 class="w-full p-5 sm:p-7 flex justify-between items-center text-left rtl:text-right cursor-pointer select-none group">
@@ -1263,18 +1429,21 @@
                   </div>
                   <div>
                     <div class="flex items-center gap-2 flex-wrap mb-1">
-                      <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 font-extrabold">SECTION 06</span>
+                      <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 font-extrabold">{{ $sec6['section_tag'] }}</span>
                       <span class="text-[11px] font-bold text-[#031827]/60 dark:text-[#F6F5EF]/60 uppercase tracking-widest">{{ $sec6['badge'] }}</span>
                     </div>
                     <h3 class="text-lg sm:text-xl font-black text-[#031827] dark:text-[#F6F5EF]">
                       {{ $sec6['title'] }}
                     </h3>
+                    @if(!empty($sec6['subtitle']))
+                      <p class="text-xs text-[#031827]/65 dark:text-[#F6F5EF]/65 mt-0.5">{{ $sec6['subtitle'] }}</p>
+                    @endif
                   </div>
                 </div>
 
                 <div class="flex items-center gap-3">
                   <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-bold font-mono">
-                    {{ $isRtl ? 'بيانات المنتج' : 'Technical Data' }}
+                    {{ $sec6['pill_label'] }}
                   </span>
                   <span class="bz-chevron-icon w-8 h-8 rounded-full bg-[#0A4F78]/5 dark:bg-white/5 flex items-center justify-center text-sm text-[#0A4F78] dark:text-[#2A8FC2]">
                     <i class="fa-solid fa-chevron-down"></i>
@@ -1327,26 +1496,32 @@
                       $specFacility = ($isRtl ? ($sec6Specs['facility_standards_ar'] ?? '') : ($sec6Specs['facility_standards_en'] ?? '')) ?: 'cGMP & FDA Registered';
                       $specMatrix = ($isRtl ? ($sec6Specs['delivery_matrix_ar'] ?? '') : ($sec6Specs['delivery_matrix_en'] ?? '')) ?: ($isRtl ? 'كبسولات نباتية معوية' : 'Enteric Veg Capsule');
                       $specShelf = ($isRtl ? ($sec6Specs['shelf_life_ar'] ?? '') : ($sec6Specs['shelf_life_en'] ?? '')) ?: ($isRtl ? '24 شهراً في العبوة المغلقة' : '24 Months Unopened');
+
+                      $lblSupply = ($isRtl ? ($sec6Specs['supply_volume_label_ar'] ?? '') : ($sec6Specs['supply_volume_label_en'] ?? '')) ?: ($isRtl ? 'حجم العبوة والجرعات:' : 'Supply Volume:');
+                      $lblSku = ($isRtl ? ($sec6Specs['sku_label_ar'] ?? '') : ($sec6Specs['sku_label_en'] ?? '')) ?: ($isRtl ? 'رمز المنتج SKU:' : 'Product SKU:');
+                      $lblFacility = ($isRtl ? ($sec6Specs['facility_standards_label_ar'] ?? '') : ($sec6Specs['facility_standards_label_en'] ?? '')) ?: ($isRtl ? 'جهة التصنيع المعتمدة:' : 'Facility Standards:');
+                      $lblMatrix = ($isRtl ? ($sec6Specs['delivery_matrix_label_ar'] ?? '') : ($sec6Specs['delivery_matrix_label_en'] ?? '')) ?: ($isRtl ? 'صيغة الكبسولة:' : 'Delivery Matrix:');
+                      $lblShelf = ($isRtl ? ($sec6Specs['shelf_life_label_ar'] ?? '') : ($sec6Specs['shelf_life_label_en'] ?? '')) ?: ($isRtl ? 'العمر التخزيني:' : 'Shelf Life Stability:');
                     @endphp
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs font-medium">
                       <div class="p-3.5 rounded-xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/15 flex justify-between items-center">
-                        <span class="text-[#031827]/70 dark:text-[#F6F5EF]/70">{{ $isRtl ? 'حجم العبوة والجرعات:' : 'Supply Volume:' }}</span>
+                        <span class="text-[#031827]/70 dark:text-[#F6F5EF]/70">{{ $lblSupply }}</span>
                         <span class="font-bold text-[#031827] dark:text-white">{{ $specSupply }}</span>
                       </div>
                       <div class="p-3.5 rounded-xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/15 flex justify-between items-center">
-                        <span class="text-[#031827]/70 dark:text-[#F6F5EF]/70">{{ $isRtl ? 'رمز المنتج SKU:' : 'Product SKU:' }}</span>
+                        <span class="text-[#031827]/70 dark:text-[#F6F5EF]/70">{{ $lblSku }}</span>
                         <span class="font-bold text-[#0A4F78] dark:text-[#2A8FC2] font-mono">{{ $pSku }}</span>
                       </div>
                       <div class="p-3.5 rounded-xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/15 flex justify-between items-center">
-                        <span class="text-[#031827]/70 dark:text-[#F6F5EF]/70">{{ $isRtl ? 'جهة التصنيع المعتمدة:' : 'Facility Standards:' }}</span>
+                        <span class="text-[#031827]/70 dark:text-[#F6F5EF]/70">{{ $lblFacility }}</span>
                         <span class="font-bold text-[#67B34A]">{{ $specFacility }}</span>
                       </div>
                       <div class="p-3.5 rounded-xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/15 flex justify-between items-center">
-                        <span class="text-[#031827]/70 dark:text-[#F6F5EF]/70">{{ $isRtl ? 'صيغة الكبسولة:' : 'Delivery Matrix:' }}</span>
+                        <span class="text-[#031827]/70 dark:text-[#F6F5EF]/70">{{ $lblMatrix }}</span>
                         <span class="font-bold text-[#031827] dark:text-white">{{ $specMatrix }}</span>
                       </div>
                       <div class="p-3.5 rounded-xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/15 flex justify-between items-center">
-                        <span class="text-[#031827]/70 dark:text-[#F6F5EF]/70">{{ $isRtl ? 'العمر التخزيني:' : 'Shelf Life Stability:' }}</span>
+                        <span class="text-[#031827]/70 dark:text-[#F6F5EF]/70">{{ $lblShelf }}</span>
                         <span class="font-bold text-[#031827] dark:text-white">{{ $specShelf }}</span>
                       </div>
                       <div class="p-3.5 rounded-xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/15 flex justify-between items-center">
@@ -1360,6 +1535,7 @@
             </div>
             @endif
 
+            @endforeach
           </div>
         </div>
         @endif
@@ -1368,6 +1544,7 @@
         <!-- CUSTOM MODULAR BLOCKS (FAQs, Rich Content, Features Grid)                 -->
         <!-- ========================================================================= -->
         @if(!empty($customBlocks))
+          @php $bzSanitizer = \App\Services\Product\ProductSectionSettingsService::getInstance(); @endphp
           <div class="space-y-8 pt-4">
             @foreach($customBlocks as $cb)
               @php
@@ -1378,25 +1555,41 @@
                 if (!$cbDesktop && !$cbMobile) { $cbVisible = false; }
                 elseif ($cbDesktop && !$cbMobile) { $cbResp = 'hidden md:block'; }
                 elseif (!$cbDesktop && $cbMobile) { $cbResp = 'block md:hidden'; }
-                $cbTitle = $isRtl && !empty($cb['title_ar']) ? $cb['title_ar'] : ($cb['title_en'] ?? '');
+                $cbTitle = $isRtl && !empty($cb['title_ar']) ? $cb['title_ar'] : ($cb['title_en'] ?? ($cb['title_ar'] ?? ''));
+                $cbSubtitle = $isRtl && !empty($cb['subtitle_ar']) ? $cb['subtitle_ar'] : ($cb['subtitle_en'] ?? ($cb['subtitle_ar'] ?? ''));
+                $cbType = $cb['type'] ?? 'faq';
+                $cbIcon = match($cbType) {
+                    'faq' => 'fa-circle-question',
+                    'features_grid' => 'fa-grid-2',
+                    default => 'fa-layer-group',
+                };
               @endphp
               @if($cbVisible && !empty($cbTitle))
                 <div class="rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 p-6 sm:p-8 space-y-4 shadow-sm {{ $cbResp }}">
                   <div class="flex items-center gap-3 pb-3 border-b border-[#0A4F78]/15">
-                    <span class="w-10 h-10 rounded-2xl bg-[#0A4F78]/10 text-[#0A4F78] dark:bg-[#2A8FC2]/15 dark:text-[#2A8FC2] flex items-center justify-center text-lg">
-                      <i class="fa-solid {{ ($cb['type'] ?? 'faq') === 'faq' ? 'fa-circle-question' : 'fa-layer-group' }}"></i>
+                    <span class="w-10 h-10 rounded-2xl bg-[#0A4F78]/10 text-[#0A4F78] dark:bg-[#2A8FC2]/15 dark:text-[#2A8FC2] flex items-center justify-center text-lg shrink-0">
+                      <i class="fa-solid {{ $cbIcon }}"></i>
                     </span>
-                    <h3 class="text-xl sm:text-2xl font-black text-[#031827] dark:text-[#F6F5EF] tracking-tight">
-                      {{ $cbTitle }}
-                    </h3>
+                    <div>
+                      <h3 class="text-xl sm:text-2xl font-black text-[#031827] dark:text-[#F6F5EF] tracking-tight">
+                        {{ $cbTitle }}
+                      </h3>
+                      @if(!empty($cbSubtitle))
+                        <p class="text-xs text-[#031827]/65 dark:text-[#F6F5EF]/65 mt-0.5">{{ $cbSubtitle }}</p>
+                      @endif
+                    </div>
                   </div>
 
-                  @if(($cb['type'] ?? 'faq') === 'faq' && !empty($cb['items']))
+                  @if($cbType === 'faq' && !empty($cb['items']))
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                       @foreach($cb['items'] as $faq)
                         @php
-                          $faqQ = $isRtl && !empty($faq['q_ar']) ? $faq['q_ar'] : ($faq['q_en'] ?? '');
-                          $faqA = $isRtl && !empty($faq['a_ar']) ? $faq['a_ar'] : ($faq['a_en'] ?? '');
+                          $faqQEn = $faq['question_en'] ?? $faq['q_en'] ?? '';
+                          $faqQAr = $faq['question_ar'] ?? $faq['q_ar'] ?? '';
+                          $faqAEn = $faq['answer_en'] ?? $faq['a_en'] ?? '';
+                          $faqAAr = $faq['answer_ar'] ?? $faq['a_ar'] ?? '';
+                          $faqQ = $isRtl && !empty($faqQAr) ? $faqQAr : ($faqQEn ?: $faqQAr);
+                          $faqA = $isRtl && !empty($faqAAr) ? $faqAAr : ($faqAEn ?: $faqAAr);
                         @endphp
                         @if(!empty($faqQ))
                           <div class="p-4 sm:p-5 rounded-2xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/10 space-y-2">
@@ -1411,9 +1604,36 @@
                         @endif
                       @endforeach
                     </div>
+                  @elseif($cbType === 'features_grid' && !empty($cb['items']))
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                      @foreach($cb['items'] as $feat)
+                        @php
+                          $fTitle = $isRtl && !empty($feat['title_ar']) ? $feat['title_ar'] : ($feat['title_en'] ?? ($feat['title_ar'] ?? ''));
+                          $fDesc = $isRtl && !empty($feat['description_ar']) ? $feat['description_ar'] : ($feat['description_en'] ?? ($feat['description_ar'] ?? ''));
+                          $fIcon = $feat['icon'] ?? 'fa-circle-check';
+                        @endphp
+                        @if(!empty($fTitle) || !empty($fDesc))
+                          <div class="p-4 sm:p-5 rounded-2xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/10 space-y-2">
+                            <div class="flex items-center gap-2.5">
+                              <span class="w-8 h-8 rounded-xl bg-[#67B34A]/15 text-[#67B34A] flex items-center justify-center text-sm shrink-0">
+                                <i class="fa-solid {{ $fIcon }}"></i>
+                              </span>
+                              <h4 class="text-xs sm:text-sm font-bold text-[#031827] dark:text-white">{{ $fTitle }}</h4>
+                            </div>
+                            @if(!empty($fDesc))
+                              <p class="text-xs text-[#031827]/75 dark:text-[#F6F5EF]/75 leading-relaxed">{{ $fDesc }}</p>
+                            @endif
+                          </div>
+                        @endif
+                      @endforeach
+                    </div>
                   @elseif(!empty($cb['content_en']) || !empty($cb['content_ar']))
+                    @php
+                      $rawRich = $isRtl && !empty($cb['content_ar']) ? $cb['content_ar'] : ($cb['content_en'] ?? '');
+                      $safeRich = $bzSanitizer->sanitizeRichHtml($rawRich);
+                    @endphp
                     <div class="prose dark:prose-invert max-w-none text-xs sm:text-sm leading-relaxed text-[#031827]/85 dark:text-[#F6F5EF]/85">
-                      {!! $isRtl && !empty($cb['content_ar']) ? $cb['content_ar'] : ($cb['content_en'] ?? '') !!}
+                      {!! $safeRich !!}
                     </div>
                   @endif
                 </div>
@@ -1421,10 +1641,6 @@
             @endforeach
           </div>
         @endif
-
-        @php
-          $bundleData = $isObj ? $product->getSynergisticBundle() : null;
-        @endphp
 
         <!-- ========================================================================= -->
         <!-- 3. COMPLEMENTARY PROTOCOL FORMULATIONS (RELATED PRODUCTS & BUNDLE)        -->
@@ -1453,16 +1669,14 @@
                         </span>
                         <span class="px-3 py-1 rounded-full bg-white/10 text-white font-mono text-xs font-bold border border-white/15">
                           <i class="fa-solid fa-link text-[#2A8FC2] mr-1 ml-1"></i>
-                          {{ $isRtl ? 'تكامل حيوي موثق سريرياً' : 'Clinically Validated Synergy' }}
+                          {{ $bundleData['synergy_pill'] }}
                         </span>
                       </div>
                       <h3 class="text-xl sm:text-2xl font-black tracking-tight text-white">
-                        {{ $isRtl ? 'بروتوكول التكامل الحيوي الموصى به (خصم تلقائي)' : 'Recommended Synergistic Protocol Bundle' }}
+                        {{ $bundleData['title'] }}
                       </h3>
                       <p class="text-xs sm:text-sm text-white/80 max-w-2xl leading-relaxed">
-                        {{ $isRtl 
-                            ? 'احصل على أقصى توافر حيوي ونتائج ممتدة عبر دمج المستحضرات التكميلية المتوافقة مع هذا المستحضر بخصم منسق خاص.' 
-                            : 'Achieve enhanced metabolic longevity and bio-cellular efficacy by combining complementary formulations together at a controlled protocol discount.' }}
+                        {{ $bundleData['subtitle'] }}
                       </p>
                     </div>
 
@@ -1483,7 +1697,7 @@
                       <!-- 1. Primary Product Card (Locked) -->
                       <div class="w-full sm:w-44 p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md flex flex-col items-center text-center space-y-2 relative shadow-lg">
                         <span class="absolute top-2.5 start-2.5 px-2 py-0.5 rounded-md bg-[#67B34A] text-white text-[9px] font-mono font-black uppercase">
-                          {{ $isRtl ? 'المستحضر الأساسي' : 'PRIMARY' }}
+                          {{ $bundleData['primary_tag'] }}
                         </span>
                         <div class="w-20 h-20 rounded-xl overflow-hidden bg-white/5 border border-white/10 mt-3">
                           <img src="{{ $pImage }}" alt="{{ $pName }}" width="80" height="80" loading="lazy" decoding="async" class="w-full h-full object-cover">
@@ -1544,15 +1758,15 @@
                     <div class="lg:col-span-4 p-5 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-xl space-y-4 shadow-xl">
                       <div class="space-y-2 border-b border-white/10 pb-3">
                         <div class="flex items-center justify-between text-xs text-white/70 font-mono">
-                          <span>{{ $isRtl ? 'المجموع الأصلي للمستحضرات:' : 'Original Total:' }}</span>
+                          <span>{{ $bundleData['original_total_label'] }}</span>
                           <span class="line-through" id="storefrontBundleOriginal">@currency($bundleData['total_original'])</span>
                         </div>
                         <div class="flex items-center justify-between text-xs text-pink-300 font-mono font-bold">
-                          <span>{{ $isRtl ? 'خصم باقة البروتوكول:' : 'Protocol Bundle Savings:' }}</span>
+                          <span>{{ $bundleData['discount_label'] }}</span>
                           <span id="storefrontBundleDiscount">-@currency($bundleData['discount_amount'])</span>
                         </div>
                         <div class="flex items-center justify-between text-base font-black text-white pt-1">
-                          <span>{{ $isRtl ? 'السعر النهائي للباقة:' : 'Bundle Price:' }}</span>
+                          <span>{{ $bundleData['final_price_label'] }}</span>
                           <span class="text-xl font-mono text-[#67B34A]" id="storefrontBundleFinal">@currency($bundleData['final_price'])</span>
                         </div>
                       </div>
@@ -1568,7 +1782,7 @@
 
                       <div class="text-[11px] text-center text-white/60 font-mono">
                         <i class="fa-solid fa-shield-halved text-[#67B34A] mr-1 ml-1"></i>
-                        {{ $isRtl ? 'تطبق نسبة الخصم تلقائياً عند الدفع' : 'Controlled discount applied instantly' }}
+                        {{ $bundleData['cta_subtext'] }}
                       </div>
                     </div>
 
@@ -1580,14 +1794,14 @@
               <script>
                 // Storefront Dynamic Bundle Engine
                 const bzBundlePrimary = {
-                  id: {{ $pId }},
+                  id: {{ (int) $pId }},
                   price: {{ (float) ($pSalePrice ?: $pPrice) }},
-                  name_en: "{{ addslashes($product->name_en ?? '') }}",
-                  name_ar: "{{ addslashes($product->name_ar ?? '') }}",
-                  slug: "{{ $pSlug }}",
-                  image: "{{ $pImage }}",
+                  name_en: @json($pNameEn),
+                  name_ar: @json($pNameAr),
+                  slug: @json($pSlug),
+                  image: @json($pImage),
                 };
-                const bzBundleDiscountType = "{{ $bundleData['discount_type'] }}";
+                const bzBundleDiscountType = @json($bundleData['discount_type']);
                 const bzBundleDiscountValue = {{ (float) $bundleData['discount_value'] }};
 
                 function recalculateStorefrontBundle() {
@@ -1718,7 +1932,7 @@
 
                     setTimeout(() => {
                       if (icon) icon.className = 'fa-solid fa-cart-plus text-sm';
-                      if (text) text.textContent = '{{ addslashes($bundleBtnText) }}';
+                      if (text) text.textContent = @json($bundleBtnText);
                     }, 3000);
 
                   } catch (err) {
@@ -1742,9 +1956,12 @@
                 <h3 class="text-2xl sm:text-3xl font-black text-[#031827] dark:text-[#F6F5EF]">
                   {{ $pdSettings['related_title'] }}
                 </h3>
+                @if(!empty($secRelated['subtitle']))
+                  <p class="text-xs sm:text-sm text-[#031827]/70 dark:text-[#F6F5EF]/70 mt-1">{{ $secRelated['subtitle'] }}</p>
+                @endif
               </div>
               <a href="{{ route('customer.products') }}" class="text-xs font-extrabold uppercase tracking-widest text-[#0A4F78] dark:text-[#2A8FC2] hover:text-[#67B34A] transition-colors">
-                {{ $isRtl ? 'عرض المتجر كاملاً' : 'EXPLORE ALL' }} <i class="fa-solid fa-arrow-right rtl:rotate-180 mr-1 ml-1"></i>
+                {{ $secRelated['explore_all'] }} <i class="fa-solid fa-arrow-right rtl:rotate-180 mr-1 ml-1"></i>
               </a>
             </div>
 
@@ -1759,7 +1976,8 @@
                   $relImg = $relIsObj 
                       ? ($relProduct->primary_image_url ?? asset('assets/products/blue-cell.webp'))
                       : asset($relProduct['image'] ?? 'assets/products/blue-cell.webp');
-                  $relPrice = $relIsObj ? ($relProduct->price ?? 79) : ($relProduct['price'] ?? 79);
+                  $relPrice = $relIsObj ? ($relProduct->sale_price ?: ($relProduct->price ?? 79)) : ($relProduct['sale_price'] ?? $relProduct['price'] ?? 79);
+                  $relRating = $relIsObj ? ($relProduct->rating ?? 4.9) : ($relProduct['rating'] ?? 4.9);
                   $relCategory = $relIsObj 
                       ? (($relProduct->relationLoaded('category') && $relProduct->category)
                           ? ($isRtl && !empty($relProduct->category->name_ar) ? $relProduct->category->name_ar : ($relProduct->category->name ?? 'LONGEVITY'))
@@ -1789,7 +2007,7 @@
                         <i class="fa-solid fa-star"></i>
                         <i class="fa-solid fa-star"></i>
                         <i class="fa-solid fa-star-half-stroke"></i>
-                        <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 ml-1 rtl:mr-1">4.9</span>
+                        <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 ml-1 rtl:mr-1">{{ number_format((float) $relRating, 1) }}</span>
                       </div>
 
                       <h4 class="text-base sm:text-lg font-black text-[#031827] dark:text-[#F6F5EF] leading-snug line-clamp-2">
@@ -1803,7 +2021,7 @@
                           @currency($relPrice)
                         </span>
                         <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 font-mono">
-                          {{ $isRtl ? 'نقاء سريري' : 'Clinical Grade' }}
+                          {{ $secRelated['card_grade_label'] }}
                         </span>
                       </div>
                     </div>
@@ -1812,7 +2030,7 @@
                   <div class="p-5 sm:p-6 pt-0 space-y-2">
                     <a href="{{ route('customer.product.show', $relSlug) }}" class="block w-full py-3 text-center text-xs font-black uppercase tracking-wider rounded-xl bg-slate-100 dark:bg-[#031827] hover:bg-[#0A4F78] dark:hover:bg-[#67B34A] text-[#0A4F78] dark:text-white hover:text-white dark:hover:text-[#031827] border border-slate-200 dark:border-[#0A4F78]/40 transition-all shadow-xs flex items-center justify-center gap-2">
                       <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
-                      <span>{{ $isRtl ? 'عرض ملف المستحضر' : 'VIEW CLINICAL FILE' }}</span>
+                      <span>{{ $secRelated['card_cta'] }}</span>
                     </a>
                   </div>
                 </div>
@@ -1832,7 +2050,9 @@
 
       function syncBuyBoxPrices() {
         const baseUnitPrice = selectedProtocolTier ? parseFloat(selectedProtocolTier.final_price) : parseFloat({{ (float) $displayPrice }});
-        const baseRawPrice = selectedProtocolTier ? parseFloat(selectedProtocolTier.raw_total) : parseFloat({{ (float) $pPrice }});
+        const baseRawPrice = selectedProtocolTier
+          ? parseFloat(selectedProtocolTier.regular_total || selectedProtocolTier.raw_total)
+          : parseFloat({{ (float) $pPrice }});
         
         const totalFinalPrice = baseUnitPrice * currentDetailQty;
         const totalRawPrice = baseRawPrice * currentDetailQty;
@@ -1894,7 +2114,7 @@
             mainImg.style.opacity = '1';
           }, 150);
         }
-        document.querySelectorAll('.aspect-square button, .flex button').forEach(b => {
+        document.querySelectorAll('#product-thumbnails-container button').forEach(b => {
           b.classList.remove('border-[#67B34A]', 'ring-2', 'ring-[#67B34A]/30');
         });
         if (btn) {
@@ -1916,34 +2136,44 @@
         syncBuyBoxPrices();
       }
 
-      function addSelectedProtocolToCart() {
-        const pSlug = '{{ $pSlug }}';
-        const isAr = {{ $isRtl ? 'true' : 'false' }};
+      function buildSelectedProtocolPayload() {
+        const pSlug = @json($pSlug);
         const tier = selectedProtocolTier;
 
         const baseUnitPrice = tier ? parseFloat(tier.final_price) : parseFloat({{ (float) $displayPrice }});
-        const baseRawPrice = tier ? parseFloat(tier.raw_total) : parseFloat({{ (float) $pPrice }});
+        const baseRawPrice = tier ? parseFloat(tier.regular_total || tier.raw_total) : parseFloat({{ (float) $pPrice }});
         const unitSavings = Math.max(0, baseRawPrice - baseUnitPrice);
 
-        const payload = {
-          id: {{ (int) ($product->id ?? 0) }} || pSlug,
+        return {
+          id: {{ (int) ($pId ?? 0) }} || pSlug,
           slug: pSlug,
-          name: @js($pNameEn ?? $pName ?? $pSlug),
-          name_en: @js($pNameEn ?? $pName ?? $pSlug),
-          name_ar: @js($pNameAr ?? $pName ?? $pSlug),
-          image: @js($product->primary_image_url ?? $product->image ?? '/assets/logo/logo-main.png'),
+          name: @json($pNameEn),
+          name_en: @json($pNameEn),
+          name_ar: @json($pNameAr),
+          image: @json($pImage ?: '/assets/logo/logo-main.png'),
           quantity: currentDetailQty,
           tier_id: tier ? tier.id : null,
           tier_multiplier: tier ? (tier.multiplier || 1) : 1,
           price: baseUnitPrice,
           original_price: baseRawPrice,
           savings: unitSavings,
-          tier_badge: tier ? (tier.display_badge || '') : '{{ $saveBadgeText }}',
+          tier_badge: tier ? (tier.display_badge || '') : @json($saveBadgeText),
           tier_title_en: tier ? (tier.title_en || tier.display_title || '') : null,
           tier_title_ar: tier ? (tier.title_ar || tier.display_title || '') : null,
         };
+      }
 
-        BLUEZONE_CART.add(pSlug, currentDetailQty, payload);
+      function addSelectedProtocolToCart() {
+        const payload = buildSelectedProtocolPayload();
+        BLUEZONE_CART.add(payload.slug, currentDetailQty, payload);
+      }
+
+      async function buyNowSelectedProtocol() {
+        const payload = buildSelectedProtocolPayload();
+        if (window.BLUEZONE_CART && typeof window.BLUEZONE_CART.add === 'function') {
+          await window.BLUEZONE_CART.add(payload.slug, currentDetailQty, payload);
+        }
+        window.location.href = @json(\Illuminate\Support\Facades\Route::has('customer.checkout') ? route('customer.checkout') : url('/checkout'));
       }
 
       // Initial Buy Box sync on page load
@@ -1972,7 +2202,7 @@
         });
       }
 
-      function openAndScrollToAccordion(accordionId) {
+      function openAndScrollToAccordion(accordionId, triggerEl) {
         const item = document.getElementById(accordionId);
         if (!item) return;
 
@@ -1988,8 +2218,8 @@
         document.querySelectorAll('.filter-tab-pill').forEach(pill => {
           pill.classList.remove('active');
         });
-        if (event && event.currentTarget) {
-          event.currentTarget.classList.add('active');
+        if (triggerEl) {
+          triggerEl.classList.add('active');
         }
       }
     </script>

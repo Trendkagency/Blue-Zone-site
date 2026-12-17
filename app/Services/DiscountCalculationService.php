@@ -135,4 +135,123 @@ class DiscountCalculationService
             'total' => $total,
         ];
     }
+
+    /**
+     * Calculate quotation totals with optional VAT switch and configurable VAT mode:
+     * - after_discount (default/best-practice): VAT on (subtotal - lineDiscount - extraDiscount)
+     * - before_discount: VAT on original gross subtotal, then discounts subtracted
+     * - on_total: VAT on net items total (after Disc. 1 & Disc. 2), then Quotation Discount deducted from post-VAT total
+     *
+     * @return array{
+     *   subtotal: float,
+     *   line_discount: float,
+     *   net_after_lines: float,
+     *   extra_discount_type: string,
+     *   extra_discount_value: float,
+     *   extra_discount_amount: float,
+     *   total_discount: float,
+     *   vat_enabled: bool,
+     *   vat_mode: string,
+     *   vat_rate: float,
+     *   taxable_base: float,
+     *   tax: float,
+     *   total: float
+     * }
+     */
+    public function calculateQuotationTotals(
+        float $grossSubtotal,
+        float $lineDiscountTotal,
+        string $extraDiscountType = 'fixed',
+        float $extraDiscountValue = 0.0,
+        bool $vatEnabled = true,
+        string $vatMode = 'after_discount',
+        float $vatRate = 0.0
+    ): array {
+        $grossSubtotal = round(max(0.0, $grossSubtotal), 2);
+        $lineDiscountTotal = round(min($grossSubtotal, max(0.0, $lineDiscountTotal)), 2);
+        $netAfterLines = round(max(0.0, $grossSubtotal - $lineDiscountTotal), 2);
+
+        $extraDiscountType = $extraDiscountType === 'percentage' ? 'percentage' : 'fixed';
+        $extraDiscountValue = max(0.0, $extraDiscountValue);
+        if ($extraDiscountType === 'percentage') {
+            $extraDiscountValue = min(100.0, $extraDiscountValue);
+        }
+
+        $allowedModes = ['after_discount', 'before_discount', 'on_total'];
+        $vatMode = in_array($vatMode, $allowedModes, true) ? $vatMode : 'after_discount';
+        $effectiveVatRate = $vatEnabled ? round(min(100.0, max(0.0, $vatRate)), 2) : 0.0;
+
+        if (!$vatEnabled || $effectiveVatRate <= 0.0) {
+            $extraDiscountAmount = $extraDiscountType === 'percentage'
+                ? round($netAfterLines * ($extraDiscountValue / 100), 2)
+                : round(min($extraDiscountValue, $netAfterLines), 2);
+
+            $totalDiscount = round($lineDiscountTotal + $extraDiscountAmount, 2);
+            $grandTotal = round(max(0.0, $netAfterLines - $extraDiscountAmount), 2);
+
+            return [
+                'subtotal' => $grossSubtotal,
+                'line_discount' => $lineDiscountTotal,
+                'net_after_lines' => $netAfterLines,
+                'extra_discount_type' => $extraDiscountType,
+                'extra_discount_value' => round($extraDiscountValue, 2),
+                'extra_discount_amount' => $extraDiscountAmount,
+                'total_discount' => $totalDiscount,
+                'vat_enabled' => $vatEnabled,
+                'vat_mode' => $vatMode,
+                'vat_rate' => $effectiveVatRate,
+                'taxable_base' => 0.0,
+                'tax' => 0.0,
+                'total' => $grandTotal,
+            ];
+        }
+
+        if ($vatMode === 'on_total') {
+            $taxableBase = $netAfterLines;
+            $tax = round($taxableBase * ($effectiveVatRate / 100), 2);
+            $totalWithVat = round($netAfterLines + $tax, 2);
+
+            $extraDiscountAmount = $extraDiscountType === 'percentage'
+                ? round($totalWithVat * ($extraDiscountValue / 100), 2)
+                : round(min($extraDiscountValue, $totalWithVat), 2);
+
+            $totalDiscount = round($lineDiscountTotal + $extraDiscountAmount, 2);
+            $grandTotal = round(max(0.0, $totalWithVat - $extraDiscountAmount), 2);
+        } elseif ($vatMode === 'before_discount') {
+            $extraDiscountAmount = $extraDiscountType === 'percentage'
+                ? round($netAfterLines * ($extraDiscountValue / 100), 2)
+                : round(min($extraDiscountValue, $netAfterLines), 2);
+
+            $totalDiscount = round($lineDiscountTotal + $extraDiscountAmount, 2);
+            $taxableBase = $grossSubtotal;
+            $tax = round($taxableBase * ($effectiveVatRate / 100), 2);
+            $grandTotal = round(max(0.0, $grossSubtotal - $totalDiscount) + $tax, 2);
+        } else {
+            // Default & Best Practice: after_discount
+            $extraDiscountAmount = $extraDiscountType === 'percentage'
+                ? round($netAfterLines * ($extraDiscountValue / 100), 2)
+                : round(min($extraDiscountValue, $netAfterLines), 2);
+
+            $totalDiscount = round($lineDiscountTotal + $extraDiscountAmount, 2);
+            $taxableBase = round(max(0.0, $grossSubtotal - $totalDiscount), 2);
+            $tax = round($taxableBase * ($effectiveVatRate / 100), 2);
+            $grandTotal = round($taxableBase + $tax, 2);
+        }
+
+        return [
+            'subtotal' => $grossSubtotal,
+            'line_discount' => $lineDiscountTotal,
+            'net_after_lines' => $netAfterLines,
+            'extra_discount_type' => $extraDiscountType,
+            'extra_discount_value' => round($extraDiscountValue, 2),
+            'extra_discount_amount' => $extraDiscountAmount,
+            'total_discount' => $totalDiscount,
+            'vat_enabled' => true,
+            'vat_mode' => $vatMode,
+            'vat_rate' => $effectiveVatRate,
+            'taxable_base' => $taxableBase,
+            'tax' => $tax,
+            'total' => $grandTotal,
+        ];
+    }
 }

@@ -1,3 +1,4 @@
+@layer components {
 .account-layout {
   display: grid;
   grid-template-columns: 280px 1fr;
@@ -41,7 +42,7 @@
 }
 
 .account-nav-link.active {
-  background: var(--color-primary);
+  background: var(--color-primary-bg);
   color: #FFFFFF;
 }
 
@@ -83,7 +84,7 @@
 }
 
 .timeline-item.completed .timeline-dot {
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-bg);
 }
 
 .timeline-content {
@@ -101,4 +102,5 @@
 .timeline-time {
   font-size: 0.8125rem;
   color: var(--color-text-muted);
+}
 }

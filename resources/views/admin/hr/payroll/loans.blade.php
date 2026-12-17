@@ -67,7 +67,7 @@
                             <td style="padding: 0.75rem 0.5rem; font-family: monospace; font-weight: 700; color: {{ $loan->remaining_balance > 0 ? '#DC2626' : '#059669' }};">
                                 {{ number_format($loan->remaining_balance, 2) }}
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155;">{{ $loan->start_date }}</td>
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary);">{{ $loan->start_date }}</td>
                             <td style="padding: 0.75rem 0.5rem;">
                                 <span class="badge" style="background: {{ $loan->status === 'approved' ? '#DCFCE7' : '#F1F5F9' }}; color: {{ $loan->status === 'approved' ? '#166534' : '#475569' }}; padding: 0.2rem 0.5rem; border-radius: 999px; font-weight: 700;">
                                     {{ ucfirst($loan->status) }}
@@ -92,9 +92,9 @@
 
     <!-- Issue Loan Modal -->
     <div class="bz-inline-modal" data-bz-modal id="newLoanModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
-        <div style="background: #ffffff; border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 480px;">
+        <div style="background: var(--color-bg-surface); border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 480px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0; color: #0F172A;">
+                <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0; color: var(--color-text-primary);">
                     <i class="fa-solid fa-landmark text-purple-500 mr-2"></i> {{ app()->getLocale() === 'ar' ? 'منح قرض لموظف' : 'Grant Employee Loan' }}
                 </h3>
                 <button type="button" onclick="document.getElementById('newLoanModal').style.display='none'" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">&times;</button>

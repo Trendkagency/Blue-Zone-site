@@ -25,7 +25,7 @@
             </a>
             <a href="{{ route('admin.crm.leads.import.template', ['format' => 'csv']) }}" 
                class="btn btn-ghost btn-sm" 
-               style="color: #475569; border: 1px solid #CBD5E1; font-weight: 600; display: inline-flex; align-items: center; gap: 0.4rem;">
+               style="color: var(--color-text-secondary); border: 1px solid #CBD5E1; font-weight: 600; display: inline-flex; align-items: center; gap: 0.4rem;">
                 <i class="fa-solid fa-file-csv text-slate-500 text-sm"></i> Download CSV (.csv)
             </a>
         </div>
@@ -34,22 +34,22 @@
     @if(session('import_results'))
         @php $res = session('import_results'); @endphp
         <!-- Detailed Import Results Banner -->
-        <div class="card" style="background: #ffffff; border: 1px solid #E2E8F0; border-radius: 0.75rem; padding: 1.5rem; margin-bottom: 2rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+        <div class="card" style="background: var(--color-bg-surface); border: 1px solid #E2E8F0; border-radius: 0.75rem; padding: 1.5rem; margin-bottom: 2rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
             <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
                 <div style="width: 2.5rem; height: 2.5rem; border-radius: 9999px; background: #DCFCE7; display: flex; align-items: center; justify-content: center;">
                     <i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>
                 </div>
                 <div>
-                    <h3 style="font-size: 1.1rem; font-weight: 800; color: #0F172A; margin: 0;">Batch Import Execution Report</h3>
+                    <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--color-text-primary); margin: 0;">Batch Import Execution Report</h3>
                     <p style="font-size: 0.85rem; color: #64748B; margin: 0.15rem 0 0;">The uploaded spreadsheet has been parsed and processed.</p>
                 </div>
             </div>
 
             <!-- Stats Counters -->
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
-                <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 0.5rem; padding: 1rem; text-align: center;">
+                <div style="background: var(--color-bg-subtle); border: 1px solid #E2E8F0; border-radius: 0.5rem; padding: 1rem; text-align: center;">
                     <span style="font-size: 0.75rem; font-weight: 700; color: #64748B; text-transform: uppercase;">Total Rows</span>
-                    <strong style="display: block; font-size: 1.5rem; font-weight: 800; color: #0F172A; margin-top: 0.25rem;">{{ $res['total_rows'] }}</strong>
+                    <strong style="display: block; font-size: 1.5rem; font-weight: 800; color: var(--color-text-primary); margin-top: 0.25rem;">{{ $res['total_rows'] }}</strong>
                 </div>
 
                 <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 0.5rem; padding: 1rem; text-align: center;">
@@ -69,7 +69,7 @@
                     </div>
                 @endif
 
-                <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 0.5rem; padding: 1rem; text-align: center;">
+                <div style="background: var(--color-bg-subtle); border: 1px solid #E2E8F0; border-radius: 0.5rem; padding: 1rem; text-align: center;">
                     <span style="font-size: 0.75rem; font-weight: 700; color: #64748B; text-transform: uppercase;">Duplicates Skipped</span>
                     <strong style="display: block; font-size: 1.5rem; font-weight: 800; color: #64748B; margin-top: 0.25rem;">{{ $res['skipped_duplicates'] }}</strong>
                 </div>
@@ -121,8 +121,8 @@
             <form method="POST" action="{{ route('admin.crm.leads.import.process') }}" enctype="multipart/form-data">
                 @csrf
 
-                <div class="card" style="padding: 2rem; border-radius: 0.75rem; background: #ffffff; border: 1px solid #E2E8F0; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-                    <h3 style="font-size: 1.1rem; font-weight: 800; color: #0F172A; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                <div class="card" style="padding: 2rem; border-radius: 0.75rem; background: var(--color-bg-surface); border: 1px solid #E2E8F0; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                    <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--color-text-primary); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
                         <i class="fa-solid fa-file-arrow-up text-sky-600"></i> Upload Leads & Tasks Spreadsheet
                     </h3>
                     <p style="font-size: 0.85rem; color: #64748B; margin-bottom: 1.5rem;">
@@ -135,7 +135,7 @@
                          ondragover="handleDragOver(event)" 
                          ondragleave="handleDragLeave(event)" 
                          ondrop="handleFileDrop(event)"
-                         style="border: 2px dashed #CBD5E1; border-radius: 0.75rem; padding: 2.5rem 1.5rem; text-align: center; cursor: pointer; background: #F8FAFC; transition: all 0.2s ease;">
+                         style="border: 2px dashed #CBD5E1; border-radius: 0.75rem; padding: 2.5rem 1.5rem; text-align: center; cursor: pointer; background: var(--color-bg-subtle); transition: all 0.2s ease;">
                         
                         <input type="file" id="sheetFileInput" name="sheet_file" accept=".xlsx,.xls,.csv" style="display: none;" onchange="handleFileSelected(this)">
                         
@@ -143,7 +143,7 @@
                             <div style="width: 3.5rem; height: 3.5rem; border-radius: 9999px; background: #E0F2FE; color: #0284C7; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem;">
                                 <i class="fa-solid fa-cloud-arrow-up"></i>
                             </div>
-                            <strong style="display: block; font-size: 1rem; color: #0F172A; margin-bottom: 0.25rem;">
+                            <strong style="display: block; font-size: 1rem; color: var(--color-text-primary); margin-bottom: 0.25rem;">
                                 Click to choose file or drag and drop here
                             </strong>
                             <span style="font-size: 0.8rem; color: #64748B;">
@@ -155,7 +155,7 @@
                             <div style="width: 3.5rem; height: 3.5rem; border-radius: 9999px; background: #DCFCE7; color: #16A34A; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem;">
                                 <i class="fa-solid fa-file-excel"></i>
                             </div>
-                            <strong id="selectedFileName" style="display: block; font-size: 1.05rem; color: #0F172A; font-weight: 700;">
+                            <strong id="selectedFileName" style="display: block; font-size: 1.05rem; color: var(--color-text-primary); font-weight: 700;">
                                 filename.xlsx
                             </strong>
                             <span id="selectedFileSize" style="font-size: 0.8rem; color: #64748B; display: block; margin-top: 0.25rem;">
@@ -174,14 +174,14 @@
 
                     <!-- Configuration Parameters -->
                     <div style="margin-top: 2rem; border-top: 1px solid #F1F5F9; padding-top: 1.5rem;">
-                        <h4 style="font-size: 0.95rem; font-weight: 700; color: #334155; margin-bottom: 1rem;">
+                        <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--color-text-secondary); margin-bottom: 1rem;">
                             <i class="fa-solid fa-sliders text-indigo-500 mr-1.5 ml-1.5"></i> Import Settings & Automations
                         </h4>
 
                         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem;">
                             <!-- Default Owner -->
                             <div>
-                                <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 0.35rem;">
+                                <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--color-text-secondary); margin-bottom: 0.35rem;">
                                     Default Sales Owner:
                                 </label>
                                 <select name="default_owner_id" class="form-select" style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 0.5rem; border: 1px solid #CBD5E1; font-size: 0.875rem;">
@@ -198,7 +198,7 @@
 
                             <!-- Target Pipeline -->
                             <div>
-                                <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 0.35rem;">
+                                <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--color-text-secondary); margin-bottom: 0.35rem;">
                                     Target Pipeline:
                                 </label>
                                 <select name="pipeline_id" class="form-select" style="width: 100%; padding: 0.5rem 0.75rem; border-radius: 0.5rem; border: 1px solid #CBD5E1; font-size: 0.875rem;">
@@ -215,12 +215,12 @@
                         </div>
 
                         <!-- Duplicate Action & Task Creation -->
-                        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 0.5rem; padding: 1rem; margin-bottom: 1.25rem;">
-                            <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #0F172A; margin-bottom: 0.5rem;">
+                        <div style="background: var(--color-bg-subtle); border: 1px solid #E2E8F0; border-radius: 0.5rem; padding: 1rem; margin-bottom: 1.25rem;">
+                            <label style="display: block; font-size: 0.85rem; font-weight: 700; color: var(--color-text-primary); margin-bottom: 0.5rem;">
                                 Duplicate Handling (matches Email or Phone):
                             </label>
                             <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-                                <label style="display: flex; align-items: flex-start; gap: 0.5rem; cursor: pointer; font-size: 0.85rem; color: #334155;">
+                                <label style="display: flex; align-items: flex-start; gap: 0.5rem; cursor: pointer; font-size: 0.85rem; color: var(--color-text-secondary);">
                                     <input type="radio" name="duplicate_action" value="skip" checked style="margin-top: 0.2rem;">
                                     <div>
                                         <strong>Skip Duplicates (Recommended)</strong>
@@ -228,7 +228,7 @@
                                     </div>
                                 </label>
 
-                                <label style="display: flex; align-items: flex-start; gap: 0.5rem; cursor: pointer; font-size: 0.85rem; color: #334155;">
+                                <label style="display: flex; align-items: flex-start; gap: 0.5rem; cursor: pointer; font-size: 0.85rem; color: var(--color-text-secondary);">
                                     <input type="radio" name="duplicate_action" value="update" style="margin-top: 0.2rem;">
                                     <div>
                                         <strong>Update Existing Leads</strong>
@@ -240,7 +240,7 @@
 
                         <div style="display: flex; align-items: center; gap: 0.5rem;">
                             <input type="checkbox" id="createTasksCheck" name="create_tasks" value="1" checked style="width: 1rem; height: 1rem; accent-color: #0284C7; cursor: pointer;">
-                            <label for="createTasksCheck" style="font-size: 0.875rem; font-weight: 600; color: #0F172A; cursor: pointer;">
+                            <label for="createTasksCheck" style="font-size: 0.875rem; font-weight: 600; color: var(--color-text-primary); cursor: pointer;">
                                 Automatically create and assign follow-up tasks from sheet (e.g. <code>task_subject</code>)
                             </label>
                         </div>
@@ -261,12 +261,12 @@
 
         <!-- Right: Interactive Template & Columns Reference -->
         <div>
-            <div class="card" style="padding: 1.75rem; border-radius: 0.75rem; background: #ffffff; border: 1px solid #E2E8F0; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+            <div class="card" style="padding: 1.75rem; border-radius: 0.75rem; background: var(--color-bg-surface); border: 1px solid #E2E8F0; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid #F1F5F9; padding-bottom: 0.75rem;">
-                    <h3 style="font-size: 1rem; font-weight: 800; color: #0F172A; margin: 0; display: flex; align-items: center; gap: 0.4rem;">
+                    <h3 style="font-size: 1rem; font-weight: 800; color: var(--color-text-primary); margin: 0; display: flex; align-items: center; gap: 0.4rem;">
                         <i class="fa-solid fa-table-list text-emerald-600"></i> Supported Column Schema
                     </h3>
-                    <span style="font-size: 0.75rem; background: #F1F5F9; color: #475569; padding: 0.15rem 0.5rem; border-radius: 9999px; font-weight: 700;">
+                    <span style="font-size: 0.75rem; background: var(--color-bg-subtle); color: var(--color-text-secondary); padding: 0.15rem 0.5rem; border-radius: 9999px; font-weight: 700;">
                         22 Columns
                     </span>
                 </div>
@@ -281,51 +281,51 @@
                         <i class="fa-solid fa-user-tag text-xs mr-1"></i> Lead Information
                     </strong>
                     <div style="display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.8rem;">
-                        <div style="padding: 0.35rem 0.5rem; background: #F8FAFC; border-radius: 0.35rem; display: flex; justify-content: space-between;">
+                        <div style="padding: 0.35rem 0.5rem; background: var(--color-bg-subtle); border-radius: 0.35rem; display: flex; justify-content: space-between;">
                             <code>first_name</code>
                             <span style="color: #DC2626; font-weight: 700;">Required*</span>
                         </div>
-                        <div style="padding: 0.35rem 0.5rem; background: #F8FAFC; border-radius: 0.35rem; display: flex; justify-content: space-between;">
+                        <div style="padding: 0.35rem 0.5rem; background: var(--color-bg-subtle); border-radius: 0.35rem; display: flex; justify-content: space-between;">
                             <code>last_name</code>
                             <span style="color: #64748B;">Optional</span>
                         </div>
-                        <div style="padding: 0.35rem 0.5rem; background: #F8FAFC; border-radius: 0.35rem; display: flex; justify-content: space-between;">
+                        <div style="padding: 0.35rem 0.5rem; background: var(--color-bg-subtle); border-radius: 0.35rem; display: flex; justify-content: space-between;">
                             <code>company_name</code>
                             <span style="color: #64748B;">Clinic / Organization</span>
                         </div>
-                        <div style="padding: 0.35rem 0.5rem; background: #F8FAFC; border-radius: 0.35rem; display: flex; justify-content: space-between;">
+                        <div style="padding: 0.35rem 0.5rem; background: var(--color-bg-subtle); border-radius: 0.35rem; display: flex; justify-content: space-between;">
                             <code>job_title</code>
                             <span style="color: #64748B;">e.g. Chief Medical Officer</span>
                         </div>
-                        <div style="padding: 0.35rem 0.5rem; background: #F8FAFC; border-radius: 0.35rem; display: flex; justify-content: space-between;">
+                        <div style="padding: 0.35rem 0.5rem; background: var(--color-bg-subtle); border-radius: 0.35rem; display: flex; justify-content: space-between;">
                             <code>email</code>
                             <span style="color: #64748B;">Validated & used for dedup</span>
                         </div>
-                        <div style="padding: 0.35rem 0.5rem; background: #F8FAFC; border-radius: 0.35rem; display: flex; justify-content: space-between;">
+                        <div style="padding: 0.35rem 0.5rem; background: var(--color-bg-subtle); border-radius: 0.35rem; display: flex; justify-content: space-between;">
                             <code>phone</code>
                             <span style="color: #64748B;">Auto-normalized (e.g. +966 / +20)</span>
                         </div>
-                        <div style="padding: 0.35rem 0.5rem; background: #F8FAFC; border-radius: 0.35rem; display: flex; justify-content: space-between;">
+                        <div style="padding: 0.35rem 0.5rem; background: var(--color-bg-subtle); border-radius: 0.35rem; display: flex; justify-content: space-between;">
                             <code>country</code>, <code>city</code>
                             <span style="color: #64748B;">Auto-mapped to database</span>
                         </div>
-                        <div style="padding: 0.35rem 0.5rem; background: #F8FAFC; border-radius: 0.35rem; display: flex; justify-content: space-between;">
+                        <div style="padding: 0.35rem 0.5rem; background: var(--color-bg-subtle); border-radius: 0.35rem; display: flex; justify-content: space-between;">
                             <code>status</code>
                             <span style="color: #64748B;">new, contacted, qualified</span>
                         </div>
-                        <div style="padding: 0.35rem 0.5rem; background: #F8FAFC; border-radius: 0.35rem; display: flex; justify-content: space-between;">
+                        <div style="padding: 0.35rem 0.5rem; background: var(--color-bg-subtle); border-radius: 0.35rem; display: flex; justify-content: space-between;">
                             <code>priority</code>
                             <span style="color: #64748B;">low, normal, high, urgent</span>
                         </div>
-                        <div style="padding: 0.35rem 0.5rem; background: #F8FAFC; border-radius: 0.35rem; display: flex; justify-content: space-between;">
+                        <div style="padding: 0.35rem 0.5rem; background: var(--color-bg-subtle); border-radius: 0.35rem; display: flex; justify-content: space-between;">
                             <code>estimated_value</code>
                             <span style="color: #64748B;">e.g. 45000.00</span>
                         </div>
-                        <div style="padding: 0.35rem 0.5rem; background: #F8FAFC; border-radius: 0.35rem; display: flex; justify-content: space-between;">
+                        <div style="padding: 0.35rem 0.5rem; background: var(--color-bg-subtle); border-radius: 0.35rem; display: flex; justify-content: space-between;">
                             <code>source</code>, <code>campaign</code>
                             <span style="color: #64748B;">Matched by name or slug</span>
                         </div>
-                        <div style="padding: 0.35rem 0.5rem; background: #F8FAFC; border-radius: 0.35rem; display: flex; justify-content: space-between;">
+                        <div style="padding: 0.35rem 0.5rem; background: var(--color-bg-subtle); border-radius: 0.35rem; display: flex; justify-content: space-between;">
                             <code>assigned_owner_email</code>
                             <span style="color: #64748B;">User email (e.g. admin@bluezone.com)</span>
                         </div>

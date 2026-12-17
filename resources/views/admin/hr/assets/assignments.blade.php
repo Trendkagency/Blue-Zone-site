@@ -60,11 +60,11 @@
                                 <span style="font-size: 0.75rem; color: #64748B; display: block;">{{ $item->employee?->employee_number }}</span>
                             </td>
                             <td style="padding: 0.75rem 0.5rem;">
-                                <strong style="color: #0F172A;">{{ $item->asset?->name }}</strong>
+                                <strong style="color: var(--color-text-primary);">{{ $item->asset?->name }}</strong>
                                 <span style="font-size: 0.75rem; color: #64748B; display: block; font-family: monospace;">{{ $item->asset?->asset_code }}</span>
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155;">{{ $item->assigned_at }}</td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155;">{{ $item->expected_return_date ?? 'Permanent Assignment' }}</td>
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary);">{{ $item->assigned_at }}</td>
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary);">{{ $item->expected_return_date ?? 'Permanent Assignment' }}</td>
                             <td style="padding: 0.75rem 0.5rem; color: #64748B;">{{ $item->condition_on_assignment ?? 'Good / New' }}</td>
                             <td style="padding: 0.75rem 0.5rem; text-align: right;">
                                 @if(!$item->returned_at)
@@ -94,7 +94,7 @@
 
     <!-- Assign Modal -->
     <div class="bz-inline-modal" data-bz-modal id="assignModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
-        <div style="background: #ffffff; border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 480px;">
+        <div style="background: var(--color-bg-surface); border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 480px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
                 <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">{{ app()->getLocale() === 'ar' ? 'تسليم عهدة لموظف' : 'Assign Asset to Employee' }}</h3>
                 <button type="button" onclick="document.getElementById('assignModal').style.display='none'" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">&times;</button>
@@ -143,7 +143,7 @@
 
     <!-- Return Modal -->
     <div class="bz-inline-modal" data-bz-modal id="returnAssetModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
-        <div style="background: #ffffff; border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 440px;">
+        <div style="background: var(--color-bg-surface); border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 440px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
                 <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">{{ app()->getLocale() === 'ar' ? 'استرجاع العهدة إلى المخزن' : 'Confirm Asset Return' }}</h3>
                 <button type="button" onclick="document.getElementById('returnAssetModal').style.display='none'" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">&times;</button>

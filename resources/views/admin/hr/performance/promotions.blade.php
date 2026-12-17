@@ -67,7 +67,7 @@
                             <td style="padding: 0.75rem 0.5rem; font-family: monospace; font-weight: 700; color: #059669;">
                                 {{ number_format($promo->new_salary, 2) }} {{ function_exists('currency_code') ? currency_code() : 'SAR' }}
                             </td>
-                            <td style="padding: 0.75rem 0.5rem; color: #334155; font-weight: 600;">
+                            <td style="padding: 0.75rem 0.5rem; color: var(--color-text-secondary); font-weight: 600;">
                                 {{ $promo->effective_date }}
                             </td>
                             <td style="padding: 0.75rem 0.5rem; color: #64748B;">
@@ -92,7 +92,7 @@
 
     <!-- Execute Promotion Modal -->
     <div class="bz-inline-modal" data-bz-modal id="newPromotionModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
-        <div style="background: #ffffff; border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 480px;">
+        <div style="background: var(--color-bg-surface); border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 480px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
                 <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">{{ app()->getLocale() === 'ar' ? 'تنفيذ ترقية وظيفية' : 'Execute Employee Promotion' }}</h3>
                 <button type="button" onclick="document.getElementById('newPromotionModal').style.display='none'" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">&times;</button>
