@@ -63,11 +63,21 @@ class PurchaseReturnController extends Controller
     {
         $this->authorize('create', PurchaseReturn::class);
 
-        $eligibleOrders = PurchaseOrder::with(['supplier', 'items'])
+        $eligibleOrders = PurchaseOrder::with([
+            'supplier',
+            'destinationLocation',
+            'goodsReceipts',
+            'items.product.category',
+            'items.product.inventoryItems.location',
+            'items.rawMaterial.defaultSupplier',
+        ])
             ->whereIn('status', [PurchaseOrderStatus::PartiallyReceived->value, PurchaseOrderStatus::Received->value])
             ->whereHas('items', fn ($q) => $q->where('received_qty', '>', 0))
             ->orderBy('po_number', 'desc')
             ->get();
+
+        $service = PurchaseReturnService::getInstance();
+        $catalogLookup = $service->getReturnableCatalogLookup($eligibleOrders);
 
         $selectedPo = null;
         $returnableItems = [];
@@ -75,11 +85,19 @@ class PurchaseReturnController extends Controller
 
         $poId = $request->query('po_id') ?? old('purchase_order_id');
         if ($poId) {
-            $selectedPo = PurchaseOrder::with(['supplier', 'destinationLocation', 'purchaseInvoices', 'items.product', 'items.rawMaterial'])
-                ->find($poId);
+            $selectedPo = $eligibleOrders->firstWhere('id', (int) $poId)
+                ?? PurchaseOrder::with([
+                    'supplier',
+                    'destinationLocation',
+                    'goodsReceipts',
+                    'purchaseInvoices',
+                    'items.product.category',
+                    'items.product.inventoryItems.location',
+                    'items.rawMaterial.defaultSupplier',
+                ])->find($poId);
 
             if ($selectedPo) {
-                $returnableItems = PurchaseReturnService::getInstance()->getReturnableItemsForPo($selectedPo);
+                $returnableItems = $service->getReturnableItemsForPo($selectedPo);
                 $linkedInvoices = $selectedPo->purchaseInvoices()->latest('id')->get();
             }
         }
@@ -88,6 +106,7 @@ class PurchaseReturnController extends Controller
 
         return view('admin.supply_chain.purchase_returns.create', compact(
             'eligibleOrders',
+            'catalogLookup',
             'selectedPo',
             'returnableItems',
             'linkedInvoices',
@@ -173,18 +192,26 @@ class PurchaseReturnController extends Controller
 
         $this->authorize('update', $purchaseReturn);
 
-        $purchaseReturn->load(['items', 'purchaseOrder.supplier', 'purchaseOrder.purchaseInvoices']);
+        $purchaseReturn->load([
+            'items',
+            'purchaseOrder.supplier',
+            'purchaseOrder.destinationLocation',
+            'purchaseOrder.goodsReceipts',
+            'purchaseOrder.purchaseInvoices',
+        ]);
         $selectedPo = $purchaseReturn->purchaseOrder;
         $returnableItems = PurchaseReturnService::getInstance()->getReturnableItemsForPo($selectedPo, $purchaseReturn->id);
         $linkedInvoices = $selectedPo->purchaseInvoices()->latest('id')->get();
         $defaultTaxRate = (float) $purchaseReturn->tax_rate;
+        $catalogLookup = [];
 
         return view('admin.supply_chain.purchase_returns.edit', compact(
             'purchaseReturn',
             'selectedPo',
             'returnableItems',
             'linkedInvoices',
-            'defaultTaxRate'
+            'defaultTaxRate',
+            'catalogLookup'
         ));
     }
 
