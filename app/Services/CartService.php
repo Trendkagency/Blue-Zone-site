@@ -169,26 +169,38 @@ class CartService
             }
         }
 
-        // Handle Protocol Duration Tier Overrides (Multipliers & Discounted Prices)
+        // Handle Protocol Duration Tier Overrides.
+        // The tier is resolved from the product's own configuration and priced on
+        // the server; the request only says which tier was chosen, never the price.
         $cartKey = (string) $itemData['id'];
         if (!empty($fallbackData['tier_id'])) {
-            $itemData['tier_id'] = $fallbackData['tier_id'];
-            $itemData['tier_multiplier'] = max(1, (int) ($fallbackData['tier_multiplier'] ?? 1));
-            $itemData['tier_title_en'] = $fallbackData['tier_title_en'] ?? '';
-            $itemData['tier_title_ar'] = $fallbackData['tier_title_ar'] ?? '';
-            $itemData['tier_badge'] = $fallbackData['tier_badge'] ?? ($fallbackData['discount_badge'] ?? '');
-            if (isset($fallbackData['price']) && is_numeric($fallbackData['price'])) {
-                $itemData['price'] = (float) $fallbackData['price'];
+            $tier = null;
+
+            if ($productModel) {
+                foreach (($productModel->getProtocolDurationsConfig()['tiers'] ?? []) as $configuredTier) {
+                    if ((string) ($configuredTier['id'] ?? '') === (string) $fallbackData['tier_id']) {
+                        $tier = $configuredTier;
+                        break;
+                    }
+                }
             }
-            if (isset($fallbackData['original_price']) && is_numeric($fallbackData['original_price'])) {
-                $itemData['original_price'] = (float) $fallbackData['original_price'];
+
+            if ($tier !== null) {
+                $multiplier = max(1, (int) ($tier['multiplier'] ?? 1));
+                $unitPrice = (float) ($tier['unit_price'] ?? $itemData['price']);
+                $regularUnit = (float) ($tier['regular_total'] ?? ($itemData['price'] * $multiplier)) / $multiplier;
+
+                $itemData['tier_id'] = (string) $tier['id'];
+                $itemData['tier_multiplier'] = $multiplier;
+                $itemData['tier_title_en'] = (string) ($tier['title_en'] ?? '');
+                $itemData['tier_title_ar'] = (string) ($tier['title_ar'] ?? '');
+                $itemData['tier_badge'] = (string) ($tier['badge_en'] ?? '');
+                $itemData['price'] = round($unitPrice, 2);
+                $itemData['original_price'] = round($regularUnit, 2);
+                $itemData['savings'] = (float) ($tier['total_savings'] ?? 0);
+                $itemData['tier_quantity'] = $multiplier;
+                $cartKey = $itemData['id'] . '_' . $itemData['tier_id'];
             }
-            if (isset($fallbackData['savings']) && is_numeric($fallbackData['savings'])) {
-                $itemData['savings'] = (float) $fallbackData['savings'];
-            } elseif (!empty($itemData['original_price']) && $itemData['original_price'] > $itemData['price']) {
-                $itemData['savings'] = round($itemData['original_price'] - $itemData['price'], 2);
-            }
-            $cartKey = $itemData['id'] . '_' . $itemData['tier_id'];
         }
         $itemData['cart_key'] = $cartKey;
 
@@ -212,7 +224,9 @@ class CartService
             $items[$foundIndex]['quantity'] = $newQty;
             $items[$foundIndex]['total'] = round($newQty * $items[$foundIndex]['price'], 2);
         } else {
-            $clampedQty = min($quantity, $maxStock);
+            // A protocol tier always carries its own bottle count, set by the server.
+            $requestedQty = $itemData['tier_quantity'] ?? $quantity;
+            $clampedQty = min($requestedQty, $maxStock);
             $itemData['quantity'] = $clampedQty;
             $itemData['total'] = round($clampedQty * (float)$itemData['price'], 2);
             $items[] = $itemData;

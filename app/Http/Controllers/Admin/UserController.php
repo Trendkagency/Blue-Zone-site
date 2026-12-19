@@ -129,6 +129,8 @@ class UserController extends Controller
             'status' => 'required|string|in:active,inactive,suspended',
         ]);
 
+        $this->assertMayAssignRole($validated['role_id'] ?? null);
+
         $user = User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
@@ -521,6 +523,8 @@ class UserController extends Controller
             'status' => 'required|string|in:active,inactive,suspended',
         ]);
 
+        $this->assertMayAssignRole($validated['role_id'] ?? null, $user);
+
         $updateData = [
             'name' => $validated['name'],
             'email' => $validated['email'],
@@ -619,7 +623,22 @@ class UserController extends Controller
             abort(401);
         }
 
+        abort_unless($currentUser->hasPermission('users.impersonate'), 403,
+            app()->getLocale() === 'ar'
+                ? 'لا تملك صلاحية الدخول بحساب مستخدم آخر.'
+                : 'You are not allowed to sign in as another user.');
+
         $targetUser = User::findOrFail($id);
+
+        // Never let a lower-privileged account take over a higher-privileged one.
+        abort_if(
+            ($targetUser->hasRole(['super_admin', 'admin']) || $targetUser->hasPermission('users.impersonate'))
+                && ! $currentUser->hasRole(['super_admin', 'admin']),
+            403,
+            app()->getLocale() === 'ar'
+                ? 'لا يمكنك الدخول بحساب بصلاحيات أعلى من صلاحياتك.'
+                : 'You cannot sign in as an account with higher privileges than yours.'
+        );
 
         if ($targetUser->id === $currentUser->id) {
             return redirect()->route('admin.users.index')
@@ -808,5 +827,39 @@ class UserController extends Controller
             ? "تم تسجيل الانصراف بنجاح ✓ ({$now->format('h:i A')}) — مدة العمل: {$hoursWorked} ساعات"
             : "Checked out successfully ✓ ({$now->format('h:i A')}) — Worked: {$hoursWorked} hours");
     }
-}
 
+    /**
+     * Only users allowed to grant roles may set a role, and never above their own level.
+     */
+    protected function assertMayAssignRole(?int $roleId, ?User $target = null): void
+    {
+        if ($roleId === null) {
+            return;
+        }
+
+        $actor = auth()->user();
+
+        abort_unless($actor && $actor->hasPermission('users.roles.assign'), 403,
+            app()->getLocale() === 'ar'
+                ? 'لا تملك صلاحية تعيين أدوار المستخدمين.'
+                : 'You are not allowed to assign user roles.');
+
+        $role = \App\Models\Role::find($roleId);
+
+        if (! $role) {
+            return;
+        }
+
+        $privilegedRoles = ['super_admin', 'admin'];
+
+        $roleName = strtolower(str_replace([' ', '-'], '_', (string) $role->name));
+
+        abort_if(
+            ! $actor->hasRole($privilegedRoles) && in_array($roleName, $privilegedRoles, true),
+            403,
+            app()->getLocale() === 'ar'
+                ? 'لا يمكنك منح دور بصلاحيات أعلى من صلاحياتك.'
+                : 'You cannot grant a role with higher privileges than yours.'
+        );
+    }
+}

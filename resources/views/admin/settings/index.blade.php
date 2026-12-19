@@ -1237,16 +1237,16 @@
                                 name="payment_stripe_secret_key" 
                                 type="password"
                                 :label="app()->getLocale() == 'ar' ? 'المفتاح السري (Secret Key)' : 'Stripe Secret Key'" 
-                                :value="$settings['payment_stripe_secret_key'] ?? config('payment.gateways.stripe.secret_key', '')" 
-                                placeholder="sk_test_... or sk_live_..."
+                                value=""
+                                placeholder="{{ !empty($settings['payment_stripe_secret_key']) ? '••••••••  (محفوظ — اكتب قيمة جديدة للتغيير)' : 'sk_test_... or sk_live_...' }}"
                             />
 
                             <x-forms.input 
                                 name="payment_stripe_webhook_secret" 
                                 type="password"
                                 :label="app()->getLocale() == 'ar' ? 'سر توقيع الويبهوك (Webhook Signing Secret)' : 'Stripe Webhook Secret'" 
-                                :value="$settings['payment_stripe_webhook_secret'] ?? config('payment.gateways.stripe.webhook_secret', '')" 
-                                placeholder="whsec_..."
+                                value=""
+                                placeholder="{{ !empty($settings['payment_stripe_webhook_secret']) ? '••••••••  (محفوظ — اكتب قيمة جديدة للتغيير)' : 'whsec_...' }}"
                             />
                         </div>
 

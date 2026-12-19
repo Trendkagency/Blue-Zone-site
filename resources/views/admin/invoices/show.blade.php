@@ -107,7 +107,8 @@
         ? ($order->payment_transaction_id ?? ($order->payment_payload['reference'] ?? 'WIRE-SNB-9940128')) 
         : ($order['payment_transaction_id'] ?? ($order['bank_reference'] ?? 'WIRE-SNB-9940128'));
 
-    $verificationUrl = route('orders.verify', ['order' => $ordNum]);
+    $verificationKey = is_array($order) ? ($order['public_token'] ?? $ordNum) : ($order->public_token ?? $ordNum);
+    $verificationUrl = route('orders.verify', ['order' => $verificationKey]);
 
     $sectionsOrder = $tpl['sections_order'] ?? [
         'header_company_client',

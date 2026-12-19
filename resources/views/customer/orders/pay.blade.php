@@ -131,38 +131,15 @@
                         <form action="{{ route('customer.order-pay.process', $order->order_number) }}" method="POST" id="paymentProcessForm">
                             @csrf
                             <div style="display: flex; flex-direction: column; gap: 1rem;">
-                                <div>
-                                    <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.35rem;">
-                                        {{ app()->getLocale() === 'ar' ? 'الاسم كما يظهر على البطاقة' : 'Cardholder Name' }}
-                                    </label>
-                                    <input type="text" name="cardholder_name" value="{{ old('cardholder_name', $order->customer_name) }}" required class="form-control" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #fff; padding: 0.65rem 1rem; border-radius: 10px; width: 100%; box-sizing: border-box;">
-                                </div>
-
-                                <div>
-                                    <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.35rem;">
-                                        {{ app()->getLocale() === 'ar' ? 'رقم البطاقة (16 رقماً)' : 'Card Number (16 digits)' }}
-                                    </label>
-                                    <input type="text" name="card_number" placeholder="4000 1234 5678 9010" maxlength="19" required class="form-control font-mono" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #fff; padding: 0.65rem 1rem; border-radius: 10px; width: 100%; box-sizing: border-box; font-weight: 700; letter-spacing: 0.05em;">
-                                </div>
-
-                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                                    <div>
-                                        <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.35rem;">
-                                            {{ app()->getLocale() === 'ar' ? 'تاريخ الانتهاء (MM/YY)' : 'Expiry (MM/YY)' }}
-                                        </label>
-                                        <input type="text" name="card_expiry" placeholder="12/28" maxlength="5" required class="form-control font-mono" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #fff; padding: 0.65rem 1rem; border-radius: 10px; width: 100%; box-sizing: border-box; text-align: center;">
-                                    </div>
-                                    <div>
-                                        <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.35rem;">
-                                            {{ app()->getLocale() === 'ar' ? 'رمز الأمان (CVC)' : 'Security Code (CVC)' }}
-                                        </label>
-                                        <input type="password" name="card_cvc" placeholder="&bull;&bull;&bull;" maxlength="4" required class="form-control font-mono" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #fff; padding: 0.65rem 1rem; border-radius: 10px; width: 100%; box-sizing: border-box; text-align: center;">
-                                    </div>
-                                </div>
+                                <p style="font-size: 0.85rem; color: #cbd5e1; line-height: 1.8; margin: 0;">
+                                    {{ app()->getLocale() === 'ar'
+                                        ? 'هيتم تحويلك لصفحة الدفع الآمنة الخاصة ببوابة Stripe. بيانات البطاقة بتتكتب هناك مباشرة ومش بتمر على سيرفراتنا.'
+                                        : 'You will be redirected to Stripe\'s secure payment page. Card details are entered there and never reach our servers.' }}
+                                </p>
 
                                 <button type="submit" class="btn btn-primary" style="margin-top: 0.5rem; padding: 0.85rem; font-weight: 900; font-size: 1rem; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 0.5rem; background: linear-gradient(135deg, #0284c7, #0ea5e9); border: none; box-shadow: 0 4px 15px rgba(2, 132, 199, 0.4); cursor: pointer;">
                                     <i class="fa-solid fa-lock"></i>
-                                    <span>{{ app()->getLocale() === 'ar' ? 'سداد الآن آمن' : 'Pay Now Securely' }} (@currency($order->total))</span>
+                                    <span>{{ app()->getLocale() === 'ar' ? 'الانتقال لصفحة الدفع الآمنة' : 'Continue to secure payment' }} (@currency($order->total))</span>
                                 </button>
                             </div>
                         </form>

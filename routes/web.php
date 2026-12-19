@@ -18,7 +18,11 @@ Route::get('/captcha/refresh', [CaptchaController::class, 'refresh'])->middlewar
 
 // Payment Gateway Webhooks (Excluded from CSRF)
 Route::match(['GET', 'POST'], '/webhooks/payment/{gateway}', [PaymentWebhookController::class, 'handle'])->name('payment.webhook');
-Route::post('/webhooks/simulate', [PaymentWebhookController::class, 'simulate'])->name('payment.webhook.simulate');
+// Local-only webhook simulator. Never registered in production: it can forge a
+// "payment succeeded" event, so it must not exist on a live site.
+if (app()->environment('local', 'testing')) {
+    Route::post('/webhooks/simulate', [PaymentWebhookController::class, 'simulate'])->name('payment.webhook.simulate');
+}
 
 // FCM Device Token Registration Endpoint
 Route::post('/api/fcm/register-token', [\App\Http\Controllers\Admin\NotificationController::class, 'updateFcmToken'])
@@ -111,7 +115,7 @@ Route::get('/migrate-database', function () {
             'error' => $e->getMessage(),
         ], 500);
     }
-});
+})->middleware(['auth:web', 'permission:settings.edit']);
 
 // Cache & Optimization Clearing Utility Endpoint
 Route::get('/clear-cache', function () {
@@ -137,7 +141,7 @@ Route::get('/clear-cache', function () {
             'error' => $e->getMessage(),
         ], 500);
     }
-});
+})->middleware(['auth:web', 'permission:settings.edit']);
 
 // Fresh Default Products Utility Route (Truncates and puts the 4 default products with full Science Details)
 Route::get('/fresh-products', function () {
@@ -178,7 +182,7 @@ Route::get('/fresh-products', function () {
             'error' => $e->getMessage(),
         ], 500);
     }
-})->name('products.fresh');
+})->name('products.fresh')->middleware(['auth:web', 'permission:settings.edit']);
 
 // Seed/Update Default Products Utility Route (Updates/creates without wiping other data)
 Route::get('/seed-products', function () {
@@ -213,4 +217,4 @@ Route::get('/seed-products', function () {
             'error' => $e->getMessage(),
         ], 500);
     }
-})->name('products.seed');
+})->name('products.seed')->middleware(['auth:web', 'permission:settings.edit']);

@@ -72,21 +72,16 @@ class CartController extends Controller
         }
 
         $quantity = (int) ($request->input('quantity') ?? $request->json('quantity') ?? 1);
+        // Display-only hints. Money never comes from the browser: the cart
+        // re-prices every line from the database (see CartService::addItem).
         $fallback = [
             'name' => $request->input('name') ?? $request->json('name'),
             'name_en' => $request->input('name_en') ?? $request->json('name_en'),
             'name_ar' => $request->input('name_ar') ?? $request->json('name_ar'),
-            'price' => $request->input('price') ?? $request->json('price'),
             'image' => $request->input('image') ?? $request->json('image'),
             'slug' => $request->input('slug') ?? $request->json('slug'),
             'id' => $productId,
             'tier_id' => $request->input('tier_id') ?? $request->json('tier_id'),
-            'tier_multiplier' => $request->input('tier_multiplier') ?? $request->json('tier_multiplier'),
-            'tier_title_en' => $request->input('tier_title_en') ?? $request->json('tier_title_en'),
-            'tier_title_ar' => $request->input('tier_title_ar') ?? $request->json('tier_title_ar'),
-            'original_price' => $request->input('original_price') ?? $request->json('original_price'),
-            'savings' => $request->input('savings') ?? $request->json('savings'),
-            'tier_badge' => $request->input('tier_badge') ?? $request->json('tier_badge') ?? $request->input('discount_badge') ?? $request->json('discount_badge'),
         ];
 
         try {

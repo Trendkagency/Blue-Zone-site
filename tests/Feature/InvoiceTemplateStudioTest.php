@@ -118,14 +118,18 @@ class InvoiceTemplateStudioTest extends TestCase
 
     public function test_order_public_verify_and_download_routes(): void
     {
-        $verifyRes = $this->get(route('orders.verify', $this->order->order_number));
+        $verifyRes = $this->get(route('orders.verify', $this->order->public_token));
         $verifyRes->assertStatus(200);
         $verifyRes->assertSee('ORD-INV-9901');
 
-        $downloadRes = $this->get(route('orders.download-invoice', $this->order->order_number));
+        $downloadRes = $this->get(route('orders.download-invoice', $this->order->public_token));
         $downloadRes->assertStatus(200);
-        $downloadRes->assertSee('ORD-INV-9901');
+        $downloadRes->assertSee('INV-2026-9901');
         $downloadRes->assertSee('فاتورة مبيعات');
+
+        // The sequential id and the order number are no longer accepted.
+        $this->get(route('orders.verify', (string) $this->order->id))->assertStatus(404);
+        $this->get(route('orders.verify', $this->order->order_number))->assertStatus(404);
     }
 
     public function test_admin_can_view_invoice_show_with_new_official_format(): void
@@ -138,7 +142,7 @@ class InvoiceTemplateStudioTest extends TestCase
         $response->assertSee('invoice-3d-canvas');
         $response->assertSee('inv-header-grid');
         $response->assertSee('sheet-table');
-        $response->assertSee('ORD-INV-9901');
+        $response->assertSee($this->order->public_token);
     }
 
     public function test_admin_can_update_invoice_details_and_layout_in_realtime(): void

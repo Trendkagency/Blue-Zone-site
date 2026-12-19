@@ -342,7 +342,7 @@
                 </button>
 
                 <!-- Download Official Invoice Button -->
-                <a href="{{ route('orders.download-invoice', $orderNumber) }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-sky-600 via-cyan-600 to-sky-700 hover:from-sky-500 hover:to-cyan-500 text-white shadow-md shadow-sky-600/25 transition-all">
+                <a href="{{ route('orders.download-invoice', $publicToken ?? $orderNumber) }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-sky-600 via-cyan-600 to-sky-700 hover:from-sky-500 hover:to-cyan-500 text-white shadow-md shadow-sky-600/25 transition-all">
                     <i class="fa-solid fa-file-invoice"></i>
                     <span>{{ $isAr ? 'الفاتورة الضريبية' : 'Tax Invoice' }}</span>
                 </a>
@@ -777,7 +777,7 @@
         <!-- 6. Action Footer Toolbar (Print, Download, Return) -->
         <div class="no-print bz-card p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-3 w-full sm:w-auto">
-                <a href="{{ route('orders.download-invoice', $orderNumber) }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl text-xs font-black bg-gradient-to-r from-sky-600 via-cyan-600 to-sky-700 hover:from-sky-500 hover:to-cyan-500 text-white shadow-lg shadow-sky-600/25 transition-all">
+                <a href="{{ route('orders.download-invoice', $publicToken ?? $orderNumber) }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl text-xs font-black bg-gradient-to-r from-sky-600 via-cyan-600 to-sky-700 hover:from-sky-500 hover:to-cyan-500 text-white shadow-lg shadow-sky-600/25 transition-all">
                     <i class="fa-solid fa-file-arrow-down text-sm"></i>
                     <span>{{ $isAr ? 'تحميل وطباعة الفاتورة الضريبية الرسمية' : 'Download Official Tax Invoice' }}</span>
                 </a>

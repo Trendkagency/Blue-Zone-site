@@ -109,13 +109,11 @@ class StripeGateway implements PaymentGatewayInterface
             }
         }
 
-        // Dedicated secure customer payment link fallback
-        $publicPayUrl = url('/pay/order/' . $order->order_number);
+        // No usable secret key: fail closed. A local "portal" that flips an order to
+        // Paid without a gateway answer is a free-goods hole, not a fallback.
         return [
-            'success' => true,
-            'url' => $publicPayUrl,
-            'session_id' => 'cs_portal_' . substr(md5($order->order_number . $order->id), 0, 16),
-            'mode' => 'secure_portal',
+            'success' => false,
+            'error' => 'gateway_not_configured',
         ];
     }
 
@@ -240,16 +238,24 @@ class StripeGateway implements PaymentGatewayInterface
 
         $eventType = $data['type'];
 
-        // Verify HMAC signature if signature and secret are set and not in local test simulator
-        if (!empty($sigHeader) && !empty($webhookSecret) && !$request->has('simulate_test')) {
-            $isValid = $this->verifyStripeSignature($payload, $sigHeader, $webhookSecret);
-            if (!$isValid) {
-                return [
-                    'valid' => false,
-                    'event_type' => $eventType,
-                    'error' => 'Stripe webhook signature verification failed.',
-                ];
-            }
+        // Every webhook must be signed. There is no simulator bypass: an unsigned
+        // request must never be able to change an order's payment state.
+        if ($webhookSecret === '') {
+            Log::error('Stripe webhook rejected: no webhook secret is configured.');
+
+            return [
+                'valid' => false,
+                'event_type' => $eventType,
+                'error' => 'Webhook secret is not configured.',
+            ];
+        }
+
+        if ($sigHeader === '' || !$this->verifyStripeSignature($payload, $sigHeader, $webhookSecret)) {
+            return [
+                'valid' => false,
+                'event_type' => $eventType,
+                'error' => 'Stripe webhook signature verification failed.',
+            ];
         }
 
         $object = $data['data']['object'] ?? [];
@@ -310,6 +316,48 @@ class StripeGateway implements PaymentGatewayInterface
                     'status' => 'Ignored',
                 ];
         }
+    }
+
+    /**
+     * Ask Stripe for a Checkout Session so payment can be confirmed server-side.
+     *
+     * Returns null when no usable key is configured or Stripe cannot be reached;
+     * callers must treat null as "not paid".
+     */
+    public function retrieveCheckoutSession(string $sessionId): ?array
+    {
+        $secretKey = $this->getSecretKey();
+
+        if (! $this->hasUsableSecretKey($secretKey)) {
+            return null;
+        }
+
+        try {
+            $response = Http::withToken($secretKey)
+                ->get('https://api.stripe.com/v1/checkout/sessions/' . rawurlencode($sessionId));
+
+            if ($response->successful()) {
+                return $response->json();
+            }
+
+            Log::warning('Stripe Checkout Session lookup failed', ['status' => $response->status()]);
+        } catch (\Throwable $e) {
+            Log::error('Stripe Checkout Session lookup exception: ' . $e->getMessage());
+        }
+
+        return null;
+    }
+
+    /**
+     * A key that Stripe will actually accept (not the seeded placeholder).
+     */
+    public function hasUsableSecretKey(?string $secretKey = null): bool
+    {
+        $secretKey = $secretKey ?? $this->getSecretKey();
+
+        return (str_starts_with($secretKey, 'sk_live_') || str_starts_with($secretKey, 'sk_test_'))
+            && ! str_contains($secretKey, 'MockStripeKey')
+            && ! str_contains($secretKey, 'MockStripeSecret');
     }
 
     /**

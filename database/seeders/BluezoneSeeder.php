@@ -92,7 +92,7 @@ class BluezoneSeeder extends Seeder
             ['key' => 'notify_new_order',  'value' => '1', 'group' => 'notifications', 'type' => 'boolean'],
             // Firebase & FCM Cloud Messaging Default Configuration
             ['key' => 'fcm_project_id',          'value' => 'bluezone-998e6',                             'group' => 'fcm', 'type' => 'string'],
-            ['key' => 'fcm_api_key',             'value' => 'AIzaSyCRAdcHPrsQOtHJGW7gMY9ZN1WiIOi8ClU',    'group' => 'fcm', 'type' => 'string'],
+            ['key' => 'fcm_api_key',             'value' => env('FCM_API_KEY', ''),                       'group' => 'fcm', 'type' => 'string'],
             ['key' => 'fcm_auth_domain',         'value' => 'bluezone-998e6.firebaseapp.com',             'group' => 'fcm', 'type' => 'string'],
             ['key' => 'fcm_storage_bucket',      'value' => 'bluezone-998e6.firebasestorage.app',        'group' => 'fcm', 'type' => 'string'],
             ['key' => 'fcm_messaging_sender_id', 'value' => '440590917450',                              'group' => 'fcm', 'type' => 'string'],
@@ -168,18 +168,19 @@ class BluezoneSeeder extends Seeder
         $salesRole     = Role::where('name', 'Sales Staff')->first();
         $inventoryRole = Role::where('name', 'Inventory Staff')->first();
 
+        // No passwords in the repository. The first admin's password comes from
+        // SEED_ADMIN_PASSWORD; every other account gets a random one.
         $users = [
-            ['name' => 'Ziad Mohamed',   'email' => 'admin@bluezone.com',    'password' => '6pdysPuekJng', 'role_id' => $adminRole?->id],
-            ['name' => 'Super Admin',    'email' => 'admin@admin.com',       'password' => 'wL8cSK62pqbZ', 'role_id' => $adminRole?->id],
-            ['name' => 'Mohamed ElKholy','email' => 'm.elkholy@bluezone.com', 'password' => 'MaafKUwvUqN4', 'role_id' => $managerRole?->id],
-            ['name' => 'Khalid Nassir',  'email' => 'khalid@bluezone.com',   'password' => 'KJfTbAhq7Lzi', 'role_id' => $salesRole?->id],
-            ['name' => 'Sara Almutairi', 'email' => 'sara@bluezone.com',     'password' => 'bM8hYtPjBBqH', 'role_id' => $salesRole?->id],
-            ['name' => 'Omar Fadhel',    'email' => 'omar@bluezone.com',     'password' => 'x2CEpbyigqp7', 'role_id' => $inventoryRole?->id],
-            ['name' => 'Lina Al-Rashid', 'email' => 'lina@bluezone.com',     'password' => 'Wqy6fmeKPWim', 'role_id' => $managerRole?->id],
+            ['name' => 'Ziad Mohamed',   'email' => 'admin@bluezone.com',    'password' => env('SEED_ADMIN_PASSWORD'), 'role_id' => $adminRole?->id],
+            ['name' => 'Mohamed ElKholy','email' => 'm.elkholy@bluezone.com', 'password' => null, 'role_id' => $managerRole?->id],
+            ['name' => 'Khalid Nassir',  'email' => 'khalid@bluezone.com',   'password' => null, 'role_id' => $salesRole?->id],
+            ['name' => 'Sara Almutairi', 'email' => 'sara@bluezone.com',     'password' => null, 'role_id' => $salesRole?->id],
+            ['name' => 'Omar Fadhel',    'email' => 'omar@bluezone.com',     'password' => null, 'role_id' => $inventoryRole?->id],
+            ['name' => 'Lina Al-Rashid', 'email' => 'lina@bluezone.com',     'password' => null, 'role_id' => $managerRole?->id],
         ];
 
         foreach ($users as $u) {
-            $rawPass = $u['password'] ?? 'password';
+            $rawPass = $u['password'] ?: \Illuminate\Support\Str::password(20);
             unset($u['password']);
             User::updateOrCreate(
                 ['email' => $u['email']],

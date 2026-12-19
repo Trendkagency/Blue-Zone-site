@@ -451,8 +451,9 @@ class SettingController extends Controller
         Setting::set('payment_stripe_enabled', $request->boolean('payment_stripe_enabled', $request->boolean('enable_online_payment')), 'payment', 'boolean');
         if (isset($validated['payment_stripe_mode'])) Setting::set('payment_stripe_mode', $validated['payment_stripe_mode'], 'payment');
         if (isset($validated['payment_stripe_public_key'])) Setting::set('payment_stripe_public_key', $validated['payment_stripe_public_key'], 'payment');
-        if (isset($validated['payment_stripe_secret_key'])) Setting::set('payment_stripe_secret_key', $validated['payment_stripe_secret_key'], 'payment');
-        if (isset($validated['payment_stripe_webhook_secret'])) Setting::set('payment_stripe_webhook_secret', $validated['payment_stripe_webhook_secret'], 'payment');
+        // A blank secret field means "keep the stored key", never "erase it".
+        if (! empty($validated['payment_stripe_secret_key'])) Setting::set('payment_stripe_secret_key', $validated['payment_stripe_secret_key'], 'payment');
+        if (! empty($validated['payment_stripe_webhook_secret'])) Setting::set('payment_stripe_webhook_secret', $validated['payment_stripe_webhook_secret'], 'payment');
         Setting::set('payment_cod_enabled', $request->boolean('payment_cod_enabled', $request->boolean('enable_cod')), 'payment', 'boolean');
         if (isset($validated['payment_cod_extra_fee'])) Setting::set('payment_cod_extra_fee', (float) $validated['payment_cod_extra_fee'], 'payment', 'float');
         if (isset($validated['payment_default_gateway'])) Setting::set('payment_default_gateway', $validated['payment_default_gateway'], 'payment');

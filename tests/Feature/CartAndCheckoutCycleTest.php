@@ -259,11 +259,76 @@ class CartAndCheckoutCycleTest extends TestCase
         $res->assertRedirect(route('customer.checkout.confirmation', $order->order_number));
     }
 
-    public function test_webhook_updates_order_status_to_paid(): void
+    public function test_unsigned_webhook_cannot_mark_order_paid(): void
     {
-        $order = Order::create([
-            'order_number' => 'BZ-TEST-WH-01',
-            'invoice_number' => 'INV-TEST-01',
+        $order = $this->makePendingOrder('BZ-TEST-WH-01');
+
+        $payload = [
+            'id' => 'evt_test_123',
+            'type' => 'checkout.session.completed',
+            'data' => [
+                'object' => [
+                    'id' => 'cs_test_wh_xyz',
+                    'client_reference_id' => $order->order_number,
+                    'metadata' => ['order_number' => $order->order_number],
+                ],
+            ],
+        ];
+
+        // No Stripe-Signature header, and the old simulator bypass in the query string.
+        $res = $this->postJson('/webhooks/payment/stripe?simulate_test=1', $payload);
+
+        $res->assertStatus(400);
+        $res->assertJsonPath('received', false);
+        $this->assertEquals('Pending', $order->fresh()->payment_status);
+    }
+
+    public function test_signed_webhook_marks_order_paid(): void
+    {
+        $secret = 'whsec_test_secret_for_blue_zone';
+        Setting::set('payment_stripe_webhook_secret', $secret, 'payments');
+
+        $order = $this->makePendingOrder('BZ-TEST-WH-02');
+
+        $payload = json_encode([
+            'id' => 'evt_test_456',
+            'type' => 'checkout.session.completed',
+            'data' => [
+                'object' => [
+                    'id' => 'cs_test_wh_signed',
+                    'client_reference_id' => $order->order_number,
+                    'metadata' => ['order_number' => $order->order_number],
+                ],
+            ],
+        ]);
+
+        $timestamp = time();
+        $signature = hash_hmac('sha256', $timestamp . '.' . $payload, $secret);
+
+        $res = $this->call(
+            'POST',
+            '/webhooks/payment/stripe',
+            [],
+            [],
+            [],
+            [
+                'CONTENT_TYPE' => 'application/json',
+                'HTTP_STRIPE_SIGNATURE' => "t={$timestamp},v1={$signature}",
+            ],
+            $payload
+        );
+
+        $res->assertStatus(200);
+        $res->assertJsonPath('status', 'Paid');
+        $this->assertEquals('Paid', $order->fresh()->payment_status);
+        $this->assertEquals('cs_test_wh_signed', $order->fresh()->payment_transaction_id);
+    }
+
+    protected function makePendingOrder(string $number): Order
+    {
+        return Order::create([
+            'order_number' => $number,
+            'invoice_number' => 'INV-' . $number,
             'channel' => 'online',
             'customer_name' => 'Webhook Test User',
             'customer_email' => 'webhook@bluezone.com',
@@ -275,29 +340,6 @@ class CartAndCheckoutCycleTest extends TestCase
             'subtotal' => 68.00,
             'total' => 68.00,
         ]);
-
-        $payload = [
-            'id' => 'evt_test_123',
-            'type' => 'checkout.session.completed',
-            'data' => [
-                'object' => [
-                    'id' => 'cs_test_wh_xyz',
-                    'client_reference_id' => $order->order_number,
-                    'metadata' => [
-                        'order_number' => $order->order_number,
-                    ],
-                ],
-            ],
-        ];
-
-        $res = $this->postJson('/webhooks/payment/stripe?simulate_test=1', $payload);
-        $res->assertStatus(200);
-        $res->assertJsonPath('received', true);
-        $res->assertJsonPath('status', 'Paid');
-
-        $this->assertEquals('Paid', $order->fresh()->payment_status);
-        $this->assertEquals('Processing', $order->fresh()->status);
-        $this->assertEquals('cs_test_wh_xyz', $order->fresh()->payment_transaction_id);
     }
 
     public function test_admin_can_update_payment_settings(): void

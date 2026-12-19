@@ -193,10 +193,13 @@ class AccountController extends Controller
 
         $order = Order::with('items')->where('order_number', $orderNumber)->firstOrFail();
 
-        // Security check: ensure order belongs to this customer
-        if ($order->customer_id && $order->customer_id !== $customer->id && $order->customer_email !== $customer->email) {
-            abort(403, 'Unauthorized access to this order record.');
-        }
+        // Security check: the order must belong to this customer. A guest order
+        // (customer_id null) belongs to nobody here and is not readable.
+        abort_unless(
+            (int) $order->customer_id === (int) $customer->id,
+            403,
+            'Unauthorized access to this order record.'
+        );
 
         return view('customer.account.orders-show', [
             'order' => $order,
