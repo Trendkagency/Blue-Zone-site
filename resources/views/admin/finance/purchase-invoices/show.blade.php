@@ -326,7 +326,7 @@
                                         <td class="text-center font-mono text-[11px]">{{ $itCode }}</td>
                                     @endif
                                     @if($isColVisible('item_description'))
-                                        <td class="text-right font-bold">{{ $item->item_name }}</td>
+                                        <td class="text-start font-bold">{{ $item->item_name }}</td>
                                     @endif
                                     @if($isColVisible('quantity'))
                                         <td class="text-center font-mono font-bold">{{ number_format($itQty, 2) }}</td>
@@ -502,7 +502,7 @@
                             <th>{{ __('finance.date') }}</th>
                             <th>{{ __('finance.paid_from') }}</th>
                             <th>{{ __('finance.payment_method') }}</th>
-                            <th class="text-right">{{ __('finance.amount') }}</th>
+                            <th class="text-start">{{ __('finance.amount') }}</th>
                             <th class="text-center w-20">{{ __('finance.actions') }}</th>
                         </tr>
                     </thead>
@@ -513,7 +513,7 @@
                                 <td class="font-mono text-gray-500">{{ $pay->transaction_date ? $pay->transaction_date->format('Y-m-d') : '—' }}</td>
                                 <td class="font-bold text-slate-800 dark:text-white">{{ $pay->account?->localized_name ?? 'Cash Account' }}</td>
                                 <td class="uppercase font-mono">{{ $pay->payment_method }}</td>
-                                <td class="text-right font-mono font-bold text-emerald-600">{{ number_format($pay->amount, 2) }} {{ currency_symbol() }}</td>
+                                <td class="text-start font-mono font-bold text-emerald-600">{{ number_format($pay->amount, 2) }} {{ currency_symbol() }}</td>
                                 <td class="text-center">
                                     <a href="{{ route('admin.finance.supplier-payments.voucher', $pay->id) }}" target="_blank" class="btn btn-secondary btn-xs" title="Print Voucher">
                                         <i class="fa-solid fa-print text-amber-500"></i>

@@ -1178,7 +1178,7 @@
                                             <th class="text-center">Manufacture</th>
                                             <th class="text-center">Expiry Date</th>
                                             <th class="text-center">Available / Initial</th>
-                                            <th class="text-right">Unit Cost</th>
+                                            <th class="text-start">Unit Cost</th>
                                             <th class="text-center">Status</th>
                                             <th class="text-center">Edit</th>
                                         </tr>
@@ -1221,7 +1221,7 @@
                                                     <span class="{{ $b->available_qty > 0 ? 'text-emerald-600' : 'text-slate-400' }}">{{ $b->available_qty }}</span>
                                                     <span class="text-slate-400 text-[11px]">/ {{ $b->initial_qty }}</span>
                                                 </td>
-                                                <td class="text-right text-slate-700 dark:text-slate-300">
+                                                <td class="text-start text-slate-700 dark:text-slate-300">
                                                     @currency($b->unit_cost)
                                                 </td>
                                                 <td class="text-center">

@@ -333,7 +333,7 @@
             <!-- Spreadsheet Grid Container -->
             <div class="rounded-2xl border border-slate-200/90 dark:border-[#133957] bg-white dark:bg-[#071F33] overflow-hidden shadow-xs">
                 <div class="overflow-x-auto max-h-[650px] custom-scrollbar">
-                    <table class="w-full text-left rtl:text-right border-collapse text-xs">
+                    <table class="w-full text-start border-collapse text-xs">
                         <!-- Table Header -->
                         <thead class="sticky top-0 z-10 bg-slate-50 dark:bg-[#06243C] text-slate-700 dark:text-slate-200 uppercase tracking-wider font-extrabold border-b border-slate-200 dark:border-[#133957]">
                             <tr>
@@ -813,7 +813,7 @@
                     <div>
                         <h4 class="text-xs font-black uppercase text-slate-400 mb-2">{{ $isAr ? 'معاينة أولية لأولى الصفوف:' : 'First 8 Rows Preview:' }}</h4>
                         <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-[#133957]">
-                            <table class="w-full text-left rtl:text-right text-xs">
+                            <table class="w-full text-start text-xs">
                                 <thead class="bg-slate-50 dark:bg-[#06243C] font-bold text-slate-700 dark:text-slate-300">
                                     <tr>
                                         <template x-for="h in (inspectData?.headers || [])">

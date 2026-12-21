@@ -366,7 +366,7 @@
 
                                             <div>
                                                 <div class="flex items-center gap-2 flex-wrap">
-                                                    <button type="button" onclick="openVisitDetailsModal({{ $visit->id }})" class="text-sm font-black text-slate-900 dark:text-white hover:text-[#0A4F78] dark:hover:text-cyan-400 text-left rtl:text-right transition-colors flex items-center gap-1.5 cursor-pointer">
+                                                    <button type="button" onclick="openVisitDetailsModal({{ $visit->id }})" class="text-sm font-black text-slate-900 dark:text-white hover:text-[#0A4F78] dark:hover:text-cyan-400 text-start transition-colors flex items-center gap-1.5 cursor-pointer">
                                                         <span>{{ $doc?->name ?? 'Doctor Name' }}</span>
                                                         <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
                                                     </button>
@@ -543,7 +543,7 @@
                                         </div>
                                     @endif
                                 </div>
-                                <div class="text-right rtl:text-left flex-shrink-0">
+                                <div class="text-end flex-shrink-0">
                                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
                                         <i class="fa-solid fa-check text-[9px]"></i>
                                         {{ app()->getLocale() === 'ar' ? 'معتمدة' : 'Verified' }}

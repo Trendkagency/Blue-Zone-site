@@ -105,8 +105,8 @@
                         <th class="p-4">{{ __('finance.invoice_date') }}</th>
                         <th class="p-4">{{ __('finance.due_date') }}</th>
                         <th class="p-4 text-center">{{ __('finance.payment_status') }}</th>
-                        <th class="p-4 text-right rtl:text-left">{{ __('finance.total') }}</th>
-                        <th class="p-4 text-right rtl:text-left">{{ __('finance.due_amount') }}</th>
+                        <th class="p-4 text-end">{{ __('finance.total') }}</th>
+                        <th class="p-4 text-end">{{ __('finance.due_amount') }}</th>
                         <th class="p-4 text-center w-32">{{ __('finance.actions') }}</th>
                     </tr>
                 </thead>
@@ -155,12 +155,12 @@
                             </td>
 
                             <!-- Total -->
-                            <td class="p-4 text-right rtl:text-left font-mono font-black text-slate-900 dark:text-white">
+                            <td class="p-4 text-end font-mono font-black text-slate-900 dark:text-white">
                                 {{ number_format($inv->grand_total, 2) }} {{ currency_symbol() }}
                             </td>
 
                             <!-- Due Amount -->
-                            <td class="p-4 text-right rtl:text-left font-mono font-bold {{ $dueBal > 0 ? 'text-amber-500' : 'text-slate-400' }}">
+                            <td class="p-4 text-end font-mono font-bold {{ $dueBal > 0 ? 'text-amber-500' : 'text-slate-400' }}">
                                 {{ number_format($dueBal, 2) }} {{ currency_symbol() }}
                             </td>
 

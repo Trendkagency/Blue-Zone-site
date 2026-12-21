@@ -130,7 +130,7 @@
                         placeholder="50 123 4567" 
                         value="{{ old('phone') }}" 
                         required
-                        class="w-full px-4 py-3 bg-transparent text-[#031827] dark:text-[#F6F5EF] placeholder-[#031827]/40 dark:placeholder-[#F6F5EF]/40 text-sm focus:outline-none font-mono text-left"
+                        class="w-full px-4 py-3 bg-transparent text-[#031827] dark:text-[#F6F5EF] placeholder-[#031827]/40 dark:placeholder-[#F6F5EF]/40 text-sm focus:outline-none font-mono text-start"
                     />
                     <input type="hidden" name="phone_code" id="phone_code_hidden" value="{{ old('phone_code', $defaultCountry?->phone_code ?? '+966') }}">
                 </div>

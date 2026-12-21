@@ -719,7 +719,7 @@
                 <p class="font-medium">© {{ date('Y') }} BLUE ZONE Longevity Inc. {{ app()->getLocale() === 'ar' ? 'جميع الحقوق محفوظة.' : 'All rights reserved.' }}</p>
 
                 @if(!isset($footerConfig['show_disclaimer']) || !empty($footerConfig['show_disclaimer']))
-                <p class="max-w-xl text-center md:text-right rtl:md:text-left text-[11px] leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
+                <p class="max-w-xl text-center md:text-end text-[11px] leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
                     @if(!empty($footerConfig['disclaimer']))
                         *{{ $footerConfig['disclaimer'] }}
                     @else
@@ -899,7 +899,7 @@
         </div>
 
         <!-- Quick Ingredient Filter Chips -->
-        <div class="max-w-2xl w-full mb-8 space-y-2 text-center sm:text-left">
+        <div class="max-w-2xl w-full mb-8 space-y-2 text-center sm:text-start">
             <div class="text-[10px] font-black uppercase tracking-[0.2em] text-[#67B34A]">
                 {{ app()->getLocale() === 'ar' ? 'تصفية فورية حسب المركب الحيوي / المكون الفعال:' : 'QUICK SEARCH BY ACTIVE INGREDIENT / BIO-COMPOUND:' }}
                 <i class="fa-solid fa-microscope text-[#2A8FC2] ml-1 mr-1"></i>

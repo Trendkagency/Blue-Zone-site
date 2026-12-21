@@ -481,9 +481,9 @@
                                     {{ $inv->invoice_number }}
                                 </td>
                                 <td class="font-mono">{{ $inv->invoice_date?->format('Y-m-d') }}</td>
-                                <td class="font-mono font-bold text-right">{{ number_format($inv->grand_total, 2) }} {{ $purchaseOrder->currency }}</td>
-                                <td class="font-mono text-emerald-600 font-bold text-right">{{ number_format($inv->paid_amount ?? 0, 2) }} {{ $purchaseOrder->currency }}</td>
-                                <td class="font-mono text-rose-600 font-bold text-right">{{ number_format(max(0, $inv->grand_total - ($inv->paid_amount ?? 0)), 2) }} {{ $purchaseOrder->currency }}</td>
+                                <td class="font-mono font-bold text-start">{{ number_format($inv->grand_total, 2) }} {{ $purchaseOrder->currency }}</td>
+                                <td class="font-mono text-emerald-600 font-bold text-start">{{ number_format($inv->paid_amount ?? 0, 2) }} {{ $purchaseOrder->currency }}</td>
+                                <td class="font-mono text-rose-600 font-bold text-start">{{ number_format(max(0, $inv->grand_total - ($inv->paid_amount ?? 0)), 2) }} {{ $purchaseOrder->currency }}</td>
                                 <td>
                                     <span class="badge {{ $inv->payment_status === 'paid' ? 'badge-success' : ($inv->payment_status === 'partial' ? 'badge-warning' : 'badge-danger') }} text-[11px]">
                                         {{ ucfirst($inv->payment_status ?? 'unpaid') }}
@@ -541,7 +541,7 @@
                                 </td>
                                 <td class="font-mono">{{ $ret->return_date?->format('Y-m-d') }}</td>
                                 <td class="max-w-[220px] truncate">{{ $ret->reason }}</td>
-                                <td class="font-mono font-bold text-right">{{ number_format((float) $ret->total_amount, 2) }} {{ $ret->currency }}</td>
+                                <td class="font-mono font-bold text-start">{{ number_format((float) $ret->total_amount, 2) }} {{ $ret->currency }}</td>
                                 <td>
                                     <span class="badge {{ $ret->status->badgeClass() }} text-[11px]">
                                         {{ $ret->status->label(app()->getLocale() === 'ar' ? 'ar' : 'en') }}

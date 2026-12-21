@@ -71,7 +71,7 @@
                             <div class="col-span-6">{{ app()->getLocale() === 'ar' ? 'التركيبة والبروتوكول' : 'FORMULATION' }}</div>
                             <div class="col-span-2 text-center">{{ app()->getLocale() === 'ar' ? 'السعر' : 'PRICE' }}</div>
                             <div class="col-span-2 text-center">{{ app()->getLocale() === 'ar' ? 'الكمية' : 'QUANTITY' }}</div>
-                            <div class="col-span-2 text-right">{{ app()->getLocale() === 'ar' ? 'المجموع' : 'TOTAL' }}</div>
+                            <div class="col-span-2 text-start">{{ app()->getLocale() === 'ar' ? 'المجموع' : 'TOTAL' }}</div>
                         </div>
 
                         <!-- Table Rows -->

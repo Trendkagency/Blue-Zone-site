@@ -332,7 +332,7 @@
                                         :name="`landed_costs[${cIdx}][amount]`" 
                                         x-model.number="cost.amount" 
                                         placeholder="0.00" 
-                                        class="form-control text-xs font-mono font-bold text-right rounded-lg w-full pr-12"
+                                        class="form-control text-xs font-mono font-bold text-start rounded-lg w-full pr-12"
                                     >
                                     <span class="absolute inset-y-0 right-2 flex items-center text-[10px] text-gray-400 font-bold pointer-events-none">
                                         {{ currency_symbol() }}
@@ -382,14 +382,14 @@
 
                     <!-- Real-Time Calculation Badge -->
                     <div class="flex items-center gap-4 bg-white dark:bg-slate-800 p-2.5 px-4 rounded-xl border border-amber-200 dark:border-slate-700 shadow-sm">
-                        <div class="text-right">
+                        <div class="text-start">
                             <span class="text-[10px] text-gray-500 block uppercase font-bold tracking-wider">
                                 {{ app()->getLocale() === 'ar' ? 'إجمالي الـ Landed Cost' : 'Total Landed Cost' }}
                             </span>
                             <span class="font-mono font-black text-amber-600 dark:text-amber-400 text-sm" x-text="totalLanded().toFixed(2) + ' ' + @js(currency_symbol())"></span>
                         </div>
                         <div class="h-6 w-px bg-gray-200 dark:bg-gray-700"></div>
-                        <div class="text-right">
+                        <div class="text-start">
                             <span class="text-[10px] text-gray-500 block uppercase font-bold tracking-wider">
                                 {{ app()->getLocale() === 'ar' ? 'مساهمة القطعة الواحدة' : 'Per Finished Unit' }}
                             </span>

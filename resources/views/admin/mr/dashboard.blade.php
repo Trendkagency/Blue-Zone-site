@@ -836,7 +836,7 @@
 
                                 <div class="flex items-center gap-1">
                                     <!-- Quick Status Toggle Dropdown / Modal Trigger -->
-                                    <div class="relative inline-block text-left" x-data="{ open: false }">
+                                    <div class="relative inline-block text-start" x-data="{ open: false }">
                                         <button type="button" @click="open = !open" class="w-7 h-7 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center justify-center text-gray-500 hover:text-gray-900 transition-colors cursor-pointer" title="{{ app()->getLocale() === 'ar' ? 'خيارات سريعة' : 'Quick Actions' }}">
                                             <i class="fa-solid fa-ellipsis-vertical text-xs"></i>
                                         </button>
@@ -1410,7 +1410,7 @@
     <div id="calendarEventModal" data-bz-modal class="fixed inset-0 z-[100000] hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
         <div class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity cursor-pointer" onclick="closeCalendarEventModal()"></div>
         <div class="relative z-10 flex min-h-full items-center justify-center p-4 pointer-events-none">
-            <div class="pointer-events-auto bg-white dark:bg-gray-800 rounded-2xl text-left rtl:text-right overflow-y-auto max-h-[90vh] shadow-2xl transform transition-all w-full max-w-md border border-gray-200 dark:border-gray-700">
+            <div class="pointer-events-auto bg-white dark:bg-gray-800 rounded-2xl text-start overflow-y-auto max-h-[90vh] shadow-2xl transform transition-all w-full max-w-md border border-gray-200 dark:border-gray-700">
                 <div class="p-5 bg-gradient-to-r from-slate-900 via-indigo-950 to-cyan-950 text-white flex items-center justify-between">
                     <div class="flex items-center gap-2.5">
                         <span class="w-8 h-8 rounded-lg bg-cyan-600 text-white flex items-center justify-center font-bold text-sm">
@@ -1572,7 +1572,7 @@
                                 <span>{{ app()->getLocale() === 'ar' ? 'الأطباء المعينين في الدورة' : 'Assigned Doctors in Cycle' }}</span>
                             </h4>
                             <div class="overflow-x-auto border border-gray-200 dark:border-gray-700 rounded-xl">
-                                <table class="w-full text-xs text-left rtl:text-right">
+                                <table class="w-full text-xs text-start">
                                     <thead class="bg-gray-50 dark:bg-gray-900/80 text-gray-500 uppercase font-bold text-[10px]">
                                         <tr>
                                             <th class="px-3 py-2">Doctor</th>
@@ -1607,7 +1607,7 @@
     <div id="scheduleModal" data-bz-modal class="fixed inset-0 z-[100000] hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
         <div class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity cursor-pointer" onclick="closeScheduleModal()"></div>
         <div class="relative z-10 flex min-h-full items-center justify-center p-4 pointer-events-none">
-            <div class="pointer-events-auto bg-white dark:bg-gray-800 rounded-2xl text-left rtl:text-right overflow-y-auto max-h-[90vh] shadow-2xl transform transition-all w-full max-w-lg border border-gray-200 dark:border-gray-700">
+            <div class="pointer-events-auto bg-white dark:bg-gray-800 rounded-2xl text-start overflow-y-auto max-h-[90vh] shadow-2xl transform transition-all w-full max-w-lg border border-gray-200 dark:border-gray-700">
                 <form action="{{ route('admin.mr.schedules.quick-create') }}" method="POST" id="quickScheduleForm">
                     @csrf
                     <div class="p-6 bg-gradient-to-r from-cyan-600 to-blue-700 text-white flex items-center justify-between">
@@ -1720,7 +1720,7 @@
     <div id="rescheduleModal" data-bz-modal class="fixed inset-0 z-[100000] hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
         <div class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity cursor-pointer" onclick="closeRescheduleModal()"></div>
         <div class="relative z-10 flex min-h-full items-center justify-center p-4 pointer-events-none">
-            <div class="pointer-events-auto bg-white dark:bg-gray-800 rounded-2xl text-left rtl:text-right overflow-y-auto max-h-[90vh] shadow-2xl transform transition-all w-full max-w-md border border-gray-200 dark:border-gray-700">
+            <div class="pointer-events-auto bg-white dark:bg-gray-800 rounded-2xl text-start overflow-y-auto max-h-[90vh] shadow-2xl transform transition-all w-full max-w-md border border-gray-200 dark:border-gray-700">
                 <form id="rescheduleForm" onsubmit="submitReschedule(event)">
                     @csrf
                     <input type="hidden" id="rescheduleVisitId" value="">
@@ -1781,7 +1781,7 @@
     <div id="bulkScheduleModal" data-bz-modal class="fixed inset-0 z-[100000] hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
         <div class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity cursor-pointer" onclick="closeBulkScheduleModal()"></div>
         <div class="relative z-10 flex min-h-full items-center justify-center p-4 pointer-events-none">
-            <div class="pointer-events-auto bg-white dark:bg-gray-800 rounded-2xl text-left rtl:text-right overflow-y-auto max-h-[90vh] shadow-2xl transform transition-all w-full max-w-2xl border border-gray-200 dark:border-gray-700">
+            <div class="pointer-events-auto bg-white dark:bg-gray-800 rounded-2xl text-start overflow-y-auto max-h-[90vh] shadow-2xl transform transition-all w-full max-w-2xl border border-gray-200 dark:border-gray-700">
                 <form action="{{ route('admin.mr.schedules.bulk-create') }}" method="POST">
                     @csrf
                     <div class="p-6 bg-gradient-to-r from-purple-700 via-indigo-700 to-cyan-700 text-white flex items-center justify-between">
@@ -1894,7 +1894,7 @@
     <div id="recordDirectModal" data-bz-modal class="fixed inset-0 z-[100000] hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
         <div class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity cursor-pointer" onclick="closeRecordDirectModal()"></div>
         <div class="relative z-10 flex min-h-full items-center justify-center p-4 pointer-events-none">
-            <div class="pointer-events-auto bg-white dark:bg-gray-800 rounded-2xl text-left rtl:text-right overflow-y-auto max-h-[90vh] shadow-2xl transform transition-all w-full max-w-lg border border-gray-200 dark:border-gray-700">
+            <div class="pointer-events-auto bg-white dark:bg-gray-800 rounded-2xl text-start overflow-y-auto max-h-[90vh] shadow-2xl transform transition-all w-full max-w-lg border border-gray-200 dark:border-gray-700">
                 <form action="{{ route('admin.mr.visits.quick-record') }}" method="POST" id="recordDirectForm">
                     @csrf
                     <input type="hidden" name="scheduled_visit_id" id="directRecordScheduledVisitId" value="">

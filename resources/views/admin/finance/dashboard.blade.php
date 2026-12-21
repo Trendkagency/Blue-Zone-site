@@ -257,7 +257,7 @@
                         <th class="p-4">{{ __('finance.account_name') }}</th>
                         <th class="p-4">{{ __('finance.notes') }}</th>
                         <th class="p-4 text-center">{{ __('finance.payment_method') }}</th>
-                        <th class="p-4 text-right rtl:text-left">{{ __('finance.amount') }}</th>
+                        <th class="p-4 text-end">{{ __('finance.amount') }}</th>
                         <th class="p-4 text-center">{{ __('finance.actions') }}</th>
                     </tr>
                 </thead>
@@ -301,7 +301,7 @@
                             </td>
 
                             <!-- Amount with Inflow / Outflow Color -->
-                            <td class="p-4 text-right rtl:text-left font-mono font-black text-sm {{ $isCredit ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400' }}">
+                            <td class="p-4 text-end font-mono font-black text-sm {{ $isCredit ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400' }}">
                                 {{ $isCredit ? '+' : '-' }}{{ number_format($tx->amount, 2) }} {{ currency_symbol() }}
                             </td>
 

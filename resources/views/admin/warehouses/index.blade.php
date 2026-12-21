@@ -420,7 +420,7 @@
                                 +966
                             </span>
                             <input type="text" name="phone" id="modalPhoneInput" placeholder="50 123 4567"
-                                class="form-control text-sm w-full rounded-l-none text-left font-mono">
+                                class="form-control text-sm w-full rounded-l-none text-start font-mono">
                         </div>
                     </div>
 

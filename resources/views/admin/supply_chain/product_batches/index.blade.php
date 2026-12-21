@@ -114,8 +114,8 @@
                         <th>{{ app()->getLocale() === 'ar' ? 'المستودع' : 'Hub' }}</th>
                         <th class="text-center">{{ app()->getLocale() === 'ar' ? 'تاريخ الإنتاج' : 'Mfg Date' }}</th>
                         <th class="text-center">{{ app()->getLocale() === 'ar' ? 'تاريخ الانتهاء' : 'Expiry Date' }}</th>
-                        <th class="text-right">{{ app()->getLocale() === 'ar' ? 'المتاح / الفعلي' : 'Avail / Initial' }}</th>
-                        <th class="text-right">{{ app()->getLocale() === 'ar' ? 'تكلفة الوحدة' : 'Unit Cost' }}</th>
+                        <th class="text-start">{{ app()->getLocale() === 'ar' ? 'المتاح / الفعلي' : 'Avail / Initial' }}</th>
+                        <th class="text-start">{{ app()->getLocale() === 'ar' ? 'تكلفة الوحدة' : 'Unit Cost' }}</th>
                         <th class="text-center">{{ app()->getLocale() === 'ar' ? 'الحالة' : 'Status' }}</th>
                         <th class="text-center">{{ app()->getLocale() === 'ar' ? 'تعديل الصلاحية' : 'Action' }}</th>
                     </tr>
@@ -159,11 +159,11 @@
                                     {{ $badge['label_' . (app()->getLocale() === 'ar' ? 'ar' : 'en')] }}
                                 </span>
                             </td>
-                            <td class="text-right font-mono font-bold">
+                            <td class="text-start font-mono font-bold">
                                 <span class="{{ $batch->available_qty > 0 ? 'text-emerald-600' : 'text-gray-400' }}">{{ $batch->available_qty }}</span>
                                 <span class="text-gray-400 text-[10px]">/ {{ $batch->initial_qty }}</span>
                             </td>
-                            <td class="text-right font-mono">
+                            <td class="text-start font-mono">
                                 @currency($batch->unit_cost)
                             </td>
                             <td class="text-center">

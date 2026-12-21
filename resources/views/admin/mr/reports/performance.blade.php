@@ -47,7 +47,7 @@
     <!-- Scorecard Table matching §8 Spec -->
     <div class="card p-0 overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800 mb-8">
         <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm table bz-sortable-table" data-table-sortable="true">
+            <table class="w-full text-start text-sm table bz-sortable-table" data-table-sortable="true">
                 <thead class="bg-gray-50 dark:bg-gray-800/60 text-gray-600 dark:text-gray-300 font-semibold border-b border-gray-200 dark:border-gray-700 text-xs">
                     <tr>
                         <th class="px-5 py-3.5">{{ app()->getLocale() === 'ar' ? 'اسم المندوب' : 'Rep Name' }}</th>

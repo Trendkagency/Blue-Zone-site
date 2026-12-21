@@ -39,6 +39,18 @@
   font-size: 0.875rem;
 }
 
+/* Alignment convention (QA item 47).
+   Every table cell aligns to the document's start edge, so Arabic reads from
+   the right and English from the left without a per-view override. A view
+   writes nothing for the common case, or a logical utility (text-start /
+   text-end) when one column has to differ. Physical text-left / text-right
+   are no longer used anywhere in resources/views: they pinned some modules
+   left in an RTL page and left the rest right. */
+table th,
+table td {
+  text-align: start;
+}
+
 
 .table th {
   background-color: var(--color-bg-subtle);

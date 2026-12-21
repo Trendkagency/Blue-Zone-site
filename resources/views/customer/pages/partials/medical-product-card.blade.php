@@ -121,7 +121,7 @@
                         {{ $name }}
                     </a>
                 </h3>
-                <div class="text-right shrink-0">
+                <div class="text-start shrink-0">
                     @if($hasDiscount)
                         <div class="flex flex-col items-end">
                             <div class="flex items-center gap-1.5">

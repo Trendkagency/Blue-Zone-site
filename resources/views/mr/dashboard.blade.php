@@ -907,7 +907,7 @@
                 </div>
 
                 <!-- Coordinates Grid (If active) -->
-                <div id="modal-coords-box" class="hidden mt-4 pt-3 border-t border-slate-200 dark:border-slate-800/80 grid grid-cols-3 gap-2 text-left rtl:text-right font-mono text-[11px]">
+                <div id="modal-coords-box" class="hidden mt-4 pt-3 border-t border-slate-200 dark:border-slate-800/80 grid grid-cols-3 gap-2 text-start font-mono text-[11px]">
                     <div class="p-2 rounded-lg bg-slate-200/60 dark:bg-slate-950/60">
                         <div class="text-[9px] text-slate-400 uppercase">Latitude</div>
                         <div id="modal-lat-val" class="font-bold text-slate-800 dark:text-white truncate">—</div>
@@ -1527,7 +1527,7 @@
                             </div>
 
                             <!-- Duration & GPS Pill -->
-                            <div class="text-right rtl:text-left flex flex-col items-end rtl:items-start gap-1 flex-shrink-0">
+                            <div class="text-end flex flex-col items-end rtl:items-start gap-1 flex-shrink-0">
                                 <span class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-700 dark:text-slate-300">
                                     <i class="fa-regular fa-clock text-slate-400"></i>
                                     {{ $durationMin }} {{ app()->getLocale() === 'ar' ? 'دقيقة' : 'min' }}

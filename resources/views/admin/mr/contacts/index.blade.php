@@ -71,7 +71,7 @@
     <!-- Doctors Table -->
     <div class="card p-0 overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800" data-live-results>
         <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm table bz-sortable-table" data-table-sortable="true">
+            <table class="w-full text-start text-sm table bz-sortable-table" data-table-sortable="true">
                 <thead class="bg-gray-50/75 dark:bg-gray-800/60 text-gray-600 dark:text-gray-300 font-semibold border-b border-gray-200 dark:border-gray-700">
                     <tr>
                         <th class="px-5 py-3.5">{{ app()->getLocale() === 'ar' ? 'الكود' : 'Code' }}</th>
@@ -82,7 +82,7 @@
                         <th class="px-5 py-3.5">{{ app()->getLocale() === 'ar' ? 'الهاتف' : 'Contact' }}</th>
                         <th class="px-5 py-3.5 text-center">{{ app()->getLocale() === 'ar' ? 'إحداثيات GPS' : 'GPS Coords' }}</th>
                         <th class="px-5 py-3.5 text-center">{{ app()->getLocale() === 'ar' ? 'الزيارات' : 'Visits' }}</th>
-                        <th class="px-5 py-3.5 text-right no-sort" data-no-sort>{{ app()->getLocale() === 'ar' ? 'الإجراءات' : 'Actions' }}</th>
+                        <th class="px-5 py-3.5 text-start no-sort" data-no-sort>{{ app()->getLocale() === 'ar' ? 'الإجراءات' : 'Actions' }}</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
@@ -148,7 +148,7 @@
                             <td class="px-5 py-4 text-center font-bold text-gray-700 dark:text-gray-300">
                                 {{ $doc->visits_count }}
                             </td>
-                            <td class="px-5 py-4 text-right whitespace-nowrap">
+                            <td class="px-5 py-4 text-start whitespace-nowrap">
                                 <div class="flex items-center justify-end gap-1.5">
                                     <a href="{{ route('admin.mr.contacts.show', $doc->id) }}" class="btn btn-sm btn-ghost p-1.5 text-gray-500 hover:text-sky-500" title="View Profile">
                                         <i class="fa-solid fa-eye"></i>
@@ -199,7 +199,7 @@
         <div class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity" onclick="closeDoctorImportModal()"></div>
 
         <div class="flex min-h-full items-center justify-center p-4 text-center">
-            <div class="relative transform overflow-y-auto max-h-[90vh] rounded-3xl bg-white dark:bg-[#071F33] text-left rtl:text-right shadow-2xl transition-all w-full max-w-2xl border border-slate-200/90 dark:border-[#133957]">
+            <div class="relative transform overflow-y-auto max-h-[90vh] rounded-3xl bg-white dark:bg-[#071F33] text-start shadow-2xl transition-all w-full max-w-2xl border border-slate-200/90 dark:border-[#133957]">
                 
                 <!-- Modal Header -->
                 <div class="p-6 bg-gradient-to-r from-slate-50 to-sky-50/50 dark:from-[#071F33] dark:to-[#0A2942] border-b border-slate-200/80 dark:border-[#133957] flex items-start justify-between gap-4">

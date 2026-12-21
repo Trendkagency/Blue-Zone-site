@@ -246,7 +246,7 @@
 
             <!-- Spreadsheet Grid Table with Interactive Sorting -->
             <div class="overflow-x-auto relative">
-                <table class="w-full text-left text-xs sm:text-[13px] border-collapse" style="font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                <table class="w-full text-start text-xs sm:text-[13px] border-collapse" style="font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
                     <thead>
                         <tr class="bg-slate-100/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 font-extrabold border-b border-slate-200 dark:border-slate-700 select-none text-[11px] uppercase tracking-wider">
                             
@@ -336,7 +336,7 @@
 
                             <!-- 7. Amount Excl. VAT -->
                             <th scope="col" onclick="triggerSort('amount_excl_vat')"
-                                class="py-3.5 px-3 text-right font-bold transition-colors cursor-pointer hover:bg-slate-200/70 dark:hover:bg-slate-700/60 group {{ $sortBy === 'amount_excl_vat' ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 font-black border-b-2 border-rose-600 dark:border-rose-400' : '' }}" style="width: 130px;"
+                                class="py-3.5 px-3 text-start font-bold transition-colors cursor-pointer hover:bg-slate-200/70 dark:hover:bg-slate-700/60 group {{ $sortBy === 'amount_excl_vat' ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 font-black border-b-2 border-rose-600 dark:border-rose-400' : '' }}" style="width: 130px;"
                                 title="{{ app()->getLocale() === 'ar' ? 'انقر للترتيب حسب الصافي' : 'Click to sort by net amount' }}">
                                 <div class="inline-flex items-center gap-1.5 justify-end">
                                     <span>{{ app()->getLocale() === 'ar' ? 'بدون ضريبة' : 'Amount Excl.' }}</span>
@@ -350,7 +350,7 @@
 
                             <!-- 8. VAT (15%) -->
                             <th scope="col" onclick="triggerSort('vat_amount')"
-                                class="py-3.5 px-3 text-right font-bold transition-colors cursor-pointer hover:bg-slate-200/70 dark:hover:bg-slate-700/60 group {{ $sortBy === 'vat_amount' ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 font-black border-b-2 border-rose-600 dark:border-rose-400' : '' }}" style="width: 110px;"
+                                class="py-3.5 px-3 text-start font-bold transition-colors cursor-pointer hover:bg-slate-200/70 dark:hover:bg-slate-700/60 group {{ $sortBy === 'vat_amount' ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 font-black border-b-2 border-rose-600 dark:border-rose-400' : '' }}" style="width: 110px;"
                                 title="{{ app()->getLocale() === 'ar' ? 'انقر للترتيب حسب الضريبة' : 'Click to sort by VAT amount' }}">
                                 <div class="inline-flex items-center gap-1.5 justify-end">
                                     <span>{{ app()->getLocale() === 'ar' ? 'الضريبة (' . \App\Services\TaxService::formatRate() . '%)' : 'VAT (' . \App\Services\TaxService::formatRate() . '%)' }}</span>
@@ -364,7 +364,7 @@
 
                             <!-- 9. Gross Amount -->
                             <th scope="col" onclick="triggerSort('gross_amount')"
-                                class="py-3.5 px-3 text-right font-extrabold transition-colors cursor-pointer hover:bg-slate-200/70 dark:hover:bg-slate-700/60 group {{ $sortBy === 'gross_amount' ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 font-black border-b-2 border-rose-600 dark:border-rose-400' : 'text-slate-900 dark:text-white' }}" style="width: 140px;"
+                                class="py-3.5 px-3 text-start font-extrabold transition-colors cursor-pointer hover:bg-slate-200/70 dark:hover:bg-slate-700/60 group {{ $sortBy === 'gross_amount' ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 font-black border-b-2 border-rose-600 dark:border-rose-400' : 'text-slate-900 dark:text-white' }}" style="width: 140px;"
                                 title="{{ app()->getLocale() === 'ar' ? 'انقر للترتيب حسب الإجمالي شامل الضريبة' : 'Click to sort by gross amount' }}">
                                 <div class="inline-flex items-center gap-1.5 justify-end">
                                     <span>{{ app()->getLocale() === 'ar' ? 'الإجمالي' : 'Gross Total' }}</span>
@@ -405,7 +405,7 @@
                     <!-- Executive High-Contrast Summary Footer -->
                     <tfoot>
                         <tr class="bg-slate-100/95 dark:bg-slate-800/95 text-slate-900 dark:text-white font-black border-t-2 border-slate-300 dark:border-slate-700">
-                            <td colspan="6" class="py-3.5 px-4 text-right uppercase tracking-wider font-extrabold text-xs sm:text-[13px]">
+                            <td colspan="6" class="py-3.5 px-4 text-start uppercase tracking-wider font-extrabold text-xs sm:text-[13px]">
                                 <div class="flex items-center justify-end gap-2 text-slate-700 dark:text-slate-300">
                                     <i class="fa-solid fa-calculator text-rose-600 dark:text-rose-400"></i>
                                     <span>{{ app()->getLocale() === 'ar' ? 'إجمالي السجلات المعروضة (' : 'LOADED TOTALS (' }}</span>
@@ -415,19 +415,19 @@
                             </td>
 
                             <!-- Dynamic Sum Amount Excl -->
-                            <td class="py-3.5 px-3.5 text-right tabular-nums font-bold text-slate-900 dark:text-white whitespace-nowrap">
+                            <td class="py-3.5 px-3.5 text-start tabular-nums font-bold text-slate-900 dark:text-white whitespace-nowrap">
                                 <span id="footerExclTotal">{{ number_format($payments->sum('amount_excl_vat'), 2) }}</span>
                                 <span class="text-[10px] text-slate-500 font-semibold ml-0.5">{{ currency_symbol() }}</span>
                             </td>
 
                             <!-- Dynamic Sum VAT -->
-                            <td class="py-3.5 px-3.5 text-right tabular-nums font-bold text-amber-700 dark:text-amber-400 whitespace-nowrap">
+                            <td class="py-3.5 px-3.5 text-start tabular-nums font-bold text-amber-700 dark:text-amber-400 whitespace-nowrap">
                                 <span id="footerVatTotal">{{ number_format($payments->sum('vat_amount'), 2) }}</span>
                                 <span class="text-[10px] text-amber-600/70 font-semibold ml-0.5">{{ currency_symbol() }}</span>
                             </td>
 
                             <!-- Dynamic Sum Gross (Highlighted Card) -->
-                            <td class="py-3.5 px-3.5 text-right tabular-nums whitespace-nowrap">
+                            <td class="py-3.5 px-3.5 text-start tabular-nums whitespace-nowrap">
                                 <span class="inline-flex items-center gap-1 font-black text-slate-950 dark:text-white bg-rose-100/90 dark:bg-slate-700 px-2.5 py-1 rounded-md border border-rose-300/60 dark:border-slate-600 shadow-2xs">
                                     <span id="footerGrossTotal" class="text-xs sm:text-[13px] font-black text-rose-700 dark:text-rose-300">{{ number_format($payments->sum('gross_amount'), 2) }}</span>
                                     <span class="text-[10px] font-bold text-rose-700 dark:text-rose-300">{{ currency_symbol() }}</span>

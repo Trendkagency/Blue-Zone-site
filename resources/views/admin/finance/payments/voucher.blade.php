@@ -48,7 +48,7 @@
                 </div>
             </div>
 
-            <div class="text-left sm:text-right">
+            <div class="text-start sm:text-start">
                 <span class="inline-block px-3 py-1 bg-rose-100 text-rose-900 font-black text-xs uppercase tracking-wider rounded-md border border-rose-300 mb-1">
                     {{ app()->getLocale() === 'ar' ? 'سند صرف رسمي نقد / شيك' : 'Official Payment Voucher' }}
                 </span>

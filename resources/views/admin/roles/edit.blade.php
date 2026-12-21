@@ -89,7 +89,7 @@
                 </span>
                 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
                     @foreach($templates as $tmplKey => $tmpl)
-                        <button type="button" onclick="applyTemplate('{{ $tmplKey }}')" class="p-2.5 rounded-xl text-left rtl:text-right border border-slate-200/80 dark:border-[#15456E] hover:border-[#0A4F78] hover:bg-sky-50/60 dark:hover:bg-[#031827] transition-all cursor-pointer">
+                        <button type="button" onclick="applyTemplate('{{ $tmplKey }}')" class="p-2.5 rounded-xl text-start border border-slate-200/80 dark:border-[#15456E] hover:border-[#0A4F78] hover:bg-sky-50/60 dark:hover:bg-[#031827] transition-all cursor-pointer">
                             <span class="font-bold text-xs text-slate-900 dark:text-white block">{{ app()->getLocale() === 'ar' ? $tmpl['name_ar'] : $tmpl['name'] }}</span>
                             <span class="text-[10px] text-slate-400 line-clamp-1 mt-0.5">{{ $tmpl['description'] }}</span>
                         </button>

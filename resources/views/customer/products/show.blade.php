@@ -630,7 +630,7 @@
                     data-tier-savings="{{ $tier['total_savings'] }}"
                     data-tier-title-en="{{ $tier['title_en'] }}"
                     data-tier-title-ar="{{ $tier['title_ar'] }}"
-                    class="protocol-variant-btn p-3.5 rounded-2xl border-2 text-left rtl:text-right transition-all cursor-pointer relative overflow-hidden shadow-sm {{ $isFirst ? 'border-[#67B34A] bg-[#67B34A]/5' : 'border-[#0A4F78]/20 bg-white/50 dark:bg-white/5 hover:border-[#2A8FC2]' }}">
+                    class="protocol-variant-btn p-3.5 rounded-2xl border-2 text-start transition-all cursor-pointer relative overflow-hidden shadow-sm {{ $isFirst ? 'border-[#67B34A] bg-[#67B34A]/5' : 'border-[#0A4F78]/20 bg-white/50 dark:bg-white/5 hover:border-[#2A8FC2]' }}">
                     
                     @if(!empty($tier['display_badge']))
                       <span class="absolute top-0 right-0 rtl:right-auto rtl:left-0 text-[10px] font-mono font-black uppercase tracking-wider bg-[#02131F] dark:bg-[#0A4F78] text-emerald-400 dark:text-[#B8D98A] border-b border-l rtl:border-l-0 rtl:border-r border-emerald-500/30 px-2.5 py-0.5 rounded-bl-xl rtl:rounded-bl-none rtl:rounded-br-xl shadow-xs">
@@ -823,7 +823,7 @@
             <!-- 1. ACCORDION: ACTIVE BIO-COMPOUNDS & INGREDIENTS -->
             <div id="accordion-ingredients" class="bz-collapsible-item {{ $sec1['default_open'] ? 'is-open' : '' }} {{ $sec1['responsive_class'] }} rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 transition-all duration-300 overflow-hidden">
               <button type="button" onclick="toggleProductDetailItem('accordion-ingredients')" 
-                class="w-full p-5 sm:p-7 flex justify-between items-center text-left rtl:text-right cursor-pointer select-none group">
+                class="w-full p-5 sm:p-7 flex justify-between items-center text-start cursor-pointer select-none group">
                 <div class="flex items-center gap-4">
                   <div class="w-12 h-12 rounded-2xl bg-[#67B34A]/15 text-[#67B34A] flex items-center justify-center text-xl shrink-0 group-hover:scale-105 transition-transform">
                     <i class="fa-solid fa-flask-vial"></i>
@@ -933,7 +933,7 @@
             <!-- 2. ACCORDION: CLINICAL BENEFITS & TIMELINE -->
             <div id="accordion-benefits" class="bz-collapsible-item {{ $sec2['default_open'] ? 'is-open' : '' }} {{ $sec2['responsive_class'] }} rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 transition-all duration-300 overflow-hidden">
               <button type="button" onclick="toggleProductDetailItem('accordion-benefits')" 
-                class="w-full p-5 sm:p-7 flex justify-between items-center text-left rtl:text-right cursor-pointer select-none group">
+                class="w-full p-5 sm:p-7 flex justify-between items-center text-start cursor-pointer select-none group">
                 <div class="flex items-center gap-4">
                   <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-xl shrink-0 group-hover:scale-105 transition-transform">
                     <i class="fa-solid fa-bolt"></i>
@@ -1094,7 +1094,7 @@
             <!-- 3. ACCORDION: PROTOCOL & USAGE INSTRUCTIONS -->
             <div id="accordion-usage" class="bz-collapsible-item {{ $sec3['default_open'] ? 'is-open' : '' }} {{ $sec3['responsive_class'] }} rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 transition-all duration-300 overflow-hidden">
               <button type="button" onclick="toggleProductDetailItem('accordion-usage')" 
-                class="w-full p-5 sm:p-7 flex justify-between items-center text-left rtl:text-right cursor-pointer select-none group">
+                class="w-full p-5 sm:p-7 flex justify-between items-center text-start cursor-pointer select-none group">
                 <div class="flex items-center gap-4">
                   <div class="w-12 h-12 rounded-2xl bg-[#2A8FC2]/15 text-[#2A8FC2] flex items-center justify-center text-xl shrink-0 group-hover:scale-105 transition-transform">
                     <i class="fa-solid fa-calendar-check"></i>
@@ -1196,7 +1196,7 @@
             <!-- 4. ACCORDION: CELLULAR SCIENCE & PHARMACOKINETICS -->
             <div id="accordion-science" class="bz-collapsible-item {{ $sec4['default_open'] ? 'is-open' : '' }} {{ $sec4['responsive_class'] }} rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 transition-all duration-300 overflow-hidden">
               <button type="button" onclick="toggleProductDetailItem('accordion-science')" 
-                class="w-full p-5 sm:p-7 flex justify-between items-center text-left rtl:text-right cursor-pointer select-none group">
+                class="w-full p-5 sm:p-7 flex justify-between items-center text-start cursor-pointer select-none group">
                 <div class="flex items-center gap-4">
                   <div class="w-12 h-12 rounded-2xl bg-purple-500/15 text-purple-500 flex items-center justify-center text-xl shrink-0 group-hover:scale-105 transition-transform">
                     <i class="fa-solid fa-dna"></i>
@@ -1318,7 +1318,7 @@
             <!-- 5. ACCORDION: SAFETY, WARNINGS & QUALITY CONTROLS -->
             <div id="accordion-safety" class="bz-collapsible-item {{ $sec5['default_open'] ? 'is-open' : '' }} {{ $sec5['responsive_class'] }} rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 transition-all duration-300 overflow-hidden">
               <button type="button" onclick="toggleProductDetailItem('accordion-safety')" 
-                class="w-full p-5 sm:p-7 flex justify-between items-center text-left rtl:text-right cursor-pointer select-none group">
+                class="w-full p-5 sm:p-7 flex justify-between items-center text-start cursor-pointer select-none group">
                 <div class="flex items-center gap-4">
                   <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl shrink-0 group-hover:scale-105 transition-transform">
                     <i class="fa-solid fa-shield-halved"></i>
@@ -1422,7 +1422,7 @@
             <!-- 6. ACCORDION: CLINICAL MONOGRAPH & SUPPLY SPECIFICATIONS -->
             <div id="accordion-specs" class="bz-collapsible-item {{ $sec6['default_open'] ? 'is-open' : '' }} {{ $sec6['responsive_class'] }} rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 transition-all duration-300 overflow-hidden">
               <button type="button" onclick="toggleProductDetailItem('accordion-specs')" 
-                class="w-full p-5 sm:p-7 flex justify-between items-center text-left rtl:text-right cursor-pointer select-none group">
+                class="w-full p-5 sm:p-7 flex justify-between items-center text-start cursor-pointer select-none group">
                 <div class="flex items-center gap-4">
                   <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center text-xl shrink-0 group-hover:scale-105 transition-transform">
                     <i class="fa-solid fa-certificate"></i>

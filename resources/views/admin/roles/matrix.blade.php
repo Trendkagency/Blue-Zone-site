@@ -130,7 +130,7 @@
         </div>
 
         <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm border-collapse" id="matrixTable">
+            <table class="w-full text-start text-sm border-collapse" id="matrixTable">
                 <thead>
                     <tr class="bg-slate-50 dark:bg-[#031827]/90 text-slate-800 dark:text-slate-200 border-b border-slate-200 dark:border-[#15456E]">
                         <!-- Left Column: System Section / Module -->
@@ -306,7 +306,7 @@
                             </span>
                             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
                                 @foreach($templates as $tmplKey => $tmpl)
-                                    <button type="button" onclick="applyTemplateToModal('{{ $tmplKey }}')" class="p-2 rounded-lg text-left rtl:text-right border border-slate-200 dark:border-[#15456E] hover:border-[#0A4F78] hover:bg-sky-50 dark:hover:bg-[#062B49] transition-all cursor-pointer">
+                                    <button type="button" onclick="applyTemplateToModal('{{ $tmplKey }}')" class="p-2 rounded-lg text-start border border-slate-200 dark:border-[#15456E] hover:border-[#0A4F78] hover:bg-sky-50 dark:hover:bg-[#062B49] transition-all cursor-pointer">
                                         <span class="font-bold text-xs text-slate-900 dark:text-white block">{{ app()->getLocale() === 'ar' ? $tmpl['name_ar'] : $tmpl['name'] }}</span>
                                         <span class="text-[10px] text-slate-400 line-clamp-1">{{ $tmpl['description'] }}</span>
                                     </button>

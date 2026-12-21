@@ -178,7 +178,7 @@
         <!-- Areas Table -->
         <div class="card p-0 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
             <div class="overflow-x-auto">
-                <table class="w-full text-sm text-left rtl:text-right bz-stack-table">
+                <table class="w-full text-sm text-start bz-stack-table">
                     <thead class="text-xs uppercase bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-slate-800">
                         <tr>
                             <th class="px-5 py-3.5">{{ app()->getLocale() === 'ar' ? 'المنطقة / المربع' : 'Area / Territory' }}</th>
@@ -188,7 +188,7 @@
                             <th class="px-4 py-3.5 text-center">{{ app()->getLocale() === 'ar' ? 'المناديب المسجلين' : 'Assigned MRs' }}</th>
                             <th class="px-4 py-3.5 text-center">{{ app()->getLocale() === 'ar' ? 'العيادات / الأطباء' : 'Contacts' }}</th>
                             <th class="px-4 py-3.5 text-center">{{ app()->getLocale() === 'ar' ? 'الحالة' : 'Status' }}</th>
-                            <th class="px-5 py-3.5 text-right rtl:text-left">{{ app()->getLocale() === 'ar' ? 'الإجراءات' : 'Actions' }}</th>
+                            <th class="px-5 py-3.5 text-end">{{ app()->getLocale() === 'ar' ? 'الإجراءات' : 'Actions' }}</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 dark:divide-slate-800/60 font-medium">
@@ -258,7 +258,7 @@
                                         </button>
                                     </form>
                                 </td>
-                                <td class="px-5 py-3.5 text-right rtl:text-left">
+                                <td class="px-5 py-3.5 text-end">
                                     <div class="flex items-center justify-end rtl:justify-start gap-1.5">
                                         <button type="button" @click="openEdit({
                                             id: {{ $area->id }},

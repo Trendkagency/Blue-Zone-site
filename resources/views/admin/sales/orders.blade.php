@@ -198,7 +198,7 @@
                         <th class="p-4 text-center">{{ app()->getLocale() == 'ar' ? 'قناة البيع' : 'Channel' }}</th>
                         <th class="p-4 text-center">{{ app()->getLocale() == 'ar' ? 'حالة الدفع' : 'Payment' }}</th>
                         <th class="p-4 text-center">{{ app()->getLocale() == 'ar' ? 'حالة الطلب' : 'Status' }}</th>
-                        <th class="p-4 text-right rtl:text-left">{{ app()->getLocale() == 'ar' ? 'الإجمالي' : 'Total' }}</th>
+                        <th class="p-4 text-end">{{ app()->getLocale() == 'ar' ? 'الإجمالي' : 'Total' }}</th>
                         <th class="p-4 text-center">{{ app()->getLocale() == 'ar' ? 'التاريخ' : 'Date' }}</th>
                         <th class="p-4 text-center w-28">{{ app()->getLocale() == 'ar' ? 'الإجراءات' : 'Actions' }}</th>
                     </tr>
@@ -278,7 +278,7 @@
                             </td>
 
                             <!-- Total -->
-                            <td class="p-4 text-right rtl:text-left font-mono font-bold text-slate-900 dark:text-white">
+                            <td class="p-4 text-end font-mono font-bold text-slate-900 dark:text-white">
                                 {{ number_format($ord->total, 2) }} {{ $ord->currency ?? currency_symbol() }}
                             </td>
 

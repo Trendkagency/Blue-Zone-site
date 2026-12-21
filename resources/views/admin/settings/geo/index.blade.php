@@ -182,7 +182,7 @@
             <!-- TAB 1: COUNTRIES TABLE -->
             <div x-cloak x-show="activeTab === 'countries'" class="mt-6 space-y-4">
                 <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
-                    <table class="w-full text-left text-sm text-slate-600 dark:text-slate-300">
+                    <table class="w-full text-start text-sm text-slate-600 dark:text-slate-300">
                         <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase font-bold text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
                             <tr>
                                 <th scope="col" class="px-5 py-4">{{ app()->getLocale() === 'ar' ? 'الدولة' : 'Country' }}</th>
@@ -314,7 +314,7 @@
                 </div>
 
                 <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
-                    <table class="w-full text-left text-sm text-slate-600 dark:text-slate-300">
+                    <table class="w-full text-start text-sm text-slate-600 dark:text-slate-300">
                         <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase font-bold text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
                             <tr>
                                 <th scope="col" class="px-5 py-4">{{ app()->getLocale() === 'ar' ? 'المدينة' : 'City' }}</th>

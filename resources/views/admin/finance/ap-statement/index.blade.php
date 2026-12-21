@@ -581,7 +581,7 @@
                                class="form-input text-xs w-full py-1.5">
                     </div>
 
-                    <div class="text-slate-500 dark:text-slate-400 font-mono {{ $isAr ? 'sm:text-left' : 'sm:text-right' }}">
+                    <div class="text-slate-500 dark:text-slate-400 font-mono sm:text-end">
                         {{ $isAr ? 'العملة:' : 'Currency:' }} <strong class="text-slate-800 dark:text-slate-200">{{ $currencyCode }}</strong>
                         | {{ $isAr ? 'الأساس: إجمالي الفاتورة شامل الضريبة' : 'Basis: Gross Bill Incl. VAT' }}
                     </div>
@@ -704,16 +704,16 @@
             </div>
 
             <div class="overflow-x-auto ap-table-scroll">
-                <table class="w-full text-left border-collapse ap-sheet-table ap-sheet-main">
+                <table class="w-full text-start border-collapse ap-sheet-table ap-sheet-main">
                     <thead>
                         <tr class="ap-sheet-header">
-                            <th class="{{ $isAr ? 'text-right' : 'text-left' }}">{{ $isAr ? 'التاريخ' : 'Date' }}</th>
-                            <th class="{{ $isAr ? 'text-right' : 'text-left' }}">{{ $isAr ? 'رقم المستند' : 'Document No.' }}</th>
-                            <th class="{{ $isAr ? 'text-right' : 'text-left' }}">{{ $isAr ? 'نوع الحركة' : 'Type' }}</th>
-                            <th class="{{ $isAr ? 'text-right' : 'text-left' }}">{{ $isAr ? 'المورد' : 'Supplier' }}</th>
-                            <th class="text-right">{{ $isAr ? 'مدين (Debit)' : 'Debit' }}</th>
-                            <th class="text-right">{{ $isAr ? 'دائن (Credit)' : 'Credit' }}</th>
-                            <th class="text-right">{{ $isAr ? 'الرصيد المتحرك' : 'Running Balance' }}</th>
+                            <th class="text-start">{{ $isAr ? 'التاريخ' : 'Date' }}</th>
+                            <th class="text-start">{{ $isAr ? 'رقم المستند' : 'Document No.' }}</th>
+                            <th class="text-start">{{ $isAr ? 'نوع الحركة' : 'Type' }}</th>
+                            <th class="text-start">{{ $isAr ? 'المورد' : 'Supplier' }}</th>
+                            <th class="text-start">{{ $isAr ? 'مدين (Debit)' : 'Debit' }}</th>
+                            <th class="text-start">{{ $isAr ? 'دائن (Credit)' : 'Credit' }}</th>
+                            <th class="text-start">{{ $isAr ? 'الرصيد المتحرك' : 'Running Balance' }}</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
@@ -723,9 +723,9 @@
                                 <td class="font-mono">OPENING</td>
                                 <td>{{ $isAr ? 'رصيد أول المدة' : 'Opening Balance' }}</td>
                                 <td>{{ $supplier['name'] }}</td>
-                                <td class="text-right font-mono num-cell">{{ $totals['opening_balance'] < 0 ? number_format(abs($totals['opening_balance']), 2) : '0.00' }}</td>
-                                <td class="text-right font-mono num-cell">{{ $totals['opening_balance'] > 0 ? number_format($totals['opening_balance'], 2) : '0.00' }}</td>
-                                <td class="text-right font-mono num-cell font-black">{{ number_format($totals['opening_balance'], 2) }}</td>
+                                <td class="text-start font-mono num-cell">{{ $totals['opening_balance'] < 0 ? number_format(abs($totals['opening_balance']), 2) : '0.00' }}</td>
+                                <td class="text-start font-mono num-cell">{{ $totals['opening_balance'] > 0 ? number_format($totals['opening_balance'], 2) : '0.00' }}</td>
+                                <td class="text-start font-mono num-cell font-black">{{ number_format($totals['opening_balance'], 2) }}</td>
                             </tr>
                         @endif
 
@@ -748,13 +748,13 @@
                                     </span>
                                 </td>
                                 <td class="font-semibold text-slate-800 dark:text-slate-200">{{ $row['supplier_name'] }}</td>
-                                <td class="text-right font-mono num-cell {{ $row['debit'] > 0 ? 'font-bold text-emerald-600 dark:text-emerald-400' : 'text-slate-400' }}">
+                                <td class="text-start font-mono num-cell {{ $row['debit'] > 0 ? 'font-bold text-emerald-600 dark:text-emerald-400' : 'text-slate-400' }}">
                                     {{ number_format($row['debit'], 2) }}
                                 </td>
-                                <td class="text-right font-mono num-cell {{ $row['credit'] > 0 ? 'font-bold text-slate-900 dark:text-white' : 'text-slate-400' }}">
+                                <td class="text-start font-mono num-cell {{ $row['credit'] > 0 ? 'font-bold text-slate-900 dark:text-white' : 'text-slate-400' }}">
                                     {{ number_format($row['credit'], 2) }}
                                 </td>
-                                <td class="text-right font-mono num-cell font-bold {{ $row['running_balance'] > 0 ? 'text-amber-600 dark:text-amber-400' : ($row['running_balance'] < 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-800 dark:text-slate-200') }}">
+                                <td class="text-start font-mono num-cell font-bold {{ $row['running_balance'] > 0 ? 'text-amber-600 dark:text-amber-400' : ($row['running_balance'] < 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-800 dark:text-slate-200') }}">
                                     {{ number_format($row['running_balance'], 2) }}
                                 </td>
                             </tr>
@@ -768,12 +768,12 @@
                     </tbody>
                     <tfoot>
                         <tr class="ap-sheet-total">
-                            <td colspan="4" class="{{ $isAr ? 'text-right' : 'text-left' }}">
+                            <td colspan="4" class="text-start">
                                 {{ $isAr ? 'إجمالي حركات الفترة والرصيد الختامي (Closing Balance)' : 'Period Totals & Closing Balance' }}
                             </td>
-                            <td class="text-right font-mono num-cell">{{ number_format($totals['period_debit'], 2) }}</td>
-                            <td class="text-right font-mono num-cell">{{ number_format($totals['period_credit'], 2) }}</td>
-                            <td class="text-right font-mono num-cell">
+                            <td class="text-start font-mono num-cell">{{ number_format($totals['period_debit'], 2) }}</td>
+                            <td class="text-start font-mono num-cell">{{ number_format($totals['period_credit'], 2) }}</td>
+                            <td class="text-start font-mono num-cell">
                                 {{ number_format($totals['is_filtered_subset'] ? ($totals['period_credit'] - $totals['period_debit']) : $totals['closing_balance'], 2) }}
                             </td>
                         </tr>
@@ -815,11 +815,11 @@
                     <table class="w-full text-xs border-collapse ap-sheet-table">
                         <thead>
                             <tr class="ap-sheet-header">
-                                <th class="{{ $isAr ? 'text-right' : 'text-left' }}">{{ $isAr ? 'المورد' : 'Supplier' }}</th>
-                                <th class="text-right">{{ $isAr ? 'رصيد أول المدة' : 'Opening Balance' }}</th>
-                                <th class="text-right">{{ $isAr ? 'دائن الفترة' : 'Period Credit' }}</th>
-                                <th class="text-right">{{ $isAr ? 'مدين الفترة' : 'Period Debit' }}</th>
-                                <th class="text-right">{{ $isAr ? 'الرصيد الختامي' : 'Closing Balance' }}</th>
+                                <th class="text-start">{{ $isAr ? 'المورد' : 'Supplier' }}</th>
+                                <th class="text-start">{{ $isAr ? 'رصيد أول المدة' : 'Opening Balance' }}</th>
+                                <th class="text-start">{{ $isAr ? 'دائن الفترة' : 'Period Credit' }}</th>
+                                <th class="text-start">{{ $isAr ? 'مدين الفترة' : 'Period Debit' }}</th>
+                                <th class="text-start">{{ $isAr ? 'الرصيد الختامي' : 'Closing Balance' }}</th>
                                 <th class="text-center no-print">{{ $isAr ? 'كشف حساب' : 'Statement' }}</th>
                             </tr>
                         </thead>
@@ -832,10 +832,10 @@
                                             <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-normal">{{ $cs['supplier_code'] }}</span>
                                         @endif
                                     </td>
-                                    <td class="text-right font-mono num-cell">{{ number_format($cs['opening_balance'], 2) }}</td>
-                                    <td class="text-right font-mono num-cell text-sky-600 dark:text-sky-400">{{ number_format($cs['period_credit'], 2) }}</td>
-                                    <td class="text-right font-mono num-cell text-emerald-600 dark:text-emerald-400">{{ number_format($cs['period_debit'], 2) }}</td>
-                                    <td class="text-right font-mono num-cell font-black {{ $cs['closing_balance'] > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400' }}">
+                                    <td class="text-start font-mono num-cell">{{ number_format($cs['opening_balance'], 2) }}</td>
+                                    <td class="text-start font-mono num-cell text-sky-600 dark:text-sky-400">{{ number_format($cs['period_credit'], 2) }}</td>
+                                    <td class="text-start font-mono num-cell text-emerald-600 dark:text-emerald-400">{{ number_format($cs['period_debit'], 2) }}</td>
+                                    <td class="text-start font-mono num-cell font-black {{ $cs['closing_balance'] > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400' }}">
                                         {{ number_format($cs['closing_balance'], 2) }} {{ $currencyCode }}
                                     </td>
                                     <td class="text-center no-print">

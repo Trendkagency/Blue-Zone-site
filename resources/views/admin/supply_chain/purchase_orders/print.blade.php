@@ -79,6 +79,8 @@
             border-bottom: 1px solid #e2e8f0;
         }
         .text-right { text-align: right; }
+        .text-start { text-align: start; }
+        .text-end { text-align: end; }
         .totals-table {
             width: 300px;
             margin-left: auto;
@@ -192,13 +194,13 @@
                             <br><span style="font-size: 10px; color: #64748b;">CAS: {{ $item->rawMaterial->cas_number }}</span>
                         @endif
                     </td>
-                    <td class="text-right" style="font-family: monospace;">
+                    <td class="text-start" style="font-family: monospace;">
                         {{ number_format($item->ordered_qty, 2) }}
                     </td>
-                    <td class="text-right" style="font-family: monospace;">
+                    <td class="text-start" style="font-family: monospace;">
                         {{ number_format($item->unit_price, 2) }}
                     </td>
-                    <td class="text-right" style="font-family: monospace; font-weight: bold;">
+                    <td class="text-start" style="font-family: monospace; font-weight: bold;">
                         {{ number_format($item->total_price, 2) }}
                     </td>
                 </tr>
@@ -209,7 +211,7 @@
     <table class="totals-table">
         <tr>
             <td>Subtotal:</td>
-            <td class="text-right font-mono">{{ number_format($purchaseOrder->subtotal, 2) }} {{ $purchaseOrder->currency }}</td>
+            <td class="text-start font-mono">{{ number_format($purchaseOrder->subtotal, 2) }} {{ $purchaseOrder->currency }}</td>
         </tr>
         @php
             $freight = $purchaseOrder->freight_cost ?? $purchaseOrder->shipping_cost ?? 0;
@@ -219,24 +221,24 @@
         @if($freight > 0)
         <tr>
             <td>Estimated Freight / Shipping:</td>
-            <td class="text-right font-mono">{{ number_format($freight, 2) }} {{ $purchaseOrder->currency }}</td>
+            <td class="text-start font-mono">{{ number_format($freight, 2) }} {{ $purchaseOrder->currency }}</td>
         </tr>
         @endif
         @if($customs > 0)
         <tr>
             <td>Customs Duty & Clearance:</td>
-            <td class="text-right font-mono">{{ number_format($customs, 2) }} {{ $purchaseOrder->currency }}</td>
+            <td class="text-start font-mono">{{ number_format($customs, 2) }} {{ $purchaseOrder->currency }}</td>
         </tr>
         @endif
         @if($purchaseOrder->tax_amount > 0)
         <tr>
             <td>VAT / Tax:</td>
-            <td class="text-right font-mono">{{ number_format($purchaseOrder->tax_amount, 2) }} {{ $purchaseOrder->currency }}</td>
+            <td class="text-start font-mono">{{ number_format($purchaseOrder->tax_amount, 2) }} {{ $purchaseOrder->currency }}</td>
         </tr>
         @endif
         <tr class="grand-total">
             <td>TOTAL AMOUNT:</td>
-            <td class="text-right font-mono">{{ number_format($totalVal, 2) }} {{ $purchaseOrder->currency }}</td>
+            <td class="text-start font-mono">{{ number_format($totalVal, 2) }} {{ $purchaseOrder->currency }}</td>
         </tr>
     </table>
 

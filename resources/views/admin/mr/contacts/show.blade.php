@@ -126,7 +126,7 @@
             </div>
 
             <div class="overflow-x-auto">
-                <table class="w-full text-left text-sm">
+                <table class="w-full text-start text-sm">
                     <thead class="bg-gray-50 dark:bg-gray-800/60 text-gray-600 dark:text-gray-400 font-semibold border-b border-gray-200 dark:border-gray-700 text-xs">
                         <tr>
                             <th class="px-4 py-3">{{ app()->getLocale() === 'ar' ? 'الدورة' : 'Cycle' }}</th>
@@ -180,7 +180,7 @@
             </div>
 
             <div class="overflow-x-auto">
-                <table class="w-full text-left text-sm">
+                <table class="w-full text-start text-sm">
                     <thead class="bg-gray-50 dark:bg-gray-800/60 text-gray-600 dark:text-gray-400 font-semibold border-b border-gray-200 dark:border-gray-700 text-xs">
                         <tr>
                             <th class="px-4 py-3">{{ app()->getLocale() === 'ar' ? 'المندوب' : 'Representative' }}</th>

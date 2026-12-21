@@ -90,7 +90,7 @@
     <!-- Assignments Table -->
     <div class="card p-0 overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800 mb-8" data-live-results>
         <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm table bz-sortable-table" data-table-sortable="true">
+            <table class="w-full text-start text-sm table bz-sortable-table" data-table-sortable="true">
                 <thead class="bg-gray-50 dark:bg-gray-800/60 text-gray-600 dark:text-gray-300 font-semibold border-b border-gray-200 dark:border-gray-700 text-xs">
                     <tr>
                         <th class="px-5 py-3.5">{{ app()->getLocale() === 'ar' ? 'الطبيب / المركز' : 'Doctor & Facility' }}</th>
@@ -100,7 +100,7 @@
                         <th class="px-5 py-3.5 text-center">{{ app()->getLocale() === 'ar' ? 'الزيارات المنفذة' : 'Visits Done / Req' }}</th>
                         <th class="px-5 py-3.5 text-center">{{ app()->getLocale() === 'ar' ? 'النقاط المحققة' : 'Points / Target' }}</th>
                         <th class="px-5 py-3.5 text-center">{{ app()->getLocale() === 'ar' ? 'نسبة الإنجاز' : 'Progress %' }}</th>
-                        <th class="px-5 py-3.5 text-right no-sort" data-no-sort>{{ app()->getLocale() === 'ar' ? 'الإجراءات' : 'Actions' }}</th>
+                        <th class="px-5 py-3.5 text-start no-sort" data-no-sort>{{ app()->getLocale() === 'ar' ? 'الإجراءات' : 'Actions' }}</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
@@ -152,7 +152,7 @@
                                     </div>
                                 </div>
                             </td>
-                            <td class="px-5 py-4 text-right">
+                            <td class="px-5 py-4 text-start">
                                 @if(empty($isRep) || !$isRep)
                                 <form method="POST" action="{{ route('admin.mr.assignments.destroy', $a->id) }}"
                                     data-confirm="{{ app()->getLocale() === 'ar' ? 'هل تريد إزالة هذا الطبيب من تكليفات هذا المندوب في الدورة الحالية؟' : 'Remove this doctor from the rep assignment for this cycle?' }}"

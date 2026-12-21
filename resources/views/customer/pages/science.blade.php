@@ -944,7 +944,7 @@
                    gap-6
                    transition-colors">
 
-            <div class="space-y-2 text-center sm:text-left">
+            <div class="space-y-2 text-center sm:text-start">
 
                 <span
                     class="text-[10px] font-extrabold

@@ -59,7 +59,7 @@
                         <th class="p-4">{{ __('finance.payment_date') }}</th>
                         <th class="p-4">{{ __('finance.paid_from') }}</th>
                         <th class="p-4 text-center">{{ __('finance.payment_method') }}</th>
-                        <th class="p-4 text-right rtl:text-left">{{ __('finance.amount') }}</th>
+                        <th class="p-4 text-end">{{ __('finance.amount') }}</th>
                         <th class="p-4 text-center w-28">{{ __('finance.actions') }}</th>
                     </tr>
                 </thead>
@@ -109,7 +109,7 @@
                             </td>
 
                             <!-- Amount -->
-                            <td class="p-4 text-right rtl:text-left font-mono font-black text-emerald-600 dark:text-emerald-400">
+                            <td class="p-4 text-end font-mono font-black text-emerald-600 dark:text-emerald-400">
                                 +{{ number_format($pay->amount, 2) }} {{ currency_symbol() }}
                             </td>
 

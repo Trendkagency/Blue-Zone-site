@@ -334,7 +334,7 @@
                             @foreach ($bluezonePillars as $i => $pillar)
                                 <button onclick="BLUEZONE_PILLARS.select({{ $i }})"
                                     onmouseenter="BLUEZONE_PILLARS.select({{ $i }})"
-                                    class="pillar-desktop-btn w-full py-4 px-3 flex items-center gap-4 text-left rtl:text-right transition-all duration-300 group cursor-pointer border-l-4 rtl:border-r-4 rtl:border-l-0"
+                                    class="pillar-desktop-btn w-full py-4 px-3 flex items-center gap-4 text-start transition-all duration-300 group cursor-pointer border-l-4 rtl:border-r-4 rtl:border-l-0"
                                     style="{{ $i === 0 ? 'border-color: ' . $activeTheme['hex'] . '; background: ' . $activeTheme['rgba_bg'] . ';' : 'border-color: transparent;' }}"
                                     data-index="{{ $i }}">
                                     @if($showNumbers)
@@ -528,7 +528,7 @@
                         <div class="rounded-2xl {{ $cardSurfaceClass }} overflow-hidden transition-all duration-300">
                             <!-- Accordion Header -->
                             <button type="button" onclick="toggleStorefrontPillar({{ $i }})"
-                                class="w-full p-4 sm:p-5 flex justify-between items-center text-left rtl:text-right cursor-pointer group select-none transition-colors border-l-4 rtl:border-r-4 rtl:border-l-0"
+                                class="w-full p-4 sm:p-5 flex justify-between items-center text-start cursor-pointer group select-none transition-colors border-l-4 rtl:border-r-4 rtl:border-l-0"
                                 style="border-color: {{ $activeTheme['hex'] }};">
                                 <div class="flex items-center gap-3 sm:gap-4 flex-wrap sm:flex-nowrap">
                                     @if ($showNumbers)

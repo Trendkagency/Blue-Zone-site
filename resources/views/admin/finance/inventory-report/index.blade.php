@@ -488,25 +488,25 @@
         </div>
 
         <div class="overflow-x-auto inv-table-scroll">
-            <table class="w-full text-left border-collapse inv-sheet-table">
+            <table class="w-full text-start border-collapse inv-sheet-table">
                 <thead>
                     <tr class="inv-sheet-header">
-                        <th class="{{ $isAr ? 'text-right' : 'text-left' }} sticky left-0 z-10">Product</th>
+                        <th class="text-start sticky left-0 z-10">Product</th>
                         @foreach($warehouses as $wh)
-                            <th class="text-right" title="{{ $wh['code'] }} ({{ $wh['is_active'] ? 'Active' : 'Inactive with stock' }})">
+                            <th class="text-start" title="{{ $wh['code'] }} ({{ $wh['is_active'] ? 'Active' : 'Inactive with stock' }})">
                                 <div>{{ $isAr ? $wh['name_ar'] : $wh['name_en'] }}</div>
                                 <div class="text-[10px] font-normal opacity-75">{{ $isAr ? 'المخزون الفعلي / المتاح' : 'Stock Qty' }}</div>
                             </th>
-                            <th class="text-right">Value ({{ $currencyCode }})</th>
+                            <th class="text-start">Value ({{ $currencyCode }})</th>
                         @endforeach
-                        <th class="text-right">Total Qty</th>
-                        <th class="text-right">Total Value ({{ $currencyCode }})</th>
+                        <th class="text-start">Total Qty</th>
+                        <th class="text-start">Total Value ({{ $currencyCode }})</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
                     @forelse($rows as $row)
                         <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-                            <td class="{{ $isAr ? 'text-right' : 'text-left' }}">
+                            <td class="text-start">
                                 <div class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
                                     <span>{{ $isAr ? $row['name_ar'] : $row['name_en'] }}</span>
                                     @if($row['is_trashed'])
@@ -520,7 +520,7 @@
 
                             @foreach($warehouses as $wh)
                                 @php $cell = $row['warehouses'][$wh['id']]; @endphp
-                                <td class="text-right font-mono {{ $cell['qty'] > 0 ? 'text-slate-900 dark:text-white font-semibold' : 'text-slate-400' }}"
+                                <td class="text-start font-mono {{ $cell['qty'] > 0 ? 'text-slate-900 dark:text-white font-semibold' : 'text-slate-400' }}"
                                     title="Owned: {{ $cell['qty'] }} | Available: {{ $cell['available_qty'] }} | Reserved: {{ $cell['reserved_qty'] }} | Batch Sum: {{ $cell['batch_qty'] }}">
                                     <div>
                                         {{ number_format($cell['qty']) }}
@@ -534,16 +534,16 @@
                                         </div>
                                     @endif
                                 </td>
-                                <td class="text-right font-mono {{ $cell['value'] > 0 ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-slate-400' }}"
+                                <td class="text-start font-mono {{ $cell['value'] > 0 ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-slate-400' }}"
                                     title="Unit Cost: {{ number_format($cell['unit_cost'], 2) }} ({{ $cell['valuation_source'] }})">
                                     {{ number_format($cell['value'], 2) }} {{ $currencyCode }}
                                 </td>
                             @endforeach
 
-                            <td class="inv-total-col text-right font-mono font-bold text-slate-900 dark:text-white bg-slate-50/60 dark:bg-slate-800/30">
+                            <td class="inv-total-col text-start font-mono font-bold text-slate-900 dark:text-white bg-slate-50/60 dark:bg-slate-800/30">
                                 {{ number_format($row['total_qty']) }}
                             </td>
-                            <td class="inv-total-col text-right font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-slate-50/60 dark:bg-slate-800/30">
+                            <td class="inv-total-col text-start font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-slate-50/60 dark:bg-slate-800/30">
                                 {{ number_format($row['total_value'], 2) }} {{ $currencyCode }}
                             </td>
                         </tr>
@@ -557,14 +557,14 @@
                 </tbody>
                 <tfoot>
                     <tr class="inv-sheet-total">
-                        <td class="{{ $isAr ? 'text-right' : 'text-left' }}">Total</td>
+                        <td class="text-start">Total</td>
                         @foreach($warehouses as $wh)
                             @php $whTotal = $totals['warehouses'][$wh['id']]; @endphp
-                            <td class="text-right font-mono">{{ number_format($whTotal['qty']) }}</td>
-                            <td class="text-right font-mono">{{ number_format($whTotal['value'], 2) }} {{ $currencyCode }}</td>
+                            <td class="text-start font-mono">{{ number_format($whTotal['qty']) }}</td>
+                            <td class="text-start font-mono">{{ number_format($whTotal['value'], 2) }} {{ $currencyCode }}</td>
                         @endforeach
-                        <td class="text-right font-mono">{{ number_format($totals['total_qty']) }}</td>
-                        <td class="text-right font-mono">{{ number_format($totals['total_value'], 2) }} {{ $currencyCode }}</td>
+                        <td class="text-start font-mono">{{ number_format($totals['total_qty']) }}</td>
+                        <td class="text-start font-mono">{{ number_format($totals['total_value'], 2) }} {{ $currencyCode }}</td>
                     </tr>
                 </tfoot>
             </table>

@@ -39,7 +39,7 @@
                 <p class="text-xs text-slate-500 m-0 mt-1">Cellular Longevity & Clinical Medicine</p>
                 <p class="text-xs text-slate-400 font-mono m-0">ZATCA Tax ID: 31004829100003 &bull; CR: 1010884920</p>
             </div>
-            <div class="text-right rtl:text-left">
+            <div class="text-end">
                 <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-black uppercase tracking-wider mb-1">
                     Disbursement Voucher / سند صرف
                 </span>

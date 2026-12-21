@@ -342,7 +342,7 @@
                     </div>
 
                     <div class="overflow-x-auto">
-                        <table class="w-full text-left text-sm table">
+                        <table class="w-full text-start text-sm table">
                             <thead class="bg-slate-50 dark:bg-[#031827]/80 text-slate-700 dark:text-slate-300 font-bold border-b border-slate-200 dark:border-[#15456E] text-xs">
                                 <tr>
                                     <th class="px-4 py-3">{{ app()->getLocale() === 'ar' ? 'الطبيب' : 'Doctor' }}</th>
@@ -538,7 +538,7 @@
                 </div>
 
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left text-sm table">
+                    <table class="w-full text-start text-sm table">
                         <thead class="bg-slate-50 dark:bg-[#031827]/80 text-slate-700 dark:text-slate-300 font-bold border-b border-slate-200 dark:border-[#15456E] text-xs">
                             <tr>
                                 <th class="px-4 py-3">{{ app()->getLocale() === 'ar' ? 'اسم العميل / الشركة' : 'Lead / Company' }}</th>
@@ -631,7 +631,7 @@
                     </a>
                 </div>
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left text-sm table">
+                    <table class="w-full text-start text-sm table">
                         <thead class="bg-slate-50 dark:bg-[#031827]/80 text-slate-700 dark:text-slate-300 font-bold border-b border-slate-200 dark:border-[#15456E] text-xs">
                             <tr>
                                 <th class="px-4 py-2.5">{{ app()->getLocale() === 'ar' ? 'المنتج' : 'Product' }}</th>
@@ -811,7 +811,7 @@
             </div>
 
             <div class="overflow-x-auto">
-                <table class="w-full text-left text-sm table">
+                <table class="w-full text-start text-sm table">
                     <thead class="bg-slate-50 dark:bg-[#031827]/80 text-slate-700 dark:text-slate-300 font-bold border-b border-slate-200 dark:border-[#15456E] text-xs">
                         <tr>
                             <th class="px-5 py-3">{{ app()->getLocale() === 'ar' ? 'تاريخ الحضور' : 'Date' }}</th>

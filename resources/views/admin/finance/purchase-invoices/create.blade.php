@@ -210,9 +210,9 @@
                                 <th class="min-w-[125px] py-3 px-2.5">Batch #</th>
                                 <th class="min-w-[175px] py-3 px-2.5">Expiry Date</th>
                                 <th class="min-w-[88px] py-3 px-2 text-center">Qty</th>
-                                <th class="min-w-[108px] py-3 px-2 text-right">Unit Price</th>
-                                <th class="min-w-[96px] py-3 px-2 text-right">{{ app()->getLocale() === 'ar' ? 'الضريبة (%)' : 'Tax (%)' }}</th>
-                                <th class="min-w-[105px] py-3 px-3 text-right">Total</th>
+                                <th class="min-w-[108px] py-3 px-2 text-start">Unit Price</th>
+                                <th class="min-w-[96px] py-3 px-2 text-start">{{ app()->getLocale() === 'ar' ? 'الضريبة (%)' : 'Tax (%)' }}</th>
+                                <th class="min-w-[105px] py-3 px-3 text-start">Total</th>
                                 <th class="w-10 py-3 px-2 text-center"></th>
                             </tr>
                         </thead>
@@ -250,15 +250,15 @@
                                             <input type="number" step="0.01" name="items[{{ $idx }}][quantity]" value="{{ $pItem->quantity }}" required oninput="calculateTotals()" class="item-qty form-control text-xs text-center rounded-xl font-mono font-bold">
                                         </td>
                                         <td>
-                                            <input type="number" step="0.01" name="items[{{ $idx }}][unit_price]" value="{{ $pItem->unit_price }}" required oninput="calculateTotals()" class="item-price form-control text-xs text-right rounded-xl font-mono font-bold">
+                                            <input type="number" step="0.01" name="items[{{ $idx }}][unit_price]" value="{{ $pItem->unit_price }}" required oninput="calculateTotals()" class="item-price form-control text-xs text-start rounded-xl font-mono font-bold">
                                         </td>
                                         <td>
                                             <div class="flex flex-col items-end gap-1">
-                                                <input type="number" step="0.01" min="0" max="100" name="items[{{ $idx }}][tax_rate]" value="{{ $defaultTaxRate }}" oninput="calculateTotals()" class="item-tax-rate form-control text-[11px] text-right rounded-lg font-mono w-20 py-1 px-2">
+                                                <input type="number" step="0.01" min="0" max="100" name="items[{{ $idx }}][tax_rate]" value="{{ $defaultTaxRate }}" oninput="calculateTotals()" class="item-tax-rate form-control text-[11px] text-start rounded-lg font-mono w-20 py-1 px-2">
                                                 <span class="font-mono text-[11px] text-slate-500 item-tax">0.00</span>
                                             </div>
                                         </td>
-                                        <td class="text-right font-mono font-bold text-xs text-slate-900 dark:text-white item-row-total">0.00</td>
+                                        <td class="text-start font-mono font-bold text-xs text-slate-900 dark:text-white item-row-total">0.00</td>
                                         <td class="text-center">
                                             <button type="button" onclick="removeItemRow(this)" class="text-rose-500 hover:text-rose-700 text-sm">
                                                 <i class="fa-solid fa-trash-can"></i>
@@ -300,15 +300,15 @@
                                         <input type="number" step="0.01" name="items[0][quantity]" value="10" required oninput="calculateTotals()" class="item-qty form-control text-xs text-center rounded-xl font-mono font-bold">
                                     </td>
                                     <td>
-                                        <input type="number" step="0.01" name="items[0][unit_price]" value="100.00" required oninput="calculateTotals()" class="item-price form-control text-xs text-right rounded-xl font-mono font-bold">
+                                        <input type="number" step="0.01" name="items[0][unit_price]" value="100.00" required oninput="calculateTotals()" class="item-price form-control text-xs text-start rounded-xl font-mono font-bold">
                                     </td>
                                     <td>
                                         <div class="flex flex-col items-end gap-1">
-                                            <input type="number" step="0.01" min="0" max="100" name="items[0][tax_rate]" value="{{ $defaultTaxRate }}" oninput="calculateTotals()" class="item-tax-rate form-control text-[11px] text-right rounded-lg font-mono w-20 py-1 px-2">
+                                            <input type="number" step="0.01" min="0" max="100" name="items[0][tax_rate]" value="{{ $defaultTaxRate }}" oninput="calculateTotals()" class="item-tax-rate form-control text-[11px] text-start rounded-lg font-mono w-20 py-1 px-2">
                                             <span class="font-mono text-[11px] text-slate-500 item-tax">0.00</span>
                                         </div>
                                     </td>
-                                    <td class="text-right font-mono font-bold text-xs text-slate-900 dark:text-white item-row-total">1150.00</td>
+                                    <td class="text-start font-mono font-bold text-xs text-slate-900 dark:text-white item-row-total">1150.00</td>
                                     <td class="text-center">
                                         <button type="button" onclick="removeItemRow(this)" class="text-rose-500 hover:text-rose-700 text-sm">
                                             <i class="fa-solid fa-trash-can"></i>
@@ -489,15 +489,15 @@
                     <input type="number" step="0.01" name="items[${rowCount}][quantity]" value="1" required oninput="calculateTotals()" class="item-qty form-control text-xs text-center rounded-xl font-mono font-bold">
                 </td>
                 <td>
-                    <input type="number" step="0.01" name="items[${rowCount}][unit_price]" value="0.00" required oninput="calculateTotals()" class="item-price form-control text-xs text-right rounded-xl font-mono font-bold">
+                    <input type="number" step="0.01" name="items[${rowCount}][unit_price]" value="0.00" required oninput="calculateTotals()" class="item-price form-control text-xs text-start rounded-xl font-mono font-bold">
                 </td>
                 <td>
                     <div class="flex flex-col items-end gap-1">
-                        <input type="number" step="0.01" min="0" max="100" name="items[${rowCount}][tax_rate]" value="${defaultTaxRate}" oninput="calculateTotals()" class="item-tax-rate form-control text-[11px] text-right rounded-lg font-mono w-20 py-1 px-2">
+                        <input type="number" step="0.01" min="0" max="100" name="items[${rowCount}][tax_rate]" value="${defaultTaxRate}" oninput="calculateTotals()" class="item-tax-rate form-control text-[11px] text-start rounded-lg font-mono w-20 py-1 px-2">
                         <span class="font-mono text-[11px] text-slate-500 item-tax">0.00</span>
                     </div>
                 </td>
-                <td class="text-right font-mono font-bold text-xs text-slate-900 dark:text-white item-row-total">0.00</td>
+                <td class="text-start font-mono font-bold text-xs text-slate-900 dark:text-white item-row-total">0.00</td>
                 <td class="text-center">
                     <button type="button" onclick="removeItemRow(this)" class="text-rose-500 hover:text-rose-700 text-sm">
                         <i class="fa-solid fa-trash-can"></i>

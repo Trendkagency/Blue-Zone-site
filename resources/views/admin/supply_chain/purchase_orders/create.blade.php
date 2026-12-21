@@ -317,25 +317,25 @@
 
                                     <!-- Ordered Qty -->
                                     <td>
-                                        <input type="number" step="0.0001" min="0.0001" :name="`items[${index}][ordered_qty]`" required class="form-control text-xs font-mono font-bold py-1 text-right" x-model.number="item.ordered_qty" @input="calculateTotal()">
+                                        <input type="number" step="0.0001" min="0.0001" :name="`items[${index}][ordered_qty]`" required class="form-control text-xs font-mono font-bold py-1 text-start" x-model.number="item.ordered_qty" @input="calculateTotal()">
                                     </td>
 
                                     <!-- Unit Price -->
                                     <td>
                                         <div class="relative">
-                                            <input type="number" step="0.0001" min="0" :name="`items[${index}][unit_price]`" required class="form-control text-xs font-mono font-bold py-1 text-right pr-10" x-model.number="item.unit_price" @input="calculateTotal()">
+                                            <input type="number" step="0.0001" min="0" :name="`items[${index}][unit_price]`" required class="form-control text-xs font-mono font-bold py-1 text-start pr-10" x-model.number="item.unit_price" @input="calculateTotal()">
                                             <span class="absolute right-2 top-1.5 text-[10px] text-gray-400 font-bold" x-text="currency"></span>
                                         </div>
                                     </td>
 
                                     <!-- Line Subtotal -->
-                                    <td class="font-mono font-bold text-slate-800 dark:text-white text-right">
+                                    <td class="font-mono font-bold text-slate-800 dark:text-white text-start">
                                         <span x-text="((Number(item.ordered_qty) || 0) * (Number(item.unit_price) || 0)).toFixed(2)"></span>
                                         <span class="text-[10px] text-gray-400" x-text="currency"></span>
                                     </td>
 
                                     <!-- Landed Unit Cost & Allocation Badge -->
-                                    <td class="text-xs text-right font-mono">
+                                    <td class="text-xs text-start font-mono">
                                         <div class="font-bold text-sky-700 dark:text-sky-300 inline-flex items-center gap-1 justify-end">
                                             <span x-text="formatCost(item.landed_unit_cost || item.unit_price)"></span>
                                             <span class="text-[10px] text-gray-400 font-sans" x-text="currency"></span>

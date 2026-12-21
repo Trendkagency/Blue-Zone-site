@@ -110,7 +110,7 @@
       <div class="max-w-3xl mx-auto space-y-4">
         <div class="bg-white dark:bg-[#062B49] rounded-2xl border border-[#0A4F78]/15 overflow-hidden">
           <button onclick="const el=this.nextElementSibling; el.classList.toggle('hidden');"
-            class="w-full p-6 text-left font-black text-sm text-[#031827] dark:text-[#F6F5EF] flex justify-between items-center cursor-pointer">
+            class="w-full p-6 text-start font-black text-sm text-[#031827] dark:text-[#F6F5EF] flex justify-between items-center cursor-pointer">
             <span>What sets BLUE ZONE formulations apart from typical multivitamin supplements?</span>
             <span class="text-xl text-[#0A4F78] dark:text-[#2A8FC2]">+</span>
           </button>
@@ -123,7 +123,7 @@
 
         <div class="bg-white dark:bg-[#062B49] rounded-2xl border border-[#0A4F78]/15 overflow-hidden">
           <button onclick="const el=this.nextElementSibling; el.classList.toggle('hidden');"
-            class="w-full p-6 text-left font-black text-sm text-[#031827] dark:text-[#F6F5EF] flex justify-between items-center cursor-pointer">
+            class="w-full p-6 text-start font-black text-sm text-[#031827] dark:text-[#F6F5EF] flex justify-between items-center cursor-pointer">
             <span>How does cold-chain shipping work for express orders?</span>
             <span class="text-xl text-[#0A4F78] dark:text-[#2A8FC2]">+</span>
           </button>
@@ -136,7 +136,7 @@
 
         <div class="bg-white dark:bg-[#062B49] rounded-2xl border border-[#0A4F78]/15 overflow-hidden">
           <button onclick="const el=this.nextElementSibling; el.classList.toggle('hidden');"
-            class="w-full p-6 text-left font-black text-sm text-[#031827] dark:text-[#F6F5EF] flex justify-between items-center cursor-pointer">
+            class="w-full p-6 text-start font-black text-sm text-[#031827] dark:text-[#F6F5EF] flex justify-between items-center cursor-pointer">
             <span>Are BLUE ZONE products non-GMO, vegan, and gluten-free?</span>
             <span class="text-xl text-[#0A4F78] dark:text-[#2A8FC2]">+</span>
           </button>

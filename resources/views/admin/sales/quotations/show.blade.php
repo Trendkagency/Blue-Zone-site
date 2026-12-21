@@ -145,11 +145,11 @@
                                 <th class="p-4">{{ app()->getLocale() == 'ar' ? 'البند / التركيبة' : 'Item / Formulation' }}</th>
                                 <th class="p-4 text-center">{{ app()->getLocale() == 'ar' ? 'النوع' : 'Type' }}</th>
                                 <th class="p-4 text-center">{{ app()->getLocale() == 'ar' ? 'الكمية' : 'Qty' }}</th>
-                                <th class="p-4 text-right rtl:text-left">{{ app()->getLocale() == 'ar' ? 'سعر الوحدة' : 'Unit Price' }}</th>
+                                <th class="p-4 text-end">{{ app()->getLocale() == 'ar' ? 'سعر الوحدة' : 'Unit Price' }}</th>
                                 <th class="p-4 text-center">{{ app()->getLocale() == 'ar' ? 'خصم 1' : 'Disc. 1' }}</th>
                                 <th class="p-4 text-center">{{ app()->getLocale() == 'ar' ? 'خصم 2' : 'Disc. 2' }}</th>
-                                <th class="p-4 text-right rtl:text-left">{{ app()->getLocale() == 'ar' ? 'قيمة الخصم' : 'Discount' }}</th>
-                                <th class="p-4 text-right rtl:text-left">{{ app()->getLocale() == 'ar' ? 'الإجمالي' : 'Total' }}</th>
+                                <th class="p-4 text-end">{{ app()->getLocale() == 'ar' ? 'قيمة الخصم' : 'Discount' }}</th>
+                                <th class="p-4 text-end">{{ app()->getLocale() == 'ar' ? 'الإجمالي' : 'Total' }}</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100 dark:divide-slate-800/60 text-sm">
@@ -185,7 +185,7 @@
                                     <td class="p-4 text-center font-bold text-slate-800 dark:text-slate-200">
                                         {{ $item->quantity }}
                                     </td>
-                                    <td class="p-4 text-right rtl:text-left font-mono text-slate-700 dark:text-slate-300">
+                                    <td class="p-4 text-end font-mono text-slate-700 dark:text-slate-300">
                                         <span dir="ltr" class="inline-block tabular-nums">{{ number_format($item->unit_price, 2) }} {{ currency_symbol($quotation->currency ?? null) }}</span>
                                     </td>
                                     <td class="p-4 text-center font-mono text-slate-700 dark:text-slate-300">
@@ -194,7 +194,7 @@
                                     <td class="p-4 text-center font-mono text-slate-700 dark:text-slate-300">
                                         {{ $itemLine['disc_2'] > 0 ? $itemLine['disc_2'] . '%' : '0%' }}
                                     </td>
-                                    <td class="p-4 text-right rtl:text-left font-mono text-rose-500">
+                                    <td class="p-4 text-end font-mono text-rose-500">
                                         @if($itemLine['discount'] > 0)
                                             <span dir="ltr" class="inline-block tabular-nums">-{{ number_format($itemLine['discount'], 2) }} {{ currency_symbol($quotation->currency ?? null) }}</span>
                                             @if(($item->discount_type ?? 'fixed') === 'percentage' && ($item->discount_value ?? 0) > 0 && (float) ($item->disc_2 ?? 0) == 0)
@@ -204,7 +204,7 @@
                                             —
                                         @endif
                                     </td>
-                                    <td class="p-4 text-right rtl:text-left font-mono font-bold text-slate-900 dark:text-white">
+                                    <td class="p-4 text-end font-mono font-bold text-slate-900 dark:text-white">
                                         <span dir="ltr" class="inline-block tabular-nums">{{ number_format($item->total, 2) }} {{ currency_symbol($quotation->currency ?? null) }}</span>
                                     </td>
                                 </tr>

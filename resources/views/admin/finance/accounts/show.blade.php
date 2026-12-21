@@ -116,8 +116,8 @@
                             <th class="py-3 px-4">Transaction Type</th>
                             <th class="py-3 px-4">Counterparty / Description</th>
                             <th class="py-3 px-4">{{ __('finance.payment_method') }}</th>
-                            <th class="py-3 px-4 text-right rtl:text-left text-emerald-600 dark:text-emerald-400">Credit In (+)</th>
-                            <th class="py-3 px-4 text-right rtl:text-left text-rose-600 dark:text-rose-400">Debit Out (-)</th>
+                            <th class="py-3 px-4 text-end text-emerald-600 dark:text-emerald-400">Credit In (+)</th>
+                            <th class="py-3 px-4 text-end text-rose-600 dark:text-rose-400">Debit Out (-)</th>
                             <th class="py-3 px-4 text-center">{{ __('finance.actions') }}</th>
                         </tr>
                     </thead>
@@ -156,10 +156,10 @@
                                     <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-xs">{{ $trx->notes ?? '—' }}</div>
                                 </td>
                                 <td class="py-3.5 px-4 font-mono uppercase text-slate-600 dark:text-slate-400 whitespace-nowrap">{{ $trx->payment_method }}</td>
-                                <td class="py-3.5 px-4 text-right rtl:text-left font-mono font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
+                                <td class="py-3.5 px-4 text-end font-mono font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
                                     {{ $trx->direction === 'credit' ? '+' . number_format($trx->amount, 2) . ' ' . currency_symbol() : '—' }}
                                 </td>
-                                <td class="py-3.5 px-4 text-right rtl:text-left font-mono font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap">
+                                <td class="py-3.5 px-4 text-end font-mono font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap">
                                     {{ $trx->direction === 'debit' ? '-' . number_format($trx->amount, 2) . ' ' . currency_symbol() : '—' }}
                                 </td>
                                 <td class="py-3.5 px-4 text-center whitespace-nowrap">

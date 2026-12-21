@@ -703,7 +703,7 @@
                     const lng = parseFloat(item.lon);
                     const itemBtn = document.createElement('button');
                     itemBtn.type = 'button';
-                    itemBtn.className = 'w-full text-left rtl:text-right p-3 hover:bg-sky-50 dark:hover:bg-slate-700/50 transition flex items-start gap-2.5 text-xs';
+                    itemBtn.className = 'w-full text-start p-3 hover:bg-sky-50 dark:hover:bg-slate-700/50 transition flex items-start gap-2.5 text-xs';
                     itemBtn.innerHTML = `
                         <span class="w-6 h-6 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
                             <i class="fa-solid fa-location-dot text-[11px]"></i>

@@ -27,7 +27,7 @@
             </div>
 
             <div class="overflow-x-auto">
-                <table class="w-full text-left text-sm table bz-sortable-table" data-table-sortable="true">
+                <table class="w-full text-start text-sm table bz-sortable-table" data-table-sortable="true">
                     <thead class="bg-gray-50 dark:bg-gray-800/60 text-gray-600 dark:text-gray-400 font-semibold border-b border-gray-200 dark:border-gray-700 text-xs">
                         <tr>
                             <th class="px-5 py-3.5">{{ app()->getLocale() === 'ar' ? 'اسم الدورة' : 'Cycle Name' }}</th>
@@ -36,7 +36,7 @@
                             <th class="px-5 py-3.5 text-center">{{ app()->getLocale() === 'ar' ? 'الحالة' : 'Status' }}</th>
                             <th class="px-5 py-3.5 text-center">{{ app()->getLocale() === 'ar' ? 'التكليفات' : 'Assignments' }}</th>
                             <th class="px-5 py-3.5 text-center">{{ app()->getLocale() === 'ar' ? 'الزيارات' : 'Visits' }}</th>
-                            <th class="px-5 py-3.5 text-right no-sort" data-no-sort>{{ app()->getLocale() === 'ar' ? 'الإجراءات' : 'Actions' }}</th>
+                            <th class="px-5 py-3.5 text-start no-sort" data-no-sort>{{ app()->getLocale() === 'ar' ? 'الإجراءات' : 'Actions' }}</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
@@ -73,7 +73,7 @@
                                 <td class="px-5 py-4 text-center font-bold text-sky-600 dark:text-sky-400">
                                     {{ $c->visits_count }}
                                 </td>
-                                <td class="px-5 py-4 text-right">
+                                <td class="px-5 py-4 text-start">
                                     <div class="flex items-center justify-end gap-1.5">
                                         <button type="button" onclick="editCycle({{ json_encode($c) }})" class="btn btn-sm btn-ghost p-1.5 text-gray-500 hover:text-amber-500" title="Edit">
                                             <i class="fa-solid fa-pen-to-square"></i>

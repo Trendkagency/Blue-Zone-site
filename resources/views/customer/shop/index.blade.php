@@ -8,7 +8,7 @@
 
             <!-- Title & Filters Bar -->
             <div class="space-y-6">
-                <div class="space-y-2 text-center sm:text-left">
+                <div class="space-y-2 text-center sm:text-start">
                     <span
                         class="text-xs font-extrabold uppercase tracking-[0.3em] text-[#0A4F78] dark:text-[#2A8FC2]">FORMULATION
                         CATALOG</span>

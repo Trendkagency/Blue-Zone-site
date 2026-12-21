@@ -92,13 +92,13 @@
 
             <!-- Overrides Table -->
             <div class="overflow-x-auto">
-                <table class="w-full text-left text-sm">
+                <table class="w-full text-start text-sm">
                     <thead class="bg-gray-50 dark:bg-gray-800/60 text-gray-600 dark:text-gray-400 font-semibold border-b border-gray-200 dark:border-gray-700 text-xs">
                         <tr>
                             <th class="px-4 py-3">{{ app()->getLocale() === 'ar' ? 'المندوب الطبي' : 'Representative' }}</th>
                             <th class="px-4 py-3 text-center">{{ app()->getLocale() === 'ar' ? 'نصف القطر المخصص' : 'Custom Radius' }}</th>
                             <th class="px-4 py-3 text-center">{{ app()->getLocale() === 'ar' ? 'إلزام الـ GPS' : 'GPS Required' }}</th>
-                            <th class="px-4 py-3 text-right">{{ app()->getLocale() === 'ar' ? 'الإجراء' : 'Action' }}</th>
+                            <th class="px-4 py-3 text-start">{{ app()->getLocale() === 'ar' ? 'الإجراء' : 'Action' }}</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-100 dark:divide-gray-800 text-xs">
@@ -115,7 +115,7 @@
                                         {{ $rc->is_gps_required ? 'Enforced' : 'Optional' }}
                                     </span>
                                 </td>
-                                <td class="px-4 py-3 text-right">
+                                <td class="px-4 py-3 text-start">
                                     <form method="POST" action="{{ route('admin.mr.gps-config.destroy-rep', $rc->id) }}" onsubmit="return confirm('Remove this override?')" class="inline">
                                         @csrf
                                         @method('DELETE')

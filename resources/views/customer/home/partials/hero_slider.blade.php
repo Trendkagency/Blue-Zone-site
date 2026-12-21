@@ -146,7 +146,7 @@
                                 width="48" height="48" loading="lazy" decoding="async"
                                 class="w-full h-full object-contain" />
                         </div>
-                        <div class="text-left rtl:text-right space-y-0.5">
+                        <div class="text-start space-y-0.5">
                             <span class="block text-[9px] font-mono font-bold text-[#67B34A] uppercase tracking-widest">
                                 {{ $cardBadge }}
                             </span>

@@ -540,26 +540,26 @@
         </div>
 
         <div class="overflow-x-auto cogs-table-scroll">
-            <table class="w-full text-left border-collapse cogs-sheet-table">
+            <table class="w-full text-start border-collapse cogs-sheet-table">
                 <thead>
                     <tr class="cogs-sheet-header">
-                        <th class="{{ $isAr ? 'text-right' : 'text-left' }}">Product</th>
-                        <th class="text-right">Units Sold</th>
-                        <th class="text-right">Sales</th>
-                        <th class="text-right">Inventory Opening Balance Value</th>
-                        <th class="text-right">Manufactured Value</th>
-                        <th class="text-right">Inventory Closing Balance Value</th>
-                        <th class="text-right">COGS</th>
-                        <th class="text-right">COGS Cont.%</th>
-                        <th class="text-right">Unit COGS</th>
-                        <th class="text-right">Gross Profit</th>
-                        <th class="text-right">Gross Margin %</th>
+                        <th class="text-start">Product</th>
+                        <th class="text-start">Units Sold</th>
+                        <th class="text-start">Sales</th>
+                        <th class="text-start">Inventory Opening Balance Value</th>
+                        <th class="text-start">Manufactured Value</th>
+                        <th class="text-start">Inventory Closing Balance Value</th>
+                        <th class="text-start">COGS</th>
+                        <th class="text-start">COGS Cont.%</th>
+                        <th class="text-start">Unit COGS</th>
+                        <th class="text-start">Gross Profit</th>
+                        <th class="text-start">Gross Margin %</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
                     @forelse($rows as $row)
                         <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-                            <td class="{{ $isAr ? 'text-right' : 'text-left' }}">
+                            <td class="text-start">
                                 <div class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
                                     <span>{{ $isAr ? $row['name_ar'] : $row['name_en'] }}</span>
                                     @if($row['is_trashed'])
@@ -570,18 +570,18 @@
                                     {{ $row['sku'] }} &middot; {{ $isAr ? $row['category_ar'] : $row['category_en'] }}
                                 </div>
                             </td>
-                            <td class="text-right font-mono text-slate-800 dark:text-slate-200">{{ number_format($row['units_sold']) }}</td>
-                            <td class="text-right font-mono font-semibold text-slate-900 dark:text-white">{{ number_format($row['sales'], 2) }}</td>
-                            <td class="text-right font-mono text-slate-700 dark:text-slate-300" title="Qty: {{ number_format($row['opening_qty']) }}">{{ number_format($row['opening_value'], 2) }}</td>
-                            <td class="text-right font-mono text-sky-600 dark:text-sky-400" title="Produced: {{ number_format($row['manufactured_qty']) }}">{{ number_format($row['manufactured_value'], 2) }}</td>
-                            <td class="text-right font-mono text-slate-700 dark:text-slate-300" title="Qty: {{ number_format($row['closing_qty']) }}">{{ number_format($row['closing_value'], 2) }}</td>
-                            <td class="text-right font-mono font-bold text-amber-600 dark:text-amber-400">{{ number_format($row['cogs'], 2) }}</td>
-                            <td class="text-right font-mono text-slate-600 dark:text-slate-300">{{ number_format($row['cogs_cont_pct'], 2) }}%</td>
-                            <td class="text-right font-mono text-slate-700 dark:text-slate-300">{{ number_format($row['unit_cogs'], 2) }}</td>
-                            <td class="text-right font-mono font-bold {{ $row['gross_profit'] >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400' }}">
+                            <td class="text-start font-mono text-slate-800 dark:text-slate-200">{{ number_format($row['units_sold']) }}</td>
+                            <td class="text-start font-mono font-semibold text-slate-900 dark:text-white">{{ number_format($row['sales'], 2) }}</td>
+                            <td class="text-start font-mono text-slate-700 dark:text-slate-300" title="Qty: {{ number_format($row['opening_qty']) }}">{{ number_format($row['opening_value'], 2) }}</td>
+                            <td class="text-start font-mono text-sky-600 dark:text-sky-400" title="Produced: {{ number_format($row['manufactured_qty']) }}">{{ number_format($row['manufactured_value'], 2) }}</td>
+                            <td class="text-start font-mono text-slate-700 dark:text-slate-300" title="Qty: {{ number_format($row['closing_qty']) }}">{{ number_format($row['closing_value'], 2) }}</td>
+                            <td class="text-start font-mono font-bold text-amber-600 dark:text-amber-400">{{ number_format($row['cogs'], 2) }}</td>
+                            <td class="text-start font-mono text-slate-600 dark:text-slate-300">{{ number_format($row['cogs_cont_pct'], 2) }}%</td>
+                            <td class="text-start font-mono text-slate-700 dark:text-slate-300">{{ number_format($row['unit_cogs'], 2) }}</td>
+                            <td class="text-start font-mono font-bold {{ $row['gross_profit'] >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400' }}">
                                 {{ number_format($row['gross_profit'], 2) }}
                             </td>
-                            <td class="text-right font-mono font-bold">
+                            <td class="text-start font-mono font-bold">
                                 <span class="px-2 py-0.5 rounded-full text-xs {{ $row['gross_margin_pct'] >= 30 ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : ($row['gross_margin_pct'] >= 0 ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400' : 'bg-rose-500/10 text-rose-600 dark:text-rose-400') }}">
                                     {{ number_format($row['gross_margin_pct'], 2) }}%
                                 </span>
@@ -597,19 +597,19 @@
                 </tbody>
                 <tfoot>
                     <tr class="cogs-sheet-total">
-                        <td class="{{ $isAr ? 'text-right' : 'text-left' }}">Total</td>
-                        <td class="text-right font-mono">{{ number_format($totals['units_sold']) }}</td>
-                        <td class="text-right font-mono">{{ number_format($totals['sales'], 2) }}</td>
-                        <td class="text-right font-mono">{{ number_format($totals['opening_value'], 2) }}</td>
-                        <td class="text-right font-mono">{{ number_format($totals['manufactured_value'], 2) }}</td>
-                        <td class="text-right font-mono">{{ number_format($totals['closing_value'], 2) }}</td>
-                        <td class="text-right font-mono">{{ number_format($totals['cogs'], 2) }}</td>
-                        <td class="text-right font-mono">{{ number_format($totals['cogs_cont_pct'], 2) }}%</td>
-                        <td class="text-right font-mono" title="{{ $isAr ? 'المتوسط المرجح = إجمالي التكلفة / إجمالي الوحدات المباعة' : 'Weighted Average = Total COGS / Total Units Sold' }}">
+                        <td class="text-start">Total</td>
+                        <td class="text-start font-mono">{{ number_format($totals['units_sold']) }}</td>
+                        <td class="text-start font-mono">{{ number_format($totals['sales'], 2) }}</td>
+                        <td class="text-start font-mono">{{ number_format($totals['opening_value'], 2) }}</td>
+                        <td class="text-start font-mono">{{ number_format($totals['manufactured_value'], 2) }}</td>
+                        <td class="text-start font-mono">{{ number_format($totals['closing_value'], 2) }}</td>
+                        <td class="text-start font-mono">{{ number_format($totals['cogs'], 2) }}</td>
+                        <td class="text-start font-mono">{{ number_format($totals['cogs_cont_pct'], 2) }}%</td>
+                        <td class="text-start font-mono" title="{{ $isAr ? 'المتوسط المرجح = إجمالي التكلفة / إجمالي الوحدات المباعة' : 'Weighted Average = Total COGS / Total Units Sold' }}">
                             {{ number_format($totals['unit_cogs'], 2) }}
                         </td>
-                        <td class="text-right font-mono">{{ number_format($totals['gross_profit'], 2) }}</td>
-                        <td class="text-right font-mono">{{ number_format($totals['gross_margin_pct'], 2) }}%</td>
+                        <td class="text-start font-mono">{{ number_format($totals['gross_profit'], 2) }}</td>
+                        <td class="text-start font-mono">{{ number_format($totals['gross_margin_pct'], 2) }}%</td>
                     </tr>
                 </tfoot>
             </table>
@@ -690,31 +690,31 @@
             <table class="w-full text-xs border-collapse cogs-sheet-table">
                 <thead>
                     <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300">
-                        <th class="{{ $isAr ? 'text-right' : 'text-left' }}">Product</th>
-                        <th class="text-right">Open Qty</th>
-                        <th class="text-right">Produced Qty</th>
-                        <th class="text-right">Non-WO In Qty</th>
-                        <th class="text-right">Sold Qty</th>
-                        <th class="text-right">Adj/Write-Off Qty</th>
-                        <th class="text-right">Close Qty</th>
-                        <th class="text-right">Periodic COGS</th>
-                        <th class="text-right">Perpetual COGS</th>
-                        <th class="text-right">Variance</th>
+                        <th class="text-start">Product</th>
+                        <th class="text-start">Open Qty</th>
+                        <th class="text-start">Produced Qty</th>
+                        <th class="text-start">Non-WO In Qty</th>
+                        <th class="text-start">Sold Qty</th>
+                        <th class="text-start">Adj/Write-Off Qty</th>
+                        <th class="text-start">Close Qty</th>
+                        <th class="text-start">Periodic COGS</th>
+                        <th class="text-start">Perpetual COGS</th>
+                        <th class="text-start">Variance</th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach($rows as $row)
                         <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30">
-                            <td class="{{ $isAr ? 'text-right' : 'text-left' }} font-semibold text-slate-900 dark:text-white">{{ $isAr ? $row['name_ar'] : $row['name_en'] }}</td>
-                            <td class="text-right font-mono">{{ number_format($row['opening_qty']) }}</td>
-                            <td class="text-right font-mono text-sky-600 dark:text-sky-400">{{ number_format($row['manufactured_qty']) }}</td>
-                            <td class="text-right font-mono text-emerald-600 dark:text-emerald-400">+{{ number_format($row['non_wo_inflow_qty']) }}</td>
-                            <td class="text-right font-mono">{{ number_format($row['units_sold']) }}</td>
-                            <td class="text-right font-mono text-rose-500">-{{ number_format($row['adj_outflow_qty']) }}</td>
-                            <td class="text-right font-mono">{{ number_format($row['closing_qty']) }}</td>
-                            <td class="text-right font-mono font-bold">{{ number_format($row['cogs'], 2) }}</td>
-                            <td class="text-right font-mono">{{ number_format($row['perpetual_cogs'], 2) }}</td>
-                            <td class="text-right font-mono {{ abs($row['cogs_variance']) >= 1 ? 'text-amber-500 font-bold' : 'text-slate-400' }}">{{ number_format($row['cogs_variance'], 2) }}</td>
+                            <td class="text-start font-semibold text-slate-900 dark:text-white">{{ $isAr ? $row['name_ar'] : $row['name_en'] }}</td>
+                            <td class="text-start font-mono">{{ number_format($row['opening_qty']) }}</td>
+                            <td class="text-start font-mono text-sky-600 dark:text-sky-400">{{ number_format($row['manufactured_qty']) }}</td>
+                            <td class="text-start font-mono text-emerald-600 dark:text-emerald-400">+{{ number_format($row['non_wo_inflow_qty']) }}</td>
+                            <td class="text-start font-mono">{{ number_format($row['units_sold']) }}</td>
+                            <td class="text-start font-mono text-rose-500">-{{ number_format($row['adj_outflow_qty']) }}</td>
+                            <td class="text-start font-mono">{{ number_format($row['closing_qty']) }}</td>
+                            <td class="text-start font-mono font-bold">{{ number_format($row['cogs'], 2) }}</td>
+                            <td class="text-start font-mono">{{ number_format($row['perpetual_cogs'], 2) }}</td>
+                            <td class="text-start font-mono {{ abs($row['cogs_variance']) >= 1 ? 'text-amber-500 font-bold' : 'text-slate-400' }}">{{ number_format($row['cogs_variance'], 2) }}</td>
                         </tr>
                     @endforeach
                 </tbody>
