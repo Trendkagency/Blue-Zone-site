@@ -1,7 +1,7 @@
 <x-layouts.admin 
-    :pageTitle="__('supply_chain_reports.qc_log')" 
+    :pageTitle="__('supply_chain_reports.reports.qc_log')" 
     :pageSubtitle="app()->getLocale() === 'ar' ? 'سجل الفحوصات المخبرية الشامل، تتبع نسب النجاح والرفض، ومطابقة وثائق COA' : 'Analytical Quality Testing Register, Defect Rates & Dual Verification Audit History'"
-    :breadcrumbs="[__('qc.title') => route('admin.qc.index'), __('supply_chain_reports.qc_log') => '#']"
+    :breadcrumbs="[__('qc.title') => route('admin.qc.index'), __('supply_chain_reports.reports.qc_log') => '#']"
 >
     <x-slot name="actions">
         <a href="{{ route('admin.supply-chain-reports.qc-log', ['export' => 'xlsx']) }}" class="btn btn-primary font-bold shadow-sm">

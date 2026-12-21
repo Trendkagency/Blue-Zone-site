@@ -56,4 +56,5 @@ return [
     'errors' => [
         'creator_approval_forbidden' => 'Separation of duties: The creator of a purchase order cannot approve orders valued above AED 25,000.',
     ],
+    'raw_material' => 'Raw Material',
 ];

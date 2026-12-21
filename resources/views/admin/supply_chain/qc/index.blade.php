@@ -75,6 +75,12 @@
                     @endforeach
                 </select>
 
+                <select name="verification" onchange="this.form.submit()" class="form-select text-sm w-auto">
+                    <option value="">{{ __('qc.all_verification_states') }}</option>
+                    <option value="pending" {{ request('verification') === 'pending' ? 'selected' : '' }}>{{ __('qc.pending_verification') }}</option>
+                    <option value="verified" {{ request('verification') === 'verified' ? 'selected' : '' }}>{{ __('qc.verified') }}</option>
+                </select>
+
                 <button type="submit" class="btn btn-secondary btn-sm font-bold">
                     <i class="fa-solid fa-filter mr-1 ml-1"></i> {{ app()->getLocale() === 'ar' ? 'تصفية' : 'Filter' }}
                 </button>
