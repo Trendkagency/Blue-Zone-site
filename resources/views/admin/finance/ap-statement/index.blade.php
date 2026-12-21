@@ -75,126 +75,204 @@
         @media print {
             @page {
                 size: A4 portrait;
-                margin: 9mm 9mm 11mm 9mm;
+                margin: 8mm 8mm 10mm 8mm;
             }
 
             html,
             body {
                 background: #FFFFFF !important;
+                background-image: none !important;
                 color: #0F172A !important;
-                font-size: 8.8pt !important;
+                font-size: 9pt !important;
+                line-height: 1.35 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: auto !important;
+                height: auto !important;
+                overflow: visible !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
 
+            /* Application chrome never prints */
             .no-print,
             .page-header,
             .admin-sidebar,
             .admin-sidebar-backdrop,
-            .admin-header {
+            .admin-header,
+            .admin-mobile-toggle,
+            .modal-backdrop,
+            #adminSidebarBackdrop {
                 display: none !important;
+            }
+
+            /* Shell collapses to a single full-width column */
+            .admin-layout,
+            .admin-layout.sidebar-collapsed,
+            .dark .admin-layout,
+            .admin-main,
+            .admin-layout.sidebar-collapsed .admin-main,
+            .admin-content-body {
+                display: block !important;
+                float: none !important;
+                margin: 0 !important;
+                margin-inline-start: 0 !important;
+                margin-inline-end: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                min-height: auto !important;
+                height: auto !important;
+                max-height: none !important;
+                overflow: visible !important;
+                background: #FFFFFF !important;
+                background-color: #FFFFFF !important;
+                background-image: none !important;
+                min-height: 0 !important;
+            }
+
+            .ap-report-root,
+            .ap-report-root > div {
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
             }
 
             .ap-print-only {
                 display: block !important;
             }
 
+            /* Official letterhead */
             .ap-print-letterhead {
                 display: flex !important;
                 align-items: center !important;
                 justify-content: space-between !important;
-                gap: 14px !important;
-                padding-bottom: 10px !important;
-                margin-bottom: 10px !important;
-                border-bottom: 2.5px solid #1F4E78 !important;
+                gap: 12px !important;
+                padding: 0 0 6px 0 !important;
+                margin: 0 0 6px 0 !important;
+                border-bottom: 2px solid #1F4E78 !important;
                 break-inside: avoid !important;
                 page-break-inside: avoid !important;
+            }
+            .ap-print-letterhead img {
+                height: 40px !important;
+                max-width: 170px !important;
+                width: auto !important;
+                object-fit: contain !important;
+                display: block !important;
             }
 
             .ap-print-meta-box {
                 display: grid !important;
-                grid-template-columns: 1.25fr 1fr !important;
-                gap: 10px !important;
-                margin-bottom: 10px !important;
-                padding: 8px 10px !important;
+                grid-template-columns: 1.35fr 1fr !important;
+                gap: 8px !important;
+                margin: 0 0 6px 0 !important;
+                padding: 6px 8px !important;
                 background: #F8FAFC !important;
                 border: 1px solid #CBD5E1 !important;
-                border-radius: 6px !important;
+                border-radius: 4px !important;
                 break-inside: avoid !important;
                 page-break-inside: avoid !important;
             }
 
-            .card,
-            .dark .card {
+            /* Cards become flat, full-width print blocks */
+            .ap-report-root .card {
                 background: #FFFFFF !important;
                 color: #0F172A !important;
                 box-shadow: none !important;
                 border: 1px solid #CBD5E1 !important;
-                border-radius: 6px !important;
-            }
-
-            .ap-table-card,
-            .ap-table-scroll,
-            .overflow-x-auto,
-            .overflow-hidden {
-                overflow: visible !important;
+                border-radius: 4px !important;
+                padding: 6px 8px !important;
+                margin: 0 0 6px 0 !important;
+                width: 100% !important;
                 max-width: 100% !important;
             }
 
+            .ap-table-card {
+                padding: 0 !important;
+                border: 1px solid #94A3B8 !important;
+                overflow: visible !important;
+            }
+
+            .ap-table-scroll,
+            .overflow-x-auto,
+            .overflow-hidden {
+                overflow: hidden !important;
+                max-width: 100% !important;
+                width: 100% !important;
+            }
+
+            /* KPI strip */
             .ap-kpi-grid {
                 display: grid !important;
                 grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-                gap: 6px !important;
-                margin-bottom: 9px !important;
+                gap: 4px !important;
+                margin: 0 0 6px 0 !important;
                 break-inside: avoid !important;
                 page-break-inside: avoid !important;
             }
             .ap-kpi-grid .card {
-                padding: 6px 8px !important;
-                background: #F8FAFC !important;
+                padding: 5px 7px !important;
+                margin: 0 !important;
             }
             .ap-kpi-grid .text-xl {
                 font-size: 10.5pt !important;
-                line-height: 1.2 !important;
+                line-height: 1.15 !important;
                 margin-top: 2px !important;
             }
             .ap-kpi-grid .text-\[11px\] {
-                font-size: 6.8pt !important;
+                font-size: 6.9pt !important;
+                line-height: 1.25 !important;
             }
 
+            /* Aging strip */
             .ap-aging-card {
-                padding: 7px 9px !important;
-                margin-bottom: 9px !important;
+                padding: 5px 8px !important;
                 break-inside: avoid !important;
                 page-break-inside: avoid !important;
             }
             .ap-aging-grid {
                 display: grid !important;
                 grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-                gap: 5px !important;
+                gap: 4px !important;
             }
             .ap-aging-grid > div {
-                padding: 5px 6px !important;
+                padding: 4px 5px !important;
                 background: #F8FAFC !important;
                 border-color: #CBD5E1 !important;
-                border-radius: 4px !important;
+                border-radius: 3px !important;
+            }
+            .ap-aging-grid .text-sm {
+                font-size: 9pt !important;
+            }
+            .ap-aging-grid .text-\[10px\] {
+                font-size: 6.6pt !important;
             }
 
+            /* Statement table */
             .ap-sheet-banner {
                 background-color: #1F4E78 !important;
                 color: #FFFFFF !important;
-                padding: 6px 10px !important;
-                border-radius: 5px 5px 0 0 !important;
+                padding: 5px 8px !important;
+                border-radius: 0 !important;
             }
             .ap-sheet-banner span {
                 color: #FFFFFF !important;
                 opacity: 1 !important;
+                font-size: 9pt !important;
             }
 
             .ap-sheet-table {
                 width: 100% !important;
                 border-collapse: collapse !important;
                 table-layout: auto !important;
+            }
+            .ap-sheet-main {
+                table-layout: fixed !important;
+                width: 100% !important;
+                max-width: 100% !important;
             }
             .ap-sheet-table thead {
                 display: table-header-group !important;
@@ -206,23 +284,57 @@
                 break-inside: avoid !important;
                 page-break-inside: avoid !important;
             }
+            .ap-sheet-table th,
+            .ap-sheet-table td {
+                box-sizing: border-box !important;
+            }
             .ap-sheet-table th {
                 white-space: normal !important;
-                font-size: 7.4pt !important;
-                padding: 5px 4px !important;
+                font-size: 7.6pt !important;
+                line-height: 1.2 !important;
+                padding: 4px 3px !important;
                 border: 1px solid #94A3B8 !important;
+                text-align: inherit !important;
             }
             .ap-sheet-table td {
-                font-size: 7.8pt !important;
-                padding: 4.5px 4px !important;
-                border-bottom: 1px solid #CBD5E1 !important;
+                font-size: 8pt !important;
+                line-height: 1.25 !important;
+                padding: 3.5px 3px !important;
+                border-bottom: 1px solid #E2E8F0 !important;
                 border-left: 1px solid #E2E8F0 !important;
                 border-right: 1px solid #E2E8F0 !important;
                 font-variant-numeric: tabular-nums !important;
+                vertical-align: middle !important;
+                overflow-wrap: anywhere !important;
             }
             .ap-sheet-table td.num-cell {
                 white-space: nowrap !important;
+                text-align: right !important;
             }
+            .ap-sheet-table td .inline-flex {
+                padding: 0 4px !important;
+                font-size: 6.9pt !important;
+                border-radius: 6px !important;
+                white-space: normal !important;
+                line-height: 1.25 !important;
+                text-align: center !important;
+            }
+
+            /* Column proportions for the 7-column statement */
+            .ap-sheet-main th:nth-child(1),
+            .ap-sheet-main td:nth-child(1) { width: 11% !important; }
+            .ap-sheet-main th:nth-child(2),
+            .ap-sheet-main td:nth-child(2) { width: 15% !important; }
+            .ap-sheet-main th:nth-child(3),
+            .ap-sheet-main td:nth-child(3) { width: 17% !important; }
+            .ap-sheet-main th:nth-child(4),
+            .ap-sheet-main td:nth-child(4) { width: 22% !important; }
+            .ap-sheet-main th:nth-child(5),
+            .ap-sheet-main td:nth-child(5) { width: 11.5% !important; }
+            .ap-sheet-main th:nth-child(6),
+            .ap-sheet-main td:nth-child(6) { width: 11.5% !important; }
+            .ap-sheet-main th:nth-child(7),
+            .ap-sheet-main td:nth-child(7) { width: 12% !important; }
 
             .ap-sheet-header th,
             .dark .ap-sheet-header th {
@@ -247,7 +359,7 @@
                 background-color: #F8FAFC !important;
             }
 
-            /* Dark mode ink overrides */
+            /* Dark-mode ink becomes document ink on paper */
             .dark .ap-report-root .text-slate-900,
             .dark .ap-report-root .dark\:text-white,
             .dark .ap-report-root .dark\:text-slate-200 {
@@ -281,19 +393,13 @@
                 color: #0369A1 !important;
             }
 
-            .ap-recon-card {
-                padding: 8px 10px !important;
-                margin-top: 8px !important;
-                break-inside: avoid !important;
-                page-break-inside: avoid !important;
-            }
-
+            /* Sign-off footer stays with the statement */
             .ap-print-footer {
                 display: grid !important;
                 grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-                gap: 20px !important;
-                margin-top: 16px !important;
-                padding-top: 10px !important;
+                gap: 16px !important;
+                margin: 10px 0 0 0 !important;
+                padding: 8px 0 0 0 !important;
                 border-top: 1px solid #CBD5E1 !important;
                 break-inside: avoid !important;
                 page-break-inside: avoid !important;
@@ -598,7 +704,7 @@
             </div>
 
             <div class="overflow-x-auto ap-table-scroll">
-                <table class="w-full text-left border-collapse ap-sheet-table">
+                <table class="w-full text-left border-collapse ap-sheet-table ap-sheet-main">
                     <thead>
                         <tr class="ap-sheet-header">
                             <th class="{{ $isAr ? 'text-right' : 'text-left' }}">{{ $isAr ? 'التاريخ' : 'Date' }}</th>
@@ -668,7 +774,7 @@
                             <td class="text-right font-mono num-cell">{{ number_format($totals['period_debit'], 2) }}</td>
                             <td class="text-right font-mono num-cell">{{ number_format($totals['period_credit'], 2) }}</td>
                             <td class="text-right font-mono num-cell">
-                                {{ number_format($totals['is_filtered_subset'] ? ($totals['period_credit'] - $totals['period_debit']) : $totals['closing_balance'], 2) }} {{ $currencyCode }}
+                                {{ number_format($totals['is_filtered_subset'] ? ($totals['period_credit'] - $totals['period_debit']) : $totals['closing_balance'], 2) }}
                             </td>
                         </tr>
                     </tfoot>
@@ -687,7 +793,7 @@
 
         {{-- Per-Supplier AP Summary (Shown when All Suppliers is selected) --}}
         @if($supplier['is_all'] && count($supplierSummaries) > 0)
-            <div class="card mb-6 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] p-5">
+            <div class="card no-print mb-6 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] p-5">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
                     <div>
                         <h3 class="text-sm font-black text-slate-900 dark:text-white m-0 flex items-center gap-2">
@@ -751,7 +857,7 @@
         @endif
 
         {{-- Accounting Reconciliation & Audit Panel --}}
-        <div class="card ap-recon-card border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] p-5">
+        <div class="card ap-recon-card no-print border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] p-5">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
                 <h3 class="text-sm font-black text-slate-900 dark:text-white m-0 flex items-center gap-2">
                     <i class="fa-solid fa-shield-check {{ $recon['is_balanced'] ? 'text-emerald-500' : 'text-amber-500' }}"></i>
