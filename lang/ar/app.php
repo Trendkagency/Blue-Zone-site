@@ -58,6 +58,7 @@ return array(
 
   'actions' =>
     array(
+      'actions' => 'الإجراءات',
       'search' => 'البحث في التركيبات...',
       'filter' => 'تصفية',
       'sort' => 'ترتيب',

@@ -307,7 +307,7 @@
             </button>
         </div>
 
-        <div class="w-full sm:w-[27rem] lg:ms-auto space-y-2.5 bg-slate-50/90 dark:bg-slate-900/50 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 text-xs shadow-xs">
+        <div class="w-full sm:w-[27rem] max-w-full lg:ms-auto space-y-2.5 bg-slate-50/90 dark:bg-slate-900/50 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 text-xs shadow-xs overflow-hidden">
             <div class="flex justify-between items-center text-slate-600 dark:text-slate-400">
                 <span>{{ $isAr ? 'المجموع الفرعي:' : 'Subtotal:' }}</span>
                 <span dir="ltr" class="font-bold font-mono tabular-nums text-slate-900 dark:text-white" id="summarySubtotal">0.00 {{ $quoteCurrSymbol }}</span>
@@ -320,11 +320,11 @@
 
             <!-- Simple Quotation Total Discount Control -->
             <div class="pt-2 border-t border-dashed border-slate-200 dark:border-slate-700/80 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                    <span class="font-semibold text-slate-700 dark:text-slate-300 shrink-0">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="font-semibold text-slate-700 dark:text-slate-300 min-w-0">
                         {{ $isAr ? 'خصم إضافي على العرض:' : 'Quotation Discount:' }}
                     </span>
-                    <div class="flex items-center gap-1.5">
+                    <div class="flex items-center gap-1.5 flex-wrap justify-end min-w-0">
                         <input type="hidden" name="extra_discount_type" id="extraDiscountTypeInput" value="{{ $initialExtraType }}">
                         <div class="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#041E34] p-0.5 shrink-0">
                             <button type="button" id="btnDiscTypeFixed" onclick="setExtraDiscountType('fixed')" class="px-2 py-1 text-[10px] font-bold rounded-md transition {{ $initialExtraType === 'fixed' ? 'bg-sky-600 text-white shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:text-slate-400' }}">
@@ -334,7 +334,7 @@
                                 %
                             </button>
                         </div>
-                        <input type="number" step="0.01" min="0" name="extra_discount_value" id="extraDiscountValueInput" value="{{ $initialExtraValue > 0 ? number_format($initialExtraValue, 2, '.', '') : '0.00' }}" oninput="recalcGrandTotals()" class="form-control text-xs text-end w-24 py-1 px-2 bg-white dark:bg-[#041E34] border-slate-200 dark:border-[#0E4A7A] text-slate-900 dark:text-white rounded-lg font-mono font-bold">
+                        <input type="number" step="0.01" min="0" name="extra_discount_value" id="extraDiscountValueInput" value="{{ $initialExtraValue > 0 ? number_format($initialExtraValue, 2, '.', '') : '0.00' }}" oninput="recalcGrandTotals()" class="form-control text-xs text-end w-20 sm:w-24 min-w-0 py-1 px-2 bg-white dark:bg-[#041E34] border-slate-200 dark:border-[#0E4A7A] text-slate-900 dark:text-white rounded-lg font-mono font-bold">
                         <button type="button" id="btnRemoveExtraDiscount" onclick="removeExtraDiscount()" title="{{ $isAr ? 'إزالة الخصم فوراً' : 'Remove discount' }}" class="w-6 h-6 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/60 border border-rose-200 dark:border-rose-800/50 items-center justify-center transition {{ $initialExtraValue > 0 ? 'inline-flex' : 'hidden' }}">
                             <i class="fa-solid fa-xmark text-[11px]"></i>
                         </button>

@@ -7,7 +7,7 @@
     ]"
 >
     <x-slot name="actions">
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
             <a href="{{ request()->fullUrlWithQuery(['export' => 'xlsx']) }}" class="btn btn-secondary text-sm font-bold shadow-sm flex items-center gap-2" title="Export Assignments">
                 <i class="fa-solid fa-file-excel text-emerald-500"></i>
                 <span>{{ app()->getLocale() === 'ar' ? 'تصدير إكسيل (.xlsx)' : 'Export Excel (.xlsx)' }}</span>
@@ -63,7 +63,11 @@
                     <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
                         {{ app()->getLocale() === 'ar' ? 'بحث بالطبيب' : 'Search Doctor' }}
                     </label>
-                    <input type="text" name="search" value="{{ request('search') }}" class="form-control text-sm py-1.5 px-3" placeholder="{{ app()->getLocale() === 'ar' ? 'اسم الطبيب أو الكود...' : 'Doctor name or code...' }}">
+                    <x-admin.live-search
+                        name="search"
+                        class="min-w-[220px]"
+                        :placeholder="app()->getLocale() === 'ar' ? 'اسم الطبيب أو الكود...' : 'Doctor name or code...'"
+                    />
                 </div>
 
                 <div class="pt-5">
@@ -84,7 +88,7 @@
     </div>
 
     <!-- Assignments Table -->
-    <div class="card p-0 overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800 mb-8">
+    <div class="card p-0 overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800 mb-8" data-live-results>
         <div class="overflow-x-auto">
             <table class="w-full text-left text-sm table bz-sortable-table" data-table-sortable="true">
                 <thead class="bg-gray-50 dark:bg-gray-800/60 text-gray-600 dark:text-gray-300 font-semibold border-b border-gray-200 dark:border-gray-700 text-xs">
@@ -150,7 +154,11 @@
                             </td>
                             <td class="px-5 py-4 text-right">
                                 @if(empty($isRep) || !$isRep)
-                                <form method="POST" action="{{ route('admin.mr.assignments.destroy', $a->id) }}" onsubmit="return confirm('Remove doctor from rep assignment for this cycle?')" class="inline">
+                                <form method="POST" action="{{ route('admin.mr.assignments.destroy', $a->id) }}"
+                                    data-confirm="{{ app()->getLocale() === 'ar' ? 'هل تريد إزالة هذا الطبيب من تكليفات هذا المندوب في الدورة الحالية؟' : 'Remove this doctor from the rep assignment for this cycle?' }}"
+                                    data-confirm-title="{{ app()->getLocale() === 'ar' ? 'تأكيد إزالة التكليف' : 'Remove Assignment' }}"
+                                    data-confirm-button="{{ app()->getLocale() === 'ar' ? 'إزالة التكليف' : 'Remove Assignment' }}"
+                                    class="inline">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-sm btn-ghost p-1.5 text-gray-400 hover:text-rose-500" title="Remove Assignment">

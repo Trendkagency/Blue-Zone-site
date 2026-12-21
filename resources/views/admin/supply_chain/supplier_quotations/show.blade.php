@@ -24,7 +24,11 @@
                 </a>
 
                 <!-- 1-Click Convert to Purchase Order -->
-                <form method="POST" action="{{ route('admin.supplier-quotations.convert', $supplierQuotation) }}" onsubmit="return confirm('{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من تحويل عرض السعر هذا إلى أمر شراء رسمي؟' : 'Convert this supplier quotation directly into an official Purchase Order?' }}')">
+                <form method="POST" action="{{ route('admin.supplier-quotations.convert', $supplierQuotation) }}"
+                    data-confirm="{{ app()->getLocale() === 'ar' ? 'سيتم إنشاء أمر شراء رسمي من عرض السعر هذا ولا يمكن التراجع عن التحويل. هل تريد المتابعة؟' : 'An official Purchase Order will be created from this quotation and the conversion cannot be undone. Do you want to continue?' }}"
+                    data-confirm-title="{{ app()->getLocale() === 'ar' ? 'تحويل عرض السعر إلى أمر شراء' : 'Convert Quotation to Purchase Order' }}"
+                    data-confirm-button="{{ app()->getLocale() === 'ar' ? 'تحويل الآن' : 'Convert Now' }}"
+                    data-confirm-type="primary">
                     @csrf
                     <button type="submit" class="btn btn-primary text-xs font-bold flex items-center gap-1.5 shadow-sm px-4 cursor-pointer">
                         <i class="fa-solid fa-cart-plus"></i>

@@ -7,7 +7,7 @@
     ]"
 >
     <x-slot name="actions">
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
             <a href="{{ request()->fullUrlWithQuery(['export' => 'xlsx']) }}" class="btn btn-secondary text-sm font-bold shadow-sm flex items-center gap-2" title="Export Classifications">
                 <i class="fa-solid fa-file-excel text-emerald-500"></i>
                 <span>{{ app()->getLocale() === 'ar' ? 'تصدير إكسيل (.xlsx)' : 'Export Excel (.xlsx)' }}</span>
@@ -84,7 +84,11 @@
                                             <i class="fa-solid fa-pen-to-square"></i>
                                         </button>
                                         @if($cl->contacts_count == 0)
-                                            <form method="POST" action="{{ route('admin.mr.classifications.destroy', $cl->id) }}" onsubmit="return confirm('Delete this classification tier?')" class="inline">
+                                            <form method="POST" action="{{ route('admin.mr.classifications.destroy', $cl->id) }}"
+                                            data-confirm="{{ app()->getLocale() === 'ar' ? 'سيتم حذف فئة الأطباء هذه نهائياً. هل تريد المتابعة؟' : 'This classification tier will be permanently deleted. Do you want to continue?' }}"
+                                            data-confirm-title="{{ app()->getLocale() === 'ar' ? 'حذف فئة الأطباء' : 'Delete Classification' }}"
+                                            data-confirm-button="{{ app()->getLocale() === 'ar' ? 'حذف الفئة' : 'Delete Tier' }}"
+                                            class="inline">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-sm btn-ghost p-1.5 text-gray-500 hover:text-rose-500" title="Delete">

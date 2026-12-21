@@ -1237,10 +1237,19 @@
 
         // Modal Control
         function openPaymentModal() {
-            document.getElementById('newPaymentModal').classList.remove('hidden');
+            // Mount the overlay on <body>: inside the offset admin column the
+            // fixed overlay was laid out away from the viewport centre.
+            const modal = typeof bzMountModal === 'function'
+                ? bzMountModal('newPaymentModal')
+                : document.getElementById('newPaymentModal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            document.body.classList.add('bz-modal-open');
         }
         function closePaymentModal() {
-            document.getElementById('newPaymentModal').classList.add('hidden');
+            const modal = document.getElementById('newPaymentModal');
+            if (modal) modal.classList.add('hidden');
+            document.body.classList.remove('bz-modal-open');
         }
 
         // Payee Type Switcher (Supplier vs General Payee)

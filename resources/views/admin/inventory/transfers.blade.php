@@ -29,7 +29,7 @@
         </div>
     @endif
 
-    <div style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; margin-bottom: 3rem;">
+    <div class="bz-split-grid" style="margin-bottom: 3rem;">
         <!-- Transfer Form Card -->
         <div class="card" style="padding: 2rem;">
             <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); padding-bottom: 1rem;">

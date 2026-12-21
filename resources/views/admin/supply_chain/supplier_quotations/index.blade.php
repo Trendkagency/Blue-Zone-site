@@ -204,7 +204,11 @@
                                 <div class="flex items-center justify-center gap-1.5 flex-wrap">
                                     @if($quote->status !== 'converted')
                                         <!-- 1-Click Convert to PO -->
-                                        <form method="POST" action="{{ route('admin.supplier-quotations.convert', $quote) }}" class="inline-block" onsubmit="return confirm('{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من تحويل هذا العرض مباشرة إلى أمر شراء رسمي؟' : 'Convert this supplier quotation directly into an official Purchase Order?' }}')">
+                                        <form method="POST" action="{{ route('admin.supplier-quotations.convert', $quote) }}" class="inline-block"
+                                            data-confirm="{{ app()->getLocale() === 'ar' ? 'سيتم إنشاء أمر شراء رسمي من عرض السعر هذا ولا يمكن التراجع عن التحويل. هل تريد المتابعة؟' : 'An official Purchase Order will be created from this quotation and the conversion cannot be undone. Do you want to continue?' }}"
+                                            data-confirm-title="{{ app()->getLocale() === 'ar' ? 'تحويل عرض السعر إلى أمر شراء' : 'Convert Quotation to Purchase Order' }}"
+                                            data-confirm-button="{{ app()->getLocale() === 'ar' ? 'تحويل الآن' : 'Convert Now' }}"
+                                            data-confirm-type="primary">
                                             @csrf
                                             <button type="submit" class="btn btn-xs btn-primary font-bold shadow-xs flex items-center gap-1" title="{{ __('supplier_quotations.actions.convert_to_po') }}">
                                                 <i class="fa-solid fa-cart-plus"></i>
@@ -230,7 +234,10 @@
 
                                     @if($quote->status !== 'converted')
                                         <!-- Delete -->
-                                        <form method="POST" action="{{ route('admin.supplier-quotations.destroy', $quote) }}" class="inline-block" onsubmit="return confirm('{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من حذف هذا العرض؟' : 'Are you sure you want to delete this quote?' }}')">
+                                        <form method="POST" action="{{ route('admin.supplier-quotations.destroy', $quote) }}" class="inline-block"
+                                            data-confirm="{{ app()->getLocale() === 'ar' ? 'سيتم حذف عرض السعر هذا نهائياً. هل تريد المتابعة؟' : 'This quotation will be permanently deleted. Do you want to continue?' }}"
+                                            data-confirm-title="{{ app()->getLocale() === 'ar' ? 'حذف عرض السعر' : 'Delete Quotation' }}"
+                                            data-confirm-button="{{ app()->getLocale() === 'ar' ? 'حذف' : 'Delete' }}">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-xs btn-ghost text-rose-500 hover:bg-rose-50" title="{{ app()->getLocale() === 'ar' ? 'حذف' : 'Delete' }}">

@@ -20,7 +20,7 @@
     <!-- Companies Table Card -->
     <div class="card" style="padding: 0; border-radius: 0.75rem; overflow: hidden; background: var(--card-bg, #ffffff); border: 1px solid var(--border-color, #E2E8F0);">
         <div style="overflow-x: auto;">
-            <table style="width: 100%; border-collapse: collapse; text-align: start; font-size: 0.875rem;">
+            <table class="bz-stack-table" style="width: 100%; border-collapse: collapse; text-align: start; font-size: 0.875rem;">
                 <thead>
                     <tr style="background: var(--color-bg-subtle); border-bottom: 1px solid #E2E8F0; color: var(--color-text-secondary);">
                         <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.companies.company_name') }}</th>

@@ -226,42 +226,42 @@
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 gap-3 pt-3 border-t border-gray-200 dark:border-gray-700 text-xs">
                                     <div>
-                                        <label class="form-label font-bold text-[11px] text-slate-700 dark:text-slate-300">
+                                        <label class="form-label font-bold text-[11px] text-slate-700 dark:text-slate-300 mb-1.5">
                                             {{ __('goods_receipts.received_qty') }} <span class="text-rose-500">*</span>
                                         </label>
                                         <input type="number" step="0.0001" min="0.0001" name="items[{{ $index }}][received_qty]" value="{{ old('items.'.$index.'.received_qty', $pending > 0 ? $pending : 1) }}" required class="form-control text-xs font-mono font-bold">
                                     </div>
 
                                     <div>
-                                        <label class="form-label font-bold text-[11px] text-slate-700 dark:text-slate-300">
+                                        <label class="form-label font-bold text-[11px] text-slate-700 dark:text-slate-300 mb-1.5">
                                             {{ __('goods_receipts.rejected_qty') }}
                                         </label>
                                         <input type="number" step="0.0001" min="0" name="items[{{ $index }}][rejected_qty]" value="{{ old('items.'.$index.'.rejected_qty', 0) }}" class="form-control text-xs font-mono">
                                     </div>
 
                                     <div>
-                                        <label class="form-label font-bold text-[11px] text-slate-700 dark:text-slate-300">
+                                        <label class="form-label font-bold text-[11px] text-slate-700 dark:text-slate-300 mb-1.5">
                                             {{ __('goods_receipts.supplier_lot') }} <span class="text-rose-500">*</span>
                                         </label>
                                         <input type="text" name="items[{{ $index }}][supplier_lot]" value="{{ old('items.'.$index.'.supplier_lot') }}" required class="form-control text-xs font-mono" placeholder="e.g. LOT-2026-X1">
                                     </div>
 
                                     <div>
-                                        <label class="form-label font-bold text-[11px] text-slate-700 dark:text-slate-300">
+                                        <label class="form-label font-bold text-[11px] text-slate-700 dark:text-slate-300 mb-1.5">
                                             {{ __('goods_receipts.manufacture_date') }} <span class="text-rose-500">*</span>
                                         </label>
                                         <input type="date" name="items[{{ $index }}][manufacture_date]" value="{{ old('items.'.$index.'.manufacture_date', date('Y-m-d', strtotime('-1 month'))) }}" required class="form-control text-xs">
                                     </div>
 
                                     <div>
-                                        <label class="form-label font-bold text-[11px] text-slate-700 dark:text-slate-300">
+                                        <label class="form-label font-bold text-[11px] text-slate-700 dark:text-slate-300 mb-1.5">
                                             {{ __('goods_receipts.expiry_date') }} <span class="text-rose-500">*</span>
                                         </label>
                                         <input type="date" name="items[{{ $index }}][expiry_date]" value="{{ old('items.'.$index.'.expiry_date', date('Y-m-d', strtotime('+2 years'))) }}" required class="form-control text-xs">
                                     </div>
 
                                     <div>
-                                        <label class="form-label font-bold text-[11px] text-slate-700 dark:text-slate-300">
+                                        <label class="form-label font-bold text-[11px] text-slate-700 dark:text-slate-300 mb-1.5">
                                             {{ __('goods_receipts.storage_bin') }}
                                         </label>
                                         <input type="text" name="items[{{ $index }}][storage_bin]" value="{{ old('items.'.$index.'.storage_bin', 'BIN-A-01') }}" class="form-control text-xs font-mono" placeholder="e.g. RACK-B2">

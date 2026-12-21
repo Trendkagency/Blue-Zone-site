@@ -2491,6 +2491,243 @@
         });
     </script>
 
+
+    <!-- ===================================================================
+         Shared UI Primitives (QA 2026-12-21)
+         1. bzConfirmModal  : one styled confirmation dialog for every action
+                              that used to call the native confirm()
+         2. bzLiveSearch    : debounced, server-backed real-time search
+         3. bz-stack-table  : label-driven responsive/accordion tables
+         =================================================================== -->
+    <div id="bzConfirmModal" class="modal-backdrop"
+        onclick="if(event.target === this) closeModal('bzConfirmModal')">
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="bzConfirmTitle">
+            <div class="modal-header">
+                <h4 class="modal-title" style="display: flex; align-items: center; gap: 0.625rem; margin: 0;">
+                    <i id="bzConfirmIcon" class="fa-solid fa-circle-question text-primary"></i>
+                    <span id="bzConfirmTitle">{{ __('app.actions.confirm') }}</span>
+                </h4>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('bzConfirmModal')"
+                    aria-label="{{ __('app.actions.cancel') }}">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="bzConfirmMessage"
+                    style="color: var(--color-text-secondary); margin: 0; line-height: 1.6;"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('bzConfirmModal')">
+                    {{ __('app.actions.cancel') }}
+                </button>
+                <button type="button" id="bzConfirmSubmit" class="btn btn-primary font-bold"
+                    onclick="bzConfirmProceed()">
+                    <span id="bzConfirmSubmitText">{{ __('app.actions.confirm') }}</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ---------- 1. Shared confirmation dialog ---------- */
+        (function () {
+            var pendingCallback = null;
+
+            window.bzConfirm = function (options) {
+                var opts = options || {};
+                var modal = document.getElementById('bzConfirmModal');
+                if (!modal) {
+                    if (typeof opts.onConfirm === 'function') opts.onConfirm();
+                    return;
+                }
+                var isAr = document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl';
+                var title = document.getElementById('bzConfirmTitle');
+                var message = document.getElementById('bzConfirmMessage');
+                var submit = document.getElementById('bzConfirmSubmit');
+                var submitText = document.getElementById('bzConfirmSubmitText');
+                var icon = document.getElementById('bzConfirmIcon');
+
+                title.textContent = opts.title || (isAr ? 'تأكيد الإجراء' : 'Confirm Action');
+                message.textContent = opts.message || '';
+                submitText.textContent = opts.confirmText || (isAr ? 'تأكيد ومتابعة' : 'Confirm & Continue');
+
+                var danger = opts.type === 'danger';
+                submit.className = 'btn ' + (danger ? 'btn-danger' : 'btn-primary') + ' font-bold';
+                icon.className = 'fa-solid ' + (danger ? 'fa-triangle-exclamation text-danger' : 'fa-circle-question text-primary');
+
+                pendingCallback = typeof opts.onConfirm === 'function' ? opts.onConfirm : null;
+                openModal('bzConfirmModal');
+            };
+
+            window.bzConfirmProceed = function () {
+                var callback = pendingCallback;
+                pendingCallback = null;
+                closeModal('bzConfirmModal');
+                if (typeof callback === 'function') callback();
+            };
+
+            /* Any form carrying data-confirm="message" goes through the dialog. */
+            document.addEventListener('submit', function (event) {
+                var form = event.target;
+                if (!form || form.tagName !== 'FORM' || !form.hasAttribute('data-confirm')) return;
+                if (form.dataset.bzConfirmed === '1') {
+                    delete form.dataset.bzConfirmed;
+                    return;
+                }
+                event.preventDefault();
+                bzConfirm({
+                    title: form.dataset.confirmTitle || '',
+                    message: form.getAttribute('data-confirm') || '',
+                    confirmText: form.dataset.confirmButton || '',
+                    type: form.dataset.confirmType || 'danger',
+                    onConfirm: function () {
+                        form.dataset.bzConfirmed = '1';
+                        if (typeof form.requestSubmit === 'function') {
+                            form.requestSubmit();
+                        } else {
+                            form.submit();
+                        }
+                    }
+                });
+            }, true);
+        })();
+
+        /* ---------- 2. Real-time (debounced) search ---------- */
+        (function () {
+            var DEBOUNCE_MS = 350;
+
+            function formUrl(form) {
+                var action = form.getAttribute('action') || window.location.pathname;
+                var params = new URLSearchParams();
+                new FormData(form).forEach(function (value, key) {
+                    if (value === null || value === undefined || value === '') return;
+                    if (typeof value === 'string' && value.trim() === '') return;
+                    params.append(key, value);
+                });
+                var query = params.toString();
+                if (!query) return action;
+                return action + (action.indexOf('?') === -1 ? '?' : '&') + query;
+            }
+
+            window.bzRefreshLiveSearch = function (input) {
+                if (!input) return;
+                var form = input.closest('form');
+                var selector = input.getAttribute('data-live-target') || '[data-live-results]';
+                var target = document.querySelector(selector);
+                if (!form || !target) return;
+
+                var url = formUrl(form);
+                if (input.dataset.bzLiveUrl === url) return;
+                input.dataset.bzLiveUrl = url;
+
+                var wrapper = input.closest('.bz-live-search');
+                if (wrapper) wrapper.classList.add('is-loading');
+
+                if (input._bzLiveAbort) {
+                    try { input._bzLiveAbort.abort(); } catch (e) { }
+                }
+                var controller = new AbortController();
+                input._bzLiveAbort = controller;
+
+                fetch(url, {
+                    headers: { 'X-Requested-With': 'XMLHttpRequest', 'X-Bz-Live-Search': '1' },
+                    credentials: 'same-origin',
+                    signal: controller.signal
+                }).then(function (response) {
+                    if (!response.ok) throw new Error('HTTP ' + response.status);
+                    return response.text();
+                }).then(function (html) {
+                    var doc = new DOMParser().parseFromString(html, 'text/html');
+                    var fresh = doc.querySelector(selector);
+                    if (!fresh) return;
+                    target.innerHTML = fresh.innerHTML;
+                    if (fresh.getAttribute('class')) target.setAttribute('class', fresh.getAttribute('class'));
+                    if (window.history && window.history.replaceState) {
+                        window.history.replaceState(null, '', url);
+                    }
+                    bzLabelStackedTables(target);
+                    document.dispatchEvent(new CustomEvent('bz:live-search-updated', { detail: { target: target } }));
+                }).catch(function (error) {
+                    if (error && error.name === 'AbortError') return;
+                    console.warn('Live search failed:', error);
+                }).finally(function () {
+                    if (wrapper) wrapper.classList.remove('is-loading');
+                });
+            };
+
+            document.addEventListener('input', function (event) {
+                var input = event.target;
+                if (!input || !input.hasAttribute || !input.hasAttribute('data-live-search')) return;
+                clearTimeout(input._bzLiveTimer);
+                input._bzLiveTimer = setTimeout(function () { bzRefreshLiveSearch(input); }, DEBOUNCE_MS);
+            });
+
+            document.addEventListener('keydown', function (event) {
+                var input = event.target;
+                if (!input || !input.hasAttribute || !input.hasAttribute('data-live-search')) return;
+                if (event.key !== 'Enter') return;
+                event.preventDefault();
+                clearTimeout(input._bzLiveTimer);
+                bzRefreshLiveSearch(input);
+            });
+
+            document.addEventListener('change', function (event) {
+                var input = event.target;
+                if (!input || !input.hasAttribute || !input.hasAttribute('data-live-search')) return;
+                clearTimeout(input._bzLiveTimer);
+                bzRefreshLiveSearch(input);
+            });
+        })();
+
+        /* ---------- 3. Responsive / accordion tables ---------- */
+        function bzLabelStackedTables(root) {
+            var scope = root && root.querySelectorAll ? root : document;
+            var tables = [];
+            if (scope.matches && scope.matches('.bz-stack-table')) tables.push(scope);
+            scope.querySelectorAll('.bz-stack-table').forEach(function (table) { tables.push(table); });
+
+            tables.forEach(function (table) {
+                var headers = [];
+                table.querySelectorAll('thead th').forEach(function (th) {
+                    headers.push((th.textContent || '').replace(/\s+/g, ' ').trim());
+                });
+                if (!headers.length) return;
+
+                table.querySelectorAll('tbody tr').forEach(function (row) {
+                    var isEmptyRow = row.children.length === 1
+                        && row.children[0].hasAttribute('colspan');
+                    if (isEmptyRow) return;
+                    Array.prototype.forEach.call(row.children, function (cell, index) {
+                        if (cell.tagName !== 'TD') return;
+                        var label = headers[index] || '';
+                        if (cell.getAttribute('data-label') !== label) cell.setAttribute('data-label', label);
+                    });
+                    if (table.classList.contains('bz-stack-accordion') && row.dataset.bzAccordionBound !== '1') {
+                        row.dataset.bzAccordionBound = '1';
+                        var head = row.querySelector('[data-accordion-head]') || row.children[0];
+                        if (head) {
+                            head.addEventListener('click', function () { row.classList.toggle('is-open'); });
+                        }
+                    }
+                });
+            });
+        }
+
+        /* Mount a page-level overlay on <body> so offset layout containers cannot
+           shift it away from the viewport centre. */
+        window.bzMountModal = function (id) {
+            var element = document.getElementById(id);
+            if (element && element.parentElement !== document.body) {
+                document.body.appendChild(element);
+            }
+            return element;
+        };
+
+        document.addEventListener('DOMContentLoaded', function () {
+            bzLabelStackedTables(document);
+        });
+    </script>
+
     <!-- Global Admin Table Engine & Tools (Deferred) -->
     <script defer src="{{ asset('js/admin-table-tools.js') }}"></script>
     <script defer src="{{ asset('assets/js/mr-table-sort.js') }}"></script>

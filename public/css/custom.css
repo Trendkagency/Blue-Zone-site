@@ -2455,3 +2455,315 @@ html.dark .page-subtitle,
     overflow: visible !important;
   }
 }
+
+/* =========================================================================
+   QA UI CONSISTENCY LAYER (2026-12-21)
+   Shared primitives for the page header, responsive tables, live search and
+   split form grids. Loaded after the base design system on purpose.
+   ========================================================================= */
+
+/* -------------------------------------------------------------------------
+   1. Page header: the title keeps a usable column and the action row wraps
+      instead of squeezing the title or spilling over the card edge.
+   ------------------------------------------------------------------------- */
+.page-header {
+  align-items: flex-start !important;
+}
+
+.page-header-title-group {
+  flex: 1 1 20rem !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+.page-header-actions {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  justify-content: flex-end !important;
+}
+
+.page-header-actions > * {
+  flex-wrap: wrap !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+.page-header-actions .btn,
+.page-header-actions .quick-action-btn {
+  max-width: 100% !important;
+}
+
+@media (max-width: 767px) {
+  .page-header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 1rem !important;
+    padding: 1rem 1.15rem !important;
+  }
+
+  .page-header-title-group {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+  }
+
+  .page-header-actions {
+    width: 100% !important;
+    justify-content: flex-start !important;
+  }
+
+  .page-header-actions > * {
+    width: 100% !important;
+  }
+
+  .page-header-actions .btn,
+  .page-header-actions .quick-action-btn {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    white-space: normal !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  .page-title {
+    font-size: 1.2rem !important;
+    line-height: 1.35 !important;
+  }
+
+  .page-subtitle {
+    font-size: 0.8rem !important;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   2. Theme-aware table row hover (replaces inline light-only colours)
+   ------------------------------------------------------------------------- */
+.bz-table-row-hover {
+  transition: background-color 0.15s ease !important;
+}
+
+.bz-table-row-hover:hover {
+  background-color: rgba(10, 79, 120, 0.05) !important;
+}
+
+html.dark .bz-table-row-hover:hover,
+.dark .bz-table-row-hover:hover {
+  background-color: rgba(56, 189, 248, 0.08) !important;
+}
+
+/* -------------------------------------------------------------------------
+   3. Responsive data tables: rows become labelled cards on small screens.
+      Optional .bz-stack-accordion keeps only the first cell visible until
+      the row is tapped.
+   ------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .bz-stack-table {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .bz-stack-table thead {
+    display: none !important;
+  }
+
+  .bz-stack-table tbody,
+  .bz-stack-table tr,
+  .bz-stack-table td {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .bz-stack-table tbody tr {
+    border: 1px solid rgba(148, 163, 184, 0.35) !important;
+    border-radius: 0.85rem !important;
+    margin-bottom: 0.85rem !important;
+    padding: 0.35rem 0.15rem !important;
+    background: rgba(148, 163, 184, 0.06) !important;
+  }
+
+  html.dark .bz-stack-table tbody tr,
+  .dark .bz-stack-table tbody tr {
+    border-color: rgba(148, 163, 184, 0.22) !important;
+    background: rgba(148, 163, 184, 0.08) !important;
+  }
+
+  .bz-stack-table td {
+    border: 0 !important;
+    padding: 0.45rem 0.85rem !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 0.85rem !important;
+    text-align: start !important;
+    white-space: normal !important;
+  }
+
+  .bz-stack-table td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    max-width: 45%;
+    font-size: 0.7rem;
+    font-weight: 800;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #64748B;
+  }
+
+  html.dark .bz-stack-table td::before,
+  .dark .bz-stack-table td::before {
+    color: #94A3B8;
+  }
+
+  .bz-stack-table td[data-label=""]::before {
+    content: none;
+  }
+
+  .bz-stack-table td > * {
+    min-width: 0 !important;
+  }
+
+  .bz-stack-table td .btn,
+  .bz-stack-table td .form-control {
+    max-width: 100% !important;
+  }
+
+  /* Accordion variant: the cell marked data-accordion-head stays visible,
+     every other cell expands when the row is tapped. */
+  .bz-stack-accordion tbody tr {
+    padding: 0 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .bz-stack-accordion td[colspan] {
+    display: flex !important;
+  }
+
+  .bz-stack-accordion td[data-accordion-head] {
+    order: -1;
+    cursor: pointer !important;
+    align-items: center !important;
+  }
+
+  .bz-stack-accordion td:not([data-accordion-head]) {
+    display: none !important;
+  }
+
+  .bz-stack-accordion tr.is-open td:not([data-accordion-head]) {
+    display: flex !important;
+  }
+
+  .bz-stack-accordion td[data-accordion-head]::after {
+    content: "\f078";
+    font-family: "Font Awesome 6 Free", "Font Awesome 6 Pro", "FontAwesome";
+    font-weight: 900;
+    font-size: 0.7rem;
+    line-height: 1;
+    color: #94A3B8;
+    transition: transform 0.2s ease;
+    margin-inline-start: auto;
+    flex: 0 0 auto;
+  }
+
+  .bz-stack-accordion tr.is-open td[data-accordion-head]::after {
+    transform: rotate(180deg);
+  }
+}
+
+/* -------------------------------------------------------------------------
+   4. Real-time search field
+   ------------------------------------------------------------------------- */
+.bz-live-search {
+  position: relative;
+  width: 100%;
+}
+
+.bz-live-search .bz-live-search-spinner {
+  display: none;
+  position: absolute;
+  inset-inline-end: 0.85rem;
+  top: 50%;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-top: -0.45rem;
+  border: 2px solid rgba(148, 163, 184, 0.35);
+  border-top-color: #0A4F78;
+  border-radius: 50%;
+  animation: bzLiveSearchSpin 0.7s linear infinite;
+  pointer-events: none;
+}
+
+html.dark .bz-live-search .bz-live-search-spinner,
+.dark .bz-live-search .bz-live-search-spinner {
+  border-color: rgba(148, 163, 184, 0.3);
+  border-top-color: #38BDF8;
+}
+
+.bz-live-search.is-loading .bz-live-search-spinner {
+  display: block;
+}
+
+.bz-live-search.is-loading .search-input,
+.bz-live-search.is-loading .form-control {
+  padding-inline-end: 2.25rem;
+}
+
+@keyframes bzLiveSearchSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* -------------------------------------------------------------------------
+   5. Two-column form + preview grid that collapses on tablets and phones
+   ------------------------------------------------------------------------- */
+.bz-split-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) !important;
+  gap: 2rem !important;
+  align-items: start;
+}
+
+@media (max-width: 1023px) {
+  .bz-split-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1.5rem !important;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   6. Scrollable tab strip (never clips the last tab on narrow screens)
+   ------------------------------------------------------------------------- */
+.bz-scroll-tabs {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.25rem !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  max-width: 100%;
+}
+
+.bz-scroll-tabs > * {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+}
+
+/* -------------------------------------------------------------------------
+   7. Two-up form grid that collapses to one column on small screens
+   ------------------------------------------------------------------------- */
+.bz-form-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 1.5rem !important;
+}
+
+@media (max-width: 767px) {
+  .bz-form-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1rem !important;
+  }
+}

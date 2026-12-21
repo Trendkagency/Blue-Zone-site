@@ -6,7 +6,7 @@
     <form method="POST" action="{{ route('admin.customers.store') }}">
         @csrf
 
-        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-bottom: 1.5rem;">
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
             <a href="{{ route('admin.customers.index') }}" class="btn btn-secondary">
                 {{ __('app.actions.cancel') }}
             </a>
@@ -15,13 +15,13 @@
             </button>
         </div>
 
-        <div class="card" style="padding: 2rem; max-width: 800px;">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+        <div class="card" style="padding: clamp(1rem, 4vw, 2rem); max-width: 800px;">
+            <div class="bz-form-grid">
                 <x-forms.input name="name" :label="__('admin.customers.name')" placeholder="Dr. Rayan Al-Amri" :value="old('name')" required />
                 <x-forms.input name="phone" type="tel" :label="__('admin.customers.phone')" placeholder="+966 54 111 5566" :value="old('phone')" />
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <div class="bz-form-grid">
                 <x-forms.input name="email" type="email" :label="__('admin.customers.email')" placeholder="client@bluezone.com" :value="old('email')" required />
                 <div class="form-group mb-4">
                     <label class="form-label font-bold text-sm mb-1.5 block">{{ __('admin.customers.status') }}</label>
@@ -32,7 +32,7 @@
                 </div>
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <div class="bz-form-grid">
                 <x-forms.input name="city" :label="__('admin.customers.city')" placeholder="Riyadh" :value="old('city')" />
                 <x-forms.input name="country" :label="__('admin.customers.country')" placeholder="Saudi Arabia" :value="old('country')" />
             </div>

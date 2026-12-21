@@ -7,7 +7,7 @@
     ]"
 >
     <x-slot name="actions">
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
             <a href="{{ request()->fullUrlWithQuery(['export' => 'xlsx']) }}" class="btn btn-secondary text-sm font-bold shadow-sm flex items-center gap-2" title="Export Visit Cycles">
                 <i class="fa-solid fa-file-excel text-emerald-500"></i>
                 <span>{{ app()->getLocale() === 'ar' ? 'تصدير إكسيل (.xlsx)' : 'Export Excel (.xlsx)' }}</span>
@@ -79,7 +79,11 @@
                                             <i class="fa-solid fa-pen-to-square"></i>
                                         </button>
                                         @if($c->visits_count == 0)
-                                            <form method="POST" action="{{ route('admin.mr.cycles.destroy', $c->id) }}" onsubmit="return confirm('Delete this cycle?')" class="inline">
+                                            <form method="POST" action="{{ route('admin.mr.cycles.destroy', $c->id) }}"
+                                                data-confirm="{{ app()->getLocale() === 'ar' ? 'سيتم حذف دورة الزيارات هذه نهائياً. هل تريد المتابعة؟' : 'This visit cycle will be permanently deleted. Do you want to continue?' }}"
+                                                data-confirm-title="{{ app()->getLocale() === 'ar' ? 'حذف دورة الزيارات' : 'Delete Visit Cycle' }}"
+                                                data-confirm-button="{{ app()->getLocale() === 'ar' ? 'حذف الدورة' : 'Delete Cycle' }}"
+                                                class="inline">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-sm btn-ghost p-1.5 text-gray-500 hover:text-rose-500" title="Delete">

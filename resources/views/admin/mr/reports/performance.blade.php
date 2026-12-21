@@ -7,7 +7,7 @@
     ]"
 >
     <x-slot name="actions">
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
             <a href="{{ request()->fullUrlWithQuery(['export' => 'xlsx']) }}" class="btn btn-primary text-sm font-bold shadow-sm flex items-center gap-2">
                 <i class="fa-solid fa-file-excel text-emerald-300"></i>
                 <span>{{ app()->getLocale() === 'ar' ? 'تصدير إكسيل احترافي (.xlsx)' : 'Export Excel (.xlsx)' }}</span>

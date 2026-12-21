@@ -32,7 +32,11 @@
                 <a href="{{ route('admin.sales.quotations.edit', $quotation->id) }}" class="btn btn-outline btn-sm text-xs font-bold shadow-xs rounded-xl px-3 py-2 border-amber-300 text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/30">
                     <i class="fa-solid fa-pen-to-square mr-1 ml-1"></i> {{ app()->getLocale() == 'ar' ? 'تعديل' : 'Edit' }}
                 </a>
-                <form action="{{ route('admin.sales.quotations.convert', $quotation->id) }}" method="POST" class="inline" onsubmit="return confirm('{{ app()->getLocale() == 'ar' ? 'هل أنت متأكد من تحويل هذا العرض إلى أمر بيع رسمي؟' : 'Convert this quotation into an official Sales Order?' }}')">
+                <form action="{{ route('admin.sales.quotations.convert', $quotation->id) }}" method="POST" class="inline"
+                    data-confirm="{{ app()->getLocale() == 'ar' ? 'سيتم إنشاء أمر بيع رسمي من عرض السعر هذا ولا يمكن التراجع عنه. هل تريد المتابعة؟' : 'An official Sales Order will be created from this quotation and the conversion cannot be undone. Do you want to continue?' }}"
+                    data-confirm-title="{{ app()->getLocale() == 'ar' ? 'تحويل عرض السعر إلى أمر بيع' : 'Convert Quotation to Sales Order' }}"
+                    data-confirm-button="{{ app()->getLocale() == 'ar' ? 'تحويل الآن' : 'Convert Now' }}"
+                    data-confirm-type="primary">
                     @csrf
                     <button type="submit" class="btn btn-primary btn-sm text-xs font-bold shadow-xs rounded-xl px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white border-0">
                         <i class="fa-solid fa-cart-arrow-down mr-1 ml-1"></i> {{ app()->getLocale() == 'ar' ? 'تحويل لأمر بيع' : 'Convert to Order' }}
@@ -388,7 +392,11 @@
                         </div>
                     </div>
 
-                    <form action="{{ route('admin.sales.quotations.convert', $quotation->id) }}" method="POST" onsubmit="return confirm('{{ app()->getLocale() == 'ar' ? 'هل أنت متأكد من تحويل هذا العرض إلى أمر بيع رسمي؟' : 'Convert this quotation into an official Sales Order?' }}')">
+                    <form action="{{ route('admin.sales.quotations.convert', $quotation->id) }}" method="POST"
+                        data-confirm="{{ app()->getLocale() == 'ar' ? 'سيتم إنشاء أمر بيع رسمي من عرض السعر هذا ولا يمكن التراجع عنه. هل تريد المتابعة؟' : 'An official Sales Order will be created from this quotation and the conversion cannot be undone. Do you want to continue?' }}"
+                        data-confirm-title="{{ app()->getLocale() == 'ar' ? 'تحويل عرض السعر إلى أمر بيع' : 'Convert Quotation to Sales Order' }}"
+                        data-confirm-button="{{ app()->getLocale() == 'ar' ? 'تحويل الآن' : 'Convert Now' }}"
+                        data-confirm-type="primary">
                         @csrf
                         <button type="submit" class="btn btn-primary w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl shadow-md border-0 text-xs">
                             <i class="fa-solid fa-cart-check mr-1.5 ml-1.5"></i> {{ app()->getLocale() == 'ar' ? 'تأكيد وتحويل لأمر بيع الآن' : 'Execute One-Click Conversion' }}

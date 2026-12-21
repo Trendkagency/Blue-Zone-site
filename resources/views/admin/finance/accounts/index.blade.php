@@ -106,8 +106,8 @@
 
                     <div>
                         <!-- Header with Icon & Type Badge -->
-                        <div class="flex items-start justify-between gap-3 mb-4">
-                            <div class="flex items-center gap-3">
+                        <div class="flex items-start justify-between gap-3 mb-4 flex-wrap">
+                            <div class="flex items-center gap-3 min-w-0 flex-1">
                                 <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl flex-shrink-0 shadow-sm
                                     {{ $acc->type === 'bank' ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-300 border border-sky-200 dark:border-sky-800' : '' }}
                                     {{ $acc->type === 'cash' ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-300 border border-amber-200 dark:border-amber-800' : '' }}
@@ -121,7 +121,7 @@
                                         <i class="fa-solid fa-credit-card"></i>
                                     @endif
                                 </div>
-                                <div class="min-w-0">
+                                <div class="min-w-0 flex-1">
                                     <h3 class="font-black text-slate-900 dark:text-white text-base group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors truncate">
                                         {{ $acc->localized_name }}
                                     </h3>
@@ -130,7 +130,7 @@
                                     </span>
                                 </div>
                             </div>
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider whitespace-nowrap shadow-xs
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider whitespace-nowrap shadow-xs shrink-0 max-w-full
                                 {{ $acc->type === 'bank' ? 'bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800' : '' }}
                                 {{ $acc->type === 'cash' ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800' : '' }}
                                 {{ $acc->type === 'gateway' ? 'bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800' : '' }}

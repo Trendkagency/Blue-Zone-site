@@ -17,7 +17,7 @@
             </select>
         </form>
 
-        <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; max-width: 100%;">
             <!-- View Switcher -->
             <div style="display: inline-flex; border: 1px solid #CBD5E1; border-radius: 0.5rem; overflow: hidden; background: var(--color-bg-surface);">
                 <a href="{{ route('admin.crm.opportunities.index', ['view' => 'kanban', 'pipeline_id' => $selectedPipelineId]) }}" 

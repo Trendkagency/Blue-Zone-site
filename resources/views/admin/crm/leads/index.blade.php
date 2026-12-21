@@ -5,8 +5,11 @@
     <!-- Top Actions & Export -->
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
         <form method="GET" action="{{ route('admin.crm.leads.index') }}" style="display: flex; flex-wrap: wrap; gap: 0.5rem; flex: 1;">
-            <input type="text" name="search" value="{{ request('search') }}" placeholder="{{ __('crm.leads.full_name') }}, {{ __('crm.leads.email') }}, {{ __('crm.leads.phone') }}..." 
-                class="form-input" style="max-width: 280px; padding: 0.45rem 0.75rem; border-radius: 0.5rem; border: 1px solid #CBD5E1; font-size: 0.875rem;">
+            <x-admin.live-search
+                name="search"
+                style="max-width: 280px;"
+                :placeholder="__('crm.leads.full_name') . ', ' . __('crm.leads.email') . ', ' . __('crm.leads.phone') . '...'"
+            />
             
             <select name="status" class="form-select" style="padding: 0.45rem 0.75rem; border-radius: 0.5rem; border: 1px solid #CBD5E1; font-size: 0.875rem;">
                 <option value="">{{ __('crm.leads.status') }}: All</option>
@@ -69,7 +72,7 @@
         </div>
 
         <!-- Leads Table Card -->
-        <div class="card" style="padding: 0; border-radius: 0.75rem; overflow: hidden; background: var(--card-bg, #ffffff); border: 1px solid var(--border-color, #E2E8F0);">
+        <div class="card" data-live-results style="padding: 0; border-radius: 0.75rem; overflow: hidden; background: var(--card-bg, #ffffff); border: 1px solid var(--border-color, #E2E8F0);">
             <div style="overflow-x: auto;">
                 <table style="width: 100%; border-collapse: collapse; text-align: start; font-size: 0.875rem;">
                     <thead>
@@ -89,7 +92,7 @@
                     </thead>
                     <tbody>
                         @forelse($leads as $lead)
-                            <tr style="border-bottom: 1px solid #F1F5F9; transition: background 0.15s;" onmouseover="this.style.background='#F8FAFC'" onmouseout="this.style.background='transparent'">
+                            <tr class="bz-table-row-hover" style="border-bottom: 1px solid rgba(148, 163, 184, 0.22);">
                                 <td style="padding: 0.85rem 1rem;">
                                     <input type="checkbox" name="lead_ids[]" value="{{ $lead->id }}" class="lead-checkbox" onchange="updateSelectedCount()">
                                 </td>

@@ -54,6 +54,7 @@ return array(
     ),
   'actions' =>
     array(
+      'actions' => 'Actions',
       'search' => 'Search formulations...',
       'filter' => 'Filter',
       'sort' => 'Sort',

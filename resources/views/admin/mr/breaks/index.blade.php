@@ -228,7 +228,7 @@
         <!-- Breaks Table -->
         <div class="card p-0 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
             <div class="overflow-x-auto">
-                <table class="w-full text-sm text-left rtl:text-right">
+                <table class="w-full text-sm text-left rtl:text-right bz-stack-table">
                     <thead class="text-xs uppercase bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-slate-800">
                         <tr>
                             <th class="px-5 py-3.5">{{ app()->getLocale() === 'ar' ? 'البريك / القطاع الفرعي' : 'Break / Sub-Sector' }}</th>

@@ -277,7 +277,7 @@
     </div>
 
     <!-- Navigation Tabs for Deep Intelligence (Hidden in print) -->
-    <div class="no-print" style="margin-bottom: 1.75rem; border-bottom: 2px solid var(--color-border); display: flex; gap: 0.5rem; overflow-x: auto;">
+    <div class="no-print bz-report-tabs" style="margin-bottom: 1.75rem; border-bottom: 2px solid var(--color-border); display: flex; gap: 0.5rem; overflow-x: auto;">
         <button type="button" class="report-tab-btn active" onclick="switchReportTab('overview', this)">
             <i class="fa-solid fa-chart-pie mr-1.5 ml-1.5"></i> <span>{{ __('admin.reports.tabs.overview') }}</span>
         </button>
@@ -855,6 +855,27 @@
 
     @push('styles')
     <style>
+        /* Small screens: wrap the tab strip instead of clipping the last tab,
+           and let the two-column report grids stack. */
+        @media (max-width: 767px) {
+            .bz-report-tabs {
+                flex-wrap: wrap !important;
+                overflow-x: visible !important;
+                gap: 0.25rem !important;
+            }
+            .report-tab-btn {
+                padding: 0.55rem 0.7rem !important;
+                font-size: 0.8rem !important;
+            }
+        }
+        @media (max-width: 1023px) {
+            #tab-overview > div,
+            #tab-channels > div,
+            #tab-tax-inventory > div {
+                grid-template-columns: minmax(0, 1fr) !important;
+                gap: 1.25rem !important;
+            }
+        }
         .report-tab-btn {
             background: transparent;
             border: none;

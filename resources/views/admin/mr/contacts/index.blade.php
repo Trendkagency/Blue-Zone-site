@@ -7,7 +7,7 @@
     ]"
 >
     <x-slot name="actions">
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
             <button type="button" onclick="openDoctorImportModal()" class="btn btn-secondary text-sm font-bold shadow-sm flex items-center gap-2 border-emerald-500/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 cursor-pointer" title="{{ app()->getLocale() === 'ar' ? 'استيراد الأطباء والمراكز من ملف إكسل' : 'Batch Import Doctors from Excel' }}">
                 <i class="fa-solid fa-file-arrow-up text-emerald-500"></i>
                 <span>{{ app()->getLocale() === 'ar' ? 'استيراد أطباء (.xlsx)' : 'Import Doctors (.xlsx)' }}</span>
@@ -25,12 +25,11 @@
     <!-- Toolbar & Filter Card -->
     <div class="card p-4 mb-6">
         <form method="GET" action="{{ route('admin.mr.contacts.index') }}" class="flex flex-wrap items-center justify-between gap-4">
-            <div class="search-wrapper flex-1 min-w-[260px] max-w-md">
-                <svg class="search-icon" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-                <input type="text" name="search" value="{{ request('search') }}" class="form-control search-input text-sm" placeholder="{{ app()->getLocale() === 'ar' ? 'بحث بالاسم، الكود، الهاتف، العيادة...' : 'Search doctor name, code, phone, clinic...' }}">
-            </div>
+            <x-admin.live-search
+                name="search"
+                class="search-wrapper flex-1 min-w-[260px] max-w-md"
+                :placeholder="app()->getLocale() === 'ar' ? 'بحث بالاسم، الكود، الهاتف، العيادة...' : 'Search doctor name, code, phone, clinic...'"
+            />
 
             <div class="flex items-center gap-3 flex-wrap">
                 <select name="classification_id" onchange="this.form.submit()" class="form-select text-sm w-auto">
@@ -70,7 +69,7 @@
     </div>
 
     <!-- Doctors Table -->
-    <div class="card p-0 overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800">
+    <div class="card p-0 overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800" data-live-results>
         <div class="overflow-x-auto">
             <table class="w-full text-left text-sm table bz-sortable-table" data-table-sortable="true">
                 <thead class="bg-gray-50/75 dark:bg-gray-800/60 text-gray-600 dark:text-gray-300 font-semibold border-b border-gray-200 dark:border-gray-700">
@@ -158,7 +157,11 @@
                                         <i class="fa-solid fa-pen-to-square"></i>
                                     </a>
                                     @if(empty($isRep) || !$isRep)
-                                    <form method="POST" action="{{ route('admin.mr.contacts.destroy', $doc->id) }}" onsubmit="return confirm('Delete this doctor?')" class="inline">
+                                    <form method="POST" action="{{ route('admin.mr.contacts.destroy', $doc->id) }}"
+                                    data-confirm="{{ app()->getLocale() === 'ar' ? 'سيتم نقل هذا الطبيب إلى سلة المحذوفات. هل تريد المتابعة؟' : 'This doctor record will be moved to trash. Do you want to continue?' }}"
+                                    data-confirm-title="{{ app()->getLocale() === 'ar' ? 'حذف الطبيب' : 'Delete Doctor' }}"
+                                    data-confirm-button="{{ app()->getLocale() === 'ar' ? 'نقل للمحذوفات' : 'Move to Trash' }}"
+                                    class="inline">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-sm btn-ghost p-1.5 text-gray-500 hover:text-rose-500" title="Delete">

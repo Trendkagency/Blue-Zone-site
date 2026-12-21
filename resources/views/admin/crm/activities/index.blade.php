@@ -33,7 +33,7 @@
     <!-- Activities Table Card -->
     <div class="card" style="padding: 0; border-radius: 0.75rem; overflow: hidden; background: var(--card-bg, #ffffff); border: 1px solid var(--border-color, #E2E8F0);">
         <div style="overflow-x: auto;">
-            <table style="width: 100%; border-collapse: collapse; text-align: start; font-size: 0.875rem;">
+            <table class="bz-stack-table bz-stack-accordion" style="width: 100%; border-collapse: collapse; text-align: start; font-size: 0.875rem;">
                 <thead>
                     <tr style="background: var(--color-bg-subtle); border-bottom: 1px solid #E2E8F0; color: var(--color-text-secondary);">
                         <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.activities.type') }}</th>
@@ -62,7 +62,7 @@
                                 <i class="fa-solid {{ $iconMap[$act->activity_type] ?? 'fa-circle-dot text-slate-400' }} mr-1.5 ml-1.5"></i>
                                 <span style="font-weight: 600;">{{ ucfirst($act->activity_type) }}</span>
                             </td>
-                            <td style="padding: 0.85rem 1rem;">
+                            <td data-accordion-head style="padding: 0.85rem 1rem;">
                                 <strong style="color: var(--color-text-primary); display: block;">{{ $act->subject }}</strong>
                                 @if($act->outcome)
                                     <span style="font-size: 0.75rem; color: #059669;">Outcome: {{ $act->outcome }}</span>
