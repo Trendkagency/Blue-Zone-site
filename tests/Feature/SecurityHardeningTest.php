@@ -66,6 +66,23 @@ class SecurityHardeningTest extends TestCase
         $this->get('/orders/' . $order->id . '/download-invoice')->assertStatus(404);
     }
 
+    public function test_order_tracking_answers_404_when_the_token_column_is_missing(): void
+    {
+        // Reproduces a deployment that has the code but has not run the
+        // public_token migration: the public page must not answer 500.
+        $order = $this->makeOrder();
+        \Illuminate\Support\Facades\Schema::table('orders', function ($table) {
+            $table->dropUnique(['public_token']);
+        });
+        \Illuminate\Support\Facades\Schema::table('orders', function ($table) {
+            $table->dropColumn('public_token');
+        });
+
+        $this->get('/orders/track/' . $order->id)->assertStatus(404);
+        $this->get('/orders/track/abc123')->assertStatus(404);
+        $this->get('/orders/' . $order->id . '/download-invoice')->assertStatus(404);
+    }
+
     public function test_order_tracking_works_with_its_public_token(): void
     {
         $order = $this->makeOrder();

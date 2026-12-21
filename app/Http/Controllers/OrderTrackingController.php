@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
 class OrderTrackingController extends Controller
@@ -16,7 +18,14 @@ class OrderTrackingController extends Controller
      */
     public function track(Request $request, string $identifier): View
     {
-        $order = Order::with(['items', 'customer'])->where('public_token', $identifier)->first();
+        try {
+            $order = Order::with(['items', 'customer'])->where('public_token', $identifier)->first();
+        } catch (QueryException $e) {
+            // A public page must never answer 500. This fires when the deployment is
+            // missing the public_token migration, so the token lookup cannot run.
+            Log::critical('Order tracking lookup failed - run pending migrations.', ['error' => $e->getMessage()]);
+            abort(404, app()->getLocale() === 'ar' ? 'لم يتم العثور على الطلب أو الفاتورة.' : 'Order or invoice not found.');
+        }
 
         if (! $order) {
             abort(404, app()->getLocale() === 'ar' ? 'لم يتم العثور على الطلب أو الفاتورة.' : 'Order or invoice not found.');
@@ -48,7 +57,12 @@ class OrderTrackingController extends Controller
      */
     public function downloadInvoice(Request $request, string $identifier)
     {
-        $order = Order::with(['items', 'customer'])->where('public_token', $identifier)->first();
+        try {
+            $order = Order::with(['items', 'customer'])->where('public_token', $identifier)->first();
+        } catch (QueryException $e) {
+            Log::critical('Invoice lookup failed - run pending migrations.', ['error' => $e->getMessage()]);
+            abort(404);
+        }
 
         if (! $order) {
             abort(404);
