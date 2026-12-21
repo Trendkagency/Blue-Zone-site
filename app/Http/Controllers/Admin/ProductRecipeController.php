@@ -114,8 +114,9 @@ class ProductRecipeController extends Controller
 
         $isAr = app()->getLocale() === 'ar';
 
+        // QA 21-12: saving a recipe returns to the Product Recipes & BOM table.
         return redirect()
-            ->route('admin.product-recipes.edit', $product)
+            ->route('admin.product-recipes.index')
             ->with('status', $isAr
                 ? "تم حفظ تركيبة الخامات للمنتج ({$product->name_ar}) وتحديث التكلفة بنجاح."
                 : "BOM recipe for {$product->name_en} saved and synced successfully.");

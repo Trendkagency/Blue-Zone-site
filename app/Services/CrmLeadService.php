@@ -170,40 +170,56 @@ class CrmLeadService
      */
     public function detectDuplicates(?string $email, ?string $phone, ?string $name = null, ?int $excludeLeadId = null): array
     {
+        $email = $email !== null ? trim(mb_strtolower($email)) : null;
+        $phone = $phone !== null ? trim($phone) : null;
+        $name = $name !== null ? trim($name) : null;
         $normalized = $this->normalizePhone($phone);
-        $leadsQuery = CrmLead::query();
-        $customersQuery = Customer::query();
 
-        if ($excludeLeadId) {
-            $leadsQuery->where('id', '!=', $excludeLeadId);
+        $leadMatches = collect();
+        $customerMatches = collect();
+
+        $hasContactKey = !empty($email) || !empty($phone) || !empty($normalized);
+        $hasName = $name !== null && mb_strlen($name) > 3;
+
+        if ($hasContactKey || $hasName) {
+            $leadsQuery = CrmLead::query();
+
+            if ($excludeLeadId) {
+                $leadsQuery->where('id', '!=', $excludeLeadId);
+            }
+
+            $leadMatches = $leadsQuery->where(function ($q) use ($email, $phone, $normalized, $name, $hasName) {
+                if ($email) {
+                    $q->orWhereRaw('LOWER(email) = ?', [$email]);
+                }
+                if ($phone) {
+                    $q->orWhere('phone', $phone);
+                }
+                if ($normalized) {
+                    $q->orWhere('phone_normalized', $normalized);
+                }
+                if ($hasName) {
+                    $q->orWhere('full_name', 'like', "%{$name}%");
+                }
+            })->take(5)->get();
         }
 
-        $leadMatches = $leadsQuery->where(function ($q) use ($email, $phone, $normalized, $name) {
-            if ($email) {
-                $q->orWhere('email', $email);
-            }
-            if ($phone) {
-                $q->orWhere('phone', $phone);
-            }
-            if ($normalized) {
-                $q->orWhere('phone_normalized', $normalized);
-            }
-            if ($name && strlen($name) > 3) {
-                $q->orWhere('full_name', 'like', "%{$name}%");
-            }
-        })->take(5)->get();
-
-        $customerMatches = $customersQuery->where(function ($q) use ($email, $phone, $name) {
-            if ($email) {
-                $q->orWhere('email', $email);
-            }
-            if ($phone) {
-                $q->orWhere('phone', $phone);
-            }
-            if ($name && strlen($name) > 3) {
-                $q->orWhere('name', 'like', "%{$name}%");
-            }
-        })->take(5)->get();
+        // A customer is only the same customer when a contact key matches. A shared
+        // name alone used to flag an unrelated account as "Existing Customer" on the
+        // lead page, even when the e-mail and phone were brand new.
+        if ($hasContactKey) {
+            $customerMatches = Customer::query()
+                ->where(function ($q) use ($email, $phone) {
+                    if ($email) {
+                        $q->orWhereRaw('LOWER(email) = ?', [$email]);
+                    }
+                    if ($phone) {
+                        $q->orWhere('phone', $phone);
+                    }
+                })
+                ->take(5)
+                ->get();
+        }
 
         return [
             'duplicate_leads' => $leadMatches,

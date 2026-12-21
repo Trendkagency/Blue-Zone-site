@@ -99,7 +99,8 @@ class CrmCompanyController extends Controller
         $company = CrmCompany::findOrFail($id);
         $company->update($request->validated());
 
-        return redirect()->route('admin.crm.companies.show', $company->id)
+        // QA 21-12: after saving, land on the B2B accounts table the user came from.
+        return redirect()->route('admin.crm.companies.index')
             ->with('success', __('crm.companies.updated_successfully'));
     }
 

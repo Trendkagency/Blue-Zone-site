@@ -68,13 +68,9 @@
                 </div>
             </div>
 
-            <!-- Header Quick Actions -->
-            <div class="flex items-center gap-3 w-full lg:w-auto">
-                <button type="button" onclick="openSelfServiceModal('leave')" class="flex-1 lg:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 transition-all shadow-lg hover:shadow-amber-500/25 cursor-pointer transform hover:-translate-y-0.5">
-                    <i class="fa-solid fa-plane-departure text-base"></i>
-                    <span>{{ $isAr ? 'تقديم طلب إجازة' : 'Apply for Leave' }}</span>
-                </button>
-            </div>
+            {{-- QA 21-12: the hero CTA opened a second leave-request form (a modal that
+                 repeats the inline card below) through a JS helper that was never defined,
+                 so the button did nothing. The inline form is the single entry point. --}}
         </div>
 
         <!-- 4 Grid KPI Cards -->

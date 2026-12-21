@@ -50,7 +50,8 @@ class CrmCampaignController extends Controller
     {
         $campaign = CrmCampaign::create($request->validated());
 
-        return redirect()->route('admin.crm.campaigns.show', $campaign->id)
+        // QA 21-12: a new campaign returns to the campaigns table, not to its own page.
+        return redirect()->route('admin.crm.campaigns.index')
             ->with('success', __('crm.campaigns.created_successfully'));
     }
 

@@ -48,8 +48,8 @@ class UpdateProductRequest extends FormRequest
             'slug' => ['nullable', 'string', 'max:255'],
 
             // Step 2: Multi-Lingual Content
-            'name_en' => ['required', 'string', 'max:255'],
-            'name_ar' => ['required', 'string', 'max:255'],
+            'name_en' => ['required', 'string', 'max:255', Rule::unique('products', 'name_en')->ignore($productId)->withoutTrashed()],
+            'name_ar' => ['required', 'string', 'max:255', Rule::unique('products', 'name_ar')->ignore($productId)->withoutTrashed()],
             'tagline_en' => ['nullable', 'string', 'max:255'],
             'tagline_ar' => ['nullable', 'string', 'max:255'],
             'short_description_en' => ['nullable', 'string', 'max:500'],
@@ -120,6 +120,20 @@ class UpdateProductRequest extends FormRequest
     /**
      * Custom attributes for human-readable error messages.
      */
+    public function messages(): array
+    {
+        $isAr = app()->getLocale() === 'ar';
+
+        return [
+            'name_en.unique' => $isAr
+                ? 'اسم المنتج بالإنجليزية موجود بالفعل لمنتج آخر. اختر اسماً مختلفاً أو عدّل المنتج الموجود.'
+                : 'This English product name already belongs to another product. Pick a different name or edit the existing product.',
+            'name_ar.unique' => $isAr
+                ? 'اسم المنتج بالعربية موجود بالفعل لمنتج آخر. اختر اسماً مختلفاً أو عدّل المنتج الموجود.'
+                : 'This Arabic product name already belongs to another product. Pick a different name or edit the existing product.',
+        ];
+    }
+
     public function attributes(): array
     {
         return [

@@ -32,7 +32,7 @@
                 return;
             }
             try {
-                const res = await fetch(`{{ url('/admin/api/countries') }}/${countryId}/cities`);
+                const res = await fetch(`{{ url('/admin/api/countries') }}/${countryId}/cities` + (target === 'edit' ? '?include_inactive=1' : ''));
                 const data = await res.json();
                 if (target === 'create') {
                     this.createCities = data.cities || [];
@@ -52,7 +52,7 @@
                 return;
             }
             try {
-                const res = await fetch(`{{ url('/admin/api/cities') }}/${cityId}/areas`);
+                const res = await fetch(`{{ url('/admin/api/cities') }}/${cityId}/areas` + (target === 'edit' ? '?include_inactive=1' : ''));
                 const data = await res.json();
                 if (target === 'create') {
                     this.createAreas = data.areas || [];
@@ -582,8 +582,8 @@
                                     </label>
                                     <select name="country_id" x-model="editBreak.country_id" @change="loadCities(editBreak.country_id, 'edit')" required class="form-select text-xs sm:text-sm w-full rounded-xl font-medium border border-slate-200 dark:border-[#1E4E73] bg-white dark:bg-[#031827] text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none">
                                         <option value="">{{ app()->getLocale() === 'ar' ? '-- اختر الدولة --' : '-- Country --' }}</option>
-                                        @foreach($countries as $c)
-                                            <option value="{{ $c->id }}">{{ $c->flag_emoji }} {{ $c->name }}</option>
+                                        @foreach($editCountries as $c)
+                                            <option value="{{ $c->id }}">{{ $c->flag_emoji }} {{ $c->name }}{{ $c->is_active ? '' : (app()->getLocale() === 'ar' ? ' (غير نشط)' : ' (inactive)') }}</option>
                                         @endforeach
                                     </select>
                                 </div>

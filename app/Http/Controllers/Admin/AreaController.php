@@ -210,7 +210,11 @@ class AreaController extends Controller
     public function getAreasByCity(Request $request, int $cityId): JsonResponse
     {
         $city = City::with('country')->findOrFail($cityId);
-        $areas = AreaTerritoryService::getInstance()->getAreasByCity($cityId, true);
+
+        // The create form only offers active areas; the edit form asks for every area so
+        // a record attached to a deactivated area can still show and keep its value.
+        $onlyActive = ! $request->boolean('include_inactive');
+        $areas = AreaTerritoryService::getInstance()->getAreasByCity($cityId, $onlyActive);
 
         return response()->json([
             'success' => true,

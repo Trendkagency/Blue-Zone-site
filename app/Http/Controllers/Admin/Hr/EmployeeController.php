@@ -241,7 +241,8 @@ class EmployeeController extends Controller
 
         $this->employeeService->updateEmployee($employee, $validated, auth()->id());
 
-        return redirect()->route('admin.hr.employees.show', $employee->id)
+        // QA 21-12: after updating a profile, return to the employees table.
+        return redirect()->route('admin.hr.employees.index')
             ->with('success', __('hr.employee_updated_successfully', ['default' => 'Employee profile updated successfully.']));
     }
 

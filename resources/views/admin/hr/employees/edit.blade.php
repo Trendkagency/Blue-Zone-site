@@ -68,7 +68,7 @@
                 </div>
                 <div>
                     <label style="font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">Date of Birth</label>
-                    <input type="date" name="date_of_birth" value="{{ old('date_of_birth', $employee->date_of_birth) }}" class="form-control" style="width: 100%; padding: 0.5rem; border: 1px solid #CBD5E1; border-radius: 0.375rem;">
+                    <input type="date" name="date_of_birth" value="{{ old('date_of_birth', $employee->date_of_birth?->format('Y-m-d')) }}" class="form-control" style="width: 100%; padding: 0.5rem; border: 1px solid #CBD5E1; border-radius: 0.375rem;">
                 </div>
                 <div>
                     <label style="font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">Nationality</label>
@@ -166,7 +166,7 @@
                 </div>
                 <div>
                     <label style="font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">Hire Date *</label>
-                    <input type="date" name="hire_date" value="{{ old('hire_date', $employee->hire_date) }}" required class="form-control" style="width: 100%; padding: 0.5rem; border: 1px solid #CBD5E1; border-radius: 0.375rem;">
+                    <input type="date" name="hire_date" value="{{ old('hire_date', $employee->hire_date?->format('Y-m-d')) }}" required class="form-control" style="width: 100%; padding: 0.5rem; border: 1px solid #CBD5E1; border-radius: 0.375rem;">
                 </div>
                 <div>
                     <label style="font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">Work Schedule</label>

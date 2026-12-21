@@ -46,8 +46,10 @@ class StoreProductRequest extends FormRequest
             'slug' => ['nullable', 'string', 'max:255'],
 
             // Step 2: Multi-Lingual Content
-            'name_en' => ['required', 'string', 'max:255'],
-            'name_ar' => ['required', 'string', 'max:255'],
+            // A catalogue entry is identified by its name; the table has no unique index
+            // on it, so duplicates used to be accepted silently.
+            'name_en' => ['required', 'string', 'max:255', Rule::unique('products', 'name_en')->withoutTrashed()],
+            'name_ar' => ['required', 'string', 'max:255', Rule::unique('products', 'name_ar')->withoutTrashed()],
             'tagline_en' => ['nullable', 'string', 'max:255'],
             'tagline_ar' => ['nullable', 'string', 'max:255'],
             'short_description_en' => ['nullable', 'string', 'max:500'],
@@ -111,6 +113,23 @@ class StoreProductRequest extends FormRequest
             'landing_badge_en' => ['nullable', 'string', 'max:150'],
             'landing_badge_ar' => ['nullable', 'string', 'max:150'],
             'status' => ['required', Rule::in(['active', 'draft', 'inactive'])],
+        ];
+    }
+
+    /**
+     * Custom messages so a duplicate name reads as a catalogue conflict, not a raw rule.
+     */
+    public function messages(): array
+    {
+        $isAr = app()->getLocale() === 'ar';
+
+        return [
+            'name_en.unique' => $isAr
+                ? 'اسم المنتج بالإنجليزية موجود بالفعل لمنتج آخر. اختر اسماً مختلفاً أو عدّل المنتج الموجود.'
+                : 'This English product name already belongs to another product. Pick a different name or edit the existing product.',
+            'name_ar.unique' => $isAr
+                ? 'اسم المنتج بالعربية موجود بالفعل لمنتج آخر. اختر اسماً مختلفاً أو عدّل المنتج الموجود.'
+                : 'This Arabic product name already belongs to another product. Pick a different name or edit the existing product.',
         ];
     }
 

@@ -139,7 +139,10 @@ class AttendanceController extends Controller
             'reason' => ['nullable', 'string'],
         ]);
 
+        // QA 21-12: `reason` is optional on the form but the column is NOT NULL, so an
+        // empty justification used to abort the insert with an SQL error (HTTP 500).
         OvertimeRequest::create(array_merge($validated, [
+            'reason' => (string) ($validated['reason'] ?? ''),
             'status' => 'pending',
             'requested_by' => auth()->id(),
         ]));

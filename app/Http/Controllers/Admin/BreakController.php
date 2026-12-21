@@ -51,6 +51,10 @@ class BreakController extends Controller
         $breaks = $query->orderBy('sort_order')->orderBy('name_en')->paginate(20)->withQueryString();
 
         $countries = Country::where('is_active', true)->orderBy('sort_order')->orderBy('name_en')->get();
+
+        // The edit modal must be able to show a break whose country was deactivated
+        // later; filtering the option list to active rows blanked the old value.
+        $editCountries = Country::orderBy('sort_order')->orderBy('name_en')->get();
         $cities = $countryId 
             ? City::where('country_id', $countryId)->where('is_active', true)->orderBy('name_en')->get() 
             : City::where('is_active', true)->orderBy('name_en')->get();
@@ -69,7 +73,7 @@ class BreakController extends Controller
             ]);
         }
 
-        return view('admin.mr.breaks.index', compact('breaks', 'countries', 'cities', 'areas', 'countryId', 'cityId', 'areaId', 'search', 'stats'));
+        return view('admin.mr.breaks.index', compact('breaks', 'countries', 'editCountries', 'cities', 'areas', 'countryId', 'cityId', 'areaId', 'search', 'stats'));
     }
 
     /**

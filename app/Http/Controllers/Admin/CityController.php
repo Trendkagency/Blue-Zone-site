@@ -14,11 +14,18 @@ class CityController extends Controller
     public function getCitiesByCountry(Request $request, int $countryId): JsonResponse
     {
         $country = Country::findOrFail($countryId);
-        $cities = City::where('country_id', $countryId)
-            ->where('is_active', true)
+
+        // Active-only for the create form; the edit form passes include_inactive=1 so a
+        // record attached to a deactivated city still shows its stored value.
+        $query = City::where('country_id', $countryId)
             ->orderBy('sort_order')
-            ->orderBy('name_en')
-            ->get(['id', 'country_id', 'name_en', 'name_ar', 'shipping_cost', 'is_active']);
+            ->orderBy('name_en');
+
+        if (! $request->boolean('include_inactive')) {
+            $query->where('is_active', true);
+        }
+
+        $cities = $query->get(['id', 'country_id', 'name_en', 'name_ar', 'shipping_cost', 'is_active']);
 
         return response()->json([
             'success' => true,

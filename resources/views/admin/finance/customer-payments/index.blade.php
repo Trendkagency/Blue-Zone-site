@@ -12,7 +12,7 @@
                 <i class="fa-solid fa-file-excel mr-1.5 ml-1.5 text-emerald-600 dark:text-emerald-400"></i>
                 {{ app()->getLocale() === 'ar' ? 'تصدير إكسل' : 'Export Excel' }}
             </a>
-            <button type="button" onclick="document.getElementById('modal-new-payment').showModal()" class="btn btn-primary font-bold shadow-md">
+            <button type="button" onclick="openNewPaymentModal()" class="btn btn-primary font-bold shadow-md">
                 <i class="fa-solid fa-hand-holding-dollar mr-1.5 ml-1.5"></i>
                 {{ __('finance.receive_customer_payment') }}
             </button>
@@ -138,9 +138,12 @@
         @endif
     </div>
 
-    <!-- New Customer Payment Modal -->
-    <dialog id="modal-new-payment" class="modal">
-        <div class="modal-box rounded-2xl max-w-md bg-white dark:bg-[#062B49] text-slate-900 dark:text-white p-6">
+    <!-- New Customer Payment Modal
+         QA 21-12: this used to be a native <dialog>, so the option list of the
+         account/order <select> was painted behind the dialog backdrop and could not be
+         read. It now uses the same fixed-overlay pattern as the rest of finance. -->
+    <div id="modal-new-payment" data-bz-modal class="fixed inset-0 z-[100000] bg-slate-950/75 backdrop-blur-sm items-center justify-center p-3 sm:p-4" style="display: none;">
+        <div class="rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto bg-white dark:bg-[#062B49] text-slate-900 dark:text-white p-6 shadow-2xl">
             <h3 class="font-black text-base flex items-center gap-2 mb-4">
                 <i class="fa-solid fa-hand-holding-dollar text-emerald-500"></i>
                 {{ __('finance.receive_customer_payment') }}
@@ -190,7 +193,7 @@
                     <input type="text" name="reference_number" placeholder="Bank auth code / transaction reference" class="form-control text-xs w-full rounded-xl">
                 </div>
                 <div class="modal-action flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="document.getElementById('modal-new-payment').close()" class="btn btn-secondary btn-sm rounded-xl">
+                    <button type="button" onclick="closeNewPaymentModal()" class="btn btn-secondary btn-sm rounded-xl">
                         {{ __('finance.cancel') }}
                     </button>
                     <button type="submit" class="btn btn-primary btn-sm rounded-xl font-bold">
@@ -199,5 +202,15 @@
                 </div>
             </form>
         </div>
-    </dialog>
+    </div>
+
+    <script>
+        function openNewPaymentModal() {
+            document.getElementById('modal-new-payment').style.display = 'flex';
+        }
+
+        function closeNewPaymentModal() {
+            document.getElementById('modal-new-payment').style.display = 'none';
+        }
+    </script>
 </x-layouts.admin>

@@ -650,6 +650,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
                 Route::get('/work-schedules', [HrWorkScheduleController::class, 'index'])->name('work-schedules.index');
                 Route::post('/work-schedules', [HrWorkScheduleController::class, 'store'])->name('work-schedules.store');
                 Route::put('/work-schedules/{id}', [HrWorkScheduleController::class, 'update'])->name('work-schedules.update');
+                Route::delete('/work-schedules/{id}', [HrWorkScheduleController::class, 'destroy'])->name('work-schedules.destroy');
             });
 
             // Direct alias routes for departments
