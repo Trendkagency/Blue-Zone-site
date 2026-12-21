@@ -250,7 +250,7 @@ class SelfServiceController extends Controller
         // Handle attachment upload if present
         $attachmentPath = null;
         if ($request->hasFile('attachment')) {
-            $attachmentPath = $request->file('attachment')->store('leave_attachments', 'public');
+            $attachmentPath = $request->file('attachment')->store('leave_attachments', 'local');
         }
 
         $payload = [

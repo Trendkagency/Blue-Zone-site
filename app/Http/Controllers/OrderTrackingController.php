@@ -3,33 +3,24 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
-use App\View\ViewModels\OrderViewModel;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class OrderTrackingController extends Controller
 {
     /**
-     * Publicly track and verify order & invoice authenticity via QR code scan.
+     * Publicly track and verify an order or invoice.
+     *
+     * The identifier is an unguessable per-order token, never the sequential id:
+     * a numeric id would let anyone walk the whole customer database.
      */
     public function track(Request $request, string $identifier): View
     {
-        $order = is_numeric($identifier)
-            ? Order::with(['items', 'customer'])->find($identifier)
-            : Order::with(['items', 'customer'])->where('order_number', $identifier)->orWhere('invoice_number', $identifier)->first();
+        $order = Order::with(['items', 'customer'])->where('public_token', $identifier)->first();
 
-        if (!$order) {
-            $fallback = OrderViewModel::find($identifier);
-            if ($fallback) {
-                $order = $fallback;
-            } else {
-                abort(404, app()->getLocale() === 'ar' ? 'لم يتم العثور على الطلب أو الفاتورة.' : 'Order or invoice not found.');
-            }
+        if (! $order) {
+            abort(404, app()->getLocale() === 'ar' ? 'لم يتم العثور على الطلب أو الفاتورة.' : 'Order or invoice not found.');
         }
-
-        $orderNumber = is_array($order) ? ($order['order_number'] ?? $identifier) : ($order->order_number ?? $identifier);
-        $invoiceNumber = is_array($order) ? ($order['invoice_number'] ?? $orderNumber) : ($order->invoice_number ?? $orderNumber);
-        $verificationUrl = route('orders.track', $orderNumber);
 
         // Site corporate info
         $siteInfo = [
@@ -44,29 +35,23 @@ class OrderTrackingController extends Controller
 
         return view('public.orders.verify', [
             'order' => $order,
-            'orderNumber' => $orderNumber,
-            'invoiceNumber' => $invoiceNumber,
-            'verificationUrl' => $verificationUrl,
+            'orderNumber' => $order->order_number,
+            'invoiceNumber' => $order->invoice_number ?? $order->order_number,
+            'publicToken' => $order->public_token,
+            'verificationUrl' => route('orders.track', $order->public_token),
             'siteInfo' => $siteInfo,
         ]);
     }
 
     /**
-     * Download or view printable tax invoice for the tracked order.
+     * Download or view the printable tax invoice for a tracked order.
      */
     public function downloadInvoice(Request $request, string $identifier)
     {
-        $order = is_numeric($identifier)
-            ? Order::with(['items', 'customer'])->find($identifier)
-            : Order::with(['items', 'customer'])->where('order_number', $identifier)->orWhere('invoice_number', $identifier)->first();
+        $order = Order::with(['items', 'customer'])->where('public_token', $identifier)->first();
 
-        if (!$order) {
-            $fallback = OrderViewModel::find($identifier);
-            if ($fallback) {
-                $order = $fallback;
-            } else {
-                abort(404);
-            }
+        if (! $order) {
+            abort(404);
         }
 
         $siteInfo = [
@@ -81,6 +66,7 @@ class OrderTrackingController extends Controller
 
         return view('admin.invoices.print', [
             'order' => $order,
+            'publicToken' => $order->public_token,
             'siteInfo' => $siteInfo,
         ]);
     }

@@ -84,6 +84,17 @@ class Setting extends Model
      * @param mixed $default
      * @return mixed
      */
+    /**
+     * Settings that must never be stored in plain text.
+     *
+     * @var array<int, string>
+     */
+    protected const SECRET_KEYS = [
+        'payment_stripe_secret_key',
+        'payment_stripe_webhook_secret',
+        'fcm_server_key',
+    ];
+
     public static function get(string $key, mixed $default = null): mixed
     {
         if (app()->runningUnitTests()) {
@@ -128,6 +139,10 @@ class Setting extends Model
         }
 
         $serializedValue = is_array($value) || is_object($value) ? json_encode($value) : (string) $value;
+
+        if ($serializedValue !== '' && in_array($key, self::SECRET_KEYS, true)) {
+            $serializedValue = 'enc:' . \Illuminate\Support\Facades\Crypt::encryptString($serializedValue);
+        }
 
         $setting = static::updateOrCreate(
             ['key' => $key],
@@ -181,6 +196,14 @@ class Setting extends Model
     {
         if ($value === null) {
             return null;
+        }
+
+        if (str_starts_with($value, 'enc:')) {
+            try {
+                $value = \Illuminate\Support\Facades\Crypt::decryptString(substr($value, 4));
+            } catch (\Throwable) {
+                $value = '';
+            }
         }
 
         return match ($type) {

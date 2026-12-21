@@ -129,7 +129,7 @@ class RecruitmentController extends Controller
         $candidateNumber = EmployeeNumberService::getInstance()->generateCandidateNumber();
         $cvPath = null;
         if ($request->hasFile('cv_file')) {
-            $cvPath = $request->file('cv_file')->store('hr/resumes', 'public');
+            $cvPath = $request->file('cv_file')->store('hr/resumes', 'local');
         }
 
         Candidate::create(array_merge($validated, [

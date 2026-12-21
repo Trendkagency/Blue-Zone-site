@@ -228,7 +228,8 @@
         $shippingAddr = is_array($order) ? ($order['shipping_address'] ?? []) : ($order->shipping_address ?? []);
         $itemsCount = is_array($order) ? count($order['items'] ?? []) : ($order->items ? $order->items->count() : 1);
         $total = is_array($order) ? ($order['total'] ?? 0) : ($order->total ?? 0);
-        $verificationUrl = route('orders.track', $orderNumber);
+        $verificationKey = is_array($order) ? ($order['public_token'] ?? $orderNumber) : ($order->public_token ?? $orderNumber);
+        $verificationUrl = route('orders.track', $verificationKey);
     @endphp
 
     <!-- Screen Toolbar -->

@@ -13,7 +13,7 @@ class Order extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'order_number', 'invoice_number', 'channel',
+        'order_number', 'invoice_number', 'public_token', 'channel',
         'customer_name', 'customer_email', 'customer_phone', 'customer_id',
         'date', 'status', 'payment_method', 'payment_status',
         'payment_gateway', 'payment_transaction_id', 'payment_payload',
@@ -33,6 +33,18 @@ class Order extends Model
             'shipping_address' => 'array',
             'payment_payload' => 'array',
         ];
+    }
+
+    /**
+     * Every order gets an unguessable public token used for tracking and invoices.
+     */
+    protected static function booted(): void
+    {
+        static::creating(function (self $order): void {
+            if (empty($order->public_token)) {
+                $order->public_token = (string) \Illuminate\Support\Str::ulid();
+            }
+        });
     }
 
     public function customer(): BelongsTo

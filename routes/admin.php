@@ -562,7 +562,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::delete('/{id}', [UserController::class, 'destroy'])->middleware('permission:users.delete')->name('destroy');
             Route::post('/{id}/restore', [UserController::class, 'restore'])->middleware('permission:users.delete')->name('restore');
             Route::delete('/{id}/force-delete', [UserController::class, 'forceDelete'])->middleware('permission:users.delete')->name('force-delete');
-            Route::post('/{id}/impersonate', [UserController::class, 'impersonate'])->middleware('permission:users.view')->name('impersonate');
+            Route::post('/{id}/impersonate', [UserController::class, 'impersonate'])->middleware('permission:users.impersonate')->name('impersonate');
             Route::post('/{id}/attendance', [UserController::class, 'recordAttendance'])->middleware('permission:users.edit')->name('attendance.record');
         });
 
@@ -627,7 +627,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // ==========================================
         // Human Resources Management (HR)
         // ==========================================
-        Route::prefix('hr')->name('hr.')->group(function () {
+        Route::prefix('hr')->name('hr.')->middleware('permission:hr.view')->group(function () {
             // HR Dashboard
             Route::get('/', [HrDashboardController::class, 'index'])->name('dashboard');
 
@@ -825,7 +825,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         });
 
         // Supplier Quotations & RFQ
-        Route::prefix('supplier-quotations')->name('supplier-quotations.')->group(function () {
+        Route::prefix('supplier-quotations')->name('supplier-quotations.')->middleware('permission:supplier_quotations.view')->group(function () {
             Route::get('/', [SupplierQuotationController::class, 'index'])->name('index');
             Route::get('/create', [SupplierQuotationController::class, 'create'])->name('create');
             Route::post('/', [SupplierQuotationController::class, 'store'])->name('store');
@@ -872,7 +872,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         });
 
         // Purchase Order Returns (RTV / Supplier Debit Notes with Approval Workflow)
-        Route::prefix('purchase-returns')->name('purchase-returns.')->group(function () {
+        Route::prefix('purchase-returns')->name('purchase-returns.')->middleware('permission:purchase_returns.view')->group(function () {
             Route::get('/', [PurchaseReturnController::class, 'index'])->name('index');
             Route::get('/create', [PurchaseReturnController::class, 'create'])->name('create');
             Route::post('/', [PurchaseReturnController::class, 'store'])->name('store');
@@ -907,7 +907,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         });
 
         // Finished Product Batches & Expiry Registry (FEFO)
-        Route::prefix('product-batches')->name('product-batches.')->group(function () {
+        Route::prefix('product-batches')->name('product-batches.')->middleware('permission:products.view')->group(function () {
             Route::get('/', [ProductBatchController::class, 'index'])->name('index');
             Route::post('/', [ProductBatchController::class, 'store'])->name('store');
             Route::patch('/{productBatch}', [ProductBatchController::class, 'update'])->name('update');
@@ -951,7 +951,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         });
 
         // Unified Corporate FINANCE Module
-        Route::prefix('finance')->name('finance.')->group(function () {
+        Route::prefix('finance')->name('finance.')->middleware('permission:finance.view')->group(function () {
             // 1. Finance Dashboard
             Route::get('/dashboard', [FinanceDashboardController::class, 'index'])->name('dashboard');
             Route::get('/dashboard/export', [FinanceDashboardController::class, 'export'])->name('dashboard.export');

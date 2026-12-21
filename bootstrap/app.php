@@ -19,9 +19,10 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\SecurityAndPerformanceHeaders::class,
         ]);
 
+        // Only gateway webhooks are exempt: they are signed by the provider.
+        // Everything else, including the MR endpoints, must carry a CSRF token.
         $middleware->validateCsrfTokens(except: [
             'webhooks/*',
-            'mr/*',
         ]);
 
         $middleware->redirectGuestsTo(function (Request $request) {

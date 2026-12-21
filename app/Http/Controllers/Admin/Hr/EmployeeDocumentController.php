@@ -63,7 +63,8 @@ class EmployeeDocumentController extends Controller
         ]);
 
         $file = $request->file('document_file');
-        $path = $file->store("hr/documents/{$employee->employee_number}", 'public');
+        // HR documents are private: they never belong on the public disk.
+        $path = $file->store("hr/documents/{$employee->employee_number}", 'local');
 
         EmployeeDocument::create([
             'employee_id' => $employee->id,
@@ -87,7 +88,13 @@ class EmployeeDocumentController extends Controller
     public function download(int $id): BinaryFileResponse
     {
         $doc = EmployeeDocument::findOrFail($id);
-        $fullPath = storage_path('app/public/' . $doc->file_path);
+
+        // New uploads live on the private disk; older ones are still on the public
+        // disk, so the guarded download keeps serving them.
+        $fullPath = storage_path('app/' . $doc->file_path);
+        if (! file_exists($fullPath)) {
+            $fullPath = storage_path('app/public/' . $doc->file_path);
+        }
 
         if (!file_exists($fullPath)) {
             abort(404, 'Document file not found on disk.');
@@ -99,8 +106,13 @@ class EmployeeDocumentController extends Controller
     public function destroy(int $id): RedirectResponse
     {
         $doc = EmployeeDocument::findOrFail($id);
-        if ($doc->file_path && Storage::disk('public')->exists($doc->file_path)) {
-            Storage::disk('public')->delete($doc->file_path);
+        if ($doc->file_path) {
+            if (Storage::disk('local')->exists($doc->file_path)) {
+                Storage::disk('local')->delete($doc->file_path);
+            }
+            if (Storage::disk('public')->exists($doc->file_path)) {
+                Storage::disk('public')->delete($doc->file_path);
+            }
         }
         $doc->delete();
 

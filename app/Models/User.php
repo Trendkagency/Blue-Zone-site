@@ -34,7 +34,22 @@ class User extends Authenticatable implements FilamentUser
      */
     public function canAccessPanel(Panel $panel): bool
     {
-        return true;
+        if ($this->status !== 'active') {
+            return false;
+        }
+
+        // Field medical representatives are not back-office users. Matched by role
+        // name: the legacy role_id check in isMedicalRep() treats whichever role
+        // happens to have id 1 as a rep, which is not safe to gate a panel on.
+        $roleName = strtolower(str_replace([' ', '-'], '_', (string) ($this->role->name ?? '')));
+
+        if (in_array($roleName, ['mr', 'medical_rep', 'medical_representative'], true)) {
+            return false;
+        }
+
+        return $this->hasPermission('admin.access')
+            || $this->hasPermission('products.view')
+            || $this->hasPermission('orders.view');
     }
 
     /**
