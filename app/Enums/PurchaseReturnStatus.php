@@ -12,15 +12,9 @@ enum PurchaseReturnStatus: string
     case Rejected = 'rejected';
     case Cancelled = 'cancelled';
 
-    public function label(string $locale = 'en'): string
+    public function label(?string $locale = null): string
     {
-        return match ($this) {
-            self::Draft => $locale === 'ar' ? 'مسودة' : 'Draft',
-            self::PendingApproval => $locale === 'ar' ? 'بانتظار الموافقة' : 'Pending Approval',
-            self::Approved => $locale === 'ar' ? 'معتمد ومنفّذ' : 'Approved & Executed',
-            self::Rejected => $locale === 'ar' ? 'مرفوض (يحتاج مراجعة)' : 'Rejected',
-            self::Cancelled => $locale === 'ar' ? 'ملغي' : 'Cancelled',
-        };
+        return __('enums.purchase_return_status.' . $this->value, [], $locale ?? app()->getLocale());
     }
 
     public function badgeClass(): string

@@ -157,7 +157,10 @@ return [
         'created_successfully' => 'Company account created successfully.',
         'updated_successfully' => 'Company updated successfully.',
         'deleted_successfully' => 'Company removed.',
-    ],
+    
+    'new_company' => 'New Company',
+    'linked_deals_title' => 'Linked Deals & Opportunities',
+],
     'campaigns' => [
         'title' => 'Marketing Campaigns',
         'subtitle' => 'Track acquisition channels, UTM tags, and end-to-end revenue attribution',
@@ -172,7 +175,11 @@ return [
         'created_successfully' => 'Campaign created successfully.',
         'updated_successfully' => 'Campaign updated successfully.',
         'deleted_successfully' => 'Campaign removed.',
-    ],
+    
+    'new_campaign' => 'New Campaign',
+    'heading' => 'All Marketing Channels & Campaigns',
+    'leads' => 'Leads',
+],
     'segments' => [
         'title' => 'Dynamic Customer Segments',
         'subtitle' => 'Real-time customer cohorts for targeted retention and VIP care',
@@ -183,7 +190,13 @@ return [
         'refresh_all' => 'Re-evaluate Segments',
         'view_customers' => 'View Cohort',
         'refreshed_successfully' => 'All customer segment counts re-evaluated successfully.',
-    ],
+    
+    'customer' => 'Customer',
+    'phone_email' => 'Phone / Email',
+    'total_orders' => 'Total Orders',
+    'total_spent' => 'Total Spent',
+    'tier' => 'Tier',
+],
     'reports' => [
         'title' => 'CRM Analytics & Reports',
         'subtitle' => 'Lead conversion, pipeline velocity, sales rep performance, and ROI',
@@ -222,5 +235,20 @@ return [
         'normal' => 'Normal',
         'high' => 'High',
         'urgent' => 'Urgent',
-    ],
+    
+    'medium' => 'Medium',
+],
+
+  'common' => array(
+    'contact' => 'Contact',
+    'country' => 'Country',
+    'linked_deals' => 'Linked Deals',
+    'linked_to' => 'Linked To',
+    'status' => 'Status',
+    'action' => 'Action',
+  
+    'client_company' => 'Client / Company',
+    'phone' => 'Phone',
+    'audit_status' => 'Audit Status',
+),
 ];

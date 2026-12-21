@@ -19,11 +19,11 @@
             <table style="width: 100%; border-collapse: collapse; text-align: start; font-size: 0.875rem;">
                 <thead>
                     <tr style="background: var(--color-bg-subtle); border-bottom: 1px solid #E2E8F0; color: var(--color-text-secondary);">
-                        <th style="padding: 0.85rem 1rem; font-weight: 700;">Customer</th>
-                        <th style="padding: 0.85rem 1rem; font-weight: 700;">Phone / Email</th>
-                        <th style="padding: 0.85rem 1rem; font-weight: 700;">Total Orders</th>
-                        <th style="padding: 0.85rem 1rem; font-weight: 700;">Total Spent</th>
-                        <th style="padding: 0.85rem 1rem; font-weight: 700;">Tier</th>
+                        <th style="padding: 0.85rem 1rem; font-weight: 700;">{!! __('crm.segments.customer') !!}</th>
+                        <th style="padding: 0.85rem 1rem; font-weight: 700;">{!! __('crm.segments.phone_email') !!}</th>
+                        <th style="padding: 0.85rem 1rem; font-weight: 700;">{!! __('crm.segments.total_orders') !!}</th>
+                        <th style="padding: 0.85rem 1rem; font-weight: 700;">{!! __('crm.segments.total_spent') !!}</th>
+                        <th style="padding: 0.85rem 1rem; font-weight: 700;">{!! __('crm.segments.tier') !!}</th>
                         <th style="padding: 0.85rem 1rem; text-align: end; font-weight: 700;">360 Profile</th>
                     </tr>
                 </thead>

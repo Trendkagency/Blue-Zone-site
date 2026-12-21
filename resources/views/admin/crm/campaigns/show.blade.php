@@ -48,7 +48,7 @@
                         <tr style="border-bottom: 1px solid #E2E8F0; color: #64748B;">
                             <th style="padding: 0.75rem;">Lead Number</th>
                             <th style="padding: 0.75rem;">Name</th>
-                            <th style="padding: 0.75rem;">Status</th>
+                            <th style="padding: 0.75rem;">{{ __('crm.common.status') }}</th>
                             <th style="padding: 0.75rem;">Value</th>
                             <th style="padding: 0.75rem;">Date</th>
                         </tr>

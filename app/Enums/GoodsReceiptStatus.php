@@ -10,13 +10,9 @@ enum GoodsReceiptStatus: string
     case Received = 'received';
     case Cancelled = 'cancelled';
 
-    public function label(string $locale = 'en'): string
+    public function label(?string $locale = null): string
     {
-        return match ($this) {
-            self::Draft => $locale === 'ar' ? 'مسودة استلام' : 'Draft Receipt',
-            self::Received => $locale === 'ar' ? 'تم الاستلام وإيداع الحجر' : 'Received & Quarantined',
-            self::Cancelled => $locale === 'ar' ? 'ملغي' : 'Cancelled',
-        };
+        return __('enums.goods_receipt_status.' . $this->value, [], $locale ?? app()->getLocale());
     }
 
     public function badgeClass(): string

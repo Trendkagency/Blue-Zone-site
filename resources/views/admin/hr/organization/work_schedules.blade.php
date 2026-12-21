@@ -36,19 +36,19 @@
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1rem; font-size: 0.85rem;">
                     <div style="background: var(--color-bg-subtle); padding: 0.5rem; border-radius: 0.375rem;">
-                        <span style="color: #64748B; font-size: 0.75rem; display: block;">Shift Hours</span>
+                        <span style="color: #64748B; font-size: 0.75rem; display: block;">{{ __('hr.sched.shift_hours') }}</span>
                         <strong>{{ substr($sched->start_time, 0, 5) }} &ndash; {{ substr($sched->end_time, 0, 5) }}</strong>
                     </div>
                     <div style="background: var(--color-bg-subtle); padding: 0.5rem; border-radius: 0.375rem;">
-                        <span style="color: #64748B; font-size: 0.75rem; display: block;">Working Hours</span>
+                        <span style="color: #64748B; font-size: 0.75rem; display: block;">{{ __('hr.sched.working_hours') }}</span>
                         <strong>{{ $sched->working_hours }} hrs / day</strong>
                     </div>
                     <div style="background: var(--color-bg-subtle); padding: 0.5rem; border-radius: 0.375rem;">
-                        <span style="color: #64748B; font-size: 0.75rem; display: block;">Grace Period</span>
+                        <span style="color: #64748B; font-size: 0.75rem; display: block;">{{ __('hr.sched.grace') }}</span>
                         <strong>{{ $sched->grace_minutes }} mins</strong>
                     </div>
                     <div style="background: var(--color-bg-subtle); padding: 0.5rem; border-radius: 0.375rem;">
-                        <span style="color: #64748B; font-size: 0.75rem; display: block;">Break Time</span>
+                        <span style="color: #64748B; font-size: 0.75rem; display: block;">{{ __('hr.sched.break_time') }}</span>
                         <strong>{{ $sched->break_minutes }} mins</strong>
                     </div>
                 </div>
@@ -69,7 +69,7 @@
         @empty
             <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; background: var(--color-bg-surface); border-radius: 0.75rem; border: 1px dashed #CBD5E1;">
                 <i class="fa-solid fa-calendar-xmark text-3xl text-slate-300 mb-2"></i>
-                <p style="color: #64748B; margin: 0;">No work schedules established yet.</p>
+                <p style="color: #64748B; margin: 0;">{{ __('hr.sched.empty') }}</p>
             </div>
         @endforelse
     </div>
@@ -78,7 +78,7 @@
     <div class="bz-inline-modal" data-bz-modal id="addSchedModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
         <div style="background: var(--color-bg-surface); border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 500px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">Add Work Schedule</h3>
+                <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">{{ __('hr.sched.add') }}</h3>
                 <button type="button" onclick="document.getElementById('addSchedModal').style.display='none'" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">&times;</button>
             </div>
             <form action="{{ route('admin.hr.organization.work-schedules.store') }}" method="POST">
@@ -108,17 +108,17 @@
                             <input type="number" step="0.5" name="working_hours" value="8" required class="form-control" style="width: 100%; padding: 0.5rem; border: 1px solid #CBD5E1; border-radius: 0.375rem;">
                         </div>
                         <div>
-                            <label style="font-size: 0.75rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">Grace (mins)</label>
+                            <label style="font-size: 0.75rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">{{ __('hr.sched.grace_mins') }}</label>
                             <input type="number" name="grace_minutes" value="15" required class="form-control" style="width: 100%; padding: 0.5rem; border: 1px solid #CBD5E1; border-radius: 0.375rem;">
                         </div>
                         <div>
-                            <label style="font-size: 0.75rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">Break (mins)</label>
+                            <label style="font-size: 0.75rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">{{ __('hr.sched.break_mins') }}</label>
                             <input type="number" name="break_minutes" value="60" required class="form-control" style="width: 100%; padding: 0.5rem; border: 1px solid #CBD5E1; border-radius: 0.375rem;">
                         </div>
                     </div>
                     <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem;">
-                        <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('addSchedModal').style.display='none'">Cancel</button>
-                        <button type="submit" class="btn btn-primary btn-sm">Save Schedule</button>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('addSchedModal').style.display='none'">{{ __('app.actions.cancel') }}</button>
+                        <button type="submit" class="btn btn-primary btn-sm">{{ __('hr.sched.save') }}</button>
                     </div>
                 </div>
             </form>

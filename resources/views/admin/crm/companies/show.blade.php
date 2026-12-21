@@ -57,7 +57,7 @@
         <!-- Right: Linked Opportunities -->
         <div class="card" style="padding: 1.5rem; border-radius: 0.75rem; background: var(--card-bg, #ffffff); border: 1px solid var(--border-color, #E2E8F0);">
             <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem; border-bottom: 1px solid #F1F5F9; padding-bottom: 0.5rem;">
-                Linked Deals & Opportunities
+                {{ __('crm.companies.linked_deals_title') }}
             </h3>
 
             @forelse($company->opportunities as $opp)

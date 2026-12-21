@@ -106,7 +106,7 @@
 
             <div style="margin-top: 1.25rem; display: flex; gap: 0.75rem;">
                 <a href="{{ route('admin.crm.leads.index') }}" class="btn btn-primary btn-sm" style="font-weight: 700;">
-                    <i class="fa-solid fa-users mr-1"></i> View All Leads
+                    <i class="fa-solid fa-users mr-1"></i> {{ __('app.actions.view_all') }} {{ __('crm.leads.title') }}
                 </a>
                 <a href="{{ route('admin.crm.opportunities.index') }}" class="btn btn-secondary btn-sm" style="font-weight: 700;">
                     <i class="fa-solid fa-table-columns mr-1"></i> View Kanban Pipeline

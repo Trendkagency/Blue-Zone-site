@@ -490,10 +490,10 @@
                                 <thead class="bg-slate-100 dark:bg-[#0A2942] text-[10px] font-bold text-slate-500 uppercase">
                                     <tr>
                                         <th class="py-2 px-3 text-center">Row</th>
-                                        <th class="py-2 px-3 text-start">Client / Company</th>
-                                        <th class="py-2 px-3 text-start">Phone</th>
+                                        <th class="py-2 px-3 text-start">{{ __('crm.common.client_company') }}</th>
+                                        <th class="py-2 px-3 text-start">{{ __('crm.common.phone') }}</th>
                                         <th class="py-2 px-3 text-end">Est. Value</th>
-                                        <th class="py-2 px-3 text-center">Audit Status</th>
+                                        <th class="py-2 px-3 text-center">{{ __('crm.common.audit_status') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody id="preview-tbody" class="divide-y divide-slate-200 dark:divide-slate-800 font-mono text-[11px]">
@@ -974,9 +974,9 @@
                     <td class="p-1">
                         <select class="grid-cell-input font-semibold" onchange="updateRowField(${idx}, 'priority', this.value)">
                             <option value="low" ${row.priority === 'low' ? 'selected' : ''}>Low</option>
-                            <option value="medium" ${(!row.priority || row.priority === 'medium') ? 'selected' : ''}>Medium</option>
-                            <option value="high" ${row.priority === 'high' ? 'selected' : ''}>High</option>
-                            <option value="urgent" ${row.priority === 'urgent' ? 'selected' : ''}>Urgent</option>
+                            <option value="medium" ${(!row.priority || row.priority === 'medium') ? 'selected' : ''}>{{ __('crm.priorities.medium') }}</option>
+                            <option value="high" ${row.priority === 'high' ? 'selected' : ''}>{{ __('crm.priorities.high') }}</option>
+                            <option value="urgent" ${row.priority === 'urgent' ? 'selected' : ''}>{{ __('crm.priorities.urgent') }}</option>
                         </select>
                     </td>
                     <td class="p-1">

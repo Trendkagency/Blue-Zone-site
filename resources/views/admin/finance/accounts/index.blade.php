@@ -308,7 +308,7 @@
             </form>
         </div>
         <form method="dialog" class="modal-backdrop">
-            <button>close</button>
+            <button>{{ __('app.actions.close') }}</button>
         </form>
     </dialog>
 
@@ -342,7 +342,7 @@
                 <div>
                     <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">{{ __('finance.from_account') }} *</label>
                     <select name="from_account_id" required class="form-select text-xs w-full rounded-xl bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white font-medium">
-                        <option value="">Select source account...</option>
+                        <option value="">{{ __('finance.select_source_account') }}</option>
                         @foreach($accounts as $acc)
                             <option value="{{ $acc->id }}">{{ $acc->localized_name }} ({{ number_format($acc->current_balance, 2) }} {{ currency_symbol() }})</option>
                         @endforeach
@@ -352,7 +352,7 @@
                 <div>
                     <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">{{ __('finance.to_account') }} *</label>
                     <select name="to_account_id" required class="form-select text-xs w-full rounded-xl bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white font-medium">
-                        <option value="">Select destination account...</option>
+                        <option value="">{{ __('finance.select_destination_account') }}</option>
                         @foreach($accounts as $acc)
                             <option value="{{ $acc->id }}">{{ $acc->localized_name }} ({{ number_format($acc->current_balance, 2) }} {{ currency_symbol() }})</option>
                         @endforeach
@@ -388,7 +388,7 @@
             </form>
         </div>
         <form method="dialog" class="modal-backdrop">
-            <button>close</button>
+            <button>{{ __('app.actions.close') }}</button>
         </form>
     </dialog>
 </x-layouts.admin>

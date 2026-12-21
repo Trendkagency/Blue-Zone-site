@@ -12,8 +12,8 @@
         </div>
         <form action="{{ route('admin.hr.attendance.daily') }}" method="GET" style="display: flex; gap: 0.5rem; align-items: center;">
             <input type="date" name="date" value="{{ $targetDate }}" class="form-control" style="padding: 0.4rem 0.6rem; border: 1px solid #CBD5E1; border-radius: 0.375rem; font-size: 0.85rem;">
-            <button type="submit" class="btn btn-secondary btn-sm">Switch Date</button>
-            <a href="{{ route('admin.hr.attendance.index') }}" class="btn btn-outline btn-sm">Full History</a>
+            <button type="submit" class="btn btn-secondary btn-sm">{{ __('hr.att.switch_date') }}</button>
+            <a href="{{ route('admin.hr.attendance.index') }}" class="btn btn-outline btn-sm">{{ __('hr.att.full_history') }}</a>
         </form>
     </div>
 
@@ -26,15 +26,15 @@
     <!-- 3 Mini Summary KPI Badges -->
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
         <div class="card" style="padding: 1rem; border-radius: 0.5rem; background: #ECFDF5; border: 1px solid #A7F3D0; text-align: center;">
-            <span style="font-size: 0.8rem; color: #065F46; font-weight: 600;">Present Today</span>
+            <span style="font-size: 0.8rem; color: #065F46; font-weight: 600;">{{ __('hr.att.present_today') }}</span>
             <div style="font-size: 1.75rem; font-weight: 800; color: #059669;">{{ $presentCount }}</div>
         </div>
         <div class="card" style="padding: 1rem; border-radius: 0.5rem; background: #FFFBEB; border: 1px solid #FDE68A; text-align: center;">
-            <span style="font-size: 0.8rem; color: #92400E; font-weight: 600;">Late Arrivals</span>
+            <span style="font-size: 0.8rem; color: #92400E; font-weight: 600;">{{ __('hr.att.late_arrivals') }}</span>
             <div style="font-size: 1.75rem; font-weight: 800; color: #D97706;">{{ $lateCount }}</div>
         </div>
         <div class="card" style="padding: 1rem; border-radius: 0.5rem; background: #FEF2F2; border: 1px solid #FECACA; text-align: center;">
-            <span style="font-size: 0.8rem; color: #991B1B; font-weight: 600;">Absent</span>
+            <span style="font-size: 0.8rem; color: #991B1B; font-weight: 600;">{{ __('hr.att.absent_label') }}</span>
             <div style="font-size: 1.75rem; font-weight: 800; color: #DC2626;">{{ $absentCount }}</div>
         </div>
     </div>
@@ -45,13 +45,13 @@
             <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
                 <thead>
                     <tr style="border-bottom: 2px solid #E2E8F0; text-align: left; color: #64748B;">
-                        <th style="padding: 0.75rem 0.5rem;">Employee</th>
-                        <th style="padding: 0.75rem 0.5rem;">Department / Position</th>
-                        <th style="padding: 0.75rem 0.5rem;">Shift</th>
-                        <th style="padding: 0.75rem 0.5rem;">Check In</th>
-                        <th style="padding: 0.75rem 0.5rem;">Check Out</th>
-                        <th style="padding: 0.75rem 0.5rem;">Status</th>
-                        <th style="padding: 0.75rem 0.5rem; text-align: right;">Action</th>
+                        <th style="padding: 0.75rem 0.5rem;">{{ __('hr.th.employee') }}</th>
+                        <th style="padding: 0.75rem 0.5rem;">{{ __('hr.th.dept_position') }}</th>
+                        <th style="padding: 0.75rem 0.5rem;">{{ __('hr.att.shift') }}</th>
+                        <th style="padding: 0.75rem 0.5rem;">{{ __('hr.att.check_in') }}</th>
+                        <th style="padding: 0.75rem 0.5rem;">{{ __('hr.att.check_out') }}</th>
+                        <th style="padding: 0.75rem 0.5rem;">{{ __('hr.th.status') }}</th>
+                        <th style="padding: 0.75rem 0.5rem; text-align: right;">{{ __('hr.th.actions') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -111,7 +111,7 @@
                                         </button>
                                     </form>
                                 @else
-                                    <span style="color: #10B981; font-weight: 700; font-size: 0.75rem;"><i class="fa-solid fa-check-double"></i> Done</span>
+                                    <span style="color: #10B981; font-weight: 700; font-size: 0.75rem;"><i class="fa-solid fa-check-double"></i> {{ __('hr.att.done') }}</span>
                                 @endif
                             </td>
                         </tr>

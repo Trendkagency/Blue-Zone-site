@@ -14,18 +14,9 @@ enum WorkOrderStatus: string
     case Completed = 'completed';
     case Cancelled = 'cancelled';
 
-    public function label(string $locale = 'en'): string
+    public function label(?string $locale = null): string
     {
-        $loc = app()->getLocale();
-        return match ($this) {
-            self::Draft => $loc === 'ar' ? 'مسودة أمر إنتاج' : 'Draft',
-            self::Scheduled => $loc === 'ar' ? 'مجدول ومحجوز المواد' : 'Scheduled & Reserved',
-            self::Dispensing => $loc === 'ar' ? 'قيد وزن وصرف المواد' : 'Dispensing & Staging',
-            self::InProduction => $loc === 'ar' ? 'قيد التصنيع والمزج' : 'In Production / Compounding',
-            self::QcReview => $loc === 'ar' ? 'مراجعة وفحص المنتج التام' : 'Finished Good QC Review',
-            self::Completed => $loc === 'ar' ? 'مكتمل ومودع في المستودع' : 'Completed & Stocked',
-            self::Cancelled => $loc === 'ar' ? 'ملغي' : 'Cancelled',
-        };
+        return __('enums.work_order_status.' . $this->value, [], $locale ?? app()->getLocale());
     }
 
     public function badgeClass(): string

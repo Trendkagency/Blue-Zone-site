@@ -11,15 +11,8 @@ enum UnitOfMeasure: string
     case Milliliter = 'ml';
     case Pieces = 'pcs';
 
-    public function label(string $locale = 'en'): string
+    public function label(?string $locale = null): string
     {
-        return match ($this) {
-            self::Kilogram => $locale === 'ar' ? 'كيلوغرام (كغ)' : 'Kilogram (kg)',
-            self::Gram => $locale === 'ar' ? 'غرام (غ)' : 'Gram (g)',
-            self::Milligram => $locale === 'ar' ? 'مليغرام (ملغ)' : 'Milligram (mg)',
-            self::Liter => $locale === 'ar' ? 'لتر (ل)' : 'Liter (L)',
-            self::Milliliter => $locale === 'ar' ? 'مليلتر (مل)' : 'Milliliter (ml)',
-            self::Pieces => $locale === 'ar' ? 'قطعة / وحدة' : 'Pieces (pcs)',
-        };
+        return __('enums.unit_of_measure.' . $this->value, [], $locale ?? app()->getLocale());
     }
 }

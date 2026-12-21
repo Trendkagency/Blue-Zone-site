@@ -151,14 +151,14 @@
                 <select name="status" onchange="this.form.submit()" class="form-select text-xs py-2 rounded-xl border-slate-200 dark:border-slate-700 dark:bg-slate-900">
                     <option value="all">{{ app()->getLocale() == 'ar' ? 'كل حالات الطلب' : 'All Order Statuses' }}</option>
                     @foreach(['Pending', 'Confirmed', 'Processing', 'Shipped', 'Delivered', 'Cancelled'] as $st)
-                        <option value="{{ $st }}" {{ $selectedStatus === $st ? 'selected' : '' }}>{{ $st }}</option>
+                        <option value="{{ $st }}" {{ $selectedStatus === $st ? 'selected' : '' }}>{{ __('enums.order_status.' . strtolower($st)) }}</option>
                     @endforeach
                 </select>
 
                 <select name="payment_status" onchange="this.form.submit()" class="form-select text-xs py-2 rounded-xl border-slate-200 dark:border-slate-700 dark:bg-slate-900">
                     <option value="all">{{ app()->getLocale() == 'ar' ? 'كل حالات الدفع' : 'All Payment Statuses' }}</option>
                     @foreach(['Paid', 'Pending', 'Partially Paid', 'Refunded', 'Failed'] as $pst)
-                        <option value="{{ $pst }}" {{ $selectedPayment === $pst ? 'selected' : '' }}>{{ $pst }}</option>
+                        <option value="{{ $pst }}" {{ $selectedPayment === $pst ? 'selected' : '' }}>{{ __('enums.payment_status.' . strtolower(str_replace(' ', '_', $pst))) }}</option>
                     @endforeach
                 </select>
 
@@ -263,7 +263,7 @@
                             <!-- Payment -->
                             <td class="p-4 text-center">
                                 <span class="inline-flex items-center px-2.5 py-1 rounded-xl text-xs font-bold border {{ $payBadge }}">
-                                    {{ ucfirst($ord->payment_status ?? 'Pending') }}
+                                    {{ $ord->payment_status ? $ord->payment_status_label : '—' }}
                                 </span>
                                 <div class="text-[11px] text-slate-400 mt-0.5">
                                     {{ str_ireplace(['POS Terminal', 'POS'], ['Payment Terminal', 'Archived Terminal'], $ord->payment_method ?? 'MADA / Card') }}
@@ -273,7 +273,7 @@
                             <!-- Status -->
                             <td class="p-4 text-center">
                                 <span class="inline-flex items-center px-2.5 py-1 rounded-xl text-xs font-bold border {{ $statusBadge }}">
-                                    {{ ucfirst($ord->status ?? 'Pending') }}
+                                    {{ $ord->status ? $ord->status_label : '—' }}
                                 </span>
                             </td>
 

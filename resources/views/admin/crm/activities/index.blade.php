@@ -38,12 +38,12 @@
                     <tr style="background: var(--color-bg-subtle); border-bottom: 1px solid #E2E8F0; color: var(--color-text-secondary);">
                         <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.activities.type') }}</th>
                         <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.activities.subject') }}</th>
-                        <th style="padding: 0.85rem 1rem; font-weight: 700;">Linked To</th>
+                        <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.common.linked_to') }}</th>
                         <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.activities.assigned_to') }}</th>
                         <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.activities.due_at') }}</th>
                         <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.activities.priority') }}</th>
                         <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.activities.status') }}</th>
-                        <th style="padding: 0.85rem 1rem; text-align: end; font-weight: 700;">Action</th>
+                        <th style="padding: 0.85rem 1rem; text-align: end; font-weight: 700;">{{ __('crm.common.action') }}</th>
                     </tr>
                 </thead>
                 <tbody>

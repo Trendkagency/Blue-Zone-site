@@ -26,13 +26,13 @@
             <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
                 <thead>
                     <tr style="border-bottom: 2px solid #E2E8F0; text-align: left; color: #64748B;">
-                        <th style="padding: 0.75rem 0.5rem;">Code</th>
-                        <th style="padding: 0.75rem 0.5rem;">Title (EN)</th>
-                        <th style="padding: 0.75rem 0.5rem;">Title (AR)</th>
-                        <th style="padding: 0.75rem 0.5rem;">Department</th>
-                        <th style="padding: 0.75rem 0.5rem;">Level</th>
-                        <th style="padding: 0.75rem 0.5rem;">Staff Count</th>
-                        <th style="padding: 0.75rem 0.5rem; text-align: right;">Actions</th>
+                        <th style="padding: 0.75rem 0.5rem;">{{ __('hr.pos.code') }}</th>
+                        <th style="padding: 0.75rem 0.5rem;">{{ __('hr.pos.title_en') }}</th>
+                        <th style="padding: 0.75rem 0.5rem;">{{ __('hr.pos.title_ar') }}</th>
+                        <th style="padding: 0.75rem 0.5rem;">{{ __('hr.form.department') }}</th>
+                        <th style="padding: 0.75rem 0.5rem;">{{ __('hr.pos.level') }}</th>
+                        <th style="padding: 0.75rem 0.5rem;">{{ __('hr.pos.staff_count') }}</th>
+                        <th style="padding: 0.75rem 0.5rem; text-align: right;">{{ __('hr.th.actions') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -64,7 +64,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" style="text-align: center; padding: 2rem; color: #94A3B8;">No positions recorded yet.</td>
+                            <td colspan="7" style="text-align: center; padding: 2rem; color: #94A3B8;">{{ __('hr.pos.empty') }}</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -79,7 +79,7 @@
     <div class="bz-inline-modal" data-bz-modal id="addPosModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
         <div style="background: var(--color-bg-surface); border-radius: 0.75rem; padding: 1.5rem; width: 100%; max-width: 500px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">Add Position</h3>
+                <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0;">{{ __('hr.pos.add') }}</h3>
                 <button type="button" onclick="document.getElementById('addPosModal').style.display='none'" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">&times;</button>
             </div>
             <form action="{{ route('admin.hr.organization.positions.store') }}" method="POST">
@@ -109,17 +109,17 @@
                     <div>
                         <label style="font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">Hierarchy Level *</label>
                         <select name="level" required class="form-control" style="width: 100%; padding: 0.5rem; border: 1px solid #CBD5E1; border-radius: 0.375rem;">
-                            <option value="entry">Entry Level</option>
-                            <option value="mid" selected>Mid Level</option>
-                            <option value="senior">Senior</option>
-                            <option value="lead">Lead / Supervisor</option>
-                            <option value="manager">Manager</option>
-                            <option value="director">Director / Executive</option>
+                            <option value="entry">{{ __('hr.pos.lvl_entry') }}</option>
+                            <option value="mid" selected>{{ __('hr.pos.lvl_mid') }}</option>
+                            <option value="senior">{{ __('hr.pos.lvl_senior') }}</option>
+                            <option value="lead">{{ __('hr.pos.lvl_lead') }}</option>
+                            <option value="manager">{{ __('hr.pos.lvl_manager') }}</option>
+                            <option value="director">{{ __('hr.pos.lvl_director') }}</option>
                         </select>
                     </div>
                     <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem;">
-                        <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('addPosModal').style.display='none'">Cancel</button>
-                        <button type="submit" class="btn btn-primary btn-sm">Save Position</button>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('addPosModal').style.display='none'">{{ __('app.actions.cancel') }}</button>
+                        <button type="submit" class="btn btn-primary btn-sm">{{ __('hr.pos.save') }}</button>
                     </div>
                 </div>
             </form>

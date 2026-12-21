@@ -5,10 +5,10 @@
     <!-- Top Action Bar -->
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
         <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0; color: var(--color-text-primary);">
-            <i class="fa-solid fa-bullhorn text-purple-500 mr-2 ml-2"></i> All Marketing Channels & Campaigns
+            <i class="fa-solid fa-bullhorn text-purple-500 mr-2 ml-2"></i> {{ __('crm.campaigns.heading') }}
         </h3>
         <a href="{{ route('admin.crm.campaigns.create') }}" class="btn btn-primary btn-sm" style="display: inline-flex; align-items: center; gap: 0.4rem;">
-            <i class="fa-solid fa-plus text-xs"></i> New Campaign
+            <i class="fa-solid fa-plus text-xs"></i> {{ __('crm.campaigns.new_campaign') }}
         </a>
     </div>
 
@@ -23,9 +23,9 @@
                         <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.campaigns.budget') }}</th>
                         <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.campaigns.revenue') }}</th>
                         <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.campaigns.roi') }}</th>
-                        <th style="padding: 0.85rem 1rem; font-weight: 700;">Leads</th>
-                        <th style="padding: 0.85rem 1rem; font-weight: 700;">Status</th>
-                        <th style="padding: 0.85rem 1rem; text-align: end; font-weight: 700;">Action</th>
+                        <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.campaigns.leads') }}</th>
+                        <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.common.status') }}</th>
+                        <th style="padding: 0.85rem 1rem; text-align: end; font-weight: 700;">{{ __('crm.common.action') }}</th>
                     </tr>
                 </thead>
                 <tbody>

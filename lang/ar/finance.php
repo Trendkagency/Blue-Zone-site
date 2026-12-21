@@ -146,4 +146,7 @@ return [
 
     'transaction_number' => 'رقم الحركة',
     'accounts_statement' => 'كشف الحسابات',
+
+    'select_source_account' => 'اختر الحساب المصدر...',
+    'select_destination_account' => 'اختر الحساب المستلم...',
 ];

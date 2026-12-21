@@ -10,15 +10,9 @@ enum RawMaterialCategory: string
     case Solvent = 'solvent';
     case Flavoring = 'flavoring';
 
-    public function label(string $locale = 'en'): string
+    public function label(?string $locale = null): string
     {
-        return match ($this) {
-            self::ActiveIngredient => $locale === 'ar' ? 'مادة فعّالة حيوية (Active API)' : 'Active Bio-Ingredient (API)',
-            self::Excipient => $locale === 'ar' ? 'مادة سواغ وإضافات تركيب' : 'Formulation Excipient',
-            self::PrimaryPackaging => $locale === 'ar' ? 'عبوات وتغليف أولي' : 'Primary Packaging',
-            self::Solvent => $locale === 'ar' ? 'مذيبات حيوية ومحاليل' : 'Bio-Solvent / Carrier',
-            self::Flavoring => $locale === 'ar' ? 'منكهات طبيعية ومعدلات طعم' : 'Natural Flavoring',
-        };
+        return __('enums.raw_material_category.' . $this->value, [], $locale ?? app()->getLocale());
     }
 
     public function badgeClass(): string

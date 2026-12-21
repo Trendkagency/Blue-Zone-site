@@ -256,4 +256,14 @@ class Employee extends Model
     {
         return $query->where('employment_status', 'on_leave');
     }
+
+    public function getEmploymentTypeLabelAttribute(): string
+    {
+        return __('enums.employment_type.' . strtolower((string) $this->employment_type), [], app()->getLocale());
+    }
+
+    public function getEmploymentStatusLabelAttribute(): string
+    {
+        return __('enums.employment_status.' . strtolower((string) $this->employment_status), [], app()->getLocale());
+    }
 }

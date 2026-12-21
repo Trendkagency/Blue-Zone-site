@@ -13,7 +13,7 @@
         </form>
 
         <a href="{{ route('admin.crm.companies.create') }}" class="btn btn-primary btn-sm" style="display: inline-flex; align-items: center; gap: 0.4rem;">
-            <i class="fa-solid fa-plus text-xs"></i> New Company
+            <i class="fa-solid fa-plus text-xs"></i> {{ __('crm.companies.new_company') }}
         </a>
     </div>
 
@@ -25,11 +25,11 @@
                     <tr style="background: var(--color-bg-subtle); border-bottom: 1px solid #E2E8F0; color: var(--color-text-secondary);">
                         <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.companies.company_name') }}</th>
                         <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.companies.industry') }}</th>
-                        <th style="padding: 0.85rem 1rem; font-weight: 700;">Contact</th>
-                        <th style="padding: 0.85rem 1rem; font-weight: 700;">Country</th>
-                        <th style="padding: 0.85rem 1rem; font-weight: 700;">Linked Deals</th>
-                        <th style="padding: 0.85rem 1rem; font-weight: 700;">Status</th>
-                        <th style="padding: 0.85rem 1rem; text-align: end; font-weight: 700;">Action</th>
+                        <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.common.contact') }}</th>
+                        <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.common.country') }}</th>
+                        <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.common.linked_deals') }}</th>
+                        <th style="padding: 0.85rem 1rem; font-weight: 700;">{{ __('crm.common.status') }}</th>
+                        <th style="padding: 0.85rem 1rem; text-align: end; font-weight: 700;">{{ __('crm.common.action') }}</th>
                     </tr>
                 </thead>
                 <tbody>

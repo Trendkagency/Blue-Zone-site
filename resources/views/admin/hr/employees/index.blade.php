@@ -23,14 +23,14 @@
     <div class="card" style="padding: 1rem 1.25rem; border-radius: 0.75rem; background: var(--card-bg, #ffffff); border: 1px solid var(--border-color, #E2E8F0); margin-bottom: 1.5rem;">
         <form action="{{ route('admin.hr.employees.index') }}" method="GET" style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end;">
             <div style="flex: 1; min-width: 200px;">
-                <label style="font-size: 0.75rem; font-weight: 600; color: #64748B; display: block; margin-bottom: 0.25rem;">Search Employee</label>
-                <input type="text" name="search" value="{{ request('search') }}" placeholder="Name, EMP ID, Phone, Email..." class="form-control" style="width: 100%; padding: 0.45rem 0.75rem; border: 1px solid #CBD5E1; border-radius: 0.375rem; font-size: 0.85rem;">
+                <label style="font-size: 0.75rem; font-weight: 600; color: #64748B; display: block; margin-bottom: 0.25rem;">{{ __('hr.emp.search') }}</label>
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="{{ __('hr.emp.search_ph') }}" class="form-control" style="width: 100%; padding: 0.45rem 0.75rem; border: 1px solid #CBD5E1; border-radius: 0.375rem; font-size: 0.85rem;">
             </div>
 
             <div style="width: 180px;">
-                <label style="font-size: 0.75rem; font-weight: 600; color: #64748B; display: block; margin-bottom: 0.25rem;">Department</label>
+                <label style="font-size: 0.75rem; font-weight: 600; color: #64748B; display: block; margin-bottom: 0.25rem;">{{ __('hr.form.department') }}</label>
                 <select name="department_id" class="form-control" style="width: 100%; padding: 0.45rem 0.75rem; border: 1px solid #CBD5E1; border-radius: 0.375rem; font-size: 0.85rem;">
-                    <option value="">All Departments</option>
+                    <option value="">{{ __('hr.emp.all_departments') }}</option>
                     @foreach($departments as $dept)
                         <option value="{{ $dept->id }}" {{ request('department_id') == $dept->id ? 'selected' : '' }}>{{ $dept->name_en }}</option>
                     @endforeach
@@ -38,14 +38,14 @@
             </div>
 
             <div style="width: 150px;">
-                <label style="font-size: 0.75rem; font-weight: 600; color: #64748B; display: block; margin-bottom: 0.25rem;">Status</label>
+                <label style="font-size: 0.75rem; font-weight: 600; color: #64748B; display: block; margin-bottom: 0.25rem;">{{ __('hr.th.status') }}</label>
                 <select name="status" class="form-control" style="width: 100%; padding: 0.45rem 0.75rem; border: 1px solid #CBD5E1; border-radius: 0.375rem; font-size: 0.85rem;">
-                    <option value="">All Statuses</option>
-                    <option value="active" {{ request('status') === 'active' ? 'selected' : '' }}>Active</option>
-                    <option value="probation" {{ request('status') === 'probation' ? 'selected' : '' }}>Probation</option>
-                    <option value="on_leave" {{ request('status') === 'on_leave' ? 'selected' : '' }}>On Leave</option>
-                    <option value="resigned" {{ request('status') === 'resigned' ? 'selected' : '' }}>Resigned</option>
-                    <option value="terminated" {{ request('status') === 'terminated' ? 'selected' : '' }}>Terminated</option>
+                    <option value="">{{ __('hr.emp.all_statuses') }}</option>
+                    <option value="active" {{ request('status') === 'active' ? 'selected' : '' }}>{{ __('hr.form.opt_active') }}</option>
+                    <option value="probation" {{ request('status') === 'probation' ? 'selected' : '' }}>{{ __('hr.form.opt_probation') }}</option>
+                    <option value="on_leave" {{ request('status') === 'on_leave' ? 'selected' : '' }}>{{ __('hr.form.opt_on_leave') }}</option>
+                    <option value="resigned" {{ request('status') === 'resigned' ? 'selected' : '' }}>{{ __('hr.form.opt_resigned') }}</option>
+                    <option value="terminated" {{ request('status') === 'terminated' ? 'selected' : '' }}>{{ __('hr.form.opt_terminated') }}</option>
                 </select>
             </div>
 
@@ -53,7 +53,7 @@
                 <button type="submit" class="btn btn-secondary btn-sm" style="height: 34px;">
                     <i class="fa-solid fa-filter text-xs"></i> Filter
                 </button>
-                <a href="{{ route('admin.hr.employees.index') }}" class="btn btn-ghost btn-sm" style="height: 34px;">Clear</a>
+                <a href="{{ route('admin.hr.employees.index') }}" class="btn btn-ghost btn-sm" style="height: 34px;">{{ __('hr.emp.clear') }}</a>
             </div>
         </form>
     </div>
@@ -70,14 +70,14 @@
             <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
                 <thead>
                     <tr style="border-bottom: 2px solid #E2E8F0; text-align: left; color: #64748B;">
-                        <th style="padding: 0.75rem 0.5rem;">Employee</th>
-                        <th style="padding: 0.75rem 0.5rem;">Department / Position</th>
-                        <th style="padding: 0.75rem 0.5rem;">Contact</th>
-                        <th style="padding: 0.75rem 0.5rem;">Location</th>
-                        <th style="padding: 0.75rem 0.5rem;">Type</th>
-                        <th style="padding: 0.75rem 0.5rem;">Status</th>
-                        <th style="padding: 0.75rem 0.5rem;">Joined</th>
-                        <th style="padding: 0.75rem 0.5rem; text-align: right;">Actions</th>
+                        <th style="padding: 0.75rem 0.5rem;">{{ __('hr.th.employee') }}</th>
+                        <th style="padding: 0.75rem 0.5rem;">{{ __('hr.th.dept_position') }}</th>
+                        <th style="padding: 0.75rem 0.5rem;">{{ __('hr.th.contact') }}</th>
+                        <th style="padding: 0.75rem 0.5rem;">{{ __('hr.th.location') }}</th>
+                        <th style="padding: 0.75rem 0.5rem;">{{ __('hr.th.type') }}</th>
+                        <th style="padding: 0.75rem 0.5rem;">{{ __('hr.th.status') }}</th>
+                        <th style="padding: 0.75rem 0.5rem;">{{ __('hr.th.joined') }}</th>
+                        <th style="padding: 0.75rem 0.5rem; text-align: right;">{{ __('hr.th.actions') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -116,7 +116,7 @@
                             </td>
                             <td style="padding: 0.75rem 0.5rem;">
                                 <span class="badge" style="background: var(--color-bg-subtle); color: var(--color-text-secondary); padding: 0.2rem 0.5rem; border-radius: 0.25rem; font-size: 0.7rem; text-transform: capitalize;">
-                                    {{ str_replace('_', ' ', $emp->employment_type) }}
+                                    {{ $emp->employment_type_label }}
                                 </span>
                             </td>
                             <td style="padding: 0.75rem 0.5rem;">
@@ -127,7 +127,7 @@
                                     elseif (in_array($emp->employment_status, ['resigned', 'terminated'])) { $statusBg = '#FEE2E2'; $statusColor = '#991B1B'; }
                                 @endphp
                                 <span class="badge" style="background: {{ $statusBg }}; color: {{ $statusColor }}; padding: 0.2rem 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700;">
-                                    {{ ucfirst(str_replace('_', ' ', $emp->employment_status)) }}
+                                    {{ $emp->employment_status_label }}
                                 </span>
                             </td>
                             <td style="padding: 0.75rem 0.5rem; color: #64748B; font-size: 0.8rem;">

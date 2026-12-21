@@ -129,7 +129,7 @@
                 <i class="fa-solid fa-user-clock text-amber-500 text-lg"></i>
             </div>
             <div style="font-size: 1.6rem; font-weight: 800; color: #D97706;">{{ $probationEmployees }}</div>
-            <div style="font-size: 0.75rem; color: #64748B; margin-top: 0.25rem;">Under active review</div>
+            <div style="font-size: 0.75rem; color: #64748B; margin-top: 0.25rem;">{{ __('hr.dash.under_active_review') }}</div>
         </div>
 
         <!-- On Leave -->
@@ -139,7 +139,7 @@
                 <i class="fa-solid fa-plane-departure text-sky-400 text-lg"></i>
             </div>
             <div style="font-size: 1.6rem; font-weight: 800; color: #0284C7;">{{ $onLeaveEmployees }}</div>
-            <div style="font-size: 0.75rem; color: #64748B; margin-top: 0.25rem;">Approved leaves</div>
+            <div style="font-size: 0.75rem; color: #64748B; margin-top: 0.25rem;">{{ __('hr.dash.approved_leaves') }}</div>
         </div>
 
         <!-- Attendance Today: Present -->
@@ -161,7 +161,7 @@
                 <i class="fa-solid fa-user-xmark text-red-500 text-lg"></i>
             </div>
             <div style="font-size: 1.6rem; font-weight: 800; color: #DC2626;">{{ $absentToday }}</div>
-            <div style="font-size: 0.75rem; color: #64748B; margin-top: 0.25rem;">Unrecorded or excused</div>
+            <div style="font-size: 0.75rem; color: #64748B; margin-top: 0.25rem;">{{ __('hr.dash.unrecorded_excused') }}</div>
         </div>
 
         <!-- Pending Leaves -->
@@ -205,7 +205,7 @@
                 <i class="fa-solid fa-id-card text-yellow-500 text-lg"></i>
             </div>
             <div style="font-size: 1.6rem; font-weight: 800; color: #CA8A04;">{{ $documentsExpiringSoon }}</div>
-            <div style="font-size: 0.75rem; color: #64748B; margin-top: 0.25rem;">IDs / Passports / Certs</div>
+            <div style="font-size: 0.75rem; color: #64748B; margin-top: 0.25rem;">{{ __('hr.dash.ids_docs') }}</div>
         </div>
 
         <!-- Payroll Pending -->
@@ -215,7 +215,7 @@
                 <i class="fa-solid fa-file-invoice-dollar text-teal-500 text-lg"></i>
             </div>
             <div style="font-size: 1.6rem; font-weight: 800; color: #0D9488;">{{ $pendingPayroll }}</div>
-            <div style="font-size: 0.75rem; color: #64748B; margin-top: 0.25rem;">Draft / In process</div>
+            <div style="font-size: 0.75rem; color: #64748B; margin-top: 0.25rem;">{{ __('hr.dash.draft_in_process') }}</div>
         </div>
 
         <!-- Upcoming Reviews -->
@@ -225,7 +225,7 @@
                 <i class="fa-solid fa-star-half-stroke text-indigo-500 text-lg"></i>
             </div>
             <div style="font-size: 1.6rem; font-weight: 800; color: #4F46E5;">{{ $upcomingReviews }}</div>
-            <div style="font-size: 0.75rem; color: #64748B; margin-top: 0.25rem;">Performance appraisals</div>
+            <div style="font-size: 0.75rem; color: #64748B; margin-top: 0.25rem;">{{ __('hr.dash.performance_appraisals') }}</div>
         </div>
 
         <!-- Resigned -->
@@ -235,7 +235,7 @@
                 <i class="fa-solid fa-door-open text-slate-400 text-lg"></i>
             </div>
             <div style="font-size: 1.6rem; font-weight: 800; color: var(--color-text-secondary);">{{ $resignedEmployees }}</div>
-            <div style="font-size: 0.75rem; color: #64748B; margin-top: 0.25rem;">Completed offboardings</div>
+            <div style="font-size: 0.75rem; color: #64748B; margin-top: 0.25rem;">{{ __('hr.dash.completed_offboardings') }}</div>
         </div>
 
         <!-- Terminated -->
@@ -245,7 +245,7 @@
                 <i class="fa-solid fa-user-slash text-red-500 text-lg"></i>
             </div>
             <div style="font-size: 1.6rem; font-weight: 800; color: #DC2626;">{{ $terminatedEmployees }}</div>
-            <div style="font-size: 0.75rem; color: #64748B; margin-top: 0.25rem;">Historical terminations</div>
+            <div style="font-size: 0.75rem; color: #64748B; margin-top: 0.25rem;">{{ __('hr.dash.historical_terminations') }}</div>
         </div>
     </div>
 
@@ -257,7 +257,7 @@
                 <h3 style="font-size: 0.95rem; font-weight: 700; margin: 0; color: var(--text-color, #1E293B);">
                     <i class="fa-solid fa-sitemap text-sky-500 mr-2 ml-2"></i> Employees by Department
                 </h3>
-                <span class="badge" style="font-size: 0.75rem; background: var(--color-bg-subtle); color: var(--color-text-secondary); padding: 0.2rem 0.5rem; border-radius: 0.25rem;">Active</span>
+                <span class="badge" style="font-size: 0.75rem; background: var(--color-bg-subtle); color: var(--color-text-secondary); padding: 0.2rem 0.5rem; border-radius: 0.25rem;">{{ __('hr.form.opt_active') }}</span>
             </div>
             <div style="display: flex; flex-direction: column; gap: 0.75rem;">
                 @forelse($departmentsChart as $dept)
@@ -274,7 +274,7 @@
                         </div>
                     </div>
                 @empty
-                    <p style="font-size: 0.8rem; color: #94A3B8; text-align: center; margin: 1rem 0;">No department records yet.</p>
+                    <p style="font-size: 0.8rem; color: #94A3B8; text-align: center; margin: 1rem 0;">{{ __('hr.dash.no_departments') }}</p>
                 @endforelse
             </div>
         </div>
@@ -325,9 +325,9 @@
                     {{ $presentToday }} of {{ $activeEmployees }} Active Employees Present Today
                 </div>
                 <div style="display: flex; justify-content: center; gap: 1.5rem; margin-top: 1.25rem; font-size: 0.8rem;">
-                    <div><span style="color: #10B981; font-weight: 800;">{{ $presentToday - $lateToday }}</span> On Time</div>
-                    <div><span style="color: #F59E0B; font-weight: 800;">{{ $lateToday }}</span> Late</div>
-                    <div><span style="color: #EF4444; font-weight: 800;">{{ $absentToday }}</span> Absent</div>
+                    <div><span style="color: #10B981; font-weight: 800;">{{ $presentToday - $lateToday }}</span> {{ __('hr.dash.on_time') }}</div>
+                    <div><span style="color: #F59E0B; font-weight: 800;">{{ $lateToday }}</span> {{ __('hr.dash.late') }}</div>
+                    <div><span style="color: #EF4444; font-weight: 800;">{{ $absentToday }}</span> {{ __('hr.dash.absent') }}</div>
                 </div>
             </div>
         </div>
@@ -347,10 +347,10 @@
                 <table style="width: 100%; border-collapse: collapse; font-size: 0.8rem;">
                     <thead>
                         <tr style="border-bottom: 1px solid #E2E8F0; text-align: left; color: #64748B;">
-                            <th style="padding: 0.5rem 0;">Employee</th>
-                            <th style="padding: 0.5rem 0;">Type</th>
-                            <th style="padding: 0.5rem 0;">Duration</th>
-                            <th style="padding: 0.5rem 0;">Status</th>
+                            <th style="padding: 0.5rem 0;">{{ __('hr.th.employee') }}</th>
+                            <th style="padding: 0.5rem 0;">{{ __('hr.th.type') }}</th>
+                            <th style="padding: 0.5rem 0;">{{ __('hr.th.duration') }}</th>
+                            <th style="padding: 0.5rem 0;">{{ __('hr.th.status') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -363,9 +363,9 @@
                                 <td style="padding: 0.5rem 0; color: #64748B;">{{ $lr->total_days }}d</td>
                                 <td style="padding: 0.5rem 0;">
                                     @if($lr->status === 'approved')
-                                        <span class="badge" style="background: #DCFCE7; color: #166534; padding: 0.2rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 600;">Approved</span>
+                                        <span class="badge" style="background: #DCFCE7; color: #166534; padding: 0.2rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 600;">{{ __('hr.dash.approved') }}</span>
                                     @elseif($lr->status === 'pending')
-                                        <span class="badge" style="background: #FEF3C7; color: #92400E; padding: 0.2rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 600;">Pending</span>
+                                        <span class="badge" style="background: #FEF3C7; color: #92400E; padding: 0.2rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 600;">{{ __('hr.dash.pending') }}</span>
                                     @else
                                         <span class="badge" style="background: #FEE2E2; color: #991B1B; padding: 0.2rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 600;">{{ ucfirst($lr->status) }}</span>
                                     @endif
@@ -373,7 +373,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" style="text-align: center; padding: 1rem; color: #94A3B8;">No recent leave requests.</td>
+                                <td colspan="4" style="text-align: center; padding: 1rem; color: #94A3B8;">{{ __('hr.dash.no_leave_requests') }}</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -416,7 +416,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="3" style="text-align: center; padding: 1rem; color: #94A3B8;">No employee records yet.</td>
+                                <td colspan="3" style="text-align: center; padding: 1rem; color: #94A3B8;">{{ __('hr.dash.no_employees') }}</td>
                             </tr>
                         @endforelse
                     </tbody>

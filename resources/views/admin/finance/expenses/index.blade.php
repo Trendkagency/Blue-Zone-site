@@ -210,7 +210,7 @@
                                     <span class="text-slate-700 dark:text-slate-300 font-medium">{{ $expense->account?->localized_name ?? '—' }}</span>
                                 </td>
                                 <td class="py-3.5 px-4 font-mono uppercase text-slate-500 dark:text-slate-400 text-[11px]">
-                                    {{ $expense->payment_method }}
+                                    {{ __('enums.payment_method.' . strtolower($expense->payment_method)) }}
                                 </td>
                                 <td class="py-3.5 px-4 text-end font-mono text-slate-700 dark:text-slate-300">
                                     {{ number_format($expense->amount, 2) }}
@@ -485,9 +485,9 @@
                                     required 
                                     class="form-select text-xs w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white py-2"
                                 >
-                                    <option value="bank_transfer">Bank Wire / Transfer</option>
-                                    <option value="corporate_card">Corporate Card</option>
-                                    <option value="petty_cash">Petty Cash</option>
+                                    <option value="bank_transfer">{{ __('enums.payment_method.bank_transfer') }}</option>
+                                    <option value="corporate_card">{{ __('enums.payment_method.corporate_card') }}</option>
+                                    <option value="petty_cash">{{ __('enums.payment_method.petty_cash') }}</option>
                                     <option value="check">Check / Promissory Note</option>
                                 </select>
                             </div>

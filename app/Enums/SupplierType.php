@@ -9,14 +9,9 @@ enum SupplierType: string
     case LabService = 'lab_service';
     case LogisticsPartner = 'logistics';
 
-    public function label(string $locale = 'en'): string
+    public function label(?string $locale = null): string
     {
-        return match ($this) {
-            self::IngredientSupplier => $locale === 'ar' ? 'مورّد مواد فعّالة ومكونات' : 'Active Ingredient Supplier',
-            self::PackagingVendor => $locale === 'ar' ? 'مورّد عبوات وتغليف' : 'Primary Packaging Vendor',
-            self::LabService => $locale === 'ar' ? 'مختبر فحص تحليلي خارجي' : 'Analytical Lab Service',
-            self::LogisticsPartner => $locale === 'ar' ? 'شريك لوجستي وسلسلة تبريد' : 'Cold-Chain Logistics Partner',
-        };
+        return __('enums.supplier_type.' . $this->value, [], $locale ?? app()->getLocale());
     }
 
     public function badgeClass(): string

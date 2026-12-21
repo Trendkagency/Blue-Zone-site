@@ -13,16 +13,9 @@ enum PurchaseOrderStatus: string
     case Received = 'received';
     case Cancelled = 'cancelled';
 
-    public function label(string $locale = 'en'): string
+    public function label(?string $locale = null): string
     {
-        return match ($this) {
-            self::Draft => $locale === 'ar' ? 'مسودة' : 'Draft',
-            self::Submitted => $locale === 'ar' ? 'مرفوع للاعتماد' : 'Submitted for Approval',
-            self::Confirmed => $locale === 'ar' ? 'معتمد ومؤكد لدى المورد' : 'Confirmed with Supplier',
-            self::PartiallyReceived => $locale === 'ar' ? 'مستلم جزئياً' : 'Partially Received',
-            self::Received => $locale === 'ar' ? 'مستلم بالكامل' : 'Fully Received',
-            self::Cancelled => $locale === 'ar' ? 'ملغي' : 'Cancelled',
-        };
+        return __('enums.purchase_order_status.' . $this->value, [], $locale ?? app()->getLocale());
     }
 
     public function badgeClass(): string

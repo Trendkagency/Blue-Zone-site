@@ -111,7 +111,7 @@
                 <thead>
                     <tr style="border-bottom: 1px solid #E2E8F0; color: #64748B;">
                         <th style="padding: 0.75rem;">Campaign</th>
-                        <th style="padding: 0.75rem;">Leads</th>
+                        <th style="padding: 0.75rem;">{{ __('crm.campaigns.leads') }}</th>
                         <th style="padding: 0.75rem;">Budget</th>
                         <th style="padding: 0.75rem;">Attributed Revenue</th>
                         <th style="padding: 0.75rem; text-align: end;">ROI</th>

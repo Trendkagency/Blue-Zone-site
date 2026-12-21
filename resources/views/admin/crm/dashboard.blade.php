@@ -94,7 +94,7 @@
                     <i class="fa-solid fa-user-tag text-sky-500"></i> {{ __('crm.dashboard.recent_leads') }}
                 </h3>
                 <a href="{{ route('admin.crm.leads.index') }}" class="btn btn-ghost btn-xs text-sky-600" style="font-size: 0.75rem;">
-                    View All <i class="fa-solid fa-arrow-right text-xs mr-1 ml-1"></i>
+                    {{ __('app.actions.view_all') }} <i class="fa-solid fa-arrow-right text-xs mr-1 ml-1"></i>
                 </a>
             </div>
 
@@ -136,7 +136,7 @@
                     <i class="fa-solid fa-list-check text-emerald-500"></i> {{ __('crm.dashboard.today_tasks') }}
                 </h3>
                 <a href="{{ route('admin.crm.activities.index') }}" class="btn btn-ghost btn-xs text-sky-600" style="font-size: 0.75rem;">
-                    View All <i class="fa-solid fa-arrow-right text-xs mr-1 ml-1"></i>
+                    {{ __('app.actions.view_all') }} <i class="fa-solid fa-arrow-right text-xs mr-1 ml-1"></i>
                 </a>
             </div>
 
@@ -201,7 +201,7 @@
                     <i class="fa-solid fa-bullhorn text-purple-500"></i> {{ __('crm.dashboard.top_campaigns') }}
                 </h3>
                 <a href="{{ route('admin.crm.campaigns.index') }}" class="btn btn-ghost btn-xs text-sky-600" style="font-size: 0.75rem;">
-                    {{ __('app.actions.view_all') ?? 'View All' }}
+                    {{ __('app.actions.view_all') }}
                 </a>
             </div>
             <div style="display: flex; flex-direction: column; gap: 0.75rem;">

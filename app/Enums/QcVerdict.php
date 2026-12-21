@@ -9,14 +9,9 @@ enum QcVerdict: string
     case Failed = 'failed';
     case ConditionalPass = 'conditional_pass';
 
-    public function label(string $locale = 'en'): string
+    public function label(?string $locale = null): string
     {
-        return match ($this) {
-            self::Pending => $locale === 'ar' ? 'قيد الفحص والتحليل' : 'Under Testing',
-            self::Passed => $locale === 'ar' ? 'مطابق ومجاز مخبرياً' : 'Passed / Certified',
-            self::Failed => $locale === 'ar' ? 'راسب / غير مطابق' : 'Failed / Rejected',
-            self::ConditionalPass => $locale === 'ar' ? 'إجازة استثنائية مشروطة' : 'Conditional Release (Waiver)',
-        };
+        return __('enums.qc_verdict.' . $this->value, [], $locale ?? app()->getLocale());
     }
 
     public function badgeClass(): string

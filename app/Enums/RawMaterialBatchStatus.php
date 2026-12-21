@@ -13,16 +13,9 @@ enum RawMaterialBatchStatus: string
     case Expired = 'expired';
     case Exhausted = 'exhausted';
 
-    public function label(string $locale = 'en'): string
+    public function label(?string $locale = null): string
     {
-        return match ($this) {
-            self::Quarantine => $locale === 'ar' ? 'قيد الحجر المخبري' : 'Quarantine Inspection',
-            self::Approved => $locale === 'ar' ? 'معتمد للاستخدام' : 'Approved for Production',
-            self::Rejected => $locale === 'ar' ? 'مرفوض / غير مطابق' : 'Rejected',
-            self::RetestRequired => $locale === 'ar' ? 'مطلوب إعادة فحص' : 'Retest Required',
-            self::Expired => $locale === 'ar' ? 'منتهي الصلاحية' : 'Expired',
-            self::Exhausted => $locale === 'ar' ? 'مستهلك بالكامل' : 'Exhausted',
-        };
+        return __('enums.raw_material_batch_status.' . $this->value, [], $locale ?? app()->getLocale());
     }
 
     public function badgeClass(): string

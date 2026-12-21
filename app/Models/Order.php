@@ -140,4 +140,19 @@ class Order extends Model
     {
         return $this->hasOne(CollectionEntry::class, 'order_id');
     }
+
+    public function getStatusLabelAttribute(): string
+    {
+        return __('enums.order_status.' . strtolower((string) $this->status), [], app()->getLocale());
+    }
+
+    public function getPaymentStatusLabelAttribute(): string
+    {
+        return __('enums.payment_status.' . strtolower((string) $this->payment_status), [], app()->getLocale());
+    }
+
+    public function getPaymentMethodLabelAttribute(): string
+    {
+        return __('enums.payment_method.' . strtolower((string) $this->payment_method), [], app()->getLocale());
+    }
 }

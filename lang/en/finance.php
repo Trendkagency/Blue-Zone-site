@@ -146,4 +146,7 @@ return [
 
     'transaction_number' => 'Transaction No.',
     'accounts_statement' => 'Accounts Statement',
+
+    'select_source_account' => 'Select source account...',
+    'select_destination_account' => 'Select destination account...',
 ];
