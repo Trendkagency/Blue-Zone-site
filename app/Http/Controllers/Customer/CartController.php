@@ -134,6 +134,33 @@ class CartController extends Controller
         $summary = null;
         $addedCount = 0;
 
+        // The bundle discount is resolved on the server from the primary product's own
+        // bundle configuration. Client-supplied discounted_price values are ignored:
+        // prices always come from the catalogue, the discount from the product config.
+        $discountRatio = 1.0;
+        $bundleProductIds = [];
+        $primaryId = null;
+        foreach ($items as $item) {
+            if (! empty($item['product_id'])) {
+                $primaryId = (int) $item['product_id'];
+                break;
+            }
+        }
+
+        $primary = $primaryId ? Product::find($primaryId) : null;
+        $bundle = $primary?->getSynergisticBundle();
+
+        if ($bundle) {
+            $originalTotal = (float) ($bundle['total_original'] ?? 0);
+            if ($originalTotal > 0) {
+                $discountRatio = max(0.0, min(1.0, (float) $bundle['final_price'] / $originalTotal));
+            }
+            $bundleProductIds[] = (int) $primary->id;
+            foreach ($bundle['items'] as $bundleProduct) {
+                $bundleProductIds[] = (int) $bundleProduct->id;
+            }
+        }
+
         foreach ($items as $item) {
             $productId = $item['product_id'] ?? $item['id'] ?? null;
             if (!$productId) continue;
@@ -143,13 +170,15 @@ class CartController extends Controller
                 'id' => $productId,
                 'name_en' => $item['name_en'] ?? null,
                 'name_ar' => $item['name_ar'] ?? null,
-                'price' => isset($item['discounted_price']) ? (float)$item['discounted_price'] : ($item['price'] ?? null),
                 'image' => $item['image'] ?? null,
                 'slug' => $item['slug'] ?? null,
             ];
 
+            // Only members of the configured bundle earn the protocol discount.
+            $itemRatio = in_array((int) $productId, $bundleProductIds, true) ? $discountRatio : null;
+
             try {
-                $summary = CartService::add($productId, $quantity, $fallback);
+                $summary = CartService::add($productId, $quantity, $fallback, $itemRatio);
                 $addedCount++;
             } catch (\Throwable $e) {
                 Log::warning('Add bundle item error: ' . $e->getMessage(), ['item' => $item]);

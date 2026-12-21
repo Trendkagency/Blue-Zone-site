@@ -41,7 +41,7 @@ class CartService
      * @param array<string, mixed> $fallbackData
      * @return array<string, mixed>
      */
-    public static function add(Product|string|int|null $product, int $quantity = 1, array $fallbackData = []): array
+    public static function add(Product|string|int|null $product, int $quantity = 1, array $fallbackData = [], ?float $discountRatio = null): array
     {
         if (empty($product) && !empty($fallbackData['id'])) {
             $product = $fallbackData['id'];
@@ -202,6 +202,19 @@ class CartService
                 $cartKey = $itemData['id'] . '_' . $itemData['tier_id'];
             }
         }
+        // Controlled protocol discount, resolved on the server by the caller
+        // (e.g. the synergistic bundle). Never taken from the request.
+        if ($discountRatio !== null && $discountRatio > 0 && $discountRatio < 1 && empty($itemData['tier_id'])) {
+            $basePrice = (float) $itemData['price'];
+            $discountedPrice = round($basePrice * $discountRatio, 2);
+
+            if ($discountedPrice > 0 && $discountedPrice < $basePrice) {
+                $itemData['original_price'] = $basePrice;
+                $itemData['savings'] = round($basePrice - $discountedPrice, 2);
+                $itemData['price'] = $discountedPrice;
+            }
+        }
+
         $itemData['cart_key'] = $cartKey;
 
         $items = self::getItems();
@@ -222,6 +235,18 @@ class CartService
                 $newQty = $maxStock;
             }
             $items[$foundIndex]['quantity'] = $newQty;
+
+            // An item already in the cart still earns the server-resolved protocol discount.
+            if ($discountRatio !== null && $discountRatio > 0 && $discountRatio < 1 && empty($items[$foundIndex]['tier_id'])) {
+                $basePrice = (float) ($items[$foundIndex]['original_price'] ?? $items[$foundIndex]['price']);
+                $discountedPrice = round($basePrice * $discountRatio, 2);
+                if ($discountedPrice > 0 && $discountedPrice < $basePrice) {
+                    $items[$foundIndex]['original_price'] = $basePrice;
+                    $items[$foundIndex]['savings'] = round($basePrice - $discountedPrice, 2);
+                    $items[$foundIndex]['price'] = $discountedPrice;
+                }
+            }
+
             $items[$foundIndex]['total'] = round($newQty * $items[$foundIndex]['price'], 2);
         } else {
             // A protocol tier always carries its own bottle count, set by the server.

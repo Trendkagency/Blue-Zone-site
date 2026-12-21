@@ -422,6 +422,7 @@
   }
 
   function renderCartDrawer() {
+    const shopUrl = (window.BLUEZONE_CART_ROUTES && window.BLUEZONE_CART_ROUTES.products) || '/products';
     const container = document.getElementById('cart-items-container') || document.getElementById('cart-drawer-items');
     const subtotalEl = document.getElementById('cart-subtotal') || document.getElementById('cart-drawer-subtotal');
     const freeShippingText = document.getElementById('free-shipping-text');
@@ -500,7 +501,7 @@
             <p class="text-base font-black text-[#031827] dark:text-[#F6F5EF]">${isAr ? 'سلة البروتوكول فارغة' : 'Your Protocol Cart is Empty'}</p>
             <p class="text-xs text-[#031827]/60 dark:text-[#F6F5EF]/60 max-w-xs mx-auto">${isAr ? 'استكشف تركيباتنا الخلوية الإكلينيكية المصممة لتعزيز الصحة والنشاط اليومي.' : 'Explore our clinical formulations designed for cellular longevity and daily vitality.'}</p>
           </div>
-          <a href="/shop" onclick="if(window.BLUEZONE_CART){BLUEZONE_CART.close();}" class="inline-flex items-center gap-2 mt-2 px-6 py-3 rounded-xl bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs font-black uppercase tracking-wider transition-all shadow-md hover:shadow-lg cursor-pointer btn-sheen">
+          <a href="${shopUrl}" onclick="if(window.BLUEZONE_CART){BLUEZONE_CART.close();}" class="inline-flex items-center gap-2 mt-2 px-6 py-3 rounded-xl bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs font-black uppercase tracking-wider transition-all shadow-md hover:shadow-lg cursor-pointer btn-sheen">
             <span>${isAr ? 'استكشف جميع التركيبات' : 'EXPLORE FORMULATIONS'}</span>
             <span class="rtl:rotate-180">→</span>
           </a>
@@ -644,6 +645,9 @@
     render: renderCartDrawer,
     updateBadge: updateCartBadge,
     sync: syncWithServer,
+    // Alias: callers across the storefront (protocol bundle button, cart page)
+    // expect fetchCart(). Without it the drawer re-rendered stale data.
+    fetchCart: syncWithServer,
     formatCurrency: formatCurrency
   };
 

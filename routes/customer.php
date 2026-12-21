@@ -13,7 +13,8 @@ use Illuminate\Support\Facades\Route;
 
 // Customer Public Storefront
 Route::get('/', [HomeController::class, 'index'])->name('customer.home');
-// Route::get('/shop', [ShopController::class, 'index'])->name('customer.shop');
+// Legacy /shop links (nav, admin-configured announcement bar, hero CTA) resolve to the catalogue.
+Route::redirect('/shop', '/products', 302)->name('customer.shop');
 Route::get('/products/{slug}', [ProductController::class, 'show'])->name('customer.product.show');
 // Cart & Protocol Management
 Route::get('/cart', [CartController::class, 'index'])->name('customer.cart');

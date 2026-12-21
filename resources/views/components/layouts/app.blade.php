@@ -97,7 +97,8 @@
             add: "{{ route('customer.cart.add') }}",
             update: "{{ route('customer.cart.update') }}",
             remove: "{{ route('customer.cart.remove') }}",
-            clear: "{{ route('customer.cart.clear') }}"
+            clear: "{{ route('customer.cart.clear') }}",
+            products: "{{ route('customer.products') }}"
         };
 
         window.BLUEZONE_CART = window.BLUEZONE_CART || {

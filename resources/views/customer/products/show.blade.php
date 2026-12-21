@@ -1920,13 +1920,20 @@
                       window.toast.success(data.message);
                     }
 
-                    // Refresh cart drawer
+                    // Refresh the cart from the server, then open the drawer with fresh data.
+                    // cart.js exposes the server sync as fetchCart/sync; opening the drawer
+                    // before the sync completes would render the stale (empty) cart.
                     if (window.BLUEZONE_CART) {
-                      if (typeof window.BLUEZONE_CART.fetchCart === 'function') {
-                        window.BLUEZONE_CART.fetchCart();
+                      const refresh = window.BLUEZONE_CART.fetchCart || window.BLUEZONE_CART.sync;
+                      if (typeof refresh === 'function') {
+                        try {
+                          await refresh.call(window.BLUEZONE_CART);
+                        } catch (refreshError) {
+                          console.warn('Cart refresh failed:', refreshError);
+                        }
                       }
                       if (typeof window.BLUEZONE_CART.open === 'function') {
-                        setTimeout(() => window.BLUEZONE_CART.open(), 400);
+                        window.BLUEZONE_CART.open();
                       }
                     }
 
