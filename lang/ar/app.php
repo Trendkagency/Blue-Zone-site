@@ -79,7 +79,10 @@ return array(
       'add_to_cart' => 'إضافة للبروتوكول',
       'checkout' => 'إتمام الطلب',
       'continue_shopping' => 'متابعة التصفح',
-    ),
+    
+    'close' => 'إغلاق',
+    'manage' => 'إدارة',
+  ),
   'status' =>
     array(
       'active' => 'نشط',
@@ -306,4 +309,26 @@ return array(
   'email_address_for_longevity_updates' => 'البريد الإلكتروني لتحديثات طول العمر',
   'enter_email_address' => 'أدخل بريدك الإلكتروني...',
   'newsletter_success' => 'شكراً لاشتراكك في تحديثات أبحاث طول العمر.',
+
+  'auth' => array(
+      'email' => 'البريد الإلكتروني',
+      'login' => 'تسجيل الدخول',
+      'password' => 'كلمة المرور',
+      'remember_me' => 'تذكرني',
+      'sign_in' => 'دخول',
+  ),
+  'logout' => 'تسجيل الخروج',
+  'country' => 'الدولة',
+  'go_to_page' => 'الانتقال إلى الصفحة',
+  'main_navigation' => 'التنقل الرئيسي',
+  'check_back_soon' => 'تفقّد الصفحة بعد قليل',
+  'not_found_title' => 'الصفحة غير موجودة',
+  'server_error' => 'حدث خطأ في الخادم',
+  'session_expired' => 'انتهت صلاحية الجلسة، يرجى تسجيل الدخول من جديد',
+  'skip_to_main_content' => 'تجاوز إلى المحتوى الرئيسي',
+  'previous_products' => 'المنتجات السابقة',
+  'next_products' => 'المنتجات التالية',
+  'product_number' => 'رقم المنتج',
+  'quick_view' => 'عرض سريع',
+  'rating' => 'التقييم',
 );

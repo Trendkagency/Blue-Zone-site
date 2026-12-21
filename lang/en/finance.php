@@ -143,4 +143,7 @@ return [
     'success_updated' => 'Financial record has been updated successfully.',
     'success_payment' => 'Payment transaction has been processed and logged successfully.',
     'success_transfer' => 'Funds transferred successfully between accounts.',
+
+    'transaction_number' => 'Transaction No.',
+    'accounts_statement' => 'Accounts Statement',
 ];

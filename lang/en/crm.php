@@ -73,7 +73,10 @@ return [
         'converted_successfully' => 'Lead converted successfully to Customer :customer.',
         'bulk_assigned_success' => ':count leads assigned successfully.',
         'bulk_status_success' => ':count leads status updated successfully.',
-    ],
+    
+    'import_title' => 'Import Leads',
+    'import_subtitle' => 'Upload an Excel or CSV file to import a list of leads',
+],
     'opportunities' => [
         'title' => 'Sales Deals & Pipelines',
         'subtitle' => 'Manage formulation orders, clinic partnerships, and wholesale pipelines',

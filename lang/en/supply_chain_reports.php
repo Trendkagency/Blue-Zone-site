@@ -39,4 +39,10 @@ return [
         'affected_work_orders' => 'Associated Compounding Work Orders',
         'ingredients_used' => 'Consumed Raw Material Lots',
     ],
+
+    'mrp_forecast' => 'MRP Forecast',
+    'po_aging' => 'PO Aging',
+    'scrap_variance' => 'Scrap Variance',
+    'valuation_expiry' => 'Valuation & Expiry',
+    'vendor_scorecard' => 'Vendor Scorecard',
 ];

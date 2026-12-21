@@ -28,4 +28,6 @@ return [
         'transferred' => 'Batch successfully moved to target warehouse / bin.',
         'adjusted' => 'Batch stock level adjusted and logged into the audit ledger.',
     ],
+
+    'storage_condition' => 'Storage Condition',
 ];

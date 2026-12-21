@@ -39,4 +39,10 @@ return [
         'affected_work_orders' => 'أوامر الإنتاج المرتبطة بالتشغيلة',
         'ingredients_used' => 'دفعات المواد الأولية المستهلكة في التصنيع',
     ],
+
+    'mrp_forecast' => 'توقعات احتياج المواد (MRP)',
+    'po_aging' => 'أعمار أوامر الشراء',
+    'scrap_variance' => 'فروق الهالك',
+    'valuation_expiry' => 'التقييم والصلاحية',
+    'vendor_scorecard' => 'بطاقة تقييم الموردين',
 ];

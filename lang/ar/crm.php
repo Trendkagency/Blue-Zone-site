@@ -73,7 +73,10 @@ return [
         'converted_successfully' => 'تم تحويل العميل المحتمل بنجاح إلى العميل: :customer.',
         'bulk_assigned_success' => 'تم تعيين :count عميل محتمل للمسؤول بنجاح.',
         'bulk_status_success' => 'تم تحديث حالة :count عميل محتمل بنجاح.',
-    ],
+    
+    'import_title' => 'استيراد العملاء المحتملين',
+    'import_subtitle' => 'رفع ملف Excel أو CSV لاستيراد قائمة عملاء محتملين',
+],
     'opportunities' => [
         'title' => 'صفقات ومسارات المبيعات',
         'subtitle' => 'إدارة طلبيات التركيبات، شراكات العيادات، وعقود التوزيع',

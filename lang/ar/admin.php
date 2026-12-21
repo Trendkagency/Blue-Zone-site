@@ -28,6 +28,7 @@ return array (
     'users' => 'المستخدمين والموظفين',
     'roles' => 'الأدوار ومصفوفة الصلاحيات',
     'settings' => 'إعدادات النظام',
+    'orders' => 'الطلبات',
   ),
   'dashboard' => 
   array (
@@ -54,6 +55,7 @@ return array (
     'products_active' => 'التركيبات الحيوية النشطة',
     'low_stock_alerts' => 'تنبيهات انخفاض المخزون',
     'depleted_skus' => 'المنتجات المنتهية من المخزون',
+    'active_fulfillment' => 'طلبات قيد التنفيذ',
   ),
   'products' => 
   array (
@@ -139,6 +141,48 @@ return array (
       'usage_en' => 'مثال: Take 2 capsules daily with morning meal.',
       'usage_ar' => 'مثال: تناول كبسولتين يومياً مع وجبة الإفطار.',
     ),
+    'fields' => array(
+      'name_en' => 'اسم المنتج (إنجليزي)',
+      'name_ar' => 'اسم المنتج (عربي)',
+      'sku' => 'رمز الصنف (SKU)',
+      'barcode' => 'الباركود',
+      'brand' => 'العلامة التجارية',
+      'subcategory' => 'التصنيف الفرعي',
+      'primary_system' => 'النظام الحيوي الأساسي',
+      'age_cohort' => 'الفئة العمرية',
+      'target_demographic' => 'الشريحة المستهدفة',
+      'dosage_form' => 'شكل الجرعة',
+      'cost_price' => 'سعر التكلفة',
+      'retail_price' => 'سعر التجزئة',
+      'sale_price' => 'سعر البيع',
+      'price' => 'السعر',
+      'slug' => 'الرابط المختصر',
+      'online_stock' => 'مخزون المتجر الإلكتروني',
+      'low_stock_threshold' => 'حد التنبيه لانخفاض المخزون',
+      'enable_backorders' => 'السماح بالطلب عند نفاد المخزون',
+      'is_featured' => 'منتج مميز',
+      'is_best_seller' => 'الأكثر مبيعاً',
+      'tagline_en' => 'العبارة التعريفية (إنجليزي)',
+      'tagline_ar' => 'العبارة التعريفية (عربي)',
+      'description_en' => 'الوصف (إنجليزي)',
+      'description_ar' => 'الوصف (عربي)',
+      'usage_en' => 'طريقة الاستخدام (إنجليزي)',
+      'usage_ar' => 'طريقة الاستخدام (عربي)',
+      'benefits_en' => 'الفوائد (إنجليزي)',
+      'benefits_ar' => 'الفوائد (عربي)',
+      'science_en' => 'الأساس العلمي (إنجليزي)',
+      'science_ar' => 'الأساس العلمي (عربي)',
+      'clinical_mechanism' => 'الآلية السريرية',
+      'contraindications' => 'موانع الاستخدام',
+      'warnings' => 'التحذيرات',
+      'ingredients' => 'المكونات',
+      'ingredient_name_en' => 'اسم المكون (إنجليزي)',
+      'ingredient_name_ar' => 'اسم المكون (عربي)',
+      'ingredient_dose' => 'جرعة المكون',
+      'add_ingredient' => 'إضافة مكون',
+      'remove_ingredient' => 'حذف مكون',
+      'formula_details' => 'تفاصيل التركيبة',
+    ),
   ),
   'inventory' => 
   array (
@@ -163,6 +207,7 @@ return array (
     'prev_qty' => 'الكمية السابقة',
     'new_qty' => 'الكمية الجديدة',
     'logged_user' => 'الموظف المسؤول',
+    'transfer_stock' => 'تحويل المخزون',
   ),
   'orders' => 
   array (
@@ -246,6 +291,14 @@ return array (
     'password_help' => 'تعيين / تغيير كلمة مرور العميل (اختياري)',
     'new_password' => 'كلمة المرور الجديدة',
     'leave_blank_password' => 'اتركه فارغاً للإبقاء على كلمة المرور الحالية',
+    'joined_date' => 'تاريخ الانضمام',
+    'fields' => array(
+      'name' => 'الاسم الكامل',
+      'email' => 'البريد الإلكتروني',
+      'phone' => 'رقم الهاتف',
+      'city' => 'المدينة',
+      'total_spent' => 'إجمالي المشتريات',
+    ),
   ),
   'categories' => 
   array (
@@ -559,5 +612,10 @@ return array (
     'showing' => 'عرض أحدث الأحداث التشغيلية',
     'browser_setup' => 'ضبط المتصفح',
     'browser_setup_title' => 'إعدادات الإشعارات والمتصفح',
+    'test_push' => 'إشعار تجريبي',
   ),
+
+  'confirm_action' => 'تأكيد الإجراء',
+  'edit' => 'تعديل',
+  'unauthorized_access' => 'غير مصرح لك بالوصول إلى هذه الصفحة',
 );

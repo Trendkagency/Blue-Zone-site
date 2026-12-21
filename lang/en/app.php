@@ -75,7 +75,10 @@ return array(
       'add_to_cart' => 'Add to Protocol',
       'checkout' => 'Proceed to Checkout',
       'continue_shopping' => 'Continue Exploring',
-    ),
+    
+    'close' => 'Close',
+    'manage' => 'Manage',
+  ),
   'status' =>
     array(
       'active' => 'Active',
@@ -292,4 +295,26 @@ return array(
   'email_address_for_longevity_updates' => 'Email address for longevity updates',
   'enter_email_address' => 'Enter your email address...',
   'newsletter_success' => 'Thank you for subscribing to our longevity research updates.',
+
+  'auth' => array(
+      'email' => 'Email',
+      'login' => 'Sign In',
+      'password' => 'Password',
+      'remember_me' => 'Remember Me',
+      'sign_in' => 'Sign In',
+  ),
+  'logout' => 'Log Out',
+  'country' => 'Country',
+  'go_to_page' => 'Go to Page',
+  'main_navigation' => 'Main Navigation',
+  'check_back_soon' => 'Check Back Soon',
+  'not_found_title' => 'Page Not Found',
+  'server_error' => 'Server Error',
+  'session_expired' => 'Your session has expired, please sign in again',
+  'skip_to_main_content' => 'Skip to Main Content',
+  'previous_products' => 'Previous Products',
+  'next_products' => 'Next Products',
+  'product_number' => 'Product Number',
+  'quick_view' => 'Quick View',
+  'rating' => 'Rating',
 );

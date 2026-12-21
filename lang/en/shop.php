@@ -47,7 +47,9 @@ return [
         'apply_coupon' => 'Apply Code',
         'total' => 'Total Amount',
         'clear_cart' => 'Clear Cart',
-    ],
+    
+    'remove' => 'Remove',
+],
     'checkout' => [
         'title' => 'Secure Clinical Checkout',
         'step_1' => '1. Recipient Details',
@@ -67,7 +69,9 @@ return [
             'cod' => 'Cash on Delivery (COD)',
         ],
         'place_order' => 'Confirm & Authorize Order',
-    ],
+    
+    'discount' => 'Discount',
+],
     'account' => [
         'welcome' => 'Welcome, :name',
         'dashboard' => 'Account Overview',

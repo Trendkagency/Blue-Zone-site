@@ -28,6 +28,7 @@ return array (
     'users' => 'Staff Users',
     'roles' => 'Roles & Permissions',
     'settings' => 'System Settings',
+    'orders' => 'Orders',
   ),
   'dashboard' => 
   array (
@@ -54,6 +55,7 @@ return array (
     'products_active' => 'Active Formulations',
     'low_stock_alerts' => 'Low Stock Warnings',
     'depleted_skus' => 'Depleted Stock SKUs',
+    'active_fulfillment' => 'Orders in Fulfilment',
   ),
   'products' => 
   array (
@@ -139,6 +141,48 @@ return array (
       'usage_en' => 'e.g. Take 2 capsules daily with morning meal.',
       'usage_ar' => 'مثال: تناول كبسولتين يومياً مع وجبة الإفطار.',
     ),
+    'fields' => array(
+      'name_en' => 'Product Name (EN)',
+      'name_ar' => 'Product Name (AR)',
+      'sku' => 'SKU',
+      'barcode' => 'Barcode',
+      'brand' => 'Brand',
+      'subcategory' => 'Subcategory',
+      'primary_system' => 'Primary System',
+      'age_cohort' => 'Age Cohort',
+      'target_demographic' => 'Target Demographic',
+      'dosage_form' => 'Dosage Form',
+      'cost_price' => 'Cost Price',
+      'retail_price' => 'Retail Price',
+      'sale_price' => 'Sale Price',
+      'price' => 'Price',
+      'slug' => 'Slug',
+      'online_stock' => 'Online Stock',
+      'low_stock_threshold' => 'Low Stock Threshold',
+      'enable_backorders' => 'Allow Backorders',
+      'is_featured' => 'Featured',
+      'is_best_seller' => 'Best Seller',
+      'tagline_en' => 'Tagline (EN)',
+      'tagline_ar' => 'Tagline (AR)',
+      'description_en' => 'Description (EN)',
+      'description_ar' => 'Description (AR)',
+      'usage_en' => 'Usage (EN)',
+      'usage_ar' => 'Usage (AR)',
+      'benefits_en' => 'Benefits (EN)',
+      'benefits_ar' => 'Benefits (AR)',
+      'science_en' => 'Science (EN)',
+      'science_ar' => 'Science (AR)',
+      'clinical_mechanism' => 'Clinical Mechanism',
+      'contraindications' => 'Contraindications',
+      'warnings' => 'Warnings',
+      'ingredients' => 'Ingredients',
+      'ingredient_name_en' => 'Ingredient Name (EN)',
+      'ingredient_name_ar' => 'Ingredient Name (AR)',
+      'ingredient_dose' => 'Ingredient Dose',
+      'add_ingredient' => 'Add Ingredient',
+      'remove_ingredient' => 'Remove Ingredient',
+      'formula_details' => 'Formula Details',
+    ),
   ),
   'inventory' => 
   array (
@@ -163,6 +207,7 @@ return array (
     'prev_qty' => 'Previous Qty',
     'new_qty' => 'Updated Qty',
     'logged_user' => 'Authorized Staff',
+    'transfer_stock' => 'Transfer Stock',
   ),
   'orders' => 
   array (
@@ -246,6 +291,14 @@ return array (
     'password_help' => 'Reset / Change Customer Password (Optional)',
     'new_password' => 'New Password',
     'leave_blank_password' => 'Leave empty to preserve existing password',
+    'joined_date' => 'Joined',
+    'fields' => array(
+      'name' => 'Full Name',
+      'email' => 'Email',
+      'phone' => 'Phone',
+      'city' => 'City',
+      'total_spent' => 'Total Spent',
+    ),
   ),
   'categories' => 
   array (
@@ -559,5 +612,10 @@ return array (
     'showing' => 'Showing latest operational events',
     'browser_setup' => 'Browser Setup',
     'browser_setup_title' => 'Notification & Browser Settings',
+    'test_push' => 'Test Notification',
   ),
+
+  'confirm_action' => 'Confirm Action',
+  'edit' => 'Edit',
+  'unauthorized_access' => 'You are not authorised to access this page',
 );
