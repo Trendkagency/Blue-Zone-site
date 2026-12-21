@@ -1700,8 +1700,23 @@
         <!-- Tab: Typography & Fonts (Live Interactive System Control) -->
         <div id="tab-typography" data-tab-content="admin-settings" style="display: none;">
             @php
-                $availableFonts = \App\Services\TypographyService::getAvailableFonts();
-                $activeConfig = \App\Services\TypographyService::getActiveConfig();
+                try {
+                    $availableFonts = \App\Services\TypographyService::getAvailableFonts();
+                    $activeConfig = \App\Services\TypographyService::getActiveConfig();
+                } catch (\Throwable $e) {
+                    \Illuminate\Support\Facades\Log::warning('Admin settings: typography configuration failed to load.', [
+                        'error' => $e->getMessage(),
+                    ]);
+                    $availableFonts = [];
+                    $activeConfig = [
+                        'font_family' => 'Mont Blanc',
+                        'font_heading_family' => 'Mont Blanc',
+                        'font_size_base' => '16px',
+                        'font_weight_headings' => '700',
+                        'font_weight_body' => '400',
+                        'font_letter_spacing' => 'normal',
+                    ];
+                }
             @endphp
 
             <!-- Hidden inputs synchronized for main settings form submission -->

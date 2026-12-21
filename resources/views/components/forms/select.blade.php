@@ -11,6 +11,12 @@
     'infoType' => 'info',
 ])
 
+@php
+    if (is_array($selected) || is_object($selected)) {
+        $selected = null;
+    }
+@endphp
+
 <div class="form-group">
     @if($label)
         <label for="{{ $name }}" class="form-label">

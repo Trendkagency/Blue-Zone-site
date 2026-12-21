@@ -55,10 +55,10 @@ class SettingController extends Controller
             'settings' => $settings,
             'landingSectionsOrder' => $landingSectionsOrder,
             'landingSectionsMeta' => SettingViewModel::landingSections(),
-            'invoiceTemplate' => \App\Services\InvoiceTemplateService::getTemplate(),
-            'invoicePreviewOrder' => \App\Services\InvoiceTemplateService::getPreviewOrder(),
-            'purchaseInvoiceTemplate' => \App\Services\InvoiceTemplateService::getPurchaseTemplate(),
-            'purchasePreviewInvoice' => \App\Services\InvoiceTemplateService::getPreviewPurchaseInvoice(),
+            'invoiceTemplate' => $this->safeResolve('invoice template', fn () => \App\Services\InvoiceTemplateService::getTemplate(), []),
+            'invoicePreviewOrder' => $this->safeResolve('invoice preview order', fn () => \App\Services\InvoiceTemplateService::getPreviewOrder(), []),
+            'purchaseInvoiceTemplate' => $this->safeResolve('purchase invoice template', fn () => \App\Services\InvoiceTemplateService::getPurchaseTemplate(), []),
+            'purchasePreviewInvoice' => $this->safeResolve('purchase invoice preview', fn () => \App\Services\InvoiceTemplateService::getPreviewPurchaseInvoice(), []),
         ]);
     }
 
@@ -791,6 +791,29 @@ class SettingController extends Controller
             'invoice' => $previewInvoice,
             'siteInfo' => $siteInfo,
         ]);
+    }
+
+    /**
+     * Settings is the one page that must always open: a broken template row or a
+     * half-migrated schema should degrade to defaults and leave a log line, never a 500.
+     *
+     * @template T
+     *
+     * @param  callable():T  $resolver
+     * @param  T  $fallback
+     * @return T
+     */
+    private function safeResolve(string $label, callable $resolver, mixed $fallback): mixed
+    {
+        try {
+            return $resolver();
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning("Admin settings: could not load {$label}; falling back to defaults.", [
+                'error' => $e->getMessage(),
+            ]);
+
+            return $fallback;
+        }
     }
 }
 

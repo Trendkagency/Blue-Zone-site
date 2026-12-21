@@ -14,6 +14,13 @@
 
 @php
     $inputId = $attributes->get('id', $name);
+
+    // A setting saved once as JSON comes back as an array; echoing it into a text
+    // input used to raise "htmlspecialchars(): Argument #1 must be of type string"
+    // and take the whole settings page down. Show the JSON instead of crashing.
+    if (is_array($value) || is_object($value)) {
+        $value = json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    }
     $isNumeric = ($type === 'number');
     $step = $attributes->get('step', '1');
     $allowDecimal = ($step !== '1' && $step !== 1);

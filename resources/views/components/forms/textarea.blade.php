@@ -11,6 +11,14 @@
     'infoType' => 'info',
 ])
 
+@php
+    // See forms/input: a JSON-typed setting arrives as an array and must not be
+    // concatenated into the textarea body.
+    if (is_array($value) || is_object($value)) {
+        $value = json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    }
+@endphp
+
 <div class="form-group">
     @if($label)
         <label for="{{ $name }}" class="form-label">
