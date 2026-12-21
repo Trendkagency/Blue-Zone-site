@@ -2037,10 +2037,10 @@ footer a.bz-footer-social-link.bz-micro:hover {
   border-radius: 1.5rem !important;
   padding: 1.5rem 1.75rem !important;
   margin-bottom: 1.5rem !important;
-  box-shadow: 0 10px 25px -5px rgba(3, 24, 39, 0.15) !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  background: linear-gradient(135deg, #031827 0%, #062B49 45%, #0A4F78 100%) !important;
-  color: #FFFFFF !important;
+  box-shadow: 0 10px 25px -8px rgba(3, 24, 39, 0.14) !important;
+  border: 1px solid rgba(10, 79, 120, 0.16) !important;
+  background: linear-gradient(135deg, #F4F9FD 0%, #E4F0F9 45%, #D7E8F6 100%) !important;
+  color: #062B49 !important;
 }
 
 .dark .bz-hero-banner {
@@ -2119,16 +2119,22 @@ footer a.bz-footer-social-link.bz-micro:hover {
 }
 
 .bz-hero-chip {
-  background: rgba(0, 0, 0, 0.35) !important;
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  background: rgba(255, 255, 255, 0.75) !important;
+  border: 1px solid rgba(10, 79, 120, 0.18) !important;
   border-radius: 0.75rem !important;
   padding: 0.4rem 0.85rem !important;
   font-size: 0.75rem !important;
-  color: #FFFFFF !important;
+  color: #062B49 !important;
   display: inline-flex !important;
   align-items: center !important;
   gap: 0.5rem !important;
   backdrop-filter: blur(6px) !important;
+}
+
+.dark .bz-hero-chip {
+  background: rgba(0, 0, 0, 0.35) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #FFFFFF !important;
 }
 
 .bz-progress-track {
@@ -3109,3 +3115,118 @@ html.dark .bz-live-search .bz-live-search-spinner,
 }
 
 /* ===================== END BZ-OS admin shell block ===================== */
+
+/* QA item 47: the action cluster follows the same start edge as the tables,
+   so wrapped rows read right in RTL and left in LTR. */
+.page-header-actions {
+  justify-content: flex-start !important;
+}
+
+
+/* ==========================================================================
+   BZ-OS HERO COMMAND BANNER — light-mode theme (QA item 28 follow-up)
+   The banner was hard-coded dark in both themes. In light mode it now follows
+   the theme: light brand gradient, navy text, tinted chips. Dark mode is
+   unchanged. Scope is the banner and its inner utilities only.
+   ========================================================================== */
+/* Headings and plain white text */
+html:not(.dark) .bz-hero-banner h1,
+html:not(.dark) .bz-hero-banner h2,
+html:not(.dark) .bz-hero-banner h3,
+html:not(.dark) .bz-hero-banner h4,
+html:not(.dark) .bz-hero-banner .text-white,
+html:not(.dark) .bz-hero-banner .text-white\/90,
+html:not(.dark) .bz-hero-banner .text-white\/80 {
+  color: #062B49 !important;
+}
+
+/* Accent text tones that only read on a dark background */
+html:not(.dark) .bz-hero-banner .text-cyan-300,
+html:not(.dark) .bz-hero-banner .text-cyan-200,
+html:not(.dark) .bz-hero-banner .text-cyan-100\/90 {
+  color: #0B6E8C !important;
+}
+
+html:not(.dark) .bz-hero-banner .text-emerald-300,
+html:not(.dark) .bz-hero-banner .text-emerald-200 {
+  color: #15803D !important;
+}
+
+html:not(.dark) .bz-hero-banner .text-amber-300,
+html:not(.dark) .bz-hero-banner .text-amber-200 {
+  color: #B45309 !important;
+}
+
+html:not(.dark) .bz-hero-banner .text-purple-300,
+html:not(.dark) .bz-hero-banner .text-purple-200 {
+  color: #7E22CE !important;
+}
+
+html:not(.dark) .bz-hero-banner .text-blue-300,
+html:not(.dark) .bz-hero-banner .text-blue-200 {
+  color: #1D4ED8 !important;
+}
+
+/* Glass surfaces and hairlines */
+html:not(.dark) .bz-hero-banner .bg-white\/10,
+html:not(.dark) .bz-hero-banner .bg-white\/15 {
+  background-color: rgba(10, 79, 120, 0.07) !important;
+}
+
+html:not(.dark) .bz-hero-banner .border-white\/20,
+html:not(.dark) .bz-hero-banner .border-white\/15 {
+  border-color: rgba(10, 79, 120, 0.16) !important;
+}
+
+/* Tinted status chips */
+html:not(.dark) .bz-hero-banner .bg-amber-400\/20 {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+}
+
+html:not(.dark) .bz-hero-banner .border-amber-300\/30 {
+  border-color: rgba(180, 83, 9, 0.30) !important;
+}
+
+html:not(.dark) .bz-hero-banner .bg-emerald-400\/20 {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+}
+
+html:not(.dark) .bz-hero-banner .border-emerald-300\/30 {
+  border-color: rgba(4, 120, 87, 0.30) !important;
+}
+
+html:not(.dark) .bz-hero-banner .bg-cyan-400\/20,
+html:not(.dark) .bz-hero-banner .bg-cyan-400\/25 {
+  background-color: rgba(42, 143, 194, 0.16) !important;
+}
+
+html:not(.dark) .bz-hero-banner .border-cyan-300\/30,
+html:not(.dark) .bz-hero-banner .border-cyan-300\/40 {
+  border-color: rgba(11, 110, 140, 0.30) !important;
+}
+
+html:not(.dark) .bz-hero-banner .bg-purple-400\/20 {
+  background-color: rgba(126, 34, 206, 0.14) !important;
+}
+
+html:not(.dark) .bz-hero-banner .border-purple-300\/30 {
+  border-color: rgba(126, 34, 206, 0.30) !important;
+}
+
+html:not(.dark) .bz-hero-banner .bg-blue-400\/20 {
+  background-color: rgba(29, 78, 216, 0.14) !important;
+}
+
+html:not(.dark) .bz-hero-banner .border-blue-300\/30 {
+  border-color: rgba(29, 78, 216, 0.30) !important;
+}
+
+/* Filled buttons inside the banner keep white labels */
+html:not(.dark) .bz-hero-banner .btn,
+html:not(.dark) .bz-hero-banner button,
+html:not(.dark) .bz-hero-banner .bz-hero-btn-primary,
+html:not(.dark) .bz-hero-banner .bz-hero-btn-accent {
+  color: #FFFFFF !important;
+}
+
+/* ===================== END BZ-OS hero banner block ===================== */
