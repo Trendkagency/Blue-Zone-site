@@ -29,6 +29,7 @@ use App\Http\Controllers\Admin\Finance\FinanceDashboardController;
 use App\Http\Controllers\Admin\Finance\CogsProfitabilityController;
 use App\Http\Controllers\Admin\Finance\InventoryReportController;
 use App\Http\Controllers\Admin\Finance\AccountsReceivableStatementController;
+use App\Http\Controllers\Admin\Finance\AccountsPayableStatementController;
 use App\Http\Controllers\Admin\Finance\SalesInvoiceController;
 use App\Http\Controllers\Admin\Finance\PurchaseInvoiceController;
 use App\Http\Controllers\Admin\Finance\CustomerPaymentController;
@@ -967,6 +968,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
             // 1.d Accounts Receivable & Customer Statement Report
             Route::get('/ar-statement', [AccountsReceivableStatementController::class, 'index'])->name('ar-statement');
             Route::get('/ar-statement/export', [AccountsReceivableStatementController::class, 'export'])->name('ar-statement.export');
+
+            // 1.e Accounts Payable & Supplier Statement Report
+            Route::get('/ap-statement', [AccountsPayableStatementController::class, 'index'])->name('ap-statement');
+            Route::get('/ap-statement/export', [AccountsPayableStatementController::class, 'export'])->name('ap-statement.export');
 
             // 2. Sales Invoices
             Route::prefix('sales-invoices')->name('sales-invoices.')->group(function () {

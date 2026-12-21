@@ -589,6 +589,15 @@
                                 <span>{{ app()->getLocale() === 'ar' ? 'كشف حساب العملاء (AR)' : 'AR & Customer Statement' }}</span>
                             </a>
 
+                            <!-- 1.e Accounts Payable & Supplier Statement -->
+                            @if(Route::has('admin.finance.ap-statement'))
+                                <a href="{{ route('admin.finance.ap-statement') }}"
+                                    class="sidebar-sublink {{ request()->routeIs('admin.finance.ap-statement*') ? 'active' : '' }}">
+                                    <i class="fa-solid fa-file-invoice text-xs text-amber-400"></i>
+                                    <span>{{ app()->getLocale() === 'ar' ? 'كشف حساب الموردين (AP)' : 'AP & Supplier Statement' }}</span>
+                                </a>
+                            @endif
+
                             <!-- 2. Sales Invoices -->
                             <a href="{{ route('admin.finance.sales-invoices.index') }}"
                                 class="sidebar-sublink {{ request()->routeIs('admin.finance.sales-invoices.*') ? 'active' : '' }}">
