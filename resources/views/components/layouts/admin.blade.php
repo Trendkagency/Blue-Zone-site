@@ -873,9 +873,10 @@
                 <div class="header-left">
                     <!-- Sidebar Collapse/Expand & Off-Canvas Toggle Button -->
                     <button type="button" class="btn btn-ghost btn-icon cursor-pointer admin-sidebar-toggle"
-                        onclick="toggleAdminSidebar()" 
-                        title="{{ app()->getLocale() === 'ar' ? 'طي / توسيع القائمة الجانبية' : 'Toggle Sidebar' }}" 
-                        aria-label="{{ app()->getLocale() === 'ar' ? 'طي / توسيع القائمة الجانبية' : 'Toggle Sidebar' }}">
+                        onclick="toggleAdminSidebar()"
+                        title="{{ app()->getLocale() === 'ar' ? 'طي / توسيع القائمة الجانبية' : 'Toggle Sidebar' }}"
+                        aria-label="{{ app()->getLocale() === 'ar' ? 'طي / توسيع القائمة الجانبية' : 'Toggle Sidebar' }}"
+                        aria-controls="adminSidebar" aria-expanded="false">
                         <i class="fa-solid fa-bars-staggered text-lg"></i>
                     </button>
 
@@ -951,7 +952,9 @@
                             title="{{ __('admin.notifications.title') ?? 'Notifications' }}">
                             <i class="fa-regular fa-bell text-lg"></i>
                             <span id="adminNotificationBadge"
-                                class="admin-notification-badge {{ $adminUnreadCount > 0 ? '' : 'hidden' }}">
+                                class="admin-notification-badge {{ $adminUnreadCount > 0 ? '' : 'hidden' }}"
+                                aria-hidden="true"
+                                title="{{ $adminUnreadCount > 99 ? '99+' : $adminUnreadCount }}">
                                 {{ $adminUnreadCount > 99 ? '99+' : $adminUnreadCount }}
                             </span>
                         </button>
@@ -1085,6 +1088,12 @@
                             }
                         }
 
+                        // QA item 29: the header shows the first name only, the full
+                        // name stays in the dropdown and in the title attribute.
+                        $firstName = $authUser && trim((string) $authUser->name) !== ''
+                            ? \Illuminate\Support\Str::of($authUser->name)->squish()->explode(' ')->first()
+                            : 'Admin';
+
                         $initials = $authUser ? strtoupper(substr(trim($authUser->name), 0, 2)) : 'AD';
                         $avatarUrl = $authUser ? $authUser->avatar_url : null;
                     @endphp
@@ -1110,11 +1119,11 @@
                                     </div>
                                 @endif
                             </div>
-                            <div class="admin-profile-meta hidden sm:flex flex-col text-start"
-                                style="display: flex; flex-direction: column; justify-content: center; text-align: start; line-height: normal;">
+                            <div class="admin-profile-meta flex flex-col text-start"
+                                style="flex-direction: column; justify-content: center; text-align: start; line-height: normal;">
                                 <span class="text-sm font-bold text-slate-800 dark:text-white"
-                                    style="line-height: 1.2;">
-                                    <bdi>{{ $userName }}</bdi>
+                                    style="line-height: 1.2;" title="{{ $userName }}">
+                                    <bdi>{{ $firstName }}</bdi>
                                 </span>
                                 <span style="font-size: 0.7rem; color: var(--color-text-muted); line-height: 1.1;">
                                     {{ $userRole }}
@@ -1392,6 +1401,7 @@
                             document.body.style.overflow = '';
                         }
                     }
+                    bzSyncSidebarAria();
                 }
             } else {
                 // Desktop Collapse / Expand
@@ -1403,6 +1413,65 @@
                 }
             }
         }
+
+        /* Drawer accessibility: aria-expanded on the toggles, aria-hidden on the
+           closed drawer, Escape to close, and closing after a menu link is
+           followed (QA item 28: the toggle had no state and the drawer stayed
+           open behind the new page). */
+        function bzSyncSidebarAria() {
+            const sidebar = document.getElementById('adminSidebar');
+            const isMobile = window.innerWidth < 1024;
+            const isOpen = !!(sidebar && sidebar.classList.contains('is-open'));
+            document.querySelectorAll('.admin-sidebar-toggle').forEach(function (btn) {
+                btn.setAttribute('aria-expanded', (isMobile && isOpen) ? 'true' : 'false');
+            });
+            if (sidebar) {
+                sidebar.setAttribute('aria-hidden', (isMobile && !isOpen) ? 'true' : 'false');
+            }
+        }
+
+        /* Mobile dropdowns are position:fixed, so their offset is measured from
+           the real header bottom (works with the impersonation banner too). */
+        function bzPositionMobileDropdown(dropdown) {
+            if (!dropdown) return;
+            if (window.innerWidth >= 640) {
+                dropdown.style.top = '';
+                return;
+            }
+            const header = document.querySelector('.admin-header');
+            if (!header) return;
+            const rect = header.getBoundingClientRect();
+            dropdown.style.top = Math.max(8, Math.round(rect.bottom) + 6) + 'px';
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key !== 'Escape') return;
+            const sidebar = document.getElementById('adminSidebar');
+            if (sidebar && sidebar.classList.contains('is-open')) {
+                toggleAdminSidebar();
+            }
+        });
+
+        document.addEventListener('click', function (event) {
+            const sidebar = document.getElementById('adminSidebar');
+            if (!sidebar || !sidebar.classList.contains('is-open') || window.innerWidth >= 1024) return;
+            if (event.target.closest('#adminSidebar a')) {
+                toggleAdminSidebar();
+            }
+        });
+
+        window.addEventListener('resize', bzSyncSidebarAria);
+
+        /* The sticky header keeps its own paint layer; nudge it once after a
+           theme switch so the new light/dark colour is painted immediately. */
+        window.addEventListener('themechanged', function () {
+            const header = document.querySelector('.admin-header');
+            if (!header) return;
+            header.style.opacity = '0.999';
+            requestAnimationFrame(function () { header.style.opacity = ''; });
+        });
+
+        document.addEventListener('DOMContentLoaded', function () { bzSyncSidebarAria(); });
 
         // Restore desktop collapsed state on DOMContentLoaded
         document.addEventListener('DOMContentLoaded', function() {
@@ -1433,6 +1502,7 @@
             if (dropdown) {
                 const isShown = dropdown.classList.toggle('show');
                 dropdown.style.display = isShown ? 'block' : 'none';
+                if (isShown) bzPositionMobileDropdown(dropdown);
                 if (toggleBtn) {
                     toggleBtn.setAttribute('aria-expanded', isShown ? 'true' : 'false');
                 }
@@ -1462,6 +1532,7 @@
             if (notifDropdown) {
                 const isShown = notifDropdown.classList.toggle('show');
                 notifDropdown.style.display = isShown ? 'block' : 'none';
+                if (isShown) bzPositionMobileDropdown(notifDropdown);
             }
         }
 
