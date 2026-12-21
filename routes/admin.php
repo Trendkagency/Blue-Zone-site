@@ -921,6 +921,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('/', [QcInspectionController::class, 'store'])->middleware('permission:qc.create')->name('store');
             Route::get('/{qcInspection}', [QcInspectionController::class, 'show'])->middleware('permission:qc.view')->name('show');
             Route::post('/{qcInspection}/verify', [QcInspectionController::class, 'verify'])->middleware('permission:qc.verify')->name('verify');
+            Route::post('/{qcInspection}/coa', [QcInspectionController::class, 'uploadCoa'])->middleware('permission:qc.create')->name('coa.upload');
             Route::get('/{qcInspection}/coa', [QcInspectionController::class, 'downloadCoa'])->middleware('permission:qc.view')->name('coa.download');
         });
 

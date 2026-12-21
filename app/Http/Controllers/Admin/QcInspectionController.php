@@ -12,8 +12,10 @@ use App\Services\RawMaterial\RawMaterialManager;
 use DomainException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Throwable;
 
 class QcInspectionController extends Controller
 {
@@ -37,16 +39,26 @@ class QcInspectionController extends Controller
             $query->where('verdict', $verdict);
         }
 
+        if ($request->query('verification') === 'pending') {
+            $query->whereNull('verified_at');
+        } elseif ($request->query('verification') === 'verified') {
+            $query->whereNotNull('verified_at');
+        }
+
         $perPage = min(100, max(10, (int) $request->query('per_page', 15)));
         $inspections = $query->orderBy('created_at', 'desc')->paginate($perPage)->withQueryString();
 
         $verdicts = QcVerdict::cases();
 
         $kpis = [
-            'total_inspections' => $inspections->total(),
-            'passed' => QcInspection::where('verdict', QcVerdict::Passed)->count(),
+            'total_inspections' => QcInspection::count(),
+            'passed' => QcInspection::whereNotNull('verified_at')
+                ->whereIn('verdict', [QcVerdict::Passed, QcVerdict::ConditionalPass])
+                ->count(),
             'pending' => QcInspection::whereNull('verified_at')->count(),
-            'failed' => QcInspection::where('verdict', QcVerdict::Failed)->count(),
+            'failed' => QcInspection::whereNotNull('verified_at')
+                ->where('verdict', QcVerdict::Failed)
+                ->count(),
         ];
 
         return view('admin.supply_chain.qc.index', compact('inspections', 'verdicts', 'kpis'));
@@ -77,27 +89,55 @@ class QcInspectionController extends Controller
         $this->authorize('create', QcInspection::class);
 
         $data = $request->validated();
-        $paramsData = $data['parameters'];
-        unset($data['parameters']);
+        $parameters = $data['parameters'] ?? [];
 
-        $data['inspector_id'] = auth()->id();
-        $data['tested_at'] = now();
-        $data['inspection_code'] = QcInspection::generateInspectionCode();
+        unset($data['parameters'], $data['inspection_date'], $data['coa_file']);
 
-        $inspection = QcInspection::create($data);
+        $data['inspector_id'] = $request->user()->id;
+        $data['tested_at'] = $request->date('inspection_date') ?? now();
 
-        foreach ($paramsData as $param) {
-            $inspection->parameters()->create($param);
+        if (($data['verdict'] ?? null) !== QcVerdict::ConditionalPass->value) {
+            $data['waiver_reason'] = null;
+            $data['waiver_expires_at'] = null;
+        }
+
+        try {
+            $inspection = DB::transaction(function () use ($data, $parameters) {
+                $data['inspection_code'] = QcInspection::generateInspectionCode();
+                $inspection = QcInspection::create($data);
+
+                foreach ($parameters as $parameter) {
+                    $inspection->parameters()->create([
+                        'parameter_name' => $parameter['parameter_name'],
+                        'test_method' => $parameter['test_method'] ?? null,
+                        'specification' => $parameter['specification'],
+                        'result_value' => $parameter['result_value'],
+                        'status' => $parameter['status'],
+                    ]);
+                }
+
+                return $inspection;
+            });
+        } catch (Throwable $e) {
+            report($e);
+
+            return back()->withInput()->with('error', __('qc.errors.create_failed'));
         }
 
         if ($request->hasFile('coa_file')) {
-            $inspection->addMediaFromRequest('coa_file')->toMediaCollection('coa_documents');
+            try {
+                $inspection->addMediaFromRequest('coa_file')->toMediaCollection('coa_documents');
+            } catch (Throwable $e) {
+                report($e);
+
+                return redirect()->route('admin.qc.show', $inspection)
+                    ->with('success', __('qc.messages.created'))
+                    ->with('warning', __('qc.errors.coa_upload_failed'));
+            }
         }
 
-        return redirect()->route('admin.qc-inspections.show', $inspection)
-            ->with('success', __('qc.messages.created', [
-                'default' => 'QC Inspection logged successfully. Awaiting second-tier verification.',
-            ]));
+        return redirect()->route('admin.qc.show', $inspection)
+            ->with('success', __('qc.messages.created'));
     }
 
     public function show(QcInspection $qcInspection): View
@@ -109,31 +149,75 @@ class QcInspectionController extends Controller
     }
 
     /**
-     * Dual-signoff verification action: Must be performed by a different user than the inspector.
+     * Dual-signoff verification action: must be performed by a different user
+     * than the inspector, and only on an inspection that carries a real verdict.
      */
     public function verify(Request $request, QcInspection $qcInspection): RedirectResponse
     {
         $this->authorize('verify', $qcInspection);
-        $user = auth()->user();
+        $user = $request->user();
 
-        if ($qcInspection->inspector_id === $user->id) {
-            throw new DomainException(__('qc.errors.self_verification_prohibited', [
-                'default' => 'Separation of duties violation: An inspector cannot verify their own inspection.',
-            ]));
+        if ($qcInspection->verified_at) {
+            return back()->with('error', __('qc.errors.already_verified'));
+        }
+
+        if ($qcInspection->verdict === QcVerdict::Pending) {
+            return back()->with('error', __('qc.errors.cannot_verify_pending'));
+        }
+
+        if ($qcInspection->verdict === QcVerdict::ConditionalPass
+            && (! $qcInspection->waiver_reason || ! $qcInspection->waiver_expires_at)) {
+            return back()->with('error', __('qc.errors.waiver_incomplete'));
         }
 
         $rawManager = RawMaterialManager::getInstance();
         $batch = $qcInspection->batch;
 
-        if (in_array($qcInspection->verdict, [QcVerdict::Passed, QcVerdict::ConditionalPass], true)) {
-            $rawManager->releaseQuarantine($batch, $qcInspection, $user);
-            $msg = __('qc.messages.approved', ['default' => 'Inspection verified and batch successfully released from quarantine into approved stock.']);
-        } else {
-            $rawManager->rejectBatch($batch, $qcInspection, $user, $qcInspection->notes ?? 'Quality parameters failed.');
-            $msg = __('qc.messages.rejected', ['default' => 'Inspection verified and batch permanently locked as REJECTED.']);
+        if (! $batch) {
+            return back()->with('error', __('qc.errors.batch_missing'));
         }
 
-        return back()->with('success', $msg);
+        try {
+            if (in_array($qcInspection->verdict, [QcVerdict::Passed, QcVerdict::ConditionalPass], true)) {
+                $rawManager->releaseQuarantine($batch, $qcInspection, $user);
+                $message = __('qc.messages.approved');
+            } else {
+                $rawManager->rejectBatch($batch, $qcInspection, $user, $qcInspection->notes ?? 'Quality parameters failed.');
+                $message = __('qc.messages.rejected');
+            }
+        } catch (DomainException $e) {
+            return back()->with('error', $e->getMessage());
+        }
+
+        return back()->with('success', $message);
+    }
+
+    /**
+     * Attach or replace the manufacturer COA after the inspection was logged.
+     */
+    public function uploadCoa(Request $request, QcInspection $qcInspection): RedirectResponse
+    {
+        $this->authorize('view', $qcInspection);
+
+        $request->validate([
+            'coa_file' => ['required', 'file', 'mimes:pdf', 'max:10240'],
+        ], [
+            'coa_file.required' => __('qc.errors.coa_required'),
+            'coa_file.mimes' => __('qc.errors.coa_must_be_pdf'),
+            'coa_file.max' => __('qc.errors.coa_too_large'),
+        ], [
+            'coa_file' => __('qc.fields.coa_file'),
+        ]);
+
+        try {
+            $qcInspection->addMediaFromRequest('coa_file')->toMediaCollection('coa_documents');
+        } catch (Throwable $e) {
+            report($e);
+
+            return back()->with('error', __('qc.errors.coa_upload_failed'));
+        }
+
+        return back()->with('success', __('qc.messages.coa_uploaded'));
     }
 
     public function downloadCoa(QcInspection $qcInspection): BinaryFileResponse
@@ -142,7 +226,7 @@ class QcInspectionController extends Controller
         $media = $qcInspection->getFirstMedia('coa_documents');
 
         if (! $media) {
-            abort(404, 'COA document not found.');
+            abort(404, __('qc.errors.coa_missing'));
         }
 
         return response()->download($media->getPath(), $media->file_name);

@@ -80,7 +80,7 @@
                         <tr>
                             <td class="font-mono font-bold text-sky-600">
                                 <a href="{{ route('admin.qc.show', $qc) }}" class="hover:underline">
-                                    {{ $qc->inspection_number }}
+                                    {{ $qc->inspection_code }}
                                 </a>
                             </td>
                             <td class="font-mono text-purple-600 font-bold">

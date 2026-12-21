@@ -108,7 +108,7 @@
                         <tr>
                             <td class="font-mono font-bold text-sky-600 dark:text-sky-400">
                                 <a href="{{ route('admin.qc.show', $qc) }}" class="hover:underline">
-                                    {{ $qc->inspection_number }}
+                                    {{ $qc->inspection_code }}
                                 </a>
                             </td>
                             <td class="font-mono text-xs">
@@ -123,7 +123,7 @@
                                 <span class="text-[11px] text-gray-500 font-mono">{{ $qc->batch?->rawMaterial?->sku }}</span>
                             </td>
                             <td class="font-mono text-xs">
-                                {{ $qc->inspection_date?->format('Y-m-d') }}
+                                {{ $qc->tested_at?->format('Y-m-d') }}
                             </td>
                             <td class="text-xs">{{ $qc->inspector?->name ?? 'Inspector' }}</td>
                             <td class="text-xs">

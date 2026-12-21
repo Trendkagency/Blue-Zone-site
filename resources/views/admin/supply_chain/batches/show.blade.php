@@ -239,7 +239,7 @@
                     </div>
                     <div class="flex justify-between">
                         <span class="text-gray-500">{{ app()->getLocale() === 'ar' ? 'رقم الفحص' : 'Inspection #' }}:</span>
-                        <a href="{{ route('admin.qc.show', $qc) }}" class="font-mono text-sky-600 hover:underline font-bold">{{ $qc->inspection_number }}</a>
+                        <a href="{{ route('admin.qc.show', $qc) }}" class="font-mono text-sky-600 hover:underline font-bold">{{ $qc->inspection_code }}</a>
                     </div>
                     <div class="flex justify-between">
                         <span class="text-gray-500">{{ app()->getLocale() === 'ar' ? 'الفاحص' : 'Inspector' }}:</span>

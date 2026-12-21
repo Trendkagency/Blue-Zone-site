@@ -1,7 +1,7 @@
 <x-layouts.admin 
-    :pageTitle="__('qc.inspection_number') . ': ' . $qcInspection->inspection_number" 
+    :pageTitle="__('qc.inspection_number') . ': ' . $qcInspection->inspection_code" 
     :pageSubtitle="__('batches.batch_number') . ': ' . $qcInspection->batch?->batch_number . ' | ' . $qcInspection->batch?->rawMaterial?->name"
-    :breadcrumbs="[__('qc.title') => route('admin.qc.index'), $qcInspection->inspection_number => '#']"
+    :breadcrumbs="[__('qc.title') => route('admin.qc.index'), $qcInspection->inspection_code => '#']"
 >
     <x-slot name="actions">
         <div class="flex items-center gap-2 flex-wrap">
@@ -9,14 +9,21 @@
                 <i class="fa-solid fa-arrow-left rtl:rotate-180"></i>
                 <span>{{ app()->getLocale() === 'ar' ? 'العودة لقائمة الفحوصات' : 'Back to QC' }}</span>
             </a>
-            @if($qcInspection->batch_id)
-                <a href="{{ route('admin.batches.show', $qcInspection->batch_id) }}" class="btn btn-secondary font-bold text-xs shadow-sm inline-flex items-center gap-1.5 px-3 py-2">
+            @if($qcInspection->raw_material_batch_id)
+                <a href="{{ route('admin.batches.show', $qcInspection->raw_material_batch_id) }}" class="btn btn-secondary font-bold text-xs shadow-sm inline-flex items-center gap-1.5 px-3 py-2">
                     <i class="fa-solid fa-boxes-stacked text-sky-500"></i>
                     <span>{{ app()->getLocale() === 'ar' ? 'عرض تشغيلة المادة' : 'View Batch' }}</span>
                 </a>
             @endif
         </div>
     </x-slot>
+    @if(session('error'))
+        <div class="card p-4 mb-4 border border-rose-200 dark:border-rose-900/50 bg-rose-50/70 dark:bg-rose-950/20 flex items-start gap-3">
+            <i class="fa-solid fa-triangle-exclamation text-rose-500 mt-0.5"></i>
+            <p class="text-xs font-bold text-rose-700 dark:text-rose-200">{{ session('error') }}</p>
+        </div>
+    @endif
+
     <!-- Dual Sign-off & Disposition Ribbon -->
     <div class="card p-5 mb-6 border shadow-sm {{ $qcInspection->verified_at ? 'border-emerald-200 dark:border-emerald-900/40 bg-emerald-50/40 dark:bg-emerald-950/20' : 'border-amber-200 dark:border-amber-900/40 bg-amber-50/40 dark:bg-amber-950/20' }}">
         <div class="flex items-center justify-between flex-wrap gap-4">
@@ -26,7 +33,7 @@
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <h4 class="text-base font-black text-slate-800 dark:text-white font-mono">{{ $qcInspection->inspection_number }}</h4>
+                        <h4 class="text-base font-black text-slate-800 dark:text-white font-mono">{{ $qcInspection->inspection_code }}</h4>
                         <span class="badge {{ $qcInspection->verdict->badgeClass() }} text-xs">
                             {{ $qcInspection->verdict->label() }}
                         </span>
@@ -45,7 +52,7 @@
                     <span class="font-bold text-slate-800 dark:text-white flex items-center justify-center gap-1">
                         <i class="fa-solid fa-user-pen text-sky-500"></i> {{ $qcInspection->inspector?->name }}
                     </span>
-                    <span class="text-[10px] text-gray-400 block font-mono">{{ $qcInspection->inspection_date?->format('Y-m-d') }}</span>
+                    <span class="text-[10px] text-gray-400 block font-mono">{{ $qcInspection->tested_at?->format('Y-m-d') }}</span>
                 </div>
 
                 <!-- Verifier Box -->
@@ -57,11 +64,13 @@
                         </span>
                         <span class="text-[10px] text-emerald-500 block font-mono">{{ $qcInspection->verified_at->format('Y-m-d H:i') }}</span>
                     @else
-                        @if(auth()->id() !== $qcInspection->inspector_id)
+                        @if($qcInspection->verdict === \App\Enums\QcVerdict::Pending)
+                            <span class="text-amber-500 font-bold block text-[11px]">{{ __('qc.errors.cannot_verify_pending') }}</span>
+                        @elseif(auth()->id() !== $qcInspection->inspector_id)
                             <form method="POST" action="{{ route('admin.qc.verify', $qcInspection) }}">
                                 @csrf
                                 <button type="submit" class="btn btn-primary btn-xs w-full font-bold">
-                                    <i class="fa-solid fa-stamp mr-1 ml-1"></i> {{ __('qc.verify_and_release') }}
+                                    <i class="fa-solid fa-stamp mr-1 ml-1"></i> {{ __('qc.actions.verify_release') }}
                                 </button>
                             </form>
                         @else
@@ -111,7 +120,7 @@
             <h4 class="text-xs font-black uppercase text-gray-500 tracking-wider border-b border-gray-100 dark:border-gray-800 pb-2">
                 {{ app()->getLocale() === 'ar' ? 'شهادة التحليل الرسمية COA' : 'Manufacturer Certificate of Analysis' }}
             </h4>
-            @php $coaMedia = $qcInspection->getFirstMedia('coa_document'); @endphp
+            @php $coaMedia = $qcInspection->getFirstMedia('coa_documents'); @endphp
             @if($coaMedia)
                 <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-gray-200 dark:border-gray-700 text-center space-y-2">
                     <i class="fa-solid fa-file-pdf text-4xl text-rose-500"></i>
@@ -124,8 +133,15 @@
                     </a>
                 </div>
             @else
-                <div class="text-center py-6 text-gray-400 text-xs">
-                    {{ app()->getLocale() === 'ar' ? 'لا توجد وثيقة COA مرفقة.' : 'No COA document uploaded.' }}
+                <div class="text-center py-4 text-gray-400 text-xs space-y-3">
+                    <p>{{ __('qc.no_coa') }}</p>
+                    <form method="POST" action="{{ route('admin.qc.coa.upload', $qcInspection) }}" enctype="multipart/form-data" class="space-y-2">
+                        @csrf
+                        <input type="file" name="coa_file" accept="application/pdf,.pdf" required class="form-control text-xs">
+                        <button type="submit" class="btn btn-secondary btn-sm font-bold text-xs inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-upload"></i> {{ __('qc.upload_coa') }}
+                        </button>
+                    </form>
                 </div>
             @endif
         </div>
@@ -139,7 +155,11 @@
                 <p>{{ $qcInspection->notes ?? (app()->getLocale() === 'ar' ? 'لا توجد ملاحظات إضافية مسجلة.' : 'All analytical parameters conform to release monograph.') }}</p>
                 @if($qcInspection->verdict === \App\Enums\QcVerdict::ConditionalPass)
                     <div class="p-2.5 rounded bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-[11px]">
-                        <strong>{{ app()->getLocale() === 'ar' ? 'إفراج مشروط:' : 'Conditional Waiver:' }}</strong> {{ app()->getLocale() === 'ar' ? 'صالح لمدة محددة تحت إشراف مدير الجودة.' : 'Released with temporary expiry-limited waiver under QA supervision.' }}
+                        <strong>{{ app()->getLocale() === 'ar' ? 'إفراج مشروط:' : 'Conditional Waiver:' }}</strong>
+                        {{ $qcInspection->waiver_reason ?? (app()->getLocale() === 'ar' ? 'صالح لمدة محددة تحت إشراف مدير الجودة.' : 'Released with temporary expiry-limited waiver under QA supervision.') }}
+                        @if($qcInspection->waiver_expires_at)
+                            <span class="block mt-1 font-mono">{{ __('qc.waiver_expiry') }}: {{ $qcInspection->waiver_expires_at->format('Y-m-d') }}</span>
+                        @endif
                     </div>
                 @endif
             </div>
@@ -174,7 +194,7 @@
                             <td class="font-mono">{{ $param->specification }}</td>
                             <td class="font-mono font-bold text-slate-800 dark:text-white">{{ $param->result_value }}</td>
                             <td style="text-align: center;">
-                                @if($param->is_passed)
+                                @if(strtolower((string) $param->status) === 'pass')
                                     <span class="badge badge-emerald text-[11px] font-bold">
                                         <i class="fa-solid fa-check mr-1 ml-1"></i> PASS
                                     </span>
