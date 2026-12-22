@@ -298,7 +298,7 @@ class ProductResource extends Resource
                     ->description(fn (Product $record) => $record->barcode)
                     ->searchable()
                     ->copyable()
-                    ->font('mono')
+                    ->fontFamily('mono')
                     ->size('sm'),
                 Tables\Columns\TextColumn::make('category.name_en')
                     ->label('Category')

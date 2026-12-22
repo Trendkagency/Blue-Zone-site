@@ -103,7 +103,7 @@ class InventoryItemResource extends Resource
                     ->weight('bold'),
                 Tables\Columns\TextColumn::make('product.sku')
                     ->label('SKU')
-                    ->font('mono')
+                    ->fontFamily('mono')
                     ->size('sm')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('location_name_en')
