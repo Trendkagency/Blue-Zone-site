@@ -204,6 +204,25 @@
         if (!activeBtn || !popoverEl) return;
 
         const rect = activeBtn.getBoundingClientRect();
+        // Inside a dialog that creates a containing block, fixed coordinates
+        // are measured from that ancestor rather than the viewport.
+        const hostEl = popoverEl.parentElement;
+        let originX = 0, originY = 0;
+        if (hostEl && hostEl !== document.body) {
+            const hcs = getComputedStyle(hostEl);
+            const creates =
+                (hcs.transform && hcs.transform !== 'none') ||
+                (hcs.filter && hcs.filter !== 'none') ||
+                (hcs.perspective && hcs.perspective !== 'none') ||
+                (hcs.backdropFilter && hcs.backdropFilter !== 'none') ||
+                (hcs.contain && /paint|layout|strict|content/.test(hcs.contain)) ||
+                (hcs.willChange && /transform|filter|perspective/.test(hcs.willChange));
+            if (creates) {
+                const hr = hostEl.getBoundingClientRect();
+                originX = hr.left + hostEl.clientLeft;
+                originY = hr.top + hostEl.clientTop;
+            }
+        }
         const popWidth = Math.min(290, window.innerWidth - 32);
         popoverEl.style.width = popWidth + 'px';
         const popHeight = popoverEl.offsetHeight || 110;
@@ -228,8 +247,8 @@
             isBottom = true;
         }
 
-        popoverEl.style.top = `${Math.round(top)}px`;
-        popoverEl.style.left = `${Math.round(left)}px`;
+        popoverEl.style.top = `${Math.round(top - originY)}px`;
+        popoverEl.style.left = `${Math.round(left - originX)}px`;
 
         // Position arrow pointing right at button center
         const arrowRelativeLeft = btnCenter - left - 4;
@@ -258,6 +277,14 @@
 
         const pop = getPopover();
         activeBtn = btn;
+
+        // An open <dialog> sits in the browser's top layer, above anything in
+        // <body>. Host the popover inside the dialog that owns the button, or
+        // it opens behind the modal and is never seen.
+        const host = btn.closest('dialog[open]') || document.body;
+        if (pop.parentElement !== host) {
+            host.appendChild(pop);
+        }
 
         const badge = pop.querySelector('#bzInfoBadge');
         const titleText = pop.querySelector('#bzInfoTitleText');

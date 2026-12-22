@@ -46,6 +46,40 @@
     }
   }
 
+  /**
+   * A modal <dialog> opened with showModal() lives in the browser's top layer,
+   * which paints above every body-level element no matter what z-index it has.
+   * A dropdown appended to <body> therefore opens *behind* the dialog: it is
+   * really there, but invisible and unclickable. Host the portal inside the
+   * open dialog when the select lives in one, so both share the same layer.
+   */
+  function topLayerHost(el) {
+    if (!el || !el.closest) return document.body;
+    return el.closest('dialog[open]') || document.body;
+  }
+
+  /**
+   * A fixed-position dropdown is placed in viewport coordinates, but if an
+   * ancestor creates a containing block (transform, filter, contain,
+   * will-change, backdrop-filter) those coordinates are measured from that
+   * ancestor instead. Return its offset so the dropdown still lands under
+   * the field inside dialogs that use one.
+   */
+  function containingBlockOffset(host) {
+    if (!host || host === document.body) return { x: 0, y: 0 };
+    const cs = getComputedStyle(host);
+    const creates =
+      (cs.transform && cs.transform !== 'none') ||
+      (cs.filter && cs.filter !== 'none') ||
+      (cs.perspective && cs.perspective !== 'none') ||
+      (cs.backdropFilter && cs.backdropFilter !== 'none') ||
+      (cs.contain && /paint|layout|strict|content/.test(cs.contain)) ||
+      (cs.willChange && /transform|filter|perspective/.test(cs.willChange));
+    if (!creates) return { x: 0, y: 0 };
+    const r = host.getBoundingClientRect();
+    return { x: r.left + host.clientLeft, y: r.top + host.clientTop };
+  }
+
   // Global listeners for outside click and window events
   document.addEventListener('click', function (e) {
     if (activeDropdown) {
@@ -507,6 +541,13 @@
       this.wrapper.classList.add('is-open');
       this.trigger.setAttribute('aria-expanded', 'true');
 
+      // Keep the portal in the same top layer as the field it belongs to,
+      // otherwise a modal <dialog> hides it.
+      const host = topLayerHost(this.selectEl);
+      if (this.dropdownEl.parentElement !== host) {
+        host.appendChild(this.dropdownEl);
+      }
+
       // Refresh options list & search input
       this.renderOptions();
       this.searchInput.value = '';
@@ -555,8 +596,12 @@
       this.dropdownEl.style.minWidth = `${minWidth}px`;
       this.dropdownEl.style.maxWidth = `${Math.min(viewportWidth - 20, 560)}px`;
 
+      // When hosted inside a dialog that creates a containing block, fixed
+      // coordinates are measured from that element, not the viewport.
+      const origin = containingBlockOffset(this.dropdownEl.parentElement);
+
       // Horizontal Positioning with safety margin
-      let left = triggerRect.left;
+      let left = triggerRect.left - origin.x;
       if (left + minWidth > viewportWidth - 10) {
         left = Math.max(10, viewportWidth - minWidth - 10);
       }
@@ -570,11 +615,11 @@
       if (spaceBelow < dropdownHeight && spaceAbove > spaceBelow) {
         // Flip Upward
         this.dropdownEl.classList.add('open-up');
-        this.dropdownEl.style.top = `${triggerRect.top - dropdownHeight - 6}px`;
+        this.dropdownEl.style.top = `${triggerRect.top - origin.y - dropdownHeight - 6}px`;
       } else {
         // Open Downward
         this.dropdownEl.classList.remove('open-up');
-        this.dropdownEl.style.top = `${triggerRect.bottom + 6}px`;
+        this.dropdownEl.style.top = `${triggerRect.bottom - origin.y + 6}px`;
       }
     }
 
