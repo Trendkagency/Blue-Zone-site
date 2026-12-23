@@ -81,7 +81,11 @@ class SalesInvoiceController extends Controller
 
         $account = FinancialAccount::findOrFail($validated['financial_account_id']);
 
-        $this->financeService->recordCustomerPayment($order, (float) $validated['amount'], $account, $validated);
+        try {
+            $this->financeService->recordCustomerPayment($order, (float) $validated['amount'], $account, $validated);
+        } catch (\DomainException $e) {
+            return redirect()->back()->withInput()->with('error', $e->getMessage());
+        }
 
         return redirect()->back()->with('status', __('finance.success_payment'));
     }

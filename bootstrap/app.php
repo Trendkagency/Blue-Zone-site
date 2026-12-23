@@ -48,4 +48,15 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+
+        $exceptions->render(function (\DomainException $e, Request $request) {
+            if ($request->is('api/*') || $request->expectsJson()) {
+                return response()->json([
+                    'message' => $e->getMessage(),
+                    'errors' => ['error' => [$e->getMessage()]],
+                ], 422);
+            }
+
+            return redirect()->back()->withInput()->with('error', $e->getMessage());
+        });
     })->create();

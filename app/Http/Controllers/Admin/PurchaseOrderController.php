@@ -10,6 +10,7 @@ use App\Models\Product;
 use App\Models\PurchaseOrder;
 use App\Models\RawMaterial;
 use App\Models\Supplier;
+use App\Services\CurrencyService;
 use App\Services\LandedCostService;
 use DomainException;
 use Illuminate\Http\JsonResponse;
@@ -308,9 +309,14 @@ class PurchaseOrderController extends Controller
     public function submit(PurchaseOrder $purchaseOrder): RedirectResponse
     {
         $this->authorize('update', $purchaseOrder);
-        $purchaseOrder->status->validateTransitionTo(PurchaseOrderStatus::Submitted);
-        $purchaseOrder->status = PurchaseOrderStatus::Submitted;
-        $purchaseOrder->save();
+
+        try {
+            $purchaseOrder->status->validateTransitionTo(PurchaseOrderStatus::Submitted);
+            $purchaseOrder->status = PurchaseOrderStatus::Submitted;
+            $purchaseOrder->save();
+        } catch (DomainException $e) {
+            return back()->with('error', $e->getMessage());
+        }
 
         return back()->with('success', __('purchase_orders.messages.submitted', ['default' => 'Purchase order submitted for approval.']));
     }
@@ -321,16 +327,24 @@ class PurchaseOrderController extends Controller
         $user = auth()->user();
 
         if (! $purchaseOrder->canBeApprovedBy($user)) {
-            throw new DomainException(__('purchase_orders.errors.creator_approval_forbidden', [
-                'default' => 'Separation of duties: The creator of a purchase order cannot approve orders valued above AED 25,000.',
-            ]));
+            $currency = $purchaseOrder->currency ?: CurrencyService::code();
+
+            return back()->with('error', app()->getLocale() === 'ar'
+                ? "فصل المهام: لا يمكن لمنشئ أمر الشراء اعتماد أوامر تبلغ قيمتها {$currency} 25,000 فأكثر بنفسه."
+                : __('purchase_orders.errors.creator_approval_forbidden', [
+                    'default' => "Separation of duties: The creator of a purchase order cannot approve orders valued at or above {$currency} 25,000.",
+                ]));
         }
 
-        $purchaseOrder->status->validateTransitionTo(PurchaseOrderStatus::Confirmed);
-        $purchaseOrder->status = PurchaseOrderStatus::Confirmed;
-        $purchaseOrder->approved_by = $user->id;
-        $purchaseOrder->approved_at = now();
-        $purchaseOrder->save();
+        try {
+            $purchaseOrder->status->validateTransitionTo(PurchaseOrderStatus::Confirmed);
+            $purchaseOrder->status = PurchaseOrderStatus::Confirmed;
+            $purchaseOrder->approved_by = $user->id;
+            $purchaseOrder->approved_at = now();
+            $purchaseOrder->save();
+        } catch (DomainException $e) {
+            return back()->with('error', $e->getMessage());
+        }
 
         return back()->with('success', __('purchase_orders.messages.approved', ['default' => 'Purchase order approved and confirmed with supplier.']));
     }
@@ -338,9 +352,14 @@ class PurchaseOrderController extends Controller
     public function cancel(PurchaseOrder $purchaseOrder): RedirectResponse
     {
         $this->authorize('update', $purchaseOrder);
-        $purchaseOrder->status->validateTransitionTo(PurchaseOrderStatus::Cancelled);
-        $purchaseOrder->status = PurchaseOrderStatus::Cancelled;
-        $purchaseOrder->save();
+
+        try {
+            $purchaseOrder->status->validateTransitionTo(PurchaseOrderStatus::Cancelled);
+            $purchaseOrder->status = PurchaseOrderStatus::Cancelled;
+            $purchaseOrder->save();
+        } catch (DomainException $e) {
+            return back()->with('error', $e->getMessage());
+        }
 
         return back()->with('success', __('purchase_orders.messages.cancelled', ['default' => 'Purchase order cancelled.']));
     }

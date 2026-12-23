@@ -135,14 +135,17 @@ class PurchaseOrder extends Model
     }
 
     /**
-     * Separation of duties rule: Creator cannot approve above threshold (AED 25,000)
-     */
-    /**
-     * Separation of duties rule: Creator cannot approve above threshold (AED 25,000)
+     * Separation of duties rule:
+     * - Super Admins can always approve.
+     * - Non-Super-Admin creators cannot approve orders valued at or above the threshold (25,000).
      */
     public function canBeApprovedBy(User $user, float $threshold = 25000.00): bool
     {
-        if ($this->grand_total >= $threshold && $this->created_by === $user->id) {
+        if (method_exists($user, 'isSuperAdmin') && $user->isSuperAdmin()) {
+            return true;
+        }
+
+        if ((float) $this->grand_total >= $threshold && (int) $this->created_by === (int) $user->id) {
             return false;
         }
 

@@ -77,7 +77,11 @@ class SupplierPaymentController extends Controller
         $invoice = PurchaseInvoice::findOrFail($validated['purchase_invoice_id']);
         $account = FinancialAccount::findOrFail($validated['financial_account_id']);
 
-        $this->financeService->recordSupplierPayment($invoice, (float) $validated['amount'], $account, $validated);
+        try {
+            $this->financeService->recordSupplierPayment($invoice, (float) $validated['amount'], $account, $validated);
+        } catch (\DomainException $e) {
+            return redirect()->back()->withInput()->with('error', $e->getMessage());
+        }
 
         return redirect()->back()->with('status', __('finance.success_payment'));
     }

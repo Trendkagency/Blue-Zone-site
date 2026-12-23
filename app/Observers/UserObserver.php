@@ -66,6 +66,7 @@ class UserObserver
             $lastName = $parts[1] ?? '';
 
             // Map Department and Position according to user role
+            $user->loadMissing('role');
             $roleName = strtolower(str_replace([' ', '-', '_'], '', $user->role?->name ?? ''));
 
             $deptCode = 'DEP-MGMT';

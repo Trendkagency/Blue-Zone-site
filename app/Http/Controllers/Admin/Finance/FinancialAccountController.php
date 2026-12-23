@@ -226,7 +226,11 @@ class FinancialAccountController extends Controller
             return redirect()->back()->withErrors(['amount' => 'Insufficient funds in the source account.']);
         }
 
-        $this->financeService->transferFunds($from, $to, (float) $validated['amount'], $validated);
+        try {
+            $this->financeService->transferFunds($from, $to, (float) $validated['amount'], $validated);
+        } catch (\DomainException $e) {
+            return redirect()->back()->withInput()->with('error', $e->getMessage());
+        }
 
         return redirect()->back()->with('status', __('finance.success_transfer'));
     }

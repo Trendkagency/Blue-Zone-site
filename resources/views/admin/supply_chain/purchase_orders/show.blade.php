@@ -29,12 +29,21 @@
             @endif
 
             @if($purchaseOrder->status === \App\Enums\PurchaseOrderStatus::Submitted)
-                <form method="POST" action="{{ route('admin.purchase-orders.approve', $purchaseOrder) }}">
-                    @csrf
-                    <button type="submit" class="btn btn-success font-bold text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm">
-                        <i class="fa-solid fa-stamp mr-1 ml-1"></i> {{ __('purchase_orders.approve_po') }}
-                    </button>
-                </form>
+                @if($purchaseOrder->canBeApprovedBy(auth()->user()))
+                    <form method="POST" action="{{ route('admin.purchase-orders.approve', $purchaseOrder) }}">
+                        @csrf
+                        <button type="submit" class="btn btn-success font-bold text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm">
+                            <i class="fa-solid fa-stamp mr-1 ml-1"></i> {{ __('purchase_orders.approve_po') }}
+                        </button>
+                    </form>
+                @else
+                    <span class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-amber-800 dark:text-amber-300 text-xs font-bold">
+                        <i class="fa-solid fa-shield-halved text-amber-500"></i>
+                        <span>{{ app()->getLocale() === 'ar'
+                            ? 'فصل المهام: يتطلب اعتماداً من مسؤول آخر للأوامر بقيمة 25,000 ' . ($purchaseOrder->currency ?: currency_code()) . ' فأكثر'
+                            : 'Separation of duties: Requires another approver for orders ≥ ' . ($purchaseOrder->currency ?: currency_code()) . ' 25,000' }}</span>
+                    </span>
+                @endif
             @endif
 
             @if(in_array($purchaseOrder->status, [\App\Enums\PurchaseOrderStatus::Confirmed, \App\Enums\PurchaseOrderStatus::PartiallyReceived]))
