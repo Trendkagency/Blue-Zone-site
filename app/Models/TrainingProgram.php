@@ -39,6 +39,15 @@ class TrainingProgram extends Model
         return $this->hasMany(EmployeeTraining::class);
     }
 
+    /**
+     * Same relation as participants(), under the name the training list uses
+     * (TrainingController::programs() counts it, the view reads the count).
+     */
+    public function employeeTrainings(): HasMany
+    {
+        return $this->participants();
+    }
+
     public function certificates(): HasMany
     {
         return $this->hasMany(TrainingCertificate::class);
