@@ -45,4 +45,35 @@ class AdminSettingsResilienceTest extends TestCase
         $response->assertSee('BLUE ZONE', false);
         $response->assertSee('legacy', false);
     }
+
+    /**
+     * The social badges at the top of the page call trim() on the saved value
+     * directly, so a json-typed social setting took the page down even after the
+     * form components learned to cope: trim(): Argument #1 must be of type string,
+     * array given.
+     */
+    public function test_settings_page_survives_a_json_typed_social_setting(): void
+    {
+        $role = Role::firstOrCreate(
+            ['name' => 'Super Administrator'],
+            ['slug' => 'super-admin', 'permissions' => ['*'], 'is_system' => true]
+        );
+
+        $admin = User::firstOrCreate(
+            ['email' => 'admin@bluezone.com'],
+            ['name' => 'Bluezone Admin', 'password' => bcrypt('password'), 'role_id' => $role->id, 'status' => 'active']
+        );
+
+        Setting::create([
+            'key' => 'social_instagram',
+            'value' => json_encode(['https://instagram.com/bluezone']),
+            'type' => 'json',
+            'group' => 'social',
+        ]);
+
+        $response = $this->actingAs($admin)->get(route('admin.settings.index'));
+
+        $response->assertStatus(200);
+        $response->assertSee('social_instagram', false);
+    }
 }

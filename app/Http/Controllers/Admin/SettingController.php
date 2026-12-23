@@ -52,7 +52,7 @@ class SettingController extends Controller
         }
 
         return view('admin.settings.index', [
-            'settings' => $settings,
+            'settings' => $this->scalarise($settings),
             'landingSectionsOrder' => $landingSectionsOrder,
             'landingSectionsMeta' => SettingViewModel::landingSections(),
             'invoiceTemplate' => $this->safeResolve('invoice template', fn () => \App\Services\InvoiceTemplateService::getTemplate(), []),
@@ -791,6 +791,25 @@ class SettingController extends Controller
             'invoice' => $previewInvoice,
             'siteInfo' => $siteInfo,
         ]);
+    }
+
+    /**
+     * A json/array-typed setting decodes to an array, but the settings form
+     * renders every saved value into a text field and its string helpers
+     * (trim(), etc.) throw on an array - that is the 500 this page kept hitting.
+     * Arrays are handed to the view as their JSON text instead.
+     *
+     * @param  array<string, mixed>  $settings
+     * @return array<string, mixed>
+     */
+    private function scalarise(array $settings): array
+    {
+        return array_map(
+            static fn ($value) => is_array($value)
+                ? json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
+                : $value,
+            $settings
+        );
     }
 
     /**
