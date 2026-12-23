@@ -469,6 +469,21 @@
             border-top: 2px solid var(--inv-border);
         }
 
+        /* Narrow screens: the invoice keeps its paper layout and scrolls inside
+           its own viewport instead of pushing the page sideways and squeezing
+           the header into one character per line. */
+        @media screen and (max-width: 900px) {
+            .invoice-page-viewport {
+                justify-content: flex-start;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .invoice-canvas {
+                min-width: 760px;
+            }
+        }
+
         /* 5. A4 Print Specifications */
         @media print {
             @page {

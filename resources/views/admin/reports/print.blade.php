@@ -39,6 +39,8 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.08);
             padding: 3.5rem 3rem;
             position: relative;
+            /* keeps the rotated CONFIDENTIAL watermark inside the sheet */
+            overflow: hidden;
         }
 
         .dossier-watermark {
@@ -93,6 +95,43 @@
                 margin-top: 2rem;
             }
         }
+
+        /* Narrow screens: the dossier keeps its paper layout and scrolls inside
+           its own viewport instead of pushing the whole page sideways. */
+        .dossier-viewport {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @media screen and (max-width: 900px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+
+            /* the action bar stacks instead of squeezing the export button into a column */
+            .no-print {
+                flex-wrap: wrap;
+                align-items: flex-start !important;
+                gap: 0.75rem;
+            }
+
+            .no-print > * {
+                flex: 1 1 100%;
+                min-width: 0;
+            }
+
+            .no-print .btn,
+            .no-print button,
+            .no-print a {
+                white-space: normal;
+            }
+
+            .dossier-sheet {
+                min-width: 720px;
+                padding: 2rem 1.5rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -120,6 +159,7 @@
     </div>
 
     <!-- Main Dossier Sheet -->
+    <div class="dossier-viewport">
     <div class="dossier-sheet">
         <div class="dossier-watermark">CONFIDENTIAL</div>
 
@@ -328,6 +368,7 @@
             {{ __('admin.reports.dossier_confidential') }} | Blue Zone Operating System v2.6
         </div>
 
+    </div>
     </div>
 
 </body>
