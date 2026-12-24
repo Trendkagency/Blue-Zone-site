@@ -173,9 +173,24 @@ class DemoSeeder extends Seeder
 
         $index = 0;
 
+        // a branch, not a job title: every staff record gets one of the demo's real locations,
+        // a city and an address, so the location column never falls back to a placeholder
+        $branchIds = \App\Models\Location::query()->pluck('id')->all();
+        $cityIds = \App\Models\City::query()->orderBy('id')->pluck('id')->take(6)->all();
+
         foreach (Employee::query()->orderBy('id')->cursor() as $employee) {
             [$first, $last] = $people[$index % count($people)];
-            $employee->forceFill(['first_name' => $first, 'last_name' => $last])->saveQuietly();
+
+            $employee->forceFill([
+                'first_name' => $first,
+                'last_name' => $last,
+                'email' => 'employee' . $employee->id . '@demo.test',
+                'phone' => $this->phone(),
+                'address' => $this->address(),
+                'location_id' => $branchIds === [] ? null : $branchIds[$index % count($branchIds)],
+                'city_id' => $cityIds === [] ? null : $cityIds[$index % count($cityIds)],
+            ])->saveQuietly();
+
             $index++;
         }
 
