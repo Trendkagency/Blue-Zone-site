@@ -35,7 +35,7 @@
                     <p class="text-xs sm:text-sm text-cyan-100/90 mt-1.5 mb-0 flex items-center gap-2 flex-wrap">
                         <span class="inline-flex items-center gap-1">
                             <i class="fa-solid fa-network-wired text-cyan-300"></i>
-                            {{ app()->getLocale() === 'ar' ? 'الإدارة المركزية العامة — الرياض' : 'Central Enterprise Headquarters — Riyadh' }}
+                            {{ app()->getLocale() === 'ar' ? 'الإدارة المركزية العامة — ' . \App\Models\Setting::get('head_office_city_ar', 'الرياض') : 'Central Enterprise Headquarters — ' . \App\Models\Setting::get('head_office_city_en', 'Riyadh') }}
                         </span>
                         <span>•</span>
                         <span class="inline-flex items-center gap-1 text-white/80">
@@ -309,7 +309,7 @@
                                 <i class="fa-solid fa-user-doctor text-cyan-500 text-[10px]"></i>
                                 {{ $visit->representative?->name ?? 'MR' }}
                                 <span>•</span>
-                                <span>{{ $visit->contact?->city?->name ?? 'Riyadh' }}</span>
+                                <span>{{ $visit->contact?->city?->name ?? \App\Models\Setting::get('head_office_city_en', 'Riyadh') }}</span>
                             </div>
                         </div>
 

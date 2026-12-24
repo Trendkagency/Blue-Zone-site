@@ -35,7 +35,7 @@
                     <p class="text-xs sm:text-sm text-cyan-100/90 mt-1.5 mb-0 flex items-center gap-2 flex-wrap">
                         <span class="inline-flex items-center gap-1">
                             <i class="fa-solid fa-warehouse text-emerald-300"></i>
-                            {{ app()->getLocale() === 'ar' ? 'المستودع الرئيسي — الرياض' : 'Main Hub — Riyadh' }}
+                            {{ app()->getLocale() === 'ar' ? 'المستودع الرئيسي — ' . \App\Models\Setting::get('head_office_city_ar', 'الرياض') : 'Main Hub — ' . \App\Models\Setting::get('head_office_city_en', 'Riyadh') }}
                         </span>
                         <span>•</span>
                         <span class="inline-flex items-center gap-1 text-white/80">

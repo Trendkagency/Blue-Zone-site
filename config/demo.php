@@ -40,6 +40,15 @@ return [
     ],
 
     /*
+     * Where the demo's head office is. A setting, not a literal in the seed, so the answer to
+     * "which city?" is one value (or one settings row) and not a code change.
+     */
+    'head_office' => [
+        'city_en' => env('DEMO_CITY_EN', 'Riyadh'),
+        'city_ar' => env('DEMO_CITY_AR', 'الرياض'),
+    ],
+
+    /*
      * Reset: wipe the database and re-seed DemoSeeder every N days (0 = never automatically).
      * The scheduler checks once a day at `reset_time`; the date of the last reset is kept in a
      * file (storage/app/demo/last-reset.txt) because the database itself is wiped.

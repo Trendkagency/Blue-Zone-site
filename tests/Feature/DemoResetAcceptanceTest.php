@@ -68,6 +68,44 @@ class DemoResetAcceptanceTest extends TestCase
         $this->assertFalse(Demo::isResetDue());
     }
 
+    public function test_a_reset_leaves_no_client_name_anywhere_a_visitor_can_read(): void
+    {
+        config(['demo.enabled' => true]);
+
+        $this->artisan('demo:reset', ['--force' => true])->assertSuccessful();
+
+        // the free text a visitor reads on a screen, including the rows that keep their own copy
+        // of a customer's name, the storefront slogans and the settings the pages read
+        $targets = [
+            'products' => ['name_en', 'name_ar', 'tagline_en', 'brand'],
+            'orders' => ['customer_name', 'customer_email'],
+            'customers' => ['name', 'email'],
+            'employees' => ['first_name', 'last_name', 'email'],
+            'suppliers' => ['name_en', 'contact_name'],
+            'hero_slides' => ['title_en', 'card_title_en', 'card_badge_en'],
+            'settings' => ['value'],
+        ];
+
+        $markers = ['Blue Zone', 'Bluezone', 'BLUE ZONE', 'BZ-OS', 'بلو زون', 'bluezone', 'example.com'];
+        $found = [];
+
+        foreach ($targets as $table => $columns) {
+            foreach ($columns as $column) {
+                foreach ($markers as $marker) {
+                    $hits = \Illuminate\Support\Facades\DB::table($table)
+                        ->where($column, 'like', '%' . $marker . '%')
+                        ->count();
+
+                    if ($hits > 0) {
+                        $found[] = "{$table}.{$column} still has '{$marker}' in {$hits} row(s)";
+                    }
+                }
+            }
+        }
+
+        $this->assertSame([], $found, implode('; ', $found));
+    }
+
     public function test_a_reset_wipes_the_files_a_visitor_uploaded(): void
     {
         config(['demo.enabled' => true]);
