@@ -3234,3 +3234,92 @@ html:not(.dark) .bz-hero-banner .bz-hero-btn-accent {
 }
 
 /* ===================== END BZ-OS hero banner block ===================== */
+
+/* QA 06: the products list status control is a switch, not a pill with a dot.
+   The state label sits inside the track, centred, and the knob slides from
+   the start edge to the end edge; the track is sized by its content so the
+   label never breaks into the middle of the control, in Arabic or English,
+   at 1280 or 390. */
+.status-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.status-switch .status-switch-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  min-width: 88px;
+  padding: 3px 24px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.status-switch .status-switch-knob {
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(2, 20, 35, 0.35);
+  transition: inset-inline-start 0.18s ease;
+}
+
+.status-switch.is-on .status-switch-knob {
+  inset-inline-start: calc(100% - 21px);
+}
+
+.status-switch .status-switch-label {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  color: #ffffff;
+}
+
+.status-switch.is-on .status-switch-track {
+  background-color: #059669;
+  border-color: #047857;
+}
+
+.status-switch.is-off .status-switch-track {
+  background-color: #e11d48;
+  border-color: #be123c;
+}
+
+.status-switch:hover .status-switch-track {
+  filter: brightness(1.08);
+}
+
+.status-switch:focus-visible {
+  outline: 2px solid #0ea5e9;
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .status-switch .status-switch-track {
+    height: 24px;
+    min-width: 80px;
+    padding: 3px 21px;
+  }
+  .status-switch .status-switch-knob {
+    width: 16px;
+    height: 16px;
+  }
+  .status-switch.is-on .status-switch-knob {
+    inset-inline-start: calc(100% - 19px);
+  }
+  .status-switch .status-switch-label {
+    font-size: 10px;
+  }
+}
