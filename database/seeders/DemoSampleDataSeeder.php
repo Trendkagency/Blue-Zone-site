@@ -138,7 +138,8 @@ class DemoSampleDataSeeder extends Seeder
 
             $customer = $customers->isNotEmpty() ? $customers->random() : null;
             $shipping = mt_rand(0, 1) ? 25.0 : 0.0;
-            $tax = round($subtotal * 0.14, 2);
+            // the demo's numbers follow the app's own tax setting, not a number of my own
+            $tax = round($subtotal * (\App\Services\TaxService::getTaxRate() / 100), 2);
 
             $order = Order::query()->create([
                 'order_number' => $number,
@@ -458,8 +459,8 @@ class DemoSampleDataSeeder extends Seeder
                     'title_en' => $titleEn,
                     'title_ar' => $titleAr,
                     'amount' => $amount,
-                    'tax_amount' => round($amount * 0.14, 2),
-                    'total_amount' => round($amount * 1.14, 2),
+                    'tax_amount' => round($amount * (\App\Services\TaxService::getTaxRate() / 100), 2),
+                    'total_amount' => round($amount * (1 + \App\Services\TaxService::getTaxRate() / 100), 2),
                     'expense_date' => Carbon::now()->subDays(mt_rand(3, 70))->toDateString(),
                     'payment_method' => 'bank_transfer',
                     'beneficiary_name' => 'Demo vendor ' . ($i + 1),
