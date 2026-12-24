@@ -105,7 +105,7 @@ final class Demo
         $locale ??= app()->getLocale();
         $brand = self::brand();
 
-        return (string) (($locale === 'ar' ? ($brand['name_ar'] ?? null) : null) ?: ($brand['name'] ?? 'Nova Pharma'));
+        return (string) (($locale === 'ar' ? ($brand['name_ar'] ?? null) : null) ?: ($brand['name'] ?? null) ?: config('app.name') ?: 'Demo');
     }
 
     public static function brandTagline(?string $locale = null): string

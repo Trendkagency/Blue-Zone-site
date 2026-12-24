@@ -58,6 +58,9 @@ class DemoSeeder extends Seeder
         Setting::set('contact_email', Demo::brand()['email'] ?? 'info@demo.test', 'general');
         Setting::set('support_email', Demo::brand()['email'] ?? 'info@demo.test', 'general');
         Setting::set('tax_number', '000-000-000', 'general');
+        Setting::set('contact_address_en', (string) config('demo.brand.address_en', 'Demo House, 12 Corniche Road'));
+        Setting::set('contact_address_ar', (string) config('demo.brand.address_ar', 'بيت الديمو، ١٢ طريق الكورنيش'));
+        Setting::set('contact_phone', (string) config('demo.brand.phone', '+20200000000'));
         Setting::set('head_office_city_en', (string) config('demo.head_office.city_en', 'Riyadh'), 'general');
         Setting::set('head_office_city_ar', (string) config('demo.head_office.city_ar', 'الرياض'), 'general');
     }
@@ -275,34 +278,40 @@ class DemoSeeder extends Seeder
             'الرياض' => (string) config('demo.head_office.city_ar', 'الرياض'),
         ];
 
-        // the tables and columns that carry free text a visitor can read
-        $targets = [
-            'orders' => ['customer_name', 'customer_email', 'shipping_address', 'notes'],
-            'order_items' => ['product_name_en', 'product_name_ar', 'product_name'],
-            'employees' => ['email'],
-            'crm_leads' => ['full_name', 'first_name', 'last_name', 'email', 'notes', 'company_name'],
-            'crm_companies' => ['name', 'notes'],
-            'crm_opportunities' => ['name', 'description', 'notes'],
-            'collection_entries' => ['customer_source', 'notes'],
-            'hero_slides' => ['title_en', 'title_ar', 'title_highlight_en', 'title_highlight_ar', 'badge_en', 'badge_ar', 'subtitle_en', 'subtitle_ar', 'card_badge_en', 'card_badge_ar', 'card_title_en', 'card_title_ar', 'card_subtitle_en', 'card_subtitle_ar', 'primary_cta_text_en', 'primary_cta_text_ar', 'secondary_cta_text_en', 'secondary_cta_text_ar'],
-            'notifications' => ['data', 'title', 'message'],
-            'jobs' => ['payload'],
-            'settings' => ['value'],
-        ];
+        // every text column of every table, so a name in a page body, a CMS block, a JSON
+        // payload or a column nobody thought of is covered too. Structure is untouched: only
+        // values that contain a marker are rewritten.
+        $skip = ['migrations', 'sessions', 'cache', 'cache_locks', 'jobs', 'job_batches', 'failed_jobs', 'password_reset_tokens'];
 
-        foreach ($targets as $table => $columns) {
-            foreach ($columns as $column) {
+        foreach (\Illuminate\Support\Facades\Schema::getTables() as $table) {
+            $name = $table['name'] ?? null;
+
+            if (! is_string($name) || in_array($name, $skip, true)) {
+                continue;
+            }
+
+            foreach (\Illuminate\Support\Facades\Schema::getColumns($name) as $column) {
+                $type = mb_strtolower((string) ($column['type'] ?? ''));
+
+                if (! preg_match('/char|text|json/', $type)) {
+                    continue;
+                }
+
+                $columnName = $column['name'];
+
                 foreach ($map as $from => $to) {
                     if ($from === '' || $from === $to) {
                         continue;
                     }
 
-                    rescue(function () use ($table, $column, $from, $to): void {
-                        \Illuminate\Support\Facades\DB::table($table)->where($column, 'like', '%' . $from . '%')->update([
-                            $column => \Illuminate\Support\Facades\DB::raw(
-                                'replace(' . $column . ', ' . \Illuminate\Support\Facades\DB::getPdo()->quote($from) . ', ' . \Illuminate\Support\Facades\DB::getPdo()->quote($to) . ')'
-                            ),
-                        ]);
+                    rescue(function () use ($name, $columnName, $from, $to): void {
+                        \Illuminate\Support\Facades\DB::table($name)
+                            ->where($columnName, 'like', '%' . $from . '%')
+                            ->update([
+                                $columnName => \Illuminate\Support\Facades\DB::raw(
+                                    'replace(' . $columnName . ', ' . \Illuminate\Support\Facades\DB::getPdo()->quote($from) . ', ' . \Illuminate\Support\Facades\DB::getPdo()->quote($to) . ')'
+                                ),
+                            ]);
                     }, report: false);
                 }
             }

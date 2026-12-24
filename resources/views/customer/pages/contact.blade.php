@@ -1,4 +1,4 @@
-<x-layouts.customer :title="'CONTACT US — ' . __('app.brand_name')" :description="'Get in touch with the BLUE ZONE customer concierge and clinical advisory team.'">
+<x-layouts.customer :title="\App\Support\Brand::title('CONTACT US')" :description="'Get in touch with the ' . \App\Support\Brand::name() . ' customer concierge and clinical advisory team.'">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-16">
 
     <!-- HERO -->
@@ -7,7 +7,7 @@
         DIRECT CHANNELS
       </span>
       <h1 class="text-4xl sm:text-6xl font-black text-[#031827] dark:text-[#F6F5EF] tracking-tight">
-        CONNECT WITH BLUE ZONE.
+        CONNECT WITH {{ \App\Support\Brand::upper() }}.
       </h1>
       <p class="text-sm sm:text-base text-[#031827]/70 dark:text-[#F6F5EF]/70 font-medium leading-relaxed">
         Have questions about clinical protocols, formulation ingredients, or your subscription order? Our dedicated
@@ -30,7 +30,7 @@
             <div class="space-y-1.5">
               <label class="block text-xs font-bold uppercase tracking-wider text-[#031827] dark:text-[#F6F5EF]">FULL
                 NAME *</label>
-              <input type="text" required placeholder="Elena Vance"
+              <input type="text" required placeholder="Your full name"
                 class="w-full bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/20 rounded-xl p-3.5 text-xs text-[#031827] dark:text-[#F6F5EF] focus:outline-none focus:border-[#2A8FC2]" />
             </div>
             <div class="space-y-1.5">
@@ -72,9 +72,8 @@
         <div class="bg-white dark:bg-[#062B49] rounded-3xl p-8 border border-[#0A4F78]/15 shadow-xl space-y-4">
           <h3 class="text-xl font-black text-[#031827] dark:text-[#F6F5EF]">GLOBAL HEADQUARTERS</h3>
           <p class="text-xs text-[#031827]/70 dark:text-[#F6F5EF]/70 leading-relaxed font-medium">
-            BLUE ZONE Longevity Research Inc.<br />
-            100 Longevity Way, Suite 400<br />
-            San Francisco, CA 94107
+            {{ \App\Support\Brand::legal() }}<br />
+            {!! nl2br(e(\App\Models\Setting::get('contact_address_en', '100 Longevity Way, Suite 400, San Francisco, CA 94107'))) !!}
           </p>
         </div>
 
@@ -83,16 +82,16 @@
           <div class="space-y-3 text-xs">
             <div>
               <p class="font-extrabold text-[#0A4F78] dark:text-[#2A8FC2] uppercase">CUSTOMER CONCIERGE</p>
-              <p class="text-[#031827]/70 dark:text-[#F6F5EF]/70 font-medium">support@bluezone.com • +1 (800) 555-BLUE
+              <p class="text-[#031827]/70 dark:text-[#F6F5EF]/70 font-medium">{{ \App\Support\Brand::email('support') }} • {{ \App\Models\Setting::get('contact_phone', '+1 (800) 555-2583') }}
               </p>
             </div>
             <div>
               <p class="font-extrabold text-[#0A4F78] dark:text-[#2A8FC2] uppercase">CLINICAL & ADVISORY</p>
-              <p class="text-[#031827]/70 dark:text-[#F6F5EF]/70 font-medium">research@bluezone.com</p>
+              <p class="text-[#031827]/70 dark:text-[#F6F5EF]/70 font-medium">{{ \App\Support\Brand::email('research') }}</p>
             </div>
             <div>
               <p class="font-extrabold text-[#0A4F78] dark:text-[#2A8FC2] uppercase">PRESS & MEDIA</p>
-              <p class="text-[#031827]/70 dark:text-[#F6F5EF]/70 font-medium">press@bluezone.com</p>
+              <p class="text-[#031827]/70 dark:text-[#F6F5EF]/70 font-medium">{{ \App\Support\Brand::email('press') }}</p>
             </div>
           </div>
         </div>
@@ -111,12 +110,12 @@
         <div class="bg-white dark:bg-[#062B49] rounded-2xl border border-[#0A4F78]/15 overflow-hidden">
           <button onclick="const el=this.nextElementSibling; el.classList.toggle('hidden');"
             class="w-full p-6 text-start font-black text-sm text-[#031827] dark:text-[#F6F5EF] flex justify-between items-center cursor-pointer">
-            <span>What sets BLUE ZONE formulations apart from typical multivitamin supplements?</span>
+            <span>What sets {{ \App\Support\Brand::upper() }} formulations apart from typical multivitamin supplements?</span>
             <span class="text-xl text-[#0A4F78] dark:text-[#2A8FC2]">+</span>
           </button>
           <div
             class="hidden px-6 pb-6 text-xs text-[#031827]/70 dark:text-[#F6F5EF]/70 font-medium leading-relaxed border-t border-[#0A4F78]/10 pt-4">
-            BLUE ZONE supplements use bio-identical botanical extracts and phospholipid carriers ratioed specifically
+            {{ \App\Support\Brand::upper() }} supplements use bio-identical botanical extracts and phospholipid carriers ratioed specifically
             according to centenarian dietary patterns observed across Okinawa, Sardinia, and Ikaria.
           </div>
         </div>
@@ -137,7 +136,7 @@
         <div class="bg-white dark:bg-[#062B49] rounded-2xl border border-[#0A4F78]/15 overflow-hidden">
           <button onclick="const el=this.nextElementSibling; el.classList.toggle('hidden');"
             class="w-full p-6 text-start font-black text-sm text-[#031827] dark:text-[#F6F5EF] flex justify-between items-center cursor-pointer">
-            <span>Are BLUE ZONE products non-GMO, vegan, and gluten-free?</span>
+            <span>Are {{ \App\Support\Brand::upper() }} products non-GMO, vegan, and gluten-free?</span>
             <span class="text-xl text-[#0A4F78] dark:text-[#2A8FC2]">+</span>
           </button>
           <div

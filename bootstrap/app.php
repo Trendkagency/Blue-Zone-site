@@ -17,6 +17,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             \App\Http\Middleware\SetLocaleMiddleware::class,
             \App\Http\Middleware\SecurityAndPerformanceHeaders::class,
+            // demo branch: every name on a page comes from app.name, never from a literal in a view
+            \App\Http\Middleware\ReplaceBrandLiterals::class,
         ]);
 
         // Only gateway webhooks are exempt: they are signed by the provider.

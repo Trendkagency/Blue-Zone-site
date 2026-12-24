@@ -31,7 +31,15 @@ DEMO_MODE=true
 DEMO_RESET_DAYS=3          # 0 = never reset automatically
 DEMO_RESET_TIME=03:00      # the scheduler checks once a day at this time
 MAIL_MAILER=log            # a demo must not send real mail
+MAIL_FROM_ADDRESS=hello@demo.test   # the domain the demo's contact addresses hang off
+APP_NAME="Nova Pharma"     # every name the demo shows comes from this one value
 ```
+
+`APP_NAME` is the demo's identity: the login page, the admin sidebar, the storefront, the page
+titles, the legal line on the contact page, the contact addresses and the mail sender are all
+derived from it. Change it and the whole demo changes name; nothing is typed into a view. The
+Arabic name is the one thing `APP_NAME` cannot carry, so it has its own value
+(`DEMO_BRAND_NAME_AR`).
 
 Changing `DEMO_MODE` (or any `DEMO_*` value) needs `php artisan config:cache` and a PHP reload
 before it takes effect: the config is cached, and the Filament panel reads the flag when it boots.

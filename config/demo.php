@@ -16,7 +16,8 @@ return [
      * `client_markers`: the client's identity that must never appear on a demo page.
      */
     'brand' => [
-        'name' => env('DEMO_BRAND_NAME', 'Nova Pharma'),
+        // the demo's name is APP_NAME; DEMO_BRAND_NAME is only an override
+        'name' => env('DEMO_BRAND_NAME'),
         'name_ar' => env('DEMO_BRAND_NAME_AR', 'نوفا فارما'),
         'tagline' => env('DEMO_BRAND_TAGLINE', 'Demo workspace'),
         'tagline_ar' => env('DEMO_BRAND_TAGLINE_AR', 'مساحة تجريبية'),
@@ -27,6 +28,8 @@ return [
         'logo_height' => '2.5rem',
         'email' => env('DEMO_BRAND_EMAIL', 'info@demo.test'),
         'phone' => env('DEMO_BRAND_PHONE', '+20200000000'),
+        'address_en' => env('DEMO_BRAND_ADDRESS', 'Demo House, 12 Corniche Road'),
+        'address_ar' => env('DEMO_BRAND_ADDRESS_AR', 'بيت الديمو، ١٢ طريق الكورنيش'),
         // client's name in translated texts (prints, PDFs, emails …) → demo name
         'replace' => [
             'Blue Zone Bioceuticals' => 'Nova Pharma',

@@ -86,6 +86,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // demo branch: a translated line is brand text, so it follows app.name like every other name
+        $this->app->extend('translator', function ($translator, $app) {
+            $brandTranslator = new \App\Support\BrandTranslator($translator->getLoader(), $translator->getLocale());
+            $brandTranslator->setFallback($translator->getFallback());
+
+            return $brandTranslator;
+        });
+
         \Illuminate\Database\Eloquent\Model::preventLazyLoading(! app()->isProduction());
 
         // Prevent Vite Hot Module Reloading (HMR) on remote domains or production environments
