@@ -747,7 +747,9 @@
                         </button>
                         <div class="sidebar-submenu">
                             <a href="{{ route('admin.settings.index') }}"
-                                class="sidebar-sublink {{ request()->routeIs('admin.settings.index') && !str_contains(request()->fullUrl(), '#tab-typography') ? 'active' : '' }}">
+                                id="sidebar-link-settings-main"
+                                class="sidebar-sublink {{ request()->routeIs('admin.settings.index') ? 'active' : '' }}"
+                                onclick="if(window.location.pathname.replace(/\/+$/, '') === '/admin/settings'){ event.preventDefault(); try{ window.history.replaceState(null, '', window.location.pathname); }catch(e){} if(window.activateSettingsTabFromHash){ window.activateSettingsTabFromHash('tab-general'); } else if(window.bzActivateTabById){ window.bzActivateTabById('tab-general'); } window.scrollTo({top: 0, behavior: 'smooth'}); var sb=document.getElementById('adminSidebar'); if(sb && sb.classList.contains('is-open') && typeof toggleAdminSidebar === 'function'){ toggleAdminSidebar(); } }">
                                 <i class="fa-solid fa-gear text-xs"></i>
                                 <span>{{ __('admin.menu.settings') }}</span>
                             </a>
@@ -763,7 +765,10 @@
                                 <i class="fa-solid fa-earth-americas text-xs text-emerald-400"></i>
                                 <span>{{ app()->getLocale() == 'ar' ? 'الدول والمدن' : 'Countries & Cities' }}</span>
                             </a>
-                            <a href="{{ route('admin.settings.index') }}#tab-typography" class="sidebar-sublink"
+                            <a href="{{ route('admin.settings.index') }}#tab-typography"
+                                id="sidebar-link-settings-typography"
+                                class="sidebar-sublink"
+                                onclick="if(window.location.pathname.replace(/\/+$/, '') === '/admin/settings'){ event.preventDefault(); if(window.location.hash !== '#tab-typography'){ window.location.hash = '#tab-typography'; } if(window.activateSettingsTabFromHash){ window.activateSettingsTabFromHash('tab-typography'); } else if(window.bzActivateTabById){ window.bzActivateTabById('tab-typography'); } window.scrollTo({top: 0, behavior: 'smooth'}); var sb=document.getElementById('adminSidebar'); if(sb && sb.classList.contains('is-open') && typeof toggleAdminSidebar === 'function'){ toggleAdminSidebar(); } }"
                                 title="{{ app()->getLocale() == 'ar' ? 'المعاينة الحية والتحكم في خطوط النظام' : 'Live Interactive Typography Control' }}">
                                 <i class="fa-solid fa-font text-xs text-sky-400"></i>
                                 <span>{{ app()->getLocale() == 'ar' ? 'الخطوط والطباعة' : 'Typography & Fonts' }}</span>

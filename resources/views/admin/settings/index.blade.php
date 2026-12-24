@@ -4581,14 +4581,62 @@
             input.addEventListener('change', updateBadge);
         });
 
-        // Open specific tab from URL hash if provided (e.g. #tab-fcm)
+        // Open specific tab from URL hash if provided (e.g. #tab-typography, #tab-fcm)
+        // Resilient against module load order (app.js deferred DOMContentLoaded) & same-page hashchange.
+        function syncSettingsSidebarActive(tabId) {
+            const mainLink = document.getElementById('sidebar-link-settings-main');
+            const typoLink = document.getElementById('sidebar-link-settings-typography');
+            if (!mainLink && !typoLink) return;
+            const isTypography = tabId === 'tab-typography';
+            if (mainLink) mainLink.classList.toggle('active', !isTypography);
+            if (typoLink) typoLink.classList.toggle('active', isTypography);
+        }
+
+        function syncSettingsTabFromHash(explicitTabId) {
+            const rawId = explicitTabId || (window.location.hash ? window.location.hash.replace(/^#/, '') : '') || 'tab-general';
+            const group = document.querySelector('[data-tab-group="admin-settings"]');
+            if (!group) return false;
+
+            const tabs = group.querySelectorAll('[data-tab-target]');
+            const targetBtn = Array.from(tabs).find(btn => btn.getAttribute('data-tab-target') === rawId);
+            if (!targetBtn) return false;
+
+            if (typeof window.bzActivateTabById === 'function') {
+                window.bzActivateTabById(rawId, { updateHash: false, scrollIntoView: true });
+            } else {
+                const contents = document.querySelectorAll('[data-tab-content="admin-settings"]');
+                tabs.forEach(t => t.classList.remove('active'));
+                contents.forEach(c => {
+                    c.style.display = c.id === rawId ? 'block' : 'none';
+                });
+                targetBtn.classList.add('active');
+                if (typeof targetBtn.scrollIntoView === 'function') {
+                    targetBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                }
+            }
+
+            syncSettingsSidebarActive(rawId);
+            return true;
+        }
+
+        window.activateSettingsTabFromHash = syncSettingsTabFromHash;
+
+        if (window.location.hash) {
+            syncSettingsTabFromHash();
+        }
         document.addEventListener('DOMContentLoaded', function() {
             if (window.location.hash) {
-                const tabId = window.location.hash.replace('#', '');
-                const targetBtn = document.querySelector(`[data-tab-target="${tabId}"]`);
-                if (targetBtn) {
-                    targetBtn.click();
-                }
+                syncSettingsTabFromHash();
+            } else {
+                syncSettingsSidebarActive('tab-general');
+            }
+        });
+        window.addEventListener('hashchange', function() {
+            syncSettingsTabFromHash();
+        });
+        window.addEventListener('bz:tab-activated', function(e) {
+            if (e.detail && e.detail.groupName === 'admin-settings') {
+                syncSettingsSidebarActive(e.detail.targetId);
             }
         });
 

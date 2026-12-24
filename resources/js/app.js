@@ -42,30 +42,77 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initTheme();
 
-    // 2. Tab Navigation Component Handler
+    // 2. Tab Navigation Component Handler (with URL hash & deep-link support)
+    const activateTabElement = (tab, { updateHash = false, scrollIntoView = false } = {}) => {
+        if (!tab) return false;
+        const group = tab.closest('[data-tab-group]');
+        if (!group) return false;
+
+        const targetId = tab.getAttribute('data-tab-target');
+        if (!targetId) return false;
+
+        const groupName = group.getAttribute('data-tab-group');
+        const tabs = group.querySelectorAll('[data-tab-target]');
+        const contents = document.querySelectorAll(`[data-tab-content="${groupName}"]`);
+
+        tabs.forEach(t => t.classList.remove('active'));
+        contents.forEach(c => {
+            c.style.display = c.id === targetId ? 'block' : 'none';
+        });
+
+        tab.classList.add('active');
+
+        if (scrollIntoView && typeof tab.scrollIntoView === 'function') {
+            tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+
+        if (updateHash && groupName === 'admin-settings') {
+            try {
+                window.history.replaceState(null, '', `#${targetId}`);
+            } catch (e) {}
+        }
+
+        window.dispatchEvent(new CustomEvent('bz:tab-activated', {
+            detail: { groupName, targetId },
+        }));
+
+        return true;
+    };
+
+    window.bzActivateTabById = (tabId, options = {}) => {
+        if (!tabId) return false;
+        const cleanId = String(tabId).replace(/^#/, '');
+        const targetTab = Array.from(document.querySelectorAll('[data-tab-target]'))
+            .find(el => el.getAttribute('data-tab-target') === cleanId);
+        if (!targetTab) return false;
+        return activateTabElement(targetTab, { scrollIntoView: true, ...options });
+    };
+
     const initTabs = () => {
         document.querySelectorAll('[data-tab-group]').forEach(group => {
             const tabs = group.querySelectorAll('[data-tab-target]');
-            const groupName = group.getAttribute('data-tab-group');
-            const contents = document.querySelectorAll(`[data-tab-content="${groupName}"]`);
 
             tabs.forEach(tab => {
                 tab.addEventListener('click', () => {
-                    const targetId = tab.getAttribute('data-tab-target');
-
-                    tabs.forEach(t => t.classList.remove('active'));
-                    contents.forEach(c => {
-                        if (c.id === targetId) {
-                            c.style.display = 'block';
-                        } else {
-                            c.style.display = 'none';
-                        }
-                    });
-
-                    tab.classList.add('active');
+                    activateTabElement(tab, { updateHash: true });
                 });
             });
         });
+
+        const activateFromCurrentHash = () => {
+            const hash = window.location.hash ? window.location.hash.slice(1) : '';
+            if (hash) {
+                window.bzActivateTabById(hash, { updateHash: false, scrollIntoView: true });
+            } else if (document.querySelector('[data-tab-group="admin-settings"]')) {
+                window.bzActivateTabById('tab-general', { updateHash: false, scrollIntoView: false });
+            }
+        };
+
+        if (window.location.hash) {
+            activateFromCurrentHash();
+        }
+
+        window.addEventListener('hashchange', activateFromCurrentHash);
     };
 
     initTabs();
