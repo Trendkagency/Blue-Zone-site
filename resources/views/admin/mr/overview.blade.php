@@ -1179,7 +1179,7 @@
 
                 submitBtn.disabled = false;
                 submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-                submitLabel.textContent = '{{ app()->getLocale() === "ar" ? "تأكيد وحفظ الجدولة" : "Confirm & Schedule Visit" }}';
+                submitLabel.textContent = '{!! app()->getLocale() === "ar" ? "تأكيد وحفظ الجدولة" : "Confirm & Schedule Visit" !!}';
             }
         }
 

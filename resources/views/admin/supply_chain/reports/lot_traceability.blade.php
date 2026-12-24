@@ -635,7 +635,7 @@
             <div class="card p-6 border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] rounded-2xl shadow-sm flex flex-col justify-between">
                 <div>
                     <div class="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl mb-3">
-                        <i class="fa-solid fa-tree-deciduous"></i>
+                        <i class="fa-solid fa-sitemap"></i>
                     </div>
                     <h3 class="text-base font-black text-slate-900 dark:text-white mb-2">
                         {{ app()->getLocale() === 'ar' ? 'متى تستخدم التتبع العكسي (Backward Genealogy)؟' : 'When to use Backward Genealogy Audit?' }}

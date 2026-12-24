@@ -2175,7 +2175,7 @@
                     radioDeny.firstElementChild.style.background = 'transparent';
                 }
                 if (btnText) {
-                    btnText.textContent = '{{ app()->getLocale() == "ar" ? "نعم، تفعيل وحفظ الإعدادات" : "Allow & Save Preferences" }}';
+                    btnText.textContent = '{!! app()->getLocale() == "ar" ? "نعم، تفعيل وحفظ الإعدادات" : "Allow & Save Preferences" !!}';
                 }
             } else {
                 if (allowCard) {

@@ -2197,7 +2197,7 @@
                 if (docSelect) docSelect.required = true;
             }
 
-            document.getElementById('directRecordModalTitle').textContent = '{{ app()->getLocale() === "ar" ? "اعتماد وتوثيق تقرير الزيارة المكتملة" : "Complete & Document Visit Report" }}';
+            document.getElementById('directRecordModalTitle').textContent = '{!! app()->getLocale() === "ar" ? "اعتماد وتوثيق تقرير الزيارة المكتملة" : "Complete & Document Visit Report" !!}';
 
             if (mrId) {
                 const repSelect = document.getElementById('directRecordRepSelect');

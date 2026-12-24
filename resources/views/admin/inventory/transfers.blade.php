@@ -53,7 +53,7 @@
                     </select>
                 </div>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
                     <div>
                         <label class="text-xs font-bold text-muted" style="display: block; margin-bottom: 0.35rem;">
                             {{ __('admin.inventory.from_location') }}
