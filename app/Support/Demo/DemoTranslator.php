@@ -30,6 +30,10 @@ class DemoTranslator extends Translator
 
         $replacements = Demo::replacements();
 
-        return $replacements === [] ? $line : strtr($line, $replacements);
+        // case-insensitive: the lang files spell the client's name in several cases (BLUE ZONE,
+        // Blue Zone, bluezone.com), and every one of them has to become the demo name
+        return $replacements === []
+            ? $line
+            : str_ireplace(array_keys($replacements), array_values($replacements), $line);
     }
 }

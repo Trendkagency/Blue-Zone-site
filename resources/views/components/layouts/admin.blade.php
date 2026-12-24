@@ -18,10 +18,16 @@
             <div class="sidebar-header">
                 <a href="{{ route('admin.dashboard') }}"
                     style="display: flex; align-items: center; gap: 0.75rem; text-decoration: none;">
-                    <img src="{{ asset('assets/logo/logo-dark.webp') }}" alt="{{ __('app.brand_name') }}"
-                        style="height: 28px;"
-                        onerror="this.onerror=null; this.src='{{ asset('assets/logo/logo-dark.png') }}';">
-                    <span class="sidebar-brand-title">BZ-OS</span>
+                    @if(\App\Support\Demo\Demo::enabled())
+                        {{-- the demo never shows the client's logo or name --}}
+                        <span class="demo-mark" style="background: {{ \App\Support\Demo\Demo::brandColor() }};">{{ mb_substr(\App\Support\Demo\Demo::brandName(), 0, 2) }}</span>
+                        <span class="sidebar-brand-title">{{ \App\Support\Demo\Demo::brandName() }}</span>
+                    @else
+                        <img src="{{ asset('assets/logo/logo-dark.webp') }}" alt="{{ __('app.brand_name') }}"
+                            style="height: 28px;"
+                            onerror="this.onerror=null; this.src='{{ asset('assets/logo/logo-dark.png') }}';">
+                        <span class="sidebar-brand-title">BZ-OS</span>
+                    @endif
                 </a>
                 <button type="button" class="btn btn-ghost btn-sm lg:hidden cursor-pointer"
                     onclick="toggleAdminSidebar()" aria-label="Close sidebar"

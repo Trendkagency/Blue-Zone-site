@@ -155,3 +155,53 @@
         grid-template-columns: repeat(1, minmax(0, 1fr));
     }
 }
+
+/* ---------------------------------------------------------------- demo identity */
+
+.demo-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    border-radius: 0.55rem;
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    flex: 0 0 auto;
+}
+
+.demo-mark--lg {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: 0.8rem;
+    font-size: 0.95rem;
+}
+
+.demo-name {
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    color: #031827;
+}
+
+.demo-name--lg {
+    font-size: 1.3rem;
+}
+
+.dark .demo-name {
+    color: #ffffff;
+}
+
+/* The demo accent on the app's primary surfaces (brand colour comes from the settings screen) */
+body .btn-primary {
+    background: linear-gradient(135deg, var(--demo-brand, #0F766E) 0%, var(--demo-brand-dark, #134E4A) 100%) !important;
+}
+
+body .btn-primary:hover {
+    background: linear-gradient(135deg, var(--demo-brand-dark, #134E4A) 0%, var(--demo-brand, #0F766E) 100%) !important;
+}
+
+body .btn-accent {
+    background: linear-gradient(135deg, var(--demo-brand, #0F766E) 0%, var(--demo-brand-dark, #134E4A) 100%) !important;
+}

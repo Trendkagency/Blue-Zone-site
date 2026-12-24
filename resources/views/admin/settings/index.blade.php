@@ -54,6 +54,11 @@
             <button type="button" class="tab-btn" data-tab-target="tab-fcm">
                 <i class="fa-solid fa-satellite-dish mr-1.5 ml-1.5"></i> <span>{{ __('admin.settings.tabs.fcm') }}</span>
             </button>
+            @if(\App\Support\Demo\Demo::enabled())
+            <button type="button" class="tab-btn" data-tab-target="tab-demo">
+                <i class="fa-solid fa-flask mr-1.5 ml-1.5 text-teal-400"></i> <span>{{ __('demo.settings_tab') }}</span>
+            </button>
+            @endif
             <a href="{{ route('admin.settings.geo.index') }}" class="tab-btn" style="text-decoration: none; color: inherit; background: rgba(99, 102, 241, 0.08); border-color: rgba(99, 102, 241, 0.3);">
                 <i class="fa-solid fa-earth-americas text-indigo-500 mr-1.5 ml-1.5"></i> <span>{{ app()->getLocale() === 'ar' ? 'الدول والمدن (Geo)' : 'Countries & Cities' }}</span>
             </a>
@@ -1698,6 +1703,92 @@
                 </div>
             </div>
         </div>
+
+        @if(\App\Support\Demo\Demo::enabled())
+        @php
+            $demoBrand = \App\Support\Demo\Demo::brand();
+            $demoLastReset = \App\Support\Demo\Demo::lastResetAt();
+            $demoNextReset = \App\Support\Demo\Demo::nextResetAt();
+        @endphp
+        <div id="tab-demo" data-tab-content="admin-settings" style="display: none;">
+            <div class="card" style="padding: 2rem;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+                    <div>
+                        <h3 style="font-size: 1.15rem; font-weight: 800; margin: 0 0 0.35rem 0;">
+                            <i class="fa-solid fa-flask text-teal-500 mr-1.5 ml-1.5"></i>{{ __('demo.settings_title') }}
+                        </h3>
+                        <p class="text-xs text-muted" style="margin: 0; max-width: 46rem;">{{ __('demo.settings_help') }}</p>
+                    </div>
+                    <span class="badge badge-primary text-xs font-bold">DEMO_MODE</span>
+                </div>
+
+                <form method="POST" action="{{ route('admin.settings.demo-brand') }}">
+                    @csrf
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem;">
+                        <label class="block">
+                            <span class="form-label" style="font-weight: 700; font-size: 0.8rem;">{{ __('demo.field_name') }}</span>
+                            <input type="text" name="name" required maxlength="60" value="{{ $demoBrand['name'] ?? '' }}"
+                                class="w-full mt-1 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#031827] px-3 py-2 text-sm">
+                        </label>
+                        <label class="block">
+                            <span class="form-label" style="font-weight: 700; font-size: 0.8rem;">{{ __('demo.field_name_ar') }}</span>
+                            <input type="text" name="name_ar" required maxlength="60" dir="rtl" value="{{ $demoBrand['name_ar'] ?? '' }}"
+                                class="w-full mt-1 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#031827] px-3 py-2 text-sm">
+                        </label>
+                        <label class="block">
+                            <span class="form-label" style="font-weight: 700; font-size: 0.8rem;">{{ __('demo.field_tagline') }}</span>
+                            <input type="text" name="tagline" maxlength="80" value="{{ $demoBrand['tagline'] ?? '' }}"
+                                class="w-full mt-1 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#031827] px-3 py-2 text-sm">
+                        </label>
+                        <label class="block">
+                            <span class="form-label" style="font-weight: 700; font-size: 0.8rem;">{{ __('demo.field_tagline_ar') }}</span>
+                            <input type="text" name="tagline_ar" maxlength="80" dir="rtl" value="{{ $demoBrand['tagline_ar'] ?? '' }}"
+                                class="w-full mt-1 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#031827] px-3 py-2 text-sm">
+                        </label>
+                        <label class="block">
+                            <span class="form-label" style="font-weight: 700; font-size: 0.8rem;">{{ __('demo.field_color') }}</span>
+                            <input type="color" name="color" required value="{{ $demoBrand['color'] ?? '#0F766E' }}"
+                                class="w-full mt-1 h-10 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#031827]">
+                        </label>
+                        <label class="block">
+                            <span class="form-label" style="font-weight: 700; font-size: 0.8rem;">{{ __('demo.field_color_dark') }}</span>
+                            <input type="color" name="color_dark" value="{{ $demoBrand['color_dark'] ?? '#134E4A' }}"
+                                class="w-full mt-1 h-10 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#031827]">
+                        </label>
+                        <label class="block">
+                            <span class="form-label" style="font-weight: 700; font-size: 0.8rem;">{{ __('demo.field_email') }}</span>
+                            <input type="email" name="email" maxlength="120" value="{{ $demoBrand['email'] ?? '' }}"
+                                class="w-full mt-1 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#031827] px-3 py-2 text-sm">
+                        </label>
+                        <label class="block">
+                            <span class="form-label" style="font-weight: 700; font-size: 0.8rem;">{{ __('demo.field_phone') }}</span>
+                            <input type="text" name="phone" maxlength="30" value="{{ $demoBrand['phone'] ?? '' }}"
+                                class="w-full mt-1 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#031827] px-3 py-2 text-sm">
+                        </label>
+                    </div>
+
+                    <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end;">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-solid fa-floppy-disk mr-1.5 ml-1.5"></i>{{ __('demo.save') }}
+                        </button>
+                    </div>
+                </form>
+
+                <div style="margin-top: 1.75rem; border-top: 1px solid var(--color-border, #E2E8F0); padding-top: 1.25rem;">
+                    <p class="text-xs text-muted" style="margin: 0 0 0.5rem 0;">
+                        <i class="fa-solid fa-rotate mr-1"></i>{{ __('demo.reset_period', ['days' => \App\Support\Demo\Demo::resetDays()]) }}
+                    </p>
+                    <p class="text-xs text-muted" style="margin: 0;">
+                        {{ __('demo.last_reset') }}:
+                        <strong>{{ $demoLastReset ? $demoLastReset->toDayDateTimeString() : __('demo.never') }}</strong>
+                        &nbsp;·&nbsp;
+                        {{ __('demo.next_reset') }}:
+                        <strong>{{ $demoNextReset ? $demoNextReset->toDayDateTimeString() : __('demo.never') }}</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+        @endif
 
         <!-- Tab: Typography & Fonts (Live Interactive System Control) -->
         <div id="tab-typography" data-tab-content="admin-settings" style="display: none;">

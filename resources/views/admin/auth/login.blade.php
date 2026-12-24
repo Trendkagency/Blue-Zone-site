@@ -4,15 +4,25 @@
         <div
             class="max-w-md w-full space-y-8 bg-white dark:bg-[#062B49] p-8 sm:p-10 rounded-3xl shadow-2xl border border-gray-100 dark:border-gray-800">
             <div class="text-center space-y-3">
-                <a href="{{ route('customer.home') }}" class="inline-flex items-center justify-center">
-                    <img src="{{ asset('assets/logo/logo-light.webp') }}" alt="{{ __('app.brand_name') }}"
-                        class="h-9 mx-auto dark:hidden" onerror="this.onerror=null; this.src='{{ asset('assets/logo/logo-light.png') }}';">
-                    <img src="{{ asset('assets/logo/logo-dark.webp') }}" alt="{{ __('app.brand_name') }}"
-                        class="h-9 mx-auto hidden dark:block" onerror="this.onerror=null; this.src='{{ asset('assets/logo/logo-dark.png') }}';">
-                </a>
-                <h2 class="text-2xl font-black text-[#031827] dark:text-white tracking-tight">
-                    {{ __('admin.portal_title') }}
-                </h2>
+                @if(\App\Support\Demo\Demo::enabled())
+                    <div class="inline-flex items-center justify-center gap-2.5">
+                        <span class="demo-mark demo-mark--lg" style="background: {{ \App\Support\Demo\Demo::brandColor() }};">{{ mb_substr(\App\Support\Demo\Demo::brandName(), 0, 2) }}</span>
+                        <span class="demo-name demo-name--lg">{{ \App\Support\Demo\Demo::brandName() }}</span>
+                    </div>
+                    <h2 class="text-2xl font-black text-[#031827] dark:text-white tracking-tight">
+                        {{ __('demo.choose_account') }}
+                    </h2>
+                @else
+                    <a href="{{ route('customer.home') }}" class="inline-flex items-center justify-center">
+                        <img src="{{ asset('assets/logo/logo-light.webp') }}" alt="{{ __('app.brand_name') }}"
+                            class="h-9 mx-auto dark:hidden" onerror="this.onerror=null; this.src='{{ asset('assets/logo/logo-light.png') }}';">
+                        <img src="{{ asset('assets/logo/logo-dark.webp') }}" alt="{{ __('app.brand_name') }}"
+                            class="h-9 mx-auto hidden dark:block" onerror="this.onerror=null; this.src='{{ asset('assets/logo/logo-dark.png') }}';">
+                    </a>
+                    <h2 class="text-2xl font-black text-[#031827] dark:text-white tracking-tight">
+                        {{ __('admin.portal_title') }}
+                    </h2>
+                @endif
                 <p class="text-xs text-muted">
                     {{ app()->getLocale() === 'ar' ? 'سجل الدخول لإدارة الكتالوج، المخزون، والعمليات السريرية.' : 'Sign in to access clinical catalog, inventory and orders.' }}
                 </p>
@@ -33,7 +43,7 @@
 
                 <div class="space-y-4">
                     <x-forms.input name="email" type="email" :label="__('app.auth.email')"
-                        placeholder="admin@bluezone.com" :value="old('email')" required />
+                        placeholder="{{ \App\Support\Demo\Demo::enabled() ? 'name@example.com' : 'admin@bluezone.com' }}" :value="old('email')" required />
 
                     <x-forms.input name="password" type="password" :label="__('app.auth.password')"
                         placeholder="••••••••" :value="''" required />

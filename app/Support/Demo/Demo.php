@@ -2,6 +2,7 @@
 
 namespace App\Support\Demo;
 
+use App\Models\Setting;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\File;
@@ -28,7 +29,70 @@ final class Demo
      */
     public static function brand(): array
     {
-        return (array) config('demo.brand', []);
+        $brand = (array) config('demo.brand', []);
+        $stored = self::storedBrand();
+
+        return $stored === [] ? $brand : array_replace($brand, $stored);
+    }
+
+    /** Where the brand edited from the settings screen is kept (outside the database). */
+    public static function brandStorePath(): string
+    {
+        return storage_path('app/demo/brand.json');
+    }
+
+    /** @return array<string, string> */
+    public static function storedBrand(): array
+    {
+        $path = self::brandStorePath();
+
+        if (! File::exists($path)) {
+            return [];
+        }
+
+        $decoded = rescue(fn () => json_decode((string) File::get($path), true), null, report: false);
+
+        return is_array($decoded)
+            ? array_filter($decoded, fn ($value) => is_string($value) && trim($value) !== '')
+            : [];
+    }
+
+    /**
+     * Save the brand chosen on the settings screen. It goes to a file, not to the database,
+     * because the reset wipes the database; the seeder reads it back on every reset.
+     *
+     * @param  array<string, mixed>  $values
+     */
+    public static function storeBrand(array $values): void
+    {
+        $allowed = ['name', 'name_ar', 'tagline', 'tagline_ar', 'color', 'color_dark', 'email', 'phone', 'logo'];
+
+        $clean = [];
+
+        foreach ($allowed as $key) {
+            if (array_key_exists($key, $values) && is_string($values[$key]) && trim($values[$key]) !== '') {
+                $clean[$key] = trim($values[$key]);
+            }
+        }
+
+        $merged = array_replace(self::storedBrand(), $clean);
+
+        File::ensureDirectoryExists(dirname(self::brandStorePath()));
+        File::put(self::brandStorePath(), json_encode($merged, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
+
+        self::applyToSettings();
+    }
+
+    /** Keep the app's own settings rows in step with the demo brand, so every screen reads one value. */
+    public static function applyToSettings(): void
+    {
+        $brand = self::brand();
+
+        Setting::set('brand_name_en', $brand['name'] ?? 'Nova Pharma', 'general');
+        Setting::set('brand_name_ar', $brand['name_ar'] ?? 'نوفا فارما', 'general');
+        Setting::set('brand_color', $brand['color'] ?? '#0F766E', 'general');
+        Setting::set('contact_email', $brand['email'] ?? 'info@demo.test', 'general');
+        Setting::set('support_email', $brand['email'] ?? 'info@demo.test', 'general');
     }
 
     public static function brandName(?string $locale = null): string

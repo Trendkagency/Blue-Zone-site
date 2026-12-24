@@ -5,7 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ $title ?? __('app.brand_name') . ' — ' . __('app.brand_tagline') }}</title>
+    @php
+        $bzBrandTitle = \App\Support\Demo\Demo::enabled()
+            ? \App\Support\Demo\Demo::brandName() . ' — ' . \App\Support\Demo\Demo::brandTagline()
+            : __('app.brand_name') . ' — ' . __('app.brand_tagline');
+    @endphp
+    <title>{{ $title ?? $bzBrandTitle }}</title>
+    @if(\App\Support\Demo\Demo::enabled())
+    <link rel="icon" type="image/svg+xml" href="{{ asset((string) (\App\Support\Demo\Demo::brand()['favicon'] ?? 'demo/favicon.svg')) }}">
+    @endif
     <meta name="description" content="{{ $description ?? __('shop.catalog_subtitle') }}">
 
     @if(request()->routeIs('customer.home') || request()->is('/'))
@@ -36,6 +44,7 @@
     <link rel="stylesheet" href="{{ asset('css/custom.css') }}?v={{ file_exists(public_path('css/custom.css')) ? filemtime(public_path('css/custom.css')) : time() }}">
     @if(\App\Support\Demo\Demo::enabled())
     <link rel="stylesheet" href="{{ asset('css/demo.css') }}?v={{ file_exists(public_path('css/demo.css')) ? filemtime(public_path('css/demo.css')) : time() }}">
+    <style>:root { --demo-brand: {{ \App\Support\Demo\Demo::brandColor() }}; --demo-brand-dark: {{ \App\Support\Demo\Demo::brandColorDark() }}; }</style>
     @endif
     @if(!request()->is('admin*'))
     <link rel="stylesheet" href="{{ asset('css/map-loader.css') }}?v={{ file_exists(public_path('css/map-loader.css')) ? filemtime(public_path('css/map-loader.css')) : time() }}">

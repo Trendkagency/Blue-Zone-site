@@ -132,18 +132,24 @@
         <div class="max-w-1xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
 
             <!-- Brand Logo (Decreased Size with Dedicated Light & Dark Mode Versions) -->
-            <a href="{{ route('customer.home') }}" class="flex items-center group py-1"
-                aria-label="{{ __('app.brand_name') }} Home">
-                <!-- Light Mode Logo -->
-                <img src="{{ asset('assets/logo/logo-light.webp') }}" alt="{{ __('app.brand_name') }}"
-                    onerror="this.onerror=null; this.src='{{ asset('assets/logo/logo-light.png') }}';" width="140"
-                    height="60"
-                    class="h-8 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105 dark:hidden" />
-                <!-- Dark Mode Logo -->
-                <img src="{{ asset('assets/logo/logo-dark.webp') }}" alt="{{ __('app.brand_name') }}"
-                    onerror="this.onerror=null; this.src='{{ asset('assets/logo/logo-dark.png') }}';" width="140"
-                    height="60"
-                    class="h-8 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105 hidden dark:block" />
+            <a href="{{ route('customer.home') }}" class="flex items-center group py-1 gap-2.5"
+                aria-label="{{ \App\Support\Demo\Demo::enabled() ? \App\Support\Demo\Demo::brandName() : __('app.brand_name') }} Home">
+                @if(\App\Support\Demo\Demo::enabled())
+                    {{-- the demo never shows the client's logo or name --}}
+                    <span class="demo-mark" style="background: {{ \App\Support\Demo\Demo::brandColor() }};">{{ mb_substr(\App\Support\Demo\Demo::brandName(), 0, 2) }}</span>
+                    <span class="demo-name">{{ \App\Support\Demo\Demo::brandName() }}</span>
+                @else
+                    <!-- Light Mode Logo -->
+                    <img src="{{ asset('assets/logo/logo-light.webp') }}" alt="{{ __('app.brand_name') }}"
+                        onerror="this.onerror=null; this.src='{{ asset('assets/logo/logo-light.png') }}';" width="140"
+                        height="60"
+                        class="h-8 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105 dark:hidden" />
+                    <!-- Dark Mode Logo -->
+                    <img src="{{ asset('assets/logo/logo-dark.webp') }}" alt="{{ __('app.brand_name') }}"
+                        onerror="this.onerror=null; this.src='{{ asset('assets/logo/logo-dark.png') }}';" width="140"
+                        height="60"
+                        class="h-8 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105 hidden dark:block" />
+                @endif
             </a>
 
             <!-- Desktop Navigation Links -->

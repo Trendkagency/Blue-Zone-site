@@ -609,6 +609,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('/purchase-invoice-template/reset', [SettingController::class, 'resetPurchaseInvoiceTemplate'])->middleware('permission:settings.edit')->name('purchase-invoice-template.reset');
             Route::get('/purchase-invoice-template/preview', [SettingController::class, 'previewPurchaseInvoiceTemplate'])->middleware('permission:settings.view')->name('purchase-invoice-template.preview');
             Route::get('/geo', [CountryController::class, 'index'])->middleware('permission:settings.view')->name('geo.index');
+            // Demo branch only: the demo identity, stored outside the database so a reset keeps it.
+            Route::post('/demo-brand', [\App\Http\Controllers\Admin\DemoSettingsController::class, 'update'])
+                ->middleware(['permission:settings.edit', \App\Http\Middleware\EnsureDemoEnabled::class])
+                ->name('demo-brand');
         });
 
         // Countries Management
