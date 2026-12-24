@@ -104,6 +104,7 @@ class DemoIdentityTest extends TestCase
         $response->assertSeeText('Nova Pharma');
         $response->assertDontSeeText('BZ-OS');
         $response->assertDontSeeText('Blue Zone');
+        $response->assertDontSeeText('Bluezone OS');
         $response->assertDontSeeText('بلو زون');
         $response->assertDontSee('assets/logo/logo-', false);
     }

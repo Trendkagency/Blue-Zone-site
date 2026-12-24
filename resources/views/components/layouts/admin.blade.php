@@ -836,7 +836,7 @@
             <div class="sidebar-footer" style="flex-shrink: 0; padding: 0.75rem 0.9rem; border-top: 1px solid rgba(255, 255, 255, 0.08); background: rgba(2, 16, 27, 0.72); display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
                 <a href="{{ route('admin.guide.index') }}" class="flex items-center gap-2 text-xs font-bold text-slate-200 hover:text-cyan-300 transition-colors min-w-0">
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0 shadow-[0_0_8px_rgba(52,211,153,0.7)]"></span>
-                    <span class="truncate">Bluezone OS • Docs</span>
+                    <span class="truncate">{{ \App\Support\Demo\Demo::enabled() ? \App\Support\Demo\Demo::brandName() . ' OS • Docs' : 'Bluezone OS • Docs' }}</span>
                 </a>
                 <button type="button"
                     onclick="if(window.BLUEZONE_THEME){BLUEZONE_THEME.toggle(event);}else if(typeof toggleTheme==='function'){toggleTheme(event);}"
@@ -1084,7 +1084,7 @@
                     <!-- User Profile Pill & Dropdown -->
                     @php
                         $userName = $authUser ? $authUser->name : 'Administrator';
-                        $userEmail = $authUser ? $authUser->email : 'admin@bluezone.com';
+                        $userEmail = $authUser ? $authUser->email : (\App\Support\Demo\Demo::enabled() ? 'staff@demo.test' : 'admin@bluezone.com');
 
                         $userRole = 'Super Administrator';
                         if ($authUser) {
@@ -2333,7 +2333,9 @@
                     }
                     showAdminToast(
                         '{{ app()->getLocale() == "ar" ? "تم تفعيل الإشعارات بنجاح" : "Notifications Activated Successfully" }}',
-                        '{{ app()->getLocale() == "ar" ? "أنت الآن متصل بنظام إشعارات بلو زون الفورية والصوتية." : "You are connected to BlueZone Realtime Audio & Push Alerts." }}',
+                        '{{ \App\Support\Demo\Demo::enabled()
+                            ? (app()->getLocale() == "ar" ? "أنت الآن متصل بنظام إشعارات " . \App\Support\Demo\Demo::brandName("ar") . " الفورية والصوتية." : "You are connected to " . \App\Support\Demo\Demo::brandName() . " realtime audio and push alerts.")
+                            : (app()->getLocale() == "ar" ? "أنت الآن متصل بنظام إشعارات بلو زون الفورية والصوتية." : "You are connected to BlueZone Realtime Audio & Push Alerts.") }}',
                         'fa-solid fa-circle-check text-emerald-500'
                     );
                     if (window.initializeBluezoneFcm) {

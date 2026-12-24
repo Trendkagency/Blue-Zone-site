@@ -5180,6 +5180,20 @@
             updateSettingsBtnPreview();
         }
     </script>
+<script>
+    // Deep-link a settings tab (?tab=demo), so a redirect after saving opens the right one.
+    // Runs on load and after a beat, because the tab handlers are bound further down the page.
+    window.addEventListener('load', function () {
+        var wanted = new URLSearchParams(window.location.search).get('tab');
+        if (!wanted) return;
+        var target = wanted.indexOf('tab-') === 0 ? wanted : 'tab-' + wanted;
+        setTimeout(function () {
+            var button = document.querySelector('.tab-btn[data-tab-target="' + target + '"]');
+            if (button) button.click();
+        }, 200);
+    });
+</script>
+
 </x-layouts.admin>
 
 

@@ -3,8 +3,6 @@
 
 <div class="tk-demo-login"
      style="--demo-brand: {{ \App\Support\Demo\Demo::brandColor() }}; --demo-brand-dark: {{ \App\Support\Demo\Demo::brandColorDark() }};">
-    <p class="tk-demo-login__lead">{{ __('demo.choose_account') }}</p>
-
     <div class="tk-demo-login__list">
         @foreach ($demoCards as $card)
             <form method="POST" action="{{ route('admin.demo-login') }}">
