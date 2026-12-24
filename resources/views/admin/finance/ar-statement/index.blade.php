@@ -590,7 +590,7 @@
                 </span>
             </div>
 
-            <div class="overflow-x-auto ar-table-scroll">
+            <div class="overflow-x-auto ar-table-scroll" id="arStatementResults" data-live-results>
                 <table class="w-full text-start border-collapse ar-sheet-table">
                     <thead>
                         <tr class="ar-sheet-header">

@@ -487,7 +487,7 @@
             </span>
         </div>
 
-        <div class="overflow-x-auto inv-table-scroll">
+        <div class="overflow-x-auto inv-table-scroll" id="inventoryReportResults" data-live-results>
             <table class="w-full text-start border-collapse inv-sheet-table">
                 <thead>
                     <tr class="inv-sheet-header">

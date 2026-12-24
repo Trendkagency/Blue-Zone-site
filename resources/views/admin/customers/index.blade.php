@@ -41,13 +41,6 @@
             @endif
 
             <div class="flex items-center gap-3 flex-1 min-w-[260px] max-w-2xl flex-wrap">
-                <div class="search-wrapper flex-1 min-w-[200px]">
-                    <svg class="search-icon" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
-                    <input type="text" name="search" value="{{ request('search') }}" class="form-control search-input text-sm" placeholder="{{ __('admin.customers.search_placeholder') }}">
-                </div>
-
                 <div class="w-44">
                     <select name="tier" class="form-control text-sm" onchange="this.form.submit()">
                         <option value="">{{ __('admin.customers.all_tiers') }}</option>

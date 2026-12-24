@@ -31,14 +31,6 @@
         <!-- Filter Bar Form -->
         <div class="card p-4 sm:p-5 bg-white dark:bg-[#062B49] border border-slate-200/90 dark:border-[#0E4A7A] rounded-2xl shadow-xs">
             <form method="GET" action="{{ route('admin.inventory.movements') }}" class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 flex-wrap">
-                <!-- Search wrapper -->
-                <div class="flex-1 min-w-[220px]">
-                    <div class="relative">
-                        <i class="fa-solid fa-magnifying-glass absolute top-1/2 -translate-y-1/2 start-3.5 text-slate-400 text-xs pointer-events-none"></i>
-                        <input type="text" name="search" value="{{ $search }}" class="form-control ps-9 text-xs sm:text-sm w-full bg-slate-50 dark:bg-[#041E34] border-slate-200 dark:border-[#0E4A7A] text-slate-900 dark:text-white rounded-xl" placeholder="{{ app()->getLocale() == 'ar' ? 'بحث برقم الحركة، التركيبة، SKU، المستخدم، الملاحظة...' : 'Filter by Log ID, product, SKU, user, note...' }}">
-                    </div>
-                </div>
-
                 <!-- Movement Type Dropdown (All 10 Types) -->
                 <div class="w-full sm:w-auto min-w-[170px]">
                     <select name="movement_type" class="form-select text-xs sm:text-sm w-full bg-slate-50 dark:bg-[#041E34] border-slate-200 dark:border-[#0E4A7A] text-slate-900 dark:text-white rounded-xl" onchange="this.form.submit()">

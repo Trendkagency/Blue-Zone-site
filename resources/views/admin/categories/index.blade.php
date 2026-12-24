@@ -27,22 +27,6 @@
             </a>
         </div>
 
-        <form method="GET" action="{{ route('admin.categories.index') }}" class="shop-toolbar flex items-center justify-between gap-4 flex-wrap">
-            @if($isTrashed)
-                <input type="hidden" name="status" value="trashed">
-            @endif
-
-            <div class="search-wrapper flex-1 min-w-[260px] max-w-md">
-                <svg class="search-icon" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-                <input type="text" name="search" value="{{ request('search') }}" class="form-control search-input text-sm" placeholder="{{ app()->getLocale() === 'ar' ? 'بحث في أسماء التصنيفات...' : 'Search categories...' }}">
-            </div>
-
-            <button type="submit" class="btn btn-secondary btn-sm font-bold">
-                <i class="fa-solid fa-filter mr-1 ml-1"></i> {{ app()->getLocale() === 'ar' ? 'بحث' : 'Search' }}
-            </button>
-        </form>
     </div>
 
     <!-- Table Action Toolbar (Search, Excel Export, CSV & Print) -->

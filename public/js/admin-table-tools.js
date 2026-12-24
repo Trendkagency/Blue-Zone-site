@@ -13,7 +13,29 @@
         init: function () {
             this.initSorting();
             this.initSearchFilters();
+            this.initPageSearchForms();
             this.initAutoToolbars();
+        },
+
+        /**
+         * A list page whose own filter form carries a search box gets the same
+         * live behaviour: type, and the results card refreshes without a submit.
+         */
+        initPageSearchForms: function () {
+            const engine = this;
+            document.querySelectorAll('form').forEach((form) => {
+                if ((form.getAttribute('method') || 'get').toLowerCase() !== 'get') return;
+                if (form.dataset.bzLiveBound === '1') return;
+                if (form.hasAttribute('data-no-live-search')) return;
+                const input = form.querySelector('input[name="search"]:not([data-table-filter])');
+                if (!input || input.hasAttribute('data-live-search')) return;
+                if (!engine.markedHost(form) && !engine.resultsHost(engine.tableForSearch(input, form))) return;
+                form.dataset.bzLiveBound = '1';
+                input.addEventListener('input', () => {
+                    clearTimeout(input._bzFormTimer);
+                    input._bzFormTimer = setTimeout(() => engine.runLiveSearch(input), engine.LIVE_DEBOUNCE_MS);
+                });
+            });
         },
 
         /**
@@ -175,22 +197,127 @@
         /**
          * Initialize in-table live search filters
          */
+        /**
+         * Quick-filter boxes are live: typing refetches the same page with the
+         * search term and swaps only the results card, so a list filters across
+         * every record, not just the rows already on screen. If the request
+         * fails the box falls back to filtering the rendered rows.
+         */
+        LIVE_DEBOUNCE_MS: 350,
+
+        resultsHost: function (table) {
+            if (!table) return null;
+            return table.closest('.card') || table.parentElement;
+        },
+
+        markedHost: function (form) {
+            const marked = Array.prototype.slice.call(document.querySelectorAll('[data-live-results]'));
+            if (!marked.length) return null;
+            if (!form) return marked[0];
+            return marked.find((el) => form.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) || null;
+        },
+
+        tableForSearch: function (input, form) {
+            const explicit = input.getAttribute('data-table-filter');
+            if (explicit) {
+                const bySelector = document.querySelector(explicit);
+                if (bySelector) return bySelector;
+            }
+            const tables = Array.prototype.slice.call(document.querySelectorAll('table.table'));
+            if (!form) return tables[0] || null;
+            return tables.find((table) => form.compareDocumentPosition(table) & Node.DOCUMENT_POSITION_FOLLOWING) || null;
+        },
+
+        liveUrlFor: function (input, form) {
+            const term = (input.value || '').trim();
+            let url;
+            if (form) {
+                const action = form.getAttribute('action') || window.location.pathname;
+                const params = new URLSearchParams();
+                new FormData(form).forEach((value, key) => {
+                    if (typeof value === 'string' && value.trim() === '') return;
+                    params.append(key, value);
+                });
+                const query = params.toString();
+                url = new URL(action + (query ? (action.indexOf('?') === -1 ? '?' : '&') + query : ''), window.location.origin);
+            } else {
+                url = new URL(window.location.href);
+                if (term) url.searchParams.set('search', term);
+                else url.searchParams.delete('search');
+                url.searchParams.delete('page');
+            }
+            return url;
+        },
+
+        filterRowsLocally: function (table, term) {
+            if (!table) return;
+            const query = (term || '').toLowerCase().trim();
+            table.querySelectorAll('tbody tr').forEach((row) => {
+                if (row.querySelector('td[colspan]')) return;
+                row.style.display = row.innerText.toLowerCase().includes(query) ? '' : 'none';
+            });
+        },
+
+        runLiveSearch: function (input) {
+            const form = input.closest('form');
+            const marked = this.markedHost(form);
+            const table = marked ? null : this.tableForSearch(input, form);
+            const host = marked || this.resultsHost(table);
+            if (!host) return;
+
+            const url = this.liveUrlFor(input, form);
+            if (input.dataset.bzLiveUrl === url.toString()) return;
+            input.dataset.bzLiveUrl = url.toString();
+
+            if (input._bzLiveAbort) {
+                try { input._bzLiveAbort.abort(); } catch (e) { }
+            }
+            const controller = new AbortController();
+            input._bzLiveAbort = controller;
+            input.classList.add('bz-live-loading');
+
+            fetch(url.toString(), {
+                headers: { 'X-Requested-With': 'XMLHttpRequest', 'X-Bz-Live-Search': '1' },
+                credentials: 'same-origin',
+                signal: controller.signal
+            }).then((response) => {
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                return response.text();
+            }).then((html) => {
+                const doc = new DOMParser().parseFromString(html, 'text/html');
+                let freshHost = null;
+                if (marked) {
+                    freshHost = marked.id ? doc.querySelector('#' + marked.id) : null;
+                } else {
+                    const selector = table.id ? '#' + table.id : 'table.table';
+                    const current = Array.prototype.slice.call(document.querySelectorAll(selector));
+                    const index = current.indexOf(table);
+                    const fresh = Array.prototype.slice.call(doc.querySelectorAll(selector))[index];
+                    freshHost = fresh ? (fresh.closest('.card') || fresh.parentElement) : null;
+                }
+                if (!freshHost) throw new Error('no results block in the response');
+                host.innerHTML = freshHost.innerHTML;
+                if (window.history && window.history.replaceState) {
+                    window.history.replaceState(null, '', url.toString());
+                }
+                window.BlueZoneTableEngine.init();
+                if (typeof window.bzLabelStackedTables === 'function') window.bzLabelStackedTables(host);
+            }).catch((error) => {
+                if (error && error.name === 'AbortError') return;
+                this.filterRowsLocally(table, input.value);
+            }).finally(() => {
+                input.classList.remove('bz-live-loading');
+            });
+        },
+
         initSearchFilters: function () {
             document.querySelectorAll('[data-table-filter]').forEach((input) => {
-                const targetSelector = input.getAttribute('data-table-filter');
-                const targetTable = document.querySelector(targetSelector);
-                if (!targetTable) return;
-
+                if (input.dataset.bzFilterBound === '1') return;
+                input.dataset.bzFilterBound = '1';
+                const engine = this;
                 input.addEventListener('input', (e) => {
-                    const query = e.target.value.toLowerCase().trim();
-                    const rows = targetTable.querySelectorAll('tbody tr');
-
-                    rows.forEach((row) => {
-                        // Skip empty state row
-                        if (row.querySelector('td[colspan]')) return;
-                        const rowText = row.innerText.toLowerCase();
-                        row.style.display = rowText.includes(query) ? '' : 'none';
-                    });
+                    clearTimeout(input._bzFilterTimer);
+                    input._bzFilterTimer = setTimeout(() => engine.runLiveSearch(input), engine.LIVE_DEBOUNCE_MS);
                 });
             });
         },
@@ -201,6 +328,8 @@
         initAutoToolbars: function () {
             // Find all export triggers
             document.querySelectorAll('[data-export-excel]').forEach((btn) => {
+                if (btn.dataset.bzExportBound === '1') return;
+                btn.dataset.bzExportBound = '1';
                 btn.addEventListener('click', (e) => {
                     e.preventDefault();
                     const tableSelector = btn.getAttribute('data-export-excel');

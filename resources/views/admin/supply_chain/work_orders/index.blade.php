@@ -61,16 +61,6 @@
     <!-- Filter Form -->
     <div class="card p-4 mb-6 border border-gray-100 dark:border-gray-800 shadow-sm">
         <form method="GET" action="{{ route('admin.work-orders.index') }}" class="flex items-center justify-between gap-4 flex-wrap">
-            <div class="search-wrapper flex-1 min-w-[260px] max-w-md">
-                <input 
-                    type="text" 
-                    name="search" 
-                    value="{{ request('search') }}" 
-                    class="form-control search-input text-sm w-full" 
-                    placeholder="{{ app()->getLocale() === 'ar' ? 'بحث برقم أمر التشغيل WO-YYYY-XXXX أو تشغيلة المنتج أو اسم المنتج...' : 'Search WO number, product batch, or product SKU...' }}"
-                >
-            </div>
-
             <div class="flex items-center gap-3 flex-wrap">
                 <select name="status" onchange="this.form.submit()" class="form-select text-sm w-auto">
                     <option value="">{{ app()->getLocale() === 'ar' ? 'جميع الحالات' : 'All Statuses' }}</option>
