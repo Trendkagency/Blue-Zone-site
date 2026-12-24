@@ -266,7 +266,7 @@
                                             </button>
 
                                             @if($country->locations_count == 0)
-                                                <form action="{{ route('admin.countries.destroy', $country->id) }}" method="POST" onsubmit="return confirm('{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من حذف هذه الدولة وجميع مدنها المرتبطة؟' : 'Are you sure you want to delete this country and all linked cities?' }}')">
+                                                <form action="{{ route('admin.countries.destroy', $country->id) }}" method="POST" data-confirm="{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من حذف هذه الدولة وجميع مدنها المرتبطة؟' : 'Are you sure you want to delete this country and all linked cities?' }}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-500/20 text-slate-600 dark:text-slate-400 hover:text-rose-600 transition-colors flex items-center justify-center text-xs" title="Delete">
@@ -384,7 +384,7 @@
                                             </button>
 
                                             @if($city->locations_count == 0)
-                                                <form action="{{ route('admin.cities.destroy', $city->id) }}" method="POST" onsubmit="return confirm('{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من حذف هذه المدينة؟' : 'Are you sure you want to delete this city?' }}')">
+                                                <form action="{{ route('admin.cities.destroy', $city->id) }}" method="POST" data-confirm="{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من حذف هذه المدينة؟' : 'Are you sure you want to delete this city?' }}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-500/20 text-slate-600 dark:text-slate-400 hover:text-rose-600 transition-colors flex items-center justify-center text-xs" title="Delete">

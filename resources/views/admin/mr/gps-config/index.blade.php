@@ -116,7 +116,7 @@
                                     </span>
                                 </td>
                                 <td class="px-4 py-3 text-start">
-                                    <form method="POST" action="{{ route('admin.mr.gps-config.destroy-rep', $rc->id) }}" onsubmit="return confirm('Remove this override?')" class="inline">
+                                    <form method="POST" action="{{ route('admin.mr.gps-config.destroy-rep', $rc->id) }}" data-confirm="Remove this override?" class="inline">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-sm btn-ghost p-1.5 text-gray-400 hover:text-rose-500" title="Delete Override">

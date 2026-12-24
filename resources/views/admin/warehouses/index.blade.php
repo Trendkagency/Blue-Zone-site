@@ -274,7 +274,7 @@
 
                         <!-- Delete Button (Only for non-core hubs with 0 stock) -->
                         @if(!$wh->is_system_core)
-                            <form method="POST" action="{{ route('admin.warehouses.destroy', $wh->id) }}" onsubmit="return confirm('{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من رغبتك في حذف هذا المستودع؟' : 'Are you sure you want to delete this warehouse?' }}');">
+                            <form method="POST" action="{{ route('admin.warehouses.destroy', $wh->id) }}" data-confirm="{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من رغبتك في حذف هذا المستودع؟' : 'Are you sure you want to delete this warehouse?' }}">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/20 transition-colors" title="{{ app()->getLocale() === 'ar' ? 'حذف' : 'Delete' }}">

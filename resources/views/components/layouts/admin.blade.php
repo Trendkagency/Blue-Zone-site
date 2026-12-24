@@ -2802,5 +2802,7 @@
     <!-- Global Admin Table Engine & Tools (Deferred) -->
     <script defer src="{{ asset('js/admin-table-tools.js') }}"></script>
     <script defer src="{{ asset('assets/js/mr-table-sort.js') }}"></script>
+    <!-- Themed confirmation dialog: replaces the browser's confirm() -->
+    <script defer src="{{ asset('js/confirm.js') }}?v={{ file_exists(public_path('js/confirm.js')) ? filemtime(public_path('js/confirm.js')) : 1 }}"></script>
     <x-employee-self-service-modal />
 </x-layouts.app>

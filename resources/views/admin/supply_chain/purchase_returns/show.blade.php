@@ -43,7 +43,7 @@
             @endif
 
             @if($isPending && $canApprove)
-                <form method="POST" action="{{ route('admin.purchase-returns.approve', $purchaseReturn) }}" onsubmit="return confirm('{{ $isAr ? 'هل أنت متأكد من اعتماد مرتجع أمر الشراء؟ سيتم خصم الكميات من المخزون والباتشات وإصدار إشعار خصم رسمي (Debit Note) فوراً.' : 'Approve this PO Return? Stock & batches will be deducted and an official Supplier Debit Note will be issued immediately.' }}')">
+                <form method="POST" action="{{ route('admin.purchase-returns.approve', $purchaseReturn) }}" data-confirm="{{ $isAr ? 'هل أنت متأكد من اعتماد مرتجع أمر الشراء؟ سيتم خصم الكميات من المخزون والباتشات وإصدار إشعار خصم رسمي (Debit Note) فوراً.' : 'Approve this PO Return? Stock & batches will be deducted and an official Supplier Debit Note will be issued immediately.' }}">
                     @csrf
                     <button type="submit" class="btn btn-success btn-sm font-bold shadow-sm">
                         <i class="fa-solid fa-stamp mr-1 ml-1"></i>
@@ -58,7 +58,7 @@
             @endif
 
             @if(! $isApproved && ! $isCancelled)
-                <form method="POST" action="{{ route('admin.purchase-returns.cancel', $purchaseReturn) }}" onsubmit="return confirm('{{ $isAr ? 'هل أنت متأكد من إلغاء طلب المرتجع؟' : 'Cancel this PO Return request?' }}')">
+                <form method="POST" action="{{ route('admin.purchase-returns.cancel', $purchaseReturn) }}" data-confirm="{{ $isAr ? 'هل أنت متأكد من إلغاء طلب المرتجع؟' : 'Cancel this PO Return request?' }}">
                     @csrf
                     <button type="submit" class="btn btn-ghost btn-sm font-bold text-rose-600 dark:text-rose-400">
                         <i class="fa-solid fa-ban mr-1 ml-1"></i>

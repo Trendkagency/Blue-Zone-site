@@ -174,7 +174,7 @@
                 </div>
             </div>
 
-            <form action="{{ route('admin.hero-slides.reset-defaults') }}" method="POST" onsubmit="return confirm('{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من رغبتك في استعادة الشرائح الافتراضية الـ 5؟' : 'Are you sure you want to restore the 5 original curated brand slides?' }}');">
+            <form action="{{ route('admin.hero-slides.reset-defaults') }}" method="POST" data-confirm="{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من رغبتك في استعادة الشرائح الافتراضية الـ 5؟' : 'Are you sure you want to restore the 5 original curated brand slides?' }}">
                 @csrf
                 <button type="submit" class="text-xs font-bold text-slate-500 hover:text-amber-600 dark:text-slate-400 dark:hover:text-amber-400 transition-colors flex items-center gap-1.5 cursor-pointer">
                     <i class="fa-solid fa-arrow-rotate-left text-amber-500"></i>
@@ -321,7 +321,7 @@
                         </button>
 
                         <!-- Delete Slide -->
-                        <form action="{{ route('admin.hero-slides.destroy', $sId) }}" method="POST" onsubmit="return confirm('{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من حذف هذه الشريحة؟' : 'Are you sure you want to delete this slide?' }}');" class="inline">
+                        <form action="{{ route('admin.hero-slides.destroy', $sId) }}" method="POST" data-confirm="{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من حذف هذه الشريحة؟' : 'Are you sure you want to delete this slide?' }}" class="inline">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="action-btn action-danger cursor-pointer" title="{{ __('app.actions.delete') }}">

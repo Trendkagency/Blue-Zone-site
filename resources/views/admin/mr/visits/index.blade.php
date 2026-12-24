@@ -295,7 +295,7 @@
                                                 {{ app()->getLocale() === 'ar' ? 'إتمام' : 'Complete' }}
                                             </button>
 
-                                            <form method="POST" action="{{ route('admin.mr.visits.cancel-schedule', $sv->id) }}" onsubmit="return confirm('{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من إلغاء هذه الزيارة المجدولة؟' : 'Are you sure you want to cancel this scheduled visit?' }}')" class="inline-block">
+                                            <form method="POST" action="{{ route('admin.mr.visits.cancel-schedule', $sv->id) }}" data-confirm="{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من إلغاء هذه الزيارة المجدولة؟' : 'Are you sure you want to cancel this scheduled visit?' }}" class="inline-block">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-outline text-xs py-1 px-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950" title="{{ app()->getLocale() === 'ar' ? 'إلغاء الزيارة' : 'Cancel' }}">

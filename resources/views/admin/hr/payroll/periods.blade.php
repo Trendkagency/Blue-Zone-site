@@ -88,14 +88,14 @@
                                 <div style="display: inline-flex; gap: 0.4rem; align-items: center;">
                                     @if($period->status !== 'finalized')
                                         <!-- Generate Payroll -->
-                                        <form action="{{ route('admin.hr.payroll.periods.generate', $period->id) }}" method="POST" onsubmit="return confirm('{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من بدء احتساب الرواتب لهذه الفترة؟ سيتم سحب الحضور والبدلات والسلف.' : 'Calculate and compile payroll records for active employees in this period?' }}');">
+                                        <form action="{{ route('admin.hr.payroll.periods.generate', $period->id) }}" method="POST" data-confirm="{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من بدء احتساب الرواتب لهذه الفترة؟ سيتم سحب الحضور والبدلات والسلف.' : 'Calculate and compile payroll records for active employees in this period?' }}">
                                             @csrf
                                             <button type="submit" class="btn btn-primary btn-xs" style="background: #2563EB; border-color: #2563EB;">
                                                 <i class="fa-solid fa-calculator mr-1"></i> {{ app()->getLocale() === 'ar' ? 'احتساب' : 'Compute' }}
                                             </button>
                                         </form>
                                         <!-- Finalize Payroll -->
-                                        <form action="{{ route('admin.hr.payroll.periods.finalize', $period->id) }}" method="POST" onsubmit="return confirm('{{ app()->getLocale() === 'ar' ? 'تحذير: إقفال مسير الرواتب نهائي ولن يمكن التعديل بعده. متابعة؟' : 'Warning: Finalizing this period permanently locks all records and generates payslips. Proceed?' }}');">
+                                        <form action="{{ route('admin.hr.payroll.periods.finalize', $period->id) }}" method="POST" data-confirm="{{ app()->getLocale() === 'ar' ? 'تحذير: إقفال مسير الرواتب نهائي ولن يمكن التعديل بعده. متابعة؟' : 'Warning: Finalizing this period permanently locks all records and generates payslips. Proceed?' }}">
                                             @csrf
                                             <button type="submit" class="btn btn-xs" style="background: #059669; color: #fff; border: 1px solid #059669;">
                                                 <i class="fa-solid fa-lock mr-1"></i> {{ app()->getLocale() === 'ar' ? 'إقفال واعتماد' : 'Finalize' }}

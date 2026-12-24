@@ -260,7 +260,7 @@
 
                                         <!-- Delete Button -->
                                         @if(!$type->is_system && $type->movements_count == 0)
-                                            <form action="{{ route('admin.inventory.adjustments.types.destroy', $type->id) }}" method="POST" class="inline" onsubmit="return confirm('{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من حذف هذا النوع؟' : 'Delete this adjustment type?' }}')">
+                                            <form action="{{ route('admin.inventory.adjustments.types.destroy', $type->id) }}" method="POST" class="inline" data-confirm="{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من حذف هذا النوع؟' : 'Delete this adjustment type?' }}">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-secondary btn-sm p-1.5 rounded-lg text-rose-500 hover:text-rose-600" title="{{ app()->getLocale() === 'ar' ? 'حذف' : 'Delete' }}">

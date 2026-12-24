@@ -129,7 +129,7 @@
                                     </form>
                                 @endif
 
-                                <form method="POST" action="{{ route('admin.notifications.destroy', $item->id) }}" style="display: inline;" onsubmit="return confirm('{{ __('admin.notifications.confirm_delete') ?? 'Delete this notification?' }}')">
+                                <form method="POST" action="{{ route('admin.notifications.destroy', $item->id) }}" style="display: inline;" data-confirm="{{ __('admin.notifications.confirm_delete') ?? 'Delete this notification?' }}">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="text-xs text-rose-500 hover:text-rose-700 cursor-pointer bg-transparent border-none p-0 ml-auto">

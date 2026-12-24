@@ -141,7 +141,7 @@
                                     <a href="{{ route('admin.hr.employees.edit', $emp->id) }}" class="btn btn-ghost btn-xs text-amber-600" title="Edit">
                                         <i class="fa-solid fa-pen-to-square"></i>
                                     </a>
-                                    <form action="{{ route('admin.hr.employees.destroy', $emp->id) }}" method="POST" onsubmit="return confirm('Archive employee?');" style="display: inline-block;">
+                                    <form action="{{ route('admin.hr.employees.destroy', $emp->id) }}" method="POST" data-confirm="Archive employee?" style="display: inline-block;">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-ghost btn-xs text-red-500" title="Archive">

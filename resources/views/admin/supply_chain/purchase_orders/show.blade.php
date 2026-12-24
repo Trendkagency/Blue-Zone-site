@@ -68,7 +68,7 @@
             @endif
 
             @if(in_array($purchaseOrder->status, [\App\Enums\PurchaseOrderStatus::Draft, \App\Enums\PurchaseOrderStatus::Submitted]))
-                <form method="POST" action="{{ route('admin.purchase-orders.cancel', $purchaseOrder) }}" onsubmit="return confirm('{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من إلغاء أمر الشراء هذا؟' : 'Are you sure you want to cancel this PO?' }}')">
+                <form method="POST" action="{{ route('admin.purchase-orders.cancel', $purchaseOrder) }}" data-confirm="{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من إلغاء أمر الشراء هذا؟' : 'Are you sure you want to cancel this PO?' }}">
                     @csrf
                     <button type="submit" class="btn btn-danger font-bold text-sm">
                         <i class="fa-solid fa-ban mr-1 ml-1"></i> {{ __('purchase_orders.cancel_po') }}

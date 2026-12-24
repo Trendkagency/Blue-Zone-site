@@ -381,7 +381,7 @@
                                 <a href="{{ route('admin.hr.employees.documents.download', $doc->id) }}" class="btn btn-ghost btn-xs text-sky-600">
                                     <i class="fa-solid fa-download"></i>
                                 </a>
-                                <form action="{{ route('admin.hr.employees.documents.destroy', $doc->id) }}" method="POST" onsubmit="return confirm('Delete file?');" style="display: inline-block;">
+                                <form action="{{ route('admin.hr.employees.documents.destroy', $doc->id) }}" method="POST" data-confirm="Delete file?" style="display: inline-block;">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-ghost btn-xs text-red-500"><i class="fa-solid fa-trash-can"></i></button>

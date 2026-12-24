@@ -43,7 +43,7 @@
                 <i class="fa-solid fa-pen-to-square text-xs"></i> {{ __('app.actions.edit') ?? 'Edit' }}
             </a>
 
-            <form action="{{ route('admin.crm.leads.destroy', $lead->id) }}" method="POST" onsubmit="return confirm('Move this lead to trash?');" style="margin: 0;">
+            <form action="{{ route('admin.crm.leads.destroy', $lead->id) }}" method="POST" data-confirm="Move this lead to trash?" style="margin: 0;">
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="btn btn-ghost btn-sm text-red-600">

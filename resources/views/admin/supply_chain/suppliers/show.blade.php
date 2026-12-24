@@ -14,7 +14,7 @@
                 <span>{{ __('suppliers.edit_supplier') }}</span>
             </a>
             @if($supplier->is_active)
-                <form method="POST" action="{{ route('admin.suppliers.deactivate', $supplier) }}" onsubmit="return confirm('{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من تجميد هذا المورد؟ لن يسمح بإنشاء طلبات شراء جديدة له.' : 'Are you sure you want to deactivate this supplier? No new POs can be drafted.' }}')">
+                <form method="POST" action="{{ route('admin.suppliers.deactivate', $supplier) }}" data-confirm="{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من تجميد هذا المورد؟ لن يسمح بإنشاء طلبات شراء جديدة له.' : 'Are you sure you want to deactivate this supplier? No new POs can be drafted.' }}">
                     @csrf
                     <button type="submit" class="btn btn-danger font-bold text-sm">
                         <i class="fa-solid fa-ban mr-1 ml-1"></i> {{ __('suppliers.deactivate') }}
@@ -99,7 +99,7 @@
                 <!-- Super Admin 1-Click Executive Dual Sign-Off -->
                 @if(auth()->user()->isSuperAdmin() && ! $supplier->is_active)
                     <div class="border-l border-gray-200 dark:border-gray-800 pl-3">
-                        <form method="POST" action="{{ route('admin.suppliers.executive-approve', $supplier) }}" onsubmit="return confirm('{{ app()->getLocale() === 'ar' ? 'تأكيد تفعيل وتأهيل المورد عبر الاعتماد المزدوج التنفيذي للإدارة العليا؟' : 'Confirm qualification and activation via Executive Dual Sign-Off?' }}')">
+                        <form method="POST" action="{{ route('admin.suppliers.executive-approve', $supplier) }}" data-confirm="{{ app()->getLocale() === 'ar' ? 'تأكيد تفعيل وتأهيل المورد عبر الاعتماد المزدوج التنفيذي للإدارة العليا؟' : 'Confirm qualification and activation via Executive Dual Sign-Off?' }}">
                             @csrf
                             <button type="submit" class="btn btn-emerald btn-xs font-bold text-white shadow-sm flex items-center gap-1.5 px-3 py-2 cursor-pointer whitespace-nowrap bg-emerald-600 hover:bg-emerald-700">
                                 <i class="fa-solid fa-shield-halved text-amber-300"></i>
@@ -188,7 +188,7 @@
             </div>
             @can('approve', $supplier)
                 <div class="pt-2">
-                    <form method="POST" action="{{ route('admin.suppliers.renew-audit', $supplier) }}" onsubmit="return confirm('{{ app()->getLocale() === 'ar' ? 'تجديد اعتماد تدقيق الجودة للمورد لسنة كاملة؟' : 'Renew supplier quality audit qualification for 1 full year?' }}')">
+                    <form method="POST" action="{{ route('admin.suppliers.renew-audit', $supplier) }}" data-confirm="{{ app()->getLocale() === 'ar' ? 'تجديد اعتماد تدقيق الجودة للمورد لسنة كاملة؟' : 'Renew supplier quality audit qualification for 1 full year?' }}">
                         @csrf
                         <button type="submit" class="btn btn-xs btn-outline-primary text-[11px] font-bold w-full flex items-center justify-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-arrows-rotate text-sky-500"></i>

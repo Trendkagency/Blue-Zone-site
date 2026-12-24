@@ -53,7 +53,7 @@
                                 </span>
                             </td>
                             <td style="padding: 0.75rem 0.5rem; text-align: right;">
-                                <form action="{{ route('admin.hr.organization.positions.destroy', $pos->id) }}" method="POST" onsubmit="return confirm('Delete position?');" style="display: inline-block;">
+                                <form action="{{ route('admin.hr.organization.positions.destroy', $pos->id) }}" method="POST" data-confirm="Delete position?" style="display: inline-block;">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-ghost btn-xs text-red-500">

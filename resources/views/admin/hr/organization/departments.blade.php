@@ -207,7 +207,7 @@
                                     </button>
 
                                     <!-- Delete Button -->
-                                    <form action="{{ route('admin.hr.organization.departments.destroy', $dept->id) }}" method="POST" onsubmit="return confirm('{{ $isAr ? 'هل أنت متأكد من رغبتك في حذف هذا القسم؟' : 'Are you sure you want to delete this department?' }}');" class="inline">
+                                    <form action="{{ route('admin.hr.organization.departments.destroy', $dept->id) }}" method="POST" data-confirm="{{ $isAr ? 'هل أنت متأكد من رغبتك في حذف هذا القسم؟' : 'Are you sure you want to delete this department?' }}" class="inline">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="{{ $isAr ? 'حذف القسم' : 'Delete Department' }}">

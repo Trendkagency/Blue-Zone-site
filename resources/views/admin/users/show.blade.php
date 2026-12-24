@@ -19,7 +19,7 @@
 
                 @if(auth()->id() !== ($user['id'] ?? 0))
                     @if(($user['status'] ?? 'active') === 'active')
-                        <form method="POST" action="{{ route('admin.users.impersonate', $user['id'] ?? 1) }}" class="inline m-0 p-0" onsubmit="return confirm('{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من تسجيل الدخول كالموظف: ' . addslashes($user['name'] ?? 'User') . '؟' : 'Are you sure you want to login as staff user: ' . addslashes($user['name'] ?? 'User') . '?' }}')">
+                        <form method="POST" action="{{ route('admin.users.impersonate', $user['id'] ?? 1) }}" class="inline m-0 p-0" data-confirm="{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من تسجيل الدخول كالموظف: ' . addslashes($user['name'] ?? 'User') . '؟' : 'Are you sure you want to login as staff user: ' . addslashes($user['name'] ?? 'User') . '?' }}">
                             @csrf
                             <button type="submit" class="btn btn-secondary font-bold text-xs sm:text-sm text-sky-600 dark:text-sky-400 hover:text-sky-700 hover:bg-sky-50 dark:hover:bg-sky-950/40 border border-sky-300 dark:border-sky-800 cursor-pointer" title="{{ app()->getLocale() === 'ar' ? 'تسجيل الدخول كالموظف' : 'Login as Staff' }}">
                                 <i class="fa-solid fa-arrow-right-to-bracket mr-1.5 ml-1.5"></i> {{ app()->getLocale() === 'ar' ? 'تسجيل الدخول كالموظف' : 'Login as Staff' }}

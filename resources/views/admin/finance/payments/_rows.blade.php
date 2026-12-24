@@ -142,7 +142,7 @@
                 </a>
 
                 @if($item->status === 'pending_clearance')
-                    <form action="{{ route('admin.finance.payments.clear-cheque', $item->id) }}" method="POST" class="inline" onsubmit="return confirm('{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من صرف وتسوية هذا الشيك وخصمه من رصيد البنك؟' : 'Confirm clearing this cheque and deducting bank balance?' }}')">
+                    <form action="{{ route('admin.finance.payments.clear-cheque', $item->id) }}" method="POST" class="inline" data-confirm="{{ app()->getLocale() === 'ar' ? 'هل أنت متأكد من صرف وتسوية هذا الشيك وخصمه من رصيد البنك؟' : 'Confirm clearing this cheque and deducting bank balance?' }}">
                         @csrf
                         <button type="submit" class="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-2xs cursor-pointer" title="{{ app()->getLocale() === 'ar' ? 'صرف وتسوية الشيك الآن' : 'Clear Cheque Now' }}">
                             <i class="fa-solid fa-check"></i>

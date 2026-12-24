@@ -57,7 +57,7 @@
                     <span style="font-size: 0.75rem; color: #10B981; font-weight: 600;">
                         <i class="fa-solid fa-circle-check"></i> Standard Shift
                     </span>
-                    <form action="{{ route('admin.hr.organization.work-schedules.destroy', $sched->id) }}" method="POST" onsubmit="return confirm('Delete this schedule?');">
+                    <form action="{{ route('admin.hr.organization.work-schedules.destroy', $sched->id) }}" method="POST" data-confirm="Delete this schedule?">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="btn btn-ghost btn-xs text-red-500">
