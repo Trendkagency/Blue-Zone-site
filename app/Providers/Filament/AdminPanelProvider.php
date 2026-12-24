@@ -99,6 +99,7 @@ class AdminPanelProvider extends PanelProvider
                     : [AccountWidget::class, FilamentInfoWidget::class]
             )
             ->middleware([
+                \App\Http\Middleware\RedirectStubPanelInDemo::class,
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
                 StartSession::class,

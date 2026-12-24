@@ -113,6 +113,25 @@ class DemoResetTest extends TestCase
             ->assertSeeText('in 2 days');
     }
 
+    public function test_the_demo_does_not_ambush_a_first_visit_with_the_notification_modal(): void
+    {
+        config(['demo.enabled' => true]);
+
+        $this->actingAs($this->admin)
+            ->get(route('admin.products.index'))
+            ->assertOk()
+            // the bell still opens it by hand; what is gone is the automatic prompt
+            ->assertDontSee('Auto-prompt permission modal if default and not dismissed recently', false)
+            ->assertSee('openFcmPermissionModal', false);
+
+        config(['demo.enabled' => false]);
+
+        $this->actingAs($this->admin)
+            ->get(route('admin.products.index'))
+            ->assertOk()
+            ->assertSee('Auto-prompt permission modal if default and not dismissed recently', false);
+    }
+
     public function test_the_banner_is_absent_when_the_demo_is_off(): void
     {
         config(['demo.enabled' => false]);

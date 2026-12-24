@@ -2536,7 +2536,10 @@
             // Initialize Firebase client
             window.initializeBluezoneFcm();
 
+            @unless(\App\Support\Demo\Demo::enabled())
             // Auto-prompt permission modal if default and not dismissed recently
+            // (not in the demo: a first-time visitor should see the product, not a permission prompt;
+            //  the bell in the top bar still opens it for anyone who wants it)
             if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
                 const userPref = localStorage.getItem('bz_notifications_allowed');
                 const dismissedUntil = localStorage.getItem('bz_fcm_dismissed_until');
@@ -2547,6 +2550,7 @@
                     }, 1200);
                 }
             }
+            @endunless
 
             // Real-time Heartbeat Polling (Active sync fallback every 40s)
             let lastCheckedCount = parseInt(document.getElementById('adminNotificationBadge')?.textContent.trim()) || 0;

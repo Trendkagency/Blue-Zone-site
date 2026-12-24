@@ -11,8 +11,8 @@ use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 /**
- * Demo branch: the Filament panel at /admin/filament carries the demo identity and the demo banner
- * while DEMO_MODE is on, and is exactly as it was with the demo off.
+ * Demo branch: the Filament panel is a stub with an empty dashboard, so while DEMO_MODE is on its
+ * URLs send the visitor to the real admin. With the demo off the panel is exactly as it was.
  */
 class DemoFilamentPanelTest extends TestCase
 {
@@ -26,22 +26,15 @@ class DemoFilamentPanelTest extends TestCase
         File::delete(Demo::brandStorePath());
     }
 
-    public function test_the_panel_login_shows_the_demo_identity_and_never_the_client(): void
+    public function test_the_stub_panel_sends_the_visitor_to_the_real_admin_in_demo_mode(): void
     {
         config(['demo.enabled' => true]);
 
-        $response = $this->get('/admin/filament/login');
-
-        $response->assertOk();
-        $response->assertSee(Demo::brandName(), false);
-        $response->assertSee(__('demo.banner_title'), false);
-
-        foreach (Demo::clientMarkers() as $marker) {
-            $response->assertDontSee($marker, false);
-        }
+        $this->get('/admin/filament')->assertRedirect(url('/admin'));
+        $this->get('/admin/filament/login')->assertRedirect(url('/admin'));
     }
 
-    public function test_the_panel_login_is_unchanged_with_the_demo_off(): void
+    public function test_the_stub_panel_still_serves_its_own_pages_with_the_demo_off(): void
     {
         config(['demo.enabled' => false]);
 
@@ -53,7 +46,7 @@ class DemoFilamentPanelTest extends TestCase
         $response->assertDontSee(__('demo.banner_title'), false);
     }
 
-    public function test_the_panel_shows_the_demo_banner_to_a_signed_in_user(): void
+    public function test_a_signed_in_user_is_sent_to_the_real_admin_too(): void
     {
         config(['demo.enabled' => true]);
 
@@ -71,15 +64,7 @@ class DemoFilamentPanelTest extends TestCase
             'status' => 'active',
         ]);
 
-        $response = $this->actingAs($user)->get('/admin/filament');
-
-        $response->assertOk();
-        $response->assertSee('tk-demo-banner', false);
-        $response->assertSee(__('demo.banner_title'), false);
-
-        foreach (Demo::clientMarkers() as $marker) {
-            $response->assertDontSee($marker, false);
-        }
+        $this->actingAs($user)->get('/admin/filament')->assertRedirect(url('/admin'));
     }
 
     public function test_the_demo_mark_is_an_inline_svg_on_the_brand_colour(): void
@@ -109,5 +94,38 @@ class DemoFilamentPanelTest extends TestCase
             'The data returns to its original state in 3 days',
             trans_choice('demo.banner_days', 3, ['days' => 3])
         );
+    }
+
+    public function test_no_demo_screen_links_to_the_stub_panel(): void
+    {
+        config(['demo.enabled' => true]);
+
+        // the paths a visitor is actually given
+        $pages = ['/admin/login'];
+
+        foreach ($pages as $page) {
+            $html = (string) $this->get($page)->getContent();
+
+            $this->assertStringNotContainsString('/admin/filament', $html, "{$page} links to the stub panel");
+        }
+
+        // and nowhere in the demo's own views or routes
+        $offenders = [];
+
+        foreach (['resources/views', 'routes'] as $directory) {
+            $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(base_path($directory)));
+
+            foreach ($files as $file) {
+                if (! $file->isFile()) {
+                    continue;
+                }
+
+                if (str_contains((string) file_get_contents($file->getPathname()), 'admin/filament')) {
+                    $offenders[] = $file->getPathname();
+                }
+            }
+        }
+
+        $this->assertSame([], $offenders, 'these files point at the stub panel: ' . implode(', ', $offenders));
     }
 }

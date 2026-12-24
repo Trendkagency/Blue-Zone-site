@@ -33,6 +33,10 @@ DEMO_RESET_TIME=03:00      # the scheduler checks once a day at this time
 MAIL_MAILER=log            # a demo must not send real mail
 ```
 
+Changing `DEMO_MODE` (or any `DEMO_*` value) needs `php artisan config:cache` and a PHP reload
+before it takes effect: the config is cached, and the Filament panel reads the flag when it boots.
+The login page, the colours and the banner follow the flag on the next request.
+
 Optional overrides: `DEMO_BRAND_NAME`, `DEMO_BRAND_NAME_AR`, `DEMO_BRAND_TAGLINE`,
 `DEMO_BRAND_TAGLINE_AR`, `DEMO_BRAND_COLOR`, `DEMO_BRAND_COLOR_DARK`, `DEMO_BRAND_EMAIL`,
 `DEMO_BRAND_PHONE`.
