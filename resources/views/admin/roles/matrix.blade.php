@@ -87,14 +87,14 @@
     <!-- Domain Filter Bar -->
     <div class="flex items-center gap-2 mb-4 overflow-x-auto pb-1">
         <button type="button" onclick="filterMatrixDomain('all')" id="domain-pill-all"
-            class="domain-filter-pill px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-[#0A4F78] text-white shadow-xs cursor-pointer">
+            class="domain-filter-pill shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-[#0A4F78] text-white shadow-xs cursor-pointer">
             <i class="fa-solid fa-layer-group mr-1 ml-1"></i>
             {{ app()->getLocale() === 'ar' ? 'كافة الأقسام والمجالات' : 'All Sections' }} ({{ $totalModulesCount }})
         </button>
 
         @foreach($categorizedModules as $domainKey => $domainMeta)
             <button type="button" onclick="filterMatrixDomain('{{ $domainKey }}')" id="domain-pill-{{ $domainKey }}"
-                class="domain-filter-pill px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white dark:bg-[#062B49] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#15456E] hover:border-[#0A4F78] dark:hover:border-sky-400 cursor-pointer">
+                class="domain-filter-pill shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white dark:bg-[#062B49] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#15456E] hover:border-[#0A4F78] dark:hover:border-sky-400 cursor-pointer">
                 <i class="fa-solid {{ $domainMeta['icon'] }} mr-1 ml-1 text-sky-500"></i>
                 {{ app()->getLocale() === 'ar' ? $domainMeta['label']['ar'] : $domainMeta['label']['en'] }}
                 <span class="text-[10px] opacity-70">({{ count($domainMeta['modules']) }})</span>
@@ -134,7 +134,7 @@
                 <thead>
                     <tr class="bg-slate-50 dark:bg-[#031827]/90 text-slate-800 dark:text-slate-200 border-b border-slate-200 dark:border-[#15456E]">
                         <!-- Left Column: System Section / Module -->
-                        <th class="px-5 py-4 min-w-[260px] sticky left-0 z-20 bg-slate-50 dark:bg-[#031827] border-r dark:border-l border-slate-200/80 dark:border-[#15456E]">
+                        <th class="px-5 py-4 min-w-[260px] sticky start-0 z-20 bg-slate-50 dark:bg-[#031827] border-r dark:border-l border-slate-200/80 dark:border-[#15456E]">
                             <div class="font-extrabold text-xs uppercase tracking-wider text-slate-600 dark:text-slate-400">
                                 {{ app()->getLocale() === 'ar' ? 'القسم / الوظيفة' : 'System Module / Section' }}
                             </div>
@@ -206,7 +206,7 @@
                         @foreach($domainMeta['modules'] as $modKey => $modMeta)
                             <tr class="module-row domain-{{ $domainKey }} hover:bg-slate-50/70 dark:hover:bg-[#031827]/50 transition-colors">
                                 <!-- Module Name & Key (Sticky Left) -->
-                                <td class="px-5 py-3 sticky left-0 z-10 bg-white dark:bg-[#062B49] border-r dark:border-l border-slate-200/80 dark:border-[#15456E]">
+                                <td class="px-5 py-3 sticky start-0 z-10 bg-white dark:bg-[#062B49] border-r dark:border-l border-slate-200/80 dark:border-[#15456E]">
                                     <div class="flex items-start gap-2.5">
                                         <div class="mt-0.5 text-slate-400">
                                             <i class="fa-solid fa-chevron-right rtl:rotate-180 text-[10px]"></i>
