@@ -12,6 +12,8 @@ return [
     'settings_tab' => 'Demo identity',
     'settings_title' => 'Demo identity',
     'settings_help' => 'The name, colour and logo the demo shows. These values are kept outside the database, so they survive every data reset.',
+    'name_source_override' => 'The name below overrides APP_NAME. The demo currently shows ":name"; APP_NAME is ":env". Clear the field to follow APP_NAME again.',
+    'name_source_env' => 'The demo shows the name from the environment: APP_NAME is ":env". Type a name below to override it for this demo.',
     'field_name' => 'Name (English)',
     'field_name_ar' => 'Name (Arabic)',
     'field_tagline' => 'Tagline (English)',

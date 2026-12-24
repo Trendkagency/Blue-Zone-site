@@ -75,6 +75,22 @@ final class Demo
             }
         }
 
+        // an empty name means "follow APP_NAME again": drop the override rather than keep the old one
+        if (array_key_exists('name', $values) && trim((string) $values['name']) === '') {
+            $stored = self::storedBrand();
+            unset($stored['name']);
+            $clean['name'] = '';
+            $merged = array_replace($stored, $clean);
+            $merged = array_filter($merged, fn ($value) => $value !== '');
+
+            File::ensureDirectoryExists(dirname(self::brandStorePath()));
+            File::put(self::brandStorePath(), json_encode($merged, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
+
+            self::applyToSettings();
+
+            return;
+        }
+
         $merged = array_replace(self::storedBrand(), $clean);
 
         File::ensureDirectoryExists(dirname(self::brandStorePath()));

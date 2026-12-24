@@ -1718,6 +1718,11 @@
                             <i class="fa-solid fa-flask text-teal-500 mr-1.5 ml-1.5"></i>{{ __('demo.settings_title') }}
                         </h3>
                         <p class="text-xs text-muted" style="margin: 0; max-width: 46rem;">{{ __('demo.settings_help') }}</p>
+                        <p class="text-xs" style="margin: 0.5rem 0 0 0; max-width: 46rem; font-weight: 700; color: #0F766E;">
+                            {{ filled($demoBrand['name'] ?? null)
+                                ? __('demo.name_source_override', ['env' => config('app.name'), 'name' => $demoBrand['name']])
+                                : __('demo.name_source_env', ['env' => config('app.name')]) }}
+                        </p>
                     </div>
                     <span class="badge badge-primary text-xs font-bold">DEMO_MODE</span>
                 </div>
@@ -1727,12 +1732,12 @@
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem;">
                         <label class="block">
                             <span class="form-label" style="font-weight: 700; font-size: 0.8rem;">{{ __('demo.field_name') }}</span>
-                            <input type="text" name="name" required maxlength="60" value="{{ $demoBrand['name'] ?? '' }}"
+                            <input type="text" name="name" maxlength="60" placeholder="{{ config('app.name') }}" value="{{ $demoBrand['name'] ?? '' }}"
                                 class="w-full mt-1 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#031827] px-3 py-2 text-sm">
                         </label>
                         <label class="block">
                             <span class="form-label" style="font-weight: 700; font-size: 0.8rem;">{{ __('demo.field_name_ar') }}</span>
-                            <input type="text" name="name_ar" required maxlength="60" dir="rtl" value="{{ $demoBrand['name_ar'] ?? '' }}"
+                            <input type="text" name="name_ar" maxlength="60" dir="rtl" value="{{ $demoBrand['name_ar'] ?? '' }}"
                                 class="w-full mt-1 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#031827] px-3 py-2 text-sm">
                         </label>
                         <label class="block">

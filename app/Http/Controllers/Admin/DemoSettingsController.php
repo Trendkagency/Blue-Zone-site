@@ -18,8 +18,8 @@ class DemoSettingsController extends Controller
         abort_unless(Demo::enabled(), 404);
 
         $data = $request->validate([
-            'name' => ['required', 'string', 'max:60'],
-            'name_ar' => ['required', 'string', 'max:60'],
+            'name' => ['nullable', 'string', 'max:60'],
+            'name_ar' => ['nullable', 'string', 'max:60'],
             'tagline' => ['nullable', 'string', 'max:80'],
             'tagline_ar' => ['nullable', 'string', 'max:80'],
             'color' => ['required', 'string', 'regex:/^#[0-9a-fA-F]{6}$/'],
