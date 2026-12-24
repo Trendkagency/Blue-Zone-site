@@ -738,11 +738,11 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
                         <div>
                             <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">{{ $isAr ? 'من تاريخ' : 'Date From' }}</label>
-                            <input type="date" name="date_from" class="form-input text-xs w-full rounded-xl font-mono border border-slate-200 dark:border-[#1E4E73] bg-white dark:bg-[#031827] text-slate-900 dark:text-white">
+                            <input type="date" name="date_from" data-date-start class="form-input text-xs w-full rounded-xl font-mono border border-slate-200 dark:border-[#1E4E73] bg-white dark:bg-[#031827] text-slate-900 dark:text-white">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">{{ $isAr ? 'إلى تاريخ' : 'Date To' }}</label>
-                            <input type="date" name="date_to" class="form-input text-xs w-full rounded-xl font-mono border border-slate-200 dark:border-[#1E4E73] bg-white dark:bg-[#031827] text-slate-900 dark:text-white">
+                            <input type="date" name="date_to" data-date-end class="form-input text-xs w-full rounded-xl font-mono border border-slate-200 dark:border-[#1E4E73] bg-white dark:bg-[#031827] text-slate-900 dark:text-white">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">{{ $isAr ? 'صيغة التصدير' : 'Export File Format' }}</label>

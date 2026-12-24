@@ -130,14 +130,14 @@
                         <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase mb-1">
                             {{ app()->getLocale() === 'ar' ? 'تاريخ البداية *' : 'Start Date *' }}
                         </label>
-                        <input type="date" id="cy-start" name="start_date" required class="form-control text-sm">
+                        <input type="date" id="cy-start" name="start_date" required data-date-start class="form-control text-sm">
                     </div>
 
                     <div>
                         <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase mb-1">
                             {{ app()->getLocale() === 'ar' ? 'تاريخ النهاية *' : 'End Date *' }}
                         </label>
-                        <input type="date" id="cy-end" name="end_date" required class="form-control text-sm">
+                        <input type="date" id="cy-end" name="end_date" required data-date-end class="form-control text-sm">
                     </div>
                 </div>
 

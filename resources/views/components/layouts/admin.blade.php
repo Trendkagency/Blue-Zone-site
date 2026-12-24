@@ -2804,5 +2804,7 @@
     <script defer src="{{ asset('assets/js/mr-table-sort.js') }}"></script>
     <!-- Themed confirmation dialog: replaces the browser's confirm() -->
     <script defer src="{{ asset('js/confirm.js') }}?v={{ file_exists(public_path('js/confirm.js')) ? filemtime(public_path('js/confirm.js')) : 1 }}"></script>
+    <!-- Start/end date pairs: warn and block, never rewrite what was typed -->
+    <script defer src="{{ asset('js/date-range.js') }}?v={{ file_exists(public_path('js/date-range.js')) ? filemtime(public_path('js/date-range.js')) : 1 }}"></script>
     <x-employee-self-service-modal />
 </x-layouts.app>
