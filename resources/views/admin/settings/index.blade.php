@@ -1265,9 +1265,11 @@
                                 <button type="button" class="btn btn-outline btn-sm" onclick="navigator.clipboard.writeText(document.getElementById('stripeWebhookUrl').innerText.trim()); if(window.toast) window.toast.success('Webhook URL copied to clipboard!');">
                                     <i class="fa-solid fa-copy mr-1 ml-1"></i> Copy URL
                                 </button>
-                                <button type="button" class="btn btn-outline btn-sm" onclick="testWebhookPing('stripe')">
-                                    <i class="fa-solid fa-bolt mr-1 ml-1 text-warning"></i> Simulate Webhook Ping
-                                </button>
+                                @if (\Illuminate\Support\Facades\Route::has('payment.webhook.simulate'))
+                                    <button type="button" class="btn btn-outline btn-sm" onclick="testWebhookPing('stripe')">
+                                        <i class="fa-solid fa-bolt mr-1 ml-1 text-warning"></i> Simulate Webhook Ping
+                                    </button>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -4504,8 +4506,13 @@
 
         async function testWebhookPing(gateway) {
             try {
+                const webhookSimulateUrl = @json(\Illuminate\Support\Facades\Route::has('payment.webhook.simulate') ? route('payment.webhook.simulate') : null);
+                if (!webhookSimulateUrl) {
+                    if (window.toast) window.toast.warning('Webhook simulator is disabled in production for security.');
+                    return;
+                }
                 if (window.toast) window.toast.info('Pinging webhook endpoint simulator...');
-                const res = await fetch('{{ route('payment.webhook.simulate') }}', {
+                const res = await fetch(webhookSimulateUrl, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
