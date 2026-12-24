@@ -850,6 +850,7 @@
 
         <!-- Admin Content Shell (Section Main) -->
         <main class="admin-main" id="adminMain" role="main">
+            @include('admin.partials.demo-banner')
             <!-- Impersonation Active Banner (Blue Zone Brand Theme Adaptive) -->
             @if(session()->has('impersonated_by'))
                 <div class="bg-[#062B49] dark:bg-[#031827] text-white px-4 py-2.5 text-xs sm:text-sm font-medium flex items-center justify-between shadow-lg relative z-[99999] border-b border-[#0A4F78]/60 dark:border-[#15456E] transition-colors">

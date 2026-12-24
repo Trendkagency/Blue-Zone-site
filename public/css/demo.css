@@ -205,3 +205,29 @@ body .btn-primary:hover {
 body .btn-accent {
     background: linear-gradient(135deg, var(--demo-brand, #0F766E) 0%, var(--demo-brand-dark, #134E4A) 100%) !important;
 }
+
+/* ---------------------------------------------------------------- demo banner */
+
+.tk-demo-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.75rem 1rem 0;
+    padding-block: 0.45rem;
+    padding-inline: 0.85rem;
+    border: 1px solid color-mix(in oklab, var(--demo-brand, #0F766E) 35%, transparent);
+    border-radius: 0.75rem;
+    background: color-mix(in oklab, var(--demo-brand, #0F766E) 10%, transparent);
+    color: color-mix(in oklab, var(--demo-brand-dark, #134E4A) 80%, #031827);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.dark .tk-demo-banner {
+    background: color-mix(in oklab, var(--demo-brand, #0F766E) 22%, #031827);
+    color: #E2E8F0;
+}
+
+.tk-demo-banner__icon {
+    color: var(--demo-brand, #0F766E);
+}
