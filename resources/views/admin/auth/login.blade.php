@@ -18,6 +18,16 @@
                 </p>
             </div>
 
+            @if(\App\Support\Demo\Demo::enabled())
+                @include('admin.auth.partials.demo-cards')
+            @endif
+
+            <div id="staffLoginForm" @if(\App\Support\Demo\Demo::enabled()) style="display:none" @endif>
+            @if(\App\Support\Demo\Demo::enabled())
+                <button type="button" class="tk-demo-login__staff" onclick="bzToggleStaffLogin(false)">
+                    {{ __('demo.back_to_demo_accounts') }}
+                </button>
+            @endif
             <form method="POST" action="{{ route('admin.login.submit') }}" class="mt-8 space-y-6">
                 @csrf
 
@@ -47,7 +57,7 @@
                     <span>{{ __('app.auth.sign_in') }}</span>
                 </button>
 
-                @if(app()->environment('local', 'testing') || config('app.debug'))
+                @if((app()->environment('local', 'testing') || config('app.debug')) && ! \App\Support\Demo\Demo::enabled())
                     <div class="p-3.5 bg-blue-50/70 dark:bg-[#031827]/70 border border-blue-100 dark:border-[#2A8FC2]/20 rounded-2xl text-xs space-y-2 text-gray-600 dark:text-gray-300">
                         <div class="flex items-center justify-between font-semibold text-[#0A4F78] dark:text-[#2A8FC2]">
                             <span class="flex items-center gap-1.5">
@@ -73,6 +83,7 @@
                     </script>
                 @endif
             </form>
+            </div>
         </div>
     </div>
 </x-layouts.app>

@@ -13,6 +13,11 @@ Route::get('lang/{locale}', function ($locale) {
     return redirect()->back();
 })->name('locale.switch');
 
+// Demo SSO link (skill trendk-demo): signed, expiring, demo users only.
+Route::get('demo/sso', \App\Http\Controllers\Demo\DemoSsoController::class)
+    ->middleware(['web', 'signed', 'throttle:20,1'])
+    ->name('demo.sso');
+
 // Security CAPTCHA Challenge Refresh
 Route::get('/captcha/refresh', [CaptchaController::class, 'refresh'])->middleware('throttle:polling')->name('captcha.refresh');
 

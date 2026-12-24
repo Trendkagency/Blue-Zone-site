@@ -1,0 +1,157 @@
+/*
+ * Demo login cards (skill trendk-demo). Loaded only when DEMO_MODE is on.
+ * Logical properties only so Arabic/RTL mirrors by itself. The brand colour comes
+ * from the inline --demo-brand custom property set by the cards partial.
+ */
+
+.tk-demo-login {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-block-start: 1.5rem;
+}
+
+.tk-demo-login__lead {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: center;
+    color: #64748b;
+}
+
+.tk-demo-login__list {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.tk-demo-login__card {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    inline-size: 100%;
+    min-block-size: 3.5rem;
+    padding-block: 0.55rem;
+    padding-inline: 0.75rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.9rem;
+    background: color-mix(in oklab, var(--demo-brand, #0F766E) 6%, #ffffff);
+    text-align: start;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.tk-demo-login__card:hover {
+    border-color: var(--demo-brand, #0F766E);
+    background: color-mix(in oklab, var(--demo-brand, #0F766E) 12%, #ffffff);
+    box-shadow: 0 8px 20px -10px color-mix(in oklab, var(--demo-brand, #0F766E) 55%, transparent);
+}
+
+.tk-demo-login__card:active {
+    transform: scale(0.985);
+}
+
+.tk-demo-login__card:focus-visible {
+    outline: 2px solid var(--demo-brand, #0F766E);
+    outline-offset: 2px;
+}
+
+.tk-demo-login__avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: 9999px;
+    background: var(--demo-brand, #0F766E);
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.tk-demo-login__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-inline-size: 0;
+    flex: 1 1 auto;
+}
+
+.tk-demo-login__name {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #031827;
+    line-height: 1.2;
+}
+
+.tk-demo-login__role {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--demo-brand, #0F766E);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.tk-demo-login__description {
+    font-size: 0.7rem;
+    color: #64748b;
+    line-height: 1.35;
+}
+
+.tk-demo-login__icon {
+    flex: 0 0 auto;
+    color: var(--demo-brand, #0F766E);
+    font-size: 0.85rem;
+}
+
+.tk-demo-login__note {
+    margin: 0;
+    font-size: 0.68rem;
+    line-height: 1.5;
+    color: #94a3b8;
+    text-align: center;
+}
+
+.tk-demo-login__staff {
+    align-self: center;
+    background: none;
+    border: 0;
+    padding: 0.35rem 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.tk-demo-login__staff:hover {
+    color: var(--demo-brand, #0F766E);
+}
+
+/* Dark theme (the app toggles .dark on <html>) */
+.dark .tk-demo-login__card {
+    border-color: #0d3a5c;
+    background: color-mix(in oklab, var(--demo-brand, #0F766E) 18%, #062b49);
+}
+
+.dark .tk-demo-login__card:hover {
+    border-color: var(--demo-brand, #0F766E);
+    background: color-mix(in oklab, var(--demo-brand, #0F766E) 28%, #062b49);
+}
+
+.dark .tk-demo-login__name {
+    color: #ffffff;
+}
+
+.dark .tk-demo-login__description,
+.dark .tk-demo-login__lead,
+.dark .tk-demo-login__note {
+    color: #94a3b8;
+}
+
+/* Two columns when the card is wide enough (the login card is narrow, so this is a tablet rule) */
+@media (min-width: 640px) {
+    .tk-demo-login__list {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+}

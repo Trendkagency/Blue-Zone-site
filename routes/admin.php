@@ -52,6 +52,7 @@ use App\Http\Controllers\Admin\Mr\VisitController as MrVisitController;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Demo\DemoLoginController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\QuotationController;
 use App\Http\Controllers\Admin\ReportController;
@@ -106,6 +107,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware(['guest:web'])->group(function () {
         Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
         Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login')->name('login.submit');
+        // Demo branch only: one click on a login card, demo accounts only, no password.
+        Route::post('/demo-login', DemoLoginController::class)->middleware('throttle:10,1')->name('demo-login');
     });
 
     // Authenticated Admin Routes

@@ -34,6 +34,9 @@
 
     <!-- Custom CSS (Cache-Busted) -->
     <link rel="stylesheet" href="{{ asset('css/custom.css') }}?v={{ file_exists(public_path('css/custom.css')) ? filemtime(public_path('css/custom.css')) : time() }}">
+    @if(\App\Support\Demo\Demo::enabled())
+    <link rel="stylesheet" href="{{ asset('css/demo.css') }}?v={{ file_exists(public_path('css/demo.css')) ? filemtime(public_path('css/demo.css')) : time() }}">
+    @endif
     @if(!request()->is('admin*'))
     <link rel="stylesheet" href="{{ asset('css/map-loader.css') }}?v={{ file_exists(public_path('css/map-loader.css')) ? filemtime(public_path('css/map-loader.css')) : time() }}">
     @endif

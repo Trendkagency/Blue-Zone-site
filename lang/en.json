@@ -1,0 +1,15 @@
+{
+    "Demo Manager": "Demo Manager",
+    "Demo Operations Lead": "Demo Operations Lead",
+    "Demo Sales Rep": "Demo Sales Rep",
+    "Demo Inventory Officer": "Demo Inventory Officer",
+    "Super Admin": "Super Admin",
+    "Manager": "Manager",
+    "Sales Staff": "Sales Staff",
+    "Inventory Staff": "Inventory Staff",
+    "Full access: settings, reports and every record.": "Full access: settings, reports and every record.",
+    "Products, orders, customers and inventory, without system settings.": "Products, orders, customers and inventory, without system settings.",
+    "Orders and customers only.": "Orders and customers only.",
+    "Warehouses, stock levels and movements.": "Warehouses, stock levels and movements.",
+    "Demo accounts cannot change their email or password.": "Demo accounts cannot change their email or password."
+}

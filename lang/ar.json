@@ -1,0 +1,15 @@
+{
+    "Demo Manager": "مدير تجريبي",
+    "Demo Operations Lead": "مسؤول تشغيل تجريبي",
+    "Demo Sales Rep": "مندوب مبيعات تجريبي",
+    "Demo Inventory Officer": "مسؤول مخزون تجريبي",
+    "Super Admin": "مدير النظام",
+    "Manager": "مدير",
+    "Sales Staff": "موظف مبيعات",
+    "Inventory Staff": "موظف مخزون",
+    "Full access: settings, reports and every record.": "صلاحيات كاملة: الإعدادات والتقارير وكل السجلات.",
+    "Products, orders, customers and inventory, without system settings.": "المنتجات والطلبات والعملاء والمخزون، من غير إعدادات النظام.",
+    "Orders and customers only.": "الطلبات والعملاء بس.",
+    "Warehouses, stock levels and movements.": "المستودعات وأرصدة وحركات المخزون.",
+    "Demo accounts cannot change their email or password.": "حسابات الديمو مينفعش يتغير إيميلها أو كلمة السر بتاعتها."
+}
