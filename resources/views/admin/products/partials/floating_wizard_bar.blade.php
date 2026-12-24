@@ -341,8 +341,19 @@
 
     // Core Step-by-Step Auto-Save Engine
     let isSavingStep = false;
+    // A save requested while another one is in flight is queued, never dropped:
+    // on the content and pricing steps the background autosave is usually running
+    // when the user presses Save, and dropping that press left no save and no message.
+    let bzQueuedSave = null;
+    let bzLastSuccessToastAt = 0;
     async function quickSaveCurrentStep(andNext = false, isSilent = false) {
-        if (isSavingStep) return;
+        if (isSavingStep) {
+            bzQueuedSave = {
+                andNext: andNext || (bzQueuedSave ? bzQueuedSave.andNext : false),
+                isSilent: isSilent && (bzQueuedSave ? bzQueuedSave.isSilent : true),
+            };
+            return;
+        }
 
         // If andNext is requested, ensure current step passes client validation
         if (andNext && typeof validateStep === 'function') {
@@ -406,6 +417,12 @@
             if (data.product_id && !bzActiveProductId) {
                 bzActiveProductId = data.product_id;
                 bzWizardMode = 'edit';
+                // The record is stored as a draft, so the publication select has to say Draft
+                // instead of keeping a value the saved record does not have.
+                if (data.status) {
+                    const statusSelect = form.querySelector('select[name="status"]');
+                    if (statusSelect) statusSelect.value = data.status;
+                }
                 if (data.edit_url) {
                     window.history.replaceState({ path: data.edit_url }, '', data.edit_url);
                 }
@@ -440,13 +457,21 @@
             const stepEl = document.querySelector(`.wizard-step[data-step="${currentStep}"]`);
             if (stepEl) stepEl.classList.add('completed');
 
-            updateFloatingStatusBadge('saved', `${bzIsAr ? 'تم الحفظ في' : 'Saved at'} ${data.saved_at || new Date().toLocaleTimeString()}`);
+            updateFloatingStatusBadge('saved', `${bzIsAr ? 'تم الحفظ بنجاح في' : 'Saved successfully at'} ${data.saved_at || new Date().toLocaleTimeString()}`);
 
-            if (!isSilent) {
-                showFloatingToast(
-                    bzIsAr ? `تم حفظ الخطوة ${currentStep} بنجاح` : `Step ${currentStep} Saved Successfully`,
-                    data.message || (bzIsAr ? 'تم تحديث البيانات في قاعدة البيانات.' : 'Changes committed to database.')
-                );
+            // Every save confirms with the same toast the rest of the admin uses, so an
+            // automatic save can no longer look like "only a timestamp" with no message.
+            const bzToastTitle = bzIsAr ? `تم حفظ الخطوة ${currentStep} بنجاح` : `Step ${currentStep} Saved Successfully`;
+            const bzToastMsg = data.message || (bzIsAr ? 'تم تحديث البيانات في قاعدة البيانات.' : 'Changes committed to database.');
+            const bzNow = Date.now();
+            const bzQuiet = isSilent && (bzNow - bzLastSuccessToastAt) < 15000;
+            if (!bzQuiet) {
+                bzLastSuccessToastAt = bzNow;
+                if (window.toast && typeof window.toast.success === 'function') {
+                    window.toast.success(bzToastMsg, bzToastTitle);
+                } else {
+                    showFloatingToast(bzToastTitle, bzToastMsg);
+                }
             }
 
             // If requested, advance to next step smoothly
@@ -458,7 +483,10 @@
             console.error('Step Auto-Save Error:', err);
             const cleanErr = sanitizeErrorMessage(err.message);
             updateFloatingStatusBadge('error', cleanErr);
-            if (!isSilent) {
+            // A failed save is never silent: the user must not believe the step was stored.
+            if (window.toast && typeof window.toast.error === 'function') {
+                window.toast.error(cleanErr, bzIsAr ? 'تعذر حفظ الخطوة' : 'Step Not Saved');
+            } else {
                 showFloatingToast(
                     bzIsAr ? 'تنبيه في حفظ البيانات' : 'Save Notice',
                     cleanErr,
@@ -468,6 +496,12 @@
         } finally {
             isSavingStep = false;
             if (quickIcon) quickIcon.className = 'fa-solid fa-floppy-disk mr-1 ml-1';
+
+            if (bzQueuedSave) {
+                const queued = bzQueuedSave;
+                bzQueuedSave = null;
+                setTimeout(() => quickSaveCurrentStep(queued.andNext, queued.isSilent), 60);
+            }
         }
     }
 
