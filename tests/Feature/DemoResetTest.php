@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Role;
+use App\Models\Setting;
 use App\Models\User;
 use App\Support\Demo\Demo;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -40,6 +41,7 @@ class DemoResetTest extends TestCase
     protected function tearDown(): void
     {
         File::delete(Demo::markerPath());
+        File::delete(Demo::brandStorePath());
 
         parent::tearDown();
     }

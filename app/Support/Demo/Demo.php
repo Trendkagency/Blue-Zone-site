@@ -86,6 +86,11 @@ final class Demo
     /** Keep the app's own settings rows in step with the demo brand, so every screen reads one value. */
     public static function applyToSettings(): void
     {
+        // the brand can be saved before the database exists (a fresh demo box), so never fail on it
+        if (! \Illuminate\Support\Facades\Schema::hasTable('settings')) {
+            return;
+        }
+
         $brand = self::brand();
 
         Setting::set('brand_name_en', $brand['name'] ?? 'Nova Pharma', 'general');

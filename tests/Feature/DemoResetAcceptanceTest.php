@@ -1,0 +1,70 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Setting;
+use App\Support\Demo\Demo;
+use Illuminate\Support\Facades\File;
+use Tests\TestCase;
+
+/**
+ * The acceptance test for settings-controlled design (skill trendk-demo): a brand chosen on the
+ * settings screen is still there after a reset, because it lives outside the database and the
+ * seeder re-applies it.
+ *
+ * No RefreshDatabase: the reset runs migrate:fresh, which cannot happen inside the trait's
+ * transaction on sqlite. The reset itself is what prepares the database here.
+ */
+class DemoResetAcceptanceTest extends TestCase
+{
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        app()->setLocale('en');
+        File::delete(Demo::markerPath());
+        File::delete(Demo::brandStorePath());
+    }
+
+    protected function tearDown(): void
+    {
+        File::delete(Demo::markerPath());
+        File::delete(Demo::brandStorePath());
+
+        parent::tearDown();
+    }
+
+    public function test_a_brand_edited_in_the_settings_screen_survives_a_reset(): void
+    {
+        config(['demo.enabled' => true, 'demo.reset_days' => 3, 'demo.reset_time' => '03:00']);
+
+        Demo::storeBrand([
+            'name' => 'Delta Labs',
+            'name_ar' => 'دلتا لابس',
+            'tagline' => 'Demo',
+            'tagline_ar' => 'تجريبي',
+            'color' => '#B45309',
+            'color_dark' => '#78350F',
+            'email' => 'hello@demo.test',
+            'phone' => '+201000000000',
+        ]);
+
+        $this->artisan('demo:reset', ['--force' => true])->assertSuccessful();
+
+        // the brand survived the wipe, and the seeder wrote it back into the fresh settings rows
+        $this->assertSame('Delta Labs', Demo::brandName());
+        $this->assertSame('دلتا لابس', Demo::brandName('ar'));
+        $this->assertSame('#B45309', Demo::brandColor());
+        $this->assertSame('Delta Labs', Setting::get('brand_name_en'));
+        $this->assertSame('#B45309', Setting::get('brand_color'));
+
+        // the reset really wiped and re-seeded
+        $this->assertDatabaseHas('users', ['email' => 'manager@demo.test']);
+        $this->assertDatabaseHas('users', ['email' => 'inventory@demo.test']);
+        $this->assertDatabaseMissing('users', ['email' => 'admin@bluezone.com']);
+        $this->assertDatabaseMissing('users', ['email' => 'm.elkholy@bluezone.com']);
+
+        $this->assertNotNull(Demo::lastResetAt());
+        $this->assertFalse(Demo::isResetDue());
+    }
+}
