@@ -203,12 +203,18 @@ input:checked + .toggle-slider:before {
 
 .search-icon {
   position: absolute;
-  inset-inline-start: 0.875rem;
+  inset-inline-start: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1rem;
+  height: 1rem;
   color: var(--color-text-muted);
   pointer-events: none;
 }
 
+/* The icon's own gutter: 12px offset + 16px icon + 18px clearance before the
+   text, so the placeholder can never sit under the magnifier in either
+   direction. */
 .search-input {
-  padding-inline-start: 2.5rem !important;
-}
+  padding-inline-start: 2.875rem !important;
 }
