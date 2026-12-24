@@ -22,6 +22,7 @@
         $value = json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     }
     $isNumeric = ($type === 'number');
+    $isPassword = ($type === 'password');
     $step = $attributes->get('step', '1');
     $allowDecimal = ($step !== '1' && $step !== 1);
     $isAr = app()->getLocale() === 'ar';
@@ -76,8 +77,21 @@
                 oninput="if(window.bzSanitizeNumberField) window.bzSanitizeNumberField(this, {{ $allowDecimal ? 'true' : 'false' }});"
             @endif
             {{ $attributes->merge(['class' => 'form-control ' . ($error ? 'is-invalid' : '') . ($isNumeric ? ' font-mono font-bold' : '')]) }}
-            style="{{ $isNumeric && $unit ? ($isAr ? 'padding-left: 2.85rem;' : 'padding-right: 2.85rem;') : '' }}"
+            style="{{ ($isNumeric && $unit ? ($isAr ? 'padding-left: 2.85rem;' : 'padding-right: 2.85rem;') : '') . ($isPassword ? ' padding-inline-end: 2.9rem;' : '') }}"
         >
+        @if($isPassword)
+            {{-- Show/hide toggle: the eye sits inside the field on the reading-end side. --}}
+            <button type="button"
+                class="bz-password-toggle"
+                onclick="(function(b){var i=b.parentElement.querySelector('input');var show=i.type==='password';i.type=show?'text':'password';var g=b.querySelector('i');g.className=show?'fa-solid fa-eye-slash':'fa-solid fa-eye';b.setAttribute('aria-pressed',show?'true':'false');b.setAttribute('aria-label',show?(b.dataset.hideLabel):(b.dataset.showLabel));})(this)"
+                data-show-label="{{ $isAr ? 'إظهار كلمة المرور' : 'Show password' }}"
+                data-hide-label="{{ $isAr ? 'إخفاء كلمة المرور' : 'Hide password' }}"
+                aria-label="{{ $isAr ? 'إظهار كلمة المرور' : 'Show password' }}"
+                aria-pressed="false"
+                style="position: absolute; inset-inline-end: 0.6rem; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border: 0; background: transparent; color: #64748b; cursor: pointer; border-radius: 0.5rem; padding: 0;">
+                <i class="fa-solid fa-eye" style="font-size: 0.95rem;"></i>
+            </button>
+        @endif
         @if($isNumeric && $unit)
             <span style="position: absolute; {{ $isAr ? 'left: 0.85rem;' : 'right: 0.85rem;' }} top: 50%; transform: translateY(-50%); font-size: 0.75rem; font-weight: 800; color: var(--color-muted, #94a3b8); pointer-events: none; text-transform: uppercase;">
                 {{ $unit }}
