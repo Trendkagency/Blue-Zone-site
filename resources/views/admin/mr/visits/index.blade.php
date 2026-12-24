@@ -790,11 +790,30 @@
                 document.getElementById('record-scheduled-visit-id').value = scheduleId;
                 const mrSelect = document.getElementById('record-mr-id');
                 const contactSelect = document.getElementById('record-contact-id');
-                if (mrSelect && mrId) mrSelect.value = mrId;
-                if (contactSelect && contactId) contactSelect.value = contactId;
+
+                /* The row already knows its doctor and rep. Select them, and when
+                   either is outside the lists rendered for this form (a doctor from
+                   another rep's portfolio, a rep outside the filter) add the row's
+                   own value instead of leaving the field on its placeholder. */
+                selectFromRow(mrSelect, mrId, mrName);
+                selectFromRow(contactSelect, contactId, contactName);
+
                 modal.classList.remove('hidden');
                 document.body.style.overflow = 'hidden';
             }
+        }
+
+        function selectFromRow(select, value, label) {
+            if (!select || !value) return;
+            const wanted = String(value);
+            const known = Array.prototype.some.call(select.options, function (option) {
+                return option.value === wanted;
+            });
+            if (!known) {
+                const text = (label && String(label).trim()) || ('#' + wanted);
+                select.add(new Option(text, wanted, true, true));
+            }
+            select.value = wanted;
         }
 
         function closeRecordModal() {
