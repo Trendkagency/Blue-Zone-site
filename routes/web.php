@@ -14,8 +14,9 @@ Route::get('lang/{locale}', function ($locale) {
 })->name('locale.switch');
 
 // Demo SSO link (skill trendk-demo): signed, expiring, demo users only.
+// EnsureDemoEnabled answers 404 before `signed`, so the route is invisible on the product.
 Route::get('demo/sso', \App\Http\Controllers\Demo\DemoSsoController::class)
-    ->middleware(['web', 'signed', 'throttle:20,1'])
+    ->middleware(['web', \App\Http\Middleware\EnsureDemoEnabled::class, 'signed', 'throttle:20,1'])
     ->name('demo.sso');
 
 // Security CAPTCHA Challenge Refresh

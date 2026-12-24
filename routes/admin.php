@@ -108,7 +108,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
         Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login')->name('login.submit');
         // Demo branch only: one click on a login card, demo accounts only, no password.
-        Route::post('/demo-login', DemoLoginController::class)->middleware('throttle:10,1')->name('demo-login');
+        Route::post('/demo-login', DemoLoginController::class)->middleware(['throttle:10,1', \App\Http\Middleware\EnsureDemoEnabled::class])->name('demo-login');
     });
 
     // Authenticated Admin Routes

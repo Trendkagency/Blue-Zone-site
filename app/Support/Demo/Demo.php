@@ -19,6 +19,18 @@ final class Demo
 
     // ------------------------------------------------------------------ demo identity
 
+    /**
+     * The demo brand as the app should show it: config first, then the copy kept outside the
+     * database (storage/app/demo/brand.json), which survives a reset so a brand edited from the
+     * settings screen is still there afterwards.
+     *
+     * @return array<string, mixed>
+     */
+    public static function brand(): array
+    {
+        return (array) config('demo.brand', []);
+    }
+
     public static function brandName(?string $locale = null): string
     {
         $locale ??= app()->getLocale();
