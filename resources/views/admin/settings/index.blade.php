@@ -1743,6 +1743,10 @@
                         box-shadow: 0 10px 25px -5px rgba(10, 79, 120, 0.35);
                         border: 1px solid rgba(255, 255, 255, 0.12);
                     }
+                    html.dark .bz-typo-hero {
+                        border-color: rgba(56, 189, 248, 0.25);
+                        box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+                    }
                     .bz-typo-hero-header {
                         display: flex;
                         flex-direction: column;
@@ -1799,6 +1803,7 @@
                         align-items: center;
                         gap: 0.5rem;
                         background: rgba(255, 255, 255, 0.12);
+                        color: #FFFFFF;
                         padding: 0.6rem 0.95rem;
                         border-radius: 0.625rem;
                         font-size: 0.8rem;
@@ -1880,20 +1885,40 @@
                     }
 
                     .bz-typo-panel {
-                        background: #FFFFFF;
-                        border: 1px solid var(--color-border, #E2E8F0);
+                        background: var(--color-bg-card);
+                        color: var(--color-text-primary);
+                        border: 1px solid var(--color-border);
                         border-radius: 1rem;
                         padding: 1.75rem;
-                        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+                        box-shadow: var(--shadow-sm);
                     }
                     .bz-typo-panel-title {
                         font-size: 1.125rem;
                         font-weight: 800;
                         margin: 0 0 1.25rem 0;
-                        color: var(--color-text, #0F172A);
+                        color: var(--color-text-primary);
                         display: flex;
                         align-items: center;
                         justify-content: space-between;
+                        gap: 0.75rem;
+                    }
+                    .bz-sync-badge {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 0.3rem;
+                        font-size: 0.75rem;
+                        font-weight: 800;
+                        color: #059669;
+                        background: rgba(16, 185, 129, 0.12);
+                        border: 1px solid rgba(16, 185, 129, 0.28);
+                        padding: 0.2rem 0.6rem;
+                        border-radius: 9999px;
+                        flex-shrink: 0;
+                    }
+                    html.dark .bz-sync-badge {
+                        color: #34D399;
+                        background: rgba(16, 185, 129, 0.18);
+                        border-color: rgba(52, 211, 153, 0.35);
                     }
 
                     /* Choice button groups */
@@ -1913,21 +1938,38 @@
                         font-size: 0.785rem;
                         font-weight: 700;
                         border-radius: 0.5rem;
-                        border: 1px solid #CBD5E1;
-                        background: #F8FAFC;
-                        color: #334155;
+                        border: 1px solid var(--color-border);
+                        background: var(--color-bg-subtle);
+                        color: var(--color-text-secondary);
                         cursor: pointer;
                         transition: all 0.15s;
                     }
                     .bz-choice-btn:hover {
-                        border-color: #2A8FC2;
-                        background: #F1F5F9;
+                        border-color: var(--color-border-focus);
+                        background: var(--color-primary-light);
+                        color: var(--color-text-primary);
                     }
                     .bz-choice-btn.active {
-                        background: #0A4F78;
+                        background: var(--color-primary-bg);
                         color: #FFFFFF;
-                        border-color: #0A4F78;
+                        border-color: var(--color-primary-bg);
                         box-shadow: 0 2px 6px rgba(10, 79, 120, 0.3);
+                    }
+                    html.dark .bz-choice-btn {
+                        background: rgba(3, 24, 39, 0.55);
+                        border-color: var(--color-border);
+                        color: var(--color-text-secondary);
+                    }
+                    html.dark .bz-choice-btn:hover {
+                        background: rgba(56, 189, 248, 0.14);
+                        border-color: #38BDF8;
+                        color: #F8FAFC;
+                    }
+                    html.dark .bz-choice-btn.active {
+                        background: #0284C7;
+                        border-color: #38BDF8;
+                        color: #FFFFFF;
+                        box-shadow: 0 2px 10px rgba(2, 132, 199, 0.4);
                     }
 
                     /* Catalog Section */
@@ -1954,19 +1996,35 @@
                         font-size: 0.75rem;
                         font-weight: 700;
                         border-radius: 0.5rem;
-                        border: 1px solid #E2E8F0;
-                        background: #F8FAFC;
-                        color: #475569;
+                        border: 1px solid var(--color-border);
+                        background: var(--color-bg-subtle);
+                        color: var(--color-text-secondary);
                         cursor: pointer;
                         transition: all 0.15s;
                     }
                     .bz-cat-pill-btn:hover {
-                        border-color: #2A8FC2;
+                        border-color: var(--color-border-focus);
+                        color: var(--color-text-primary);
                     }
                     .bz-cat-pill-btn.active {
-                        background: #2A8FC2;
+                        background: var(--color-primary-bg);
                         color: #FFFFFF;
-                        border-color: #2A8FC2;
+                        border-color: var(--color-primary-bg);
+                    }
+                    html.dark .bz-cat-pill-btn {
+                        background: rgba(3, 24, 39, 0.55);
+                        border-color: var(--color-border);
+                        color: var(--color-text-secondary);
+                    }
+                    html.dark .bz-cat-pill-btn:hover {
+                        background: rgba(56, 189, 248, 0.14);
+                        border-color: #38BDF8;
+                        color: #F8FAFC;
+                    }
+                    html.dark .bz-cat-pill-btn.active {
+                        background: #0284C7;
+                        border-color: #38BDF8;
+                        color: #FFFFFF;
                     }
                     .bz-font-grid-cards {
                         display: grid;
@@ -1975,6 +2033,7 @@
                         max-height: 520px;
                         overflow-y: auto;
                         padding-right: 0.35rem;
+                        scrollbar-color: var(--color-border) transparent;
                     }
                     @media (min-width: 640px) {
                         .bz-font-grid-cards {
@@ -1984,8 +2043,9 @@
                     .bz-font-card-item {
                         padding: 0.95rem;
                         border-radius: 0.75rem;
-                        border: 1px solid #E2E8F0;
-                        background: #FFFFFF;
+                        border: 1px solid var(--color-border);
+                        background: var(--color-bg-elevated);
+                        color: var(--color-text-primary);
                         cursor: pointer;
                         transition: all 0.15s ease-in-out;
                         display: flex;
@@ -1993,14 +2053,45 @@
                         justify-content: space-between;
                     }
                     .bz-font-card-item:hover {
-                        border-color: #2A8FC2;
+                        border-color: var(--color-border-focus);
                         transform: translateY(-2px);
-                        box-shadow: 0 4px 12px rgba(42, 143, 194, 0.12);
+                        box-shadow: var(--shadow-md);
                     }
                     .bz-font-card-item.active {
-                        border-color: #0A4F78;
-                        background: rgba(10, 79, 120, 0.04);
-                        box-shadow: 0 0 0 2px #0A4F78;
+                        border-color: var(--color-primary);
+                        background: var(--color-primary-light);
+                        box-shadow: 0 0 0 2px var(--color-primary);
+                    }
+                    html.dark .bz-font-card-item {
+                        background: rgba(3, 24, 39, 0.45);
+                        border-color: var(--color-border);
+                    }
+                    html.dark .bz-font-card-item:hover {
+                        border-color: #38BDF8;
+                        background: rgba(11, 58, 97, 0.65);
+                    }
+                    html.dark .bz-font-card-item.active {
+                        background: rgba(2, 132, 199, 0.2);
+                        border-color: #38BDF8;
+                        box-shadow: 0 0 0 1px #38BDF8;
+                    }
+                    .bz-font-cat-badge {
+                        font-size: 0.65rem;
+                        font-weight: 700;
+                        padding: 0.15rem 0.5rem;
+                        border-radius: 9999px;
+                        background: var(--color-bg-subtle);
+                        color: var(--color-text-secondary);
+                        border: 1px solid var(--color-border-subtle);
+                    }
+                    .bz-font-card-footer {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        border-top: 1px solid var(--color-border-subtle);
+                        padding-top: 0.5rem;
+                        margin-top: 0.5rem;
+                        font-size: 0.725rem;
                     }
 
                     /* Sandbox & Sticky Preview */
@@ -2009,8 +2100,9 @@
                         top: 2rem;
                     }
                     .bz-sandbox-view {
-                        background: #FAFAF9;
-                        border: 2px dashed #CBD5E1;
+                        background: var(--color-bg-body);
+                        color: var(--color-text-primary);
+                        border: 2px dashed var(--color-border);
                         border-radius: 0.85rem;
                         padding: 1.5rem;
                         display: flex;
@@ -2018,17 +2110,84 @@
                         gap: 1.25rem;
                         transition: all 0.2s ease-in-out;
                     }
+                    html.dark .bz-sandbox-view {
+                        background: rgba(3, 24, 39, 0.65);
+                        border-color: #1E5A8A;
+                    }
+                    .bz-sandbox-label {
+                        font-size: 0.65rem;
+                        font-weight: 800;
+                        text-transform: uppercase;
+                        color: var(--color-text-muted);
+                        letter-spacing: 0.05em;
+                        display: block;
+                        margin-bottom: 0.2rem;
+                    }
+                    .bz-sandbox-stock-badge {
+                        display: inline-flex;
+                        align-items: center;
+                        background: rgba(16, 185, 129, 0.14);
+                        color: #059669;
+                        border: 1px solid rgba(16, 185, 129, 0.28);
+                        font-weight: 700;
+                        font-size: 0.725rem;
+                        padding: 0.25rem 0.65rem;
+                        border-radius: 9999px;
+                    }
+                    html.dark .bz-sandbox-stock-badge {
+                        background: rgba(16, 185, 129, 0.18);
+                        color: #34D399;
+                        border-color: rgba(52, 211, 153, 0.35);
+                    }
+                    .bz-sandbox-price-card {
+                        background: var(--color-bg-surface);
+                        border: 1px solid var(--color-border);
+                        border-radius: 0.75rem;
+                        padding: 0.85rem 1rem;
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        box-shadow: var(--shadow-sm);
+                    }
+                    .bz-sandbox-mono-bar {
+                        background: var(--color-bg-subtle);
+                        border: 1px solid var(--color-border-subtle);
+                        border-radius: 0.5rem;
+                        padding: 0.6rem;
+                        text-align: center;
+                        font-size: 0.75rem;
+                        font-weight: 700;
+                        color: var(--color-text-secondary);
+                    }
+                    .bz-sandbox-tip {
+                        margin-top: 1.1rem;
+                        padding-top: 0.85rem;
+                        border-top: 1px solid var(--color-border-subtle);
+                        font-size: 0.775rem;
+                        color: var(--color-text-muted);
+                        line-height: 1.5;
+                    }
+                    .bz-sandbox-tip strong {
+                        color: var(--color-text-primary);
+                    }
                     .bz-live-pulse-badge {
                         display: inline-flex;
                         align-items: center;
                         gap: 0.35rem;
-                        background: rgba(16, 185, 129, 0.15);
+                        background: rgba(16, 185, 129, 0.14);
                         color: #059669;
+                        border: 1px solid rgba(16, 185, 129, 0.25);
                         font-size: 0.75rem;
                         font-weight: 800;
                         padding: 0.25rem 0.65rem;
                         border-radius: 9999px;
                         text-transform: uppercase;
+                        flex-shrink: 0;
+                    }
+                    html.dark .bz-live-pulse-badge {
+                        background: rgba(16, 185, 129, 0.18);
+                        color: #34D399;
+                        border-color: rgba(52, 211, 153, 0.35);
                     }
                     .bz-pulse-circle {
                         width: 7px;
@@ -2122,8 +2281,8 @@
                         <div class="bz-typo-panel">
                             <div class="bz-typo-panel-title">
                                 <span><i class="fa-solid fa-sliders text-primary mr-1.5 ml-1.5"></i> {{ app()->getLocale() == 'ar' ? 'خصائص الخطوط والأحجام' : 'Typography Parameters' }}</span>
-                                <span style="font-size: 0.75rem; color: #10B981; font-weight: 800; background: rgba(16, 185, 129, 0.1); padding: 0.2rem 0.5rem; border-radius: 9999px;">
-                                    <i class="fa-solid fa-bolt mr-1 ml-1"></i> Real-Time Sync
+                                <span class="bz-sync-badge">
+                                    <i class="fa-solid fa-bolt"></i> Real-Time Sync
                                 </span>
                             </div>
 
@@ -2219,11 +2378,11 @@
                         <div class="bz-typo-panel">
                             <div class="bz-cat-header">
                                 <div>
-                                    <h4 style="font-size: 1.05rem; font-weight: 800; margin: 0 0 0.25rem 0;">
+                                    <h4 style="font-size: 1.05rem; font-weight: 800; margin: 0 0 0.25rem 0; color: var(--color-text-primary);">
                                         <i class="fa-solid fa-shapes text-primary mr-1.5 ml-1.5"></i>
                                         {{ app()->getLocale() == 'ar' ? 'مكتبة الخطوط المعتمدة وسريعة التحميل' : 'Curated Font Library' }}
                                     </h4>
-                                    <p style="font-size: 0.8rem; color: #64748B; margin: 0;">
+                                    <p style="font-size: 0.8rem; color: var(--color-text-muted); margin: 0;">
                                         {{ app()->getLocale() == 'ar' ? 'اختر الخط مباشرة للمعاينة الحية بضغطة زر' : 'Click on any font card to apply instantaneously to sandbox' }}
                                     </p>
                                 </div>
@@ -2252,11 +2411,11 @@
                                         onclick="BzTypography.selectFontDirect('{{ $fKey }}')"
                                     >
                                         <div>
-                                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; gap: 0.5rem;">
                                                 <div style="font-size: 0.925rem; font-weight: 800; color: var(--color-text-primary);">
                                                     {{ $fMeta['name'] }}
                                                 </div>
-                                                <span style="font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 9999px; background: var(--color-bg-subtle); color: #64748B;">
+                                                <span class="bz-font-cat-badge">
                                                     {{ $fMeta['category'] }}
                                                 </span>
                                             </div>
@@ -2265,16 +2424,16 @@
                                                 {{ $fMeta['preview_ar'] }}
                                             </div>
 
-                                            <div style="font-family: '{{ $fKey }}', sans-serif; font-size: 0.775rem; color: #64748B; margin-bottom: 0.6rem;">
+                                            <div style="font-family: '{{ $fKey }}', sans-serif; font-size: 0.775rem; color: var(--color-text-muted); margin-bottom: 0.6rem;">
                                                 {{ $fMeta['preview_en'] }}
                                             </div>
                                         </div>
 
-                                        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #F1F5F9; padding-top: 0.5rem; margin-top: 0.5rem; font-size: 0.725rem;">
+                                        <div class="bz-font-card-footer">
                                             <button type="button" class="btn btn-outline btn-xs" style="font-weight: 700; font-size: 0.7rem; padding: 0.2rem 0.5rem;" onclick="event.stopPropagation(); BzTypography.setHeadingFont('{{ $fKey }}');">
                                                 <i class="fa-solid fa-heading mr-1 ml-1"></i> {{ app()->getLocale() == 'ar' ? 'للعناوين' : 'Headings' }}
                                             </button>
-                                            <span style="color: #94A3B8; font-size: 0.7rem;">
+                                            <span style="color: var(--color-text-muted); font-size: 0.7rem;">
                                                 {{ count($fMeta['weights']) }} weights
                                             </span>
                                         </div>
@@ -2287,7 +2446,7 @@
                     <!-- Right Column: Interactive Real-Time Live Preview Sandbox -->
                     <div>
                         <div class="bz-sticky-sandbox-box">
-                            <div class="bz-typo-panel" style="box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);">
+                            <div class="bz-typo-panel" style="box-shadow: var(--shadow-md);">
                                 <div class="bz-typo-panel-title">
                                     <span style="display: flex; align-items: center; gap: 0.5rem;">
                                         <i class="fa-solid fa-bolt text-amber-500"></i>
@@ -2311,7 +2470,7 @@
                                 >
                                     <!-- Arabic Headline -->
                                     <div>
-                                        <span style="font-size: 0.65rem; font-weight: 800; text-transform: uppercase; color: #94A3B8; letter-spacing: 0.05em; display: block; margin-bottom: 0.2rem;">
+                                        <span class="bz-sandbox-label">
                                             Arabic Headline (H1)
                                         </span>
                                         <h1 
@@ -2321,7 +2480,7 @@
                                                 font-family: '{{ $settings['font_heading_family'] ?? $activeConfig['font_heading_family'] }}', '{{ $settings['font_family'] ?? $activeConfig['font_family'] }}', 'Mont Blanc', 'Montserrat', 'Tajawal', 'Cairo', sans-serif; 
                                                 font-weight: {{ $settings['font_weight_headings'] ?? $activeConfig['font_weight_headings'] }};
                                                 font-size: 1.55rem;
-                                                color: #0A4F78;
+                                                color: var(--color-primary);
                                                 line-height: 1.35;
                                             "
                                         >
@@ -2331,7 +2490,7 @@
 
                                     <!-- English Headline -->
                                     <div>
-                                        <span style="font-size: 0.65rem; font-weight: 800; text-transform: uppercase; color: #94A3B8; letter-spacing: 0.05em; display: block; margin-bottom: 0.2rem;">
+                                        <span class="bz-sandbox-label">
                                             English Headline (H2)
                                         </span>
                                         <h2 
@@ -2351,68 +2510,68 @@
 
                                     <!-- Body Paragraphs -->
                                     <div>
-                                        <span style="font-size: 0.65rem; font-weight: 800; text-transform: uppercase; color: #94A3B8; letter-spacing: 0.05em; display: block; margin-bottom: 0.2rem;">
+                                        <span class="bz-sandbox-label">
                                             Body Typography
                                         </span>
                                         <p style="margin: 0; font-size: 0.95rem; color: var(--color-text-secondary); line-height: 1.6;">
                                             نظام رقمي متكامل يربط إدارة المخزون والمبيعات وتجربة العميل بأعلى معايير الجودة والأداء.
                                         </p>
-                                        <p style="margin: 0.4rem 0 0 0; font-size: 0.85rem; color: #64748B; line-height: 1.5;">
+                                        <p style="margin: 0.4rem 0 0 0; font-size: 0.85rem; color: var(--color-text-muted); line-height: 1.5;">
                                             Precision engineered for omnichannel retail, multi-warehouse inventory routing, and clinical-grade formulations.
                                         </p>
                                     </div>
 
                                     <!-- Interactive Buttons & Badges -->
                                     <div>
-                                        <span style="font-size: 0.65rem; font-weight: 800; text-transform: uppercase; color: #94A3B8; letter-spacing: 0.05em; display: block; margin-bottom: 0.35rem;">
+                                        <span class="bz-sandbox-label" style="margin-bottom: 0.35rem;">
                                             Buttons & Badges
                                         </span>
                                         <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
                                             <button 
                                                 type="button" 
-                                                style="background: #0A4F78; color: #FFFFFF; font-weight: 700; font-size: 0.775rem; padding: 0.5rem 0.95rem; border-radius: 0.5rem; border: none; cursor: pointer;"
+                                                style="background: var(--color-primary-bg); color: #FFFFFF; font-weight: 700; font-size: 0.775rem; padding: 0.5rem 0.95rem; border-radius: 0.5rem; border: none; cursor: pointer;"
                                             >
                                                 أضف للسلة • Add to Cart
                                             </button>
                                             <button 
                                                 type="button" 
-                                                style="background: var(--color-bg-surface); color: #0A4F78; border: 1px solid #2A8FC2; font-weight: 700; font-size: 0.775rem; padding: 0.5rem 0.95rem; border-radius: 0.5rem; cursor: pointer;"
+                                                style="background: var(--color-bg-surface); color: var(--color-primary); border: 1px solid var(--color-primary); font-weight: 700; font-size: 0.775rem; padding: 0.5rem 0.95rem; border-radius: 0.5rem; cursor: pointer;"
                                             >
                                                 تفاصيل المنتج
                                             </button>
-                                            <span style="background: rgba(16, 185, 129, 0.15); color: #059669; font-weight: 700; font-size: 0.725rem; padding: 0.25rem 0.65rem; border-radius: 9999px;">
+                                            <span class="bz-sandbox-stock-badge">
                                                 <i class="fa-solid fa-circle-check mr-1 ml-1"></i> متوفر في المخزون
                                             </span>
                                         </div>
                                     </div>
 
                                     <!-- E-commerce Price Card Preview -->
-                                    <div style="background: var(--color-bg-surface); border: 1px solid #E2E8F0; border-radius: 0.75rem; padding: 0.85rem 1rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);">
+                                    <div class="bz-sandbox-price-card">
                                         <div>
                                             <div style="font-size: 0.85rem; font-weight: 800; color: var(--color-text-primary);">
                                                 NMN Longevity Complex 500mg
                                             </div>
-                                            <div style="font-size: 0.725rem; color: #94A3B8; margin-top: 0.15rem;">
+                                            <div style="font-size: 0.725rem; color: var(--color-text-muted); margin-top: 0.15rem;">
                                                 المخزون المتوفر: 48 عبوة
                                             </div>
                                         </div>
                                         <div style="text-align: right;">
-                                            <div style="font-size: 1rem; font-weight: 900; color: #0A4F78;">
+                                            <div style="font-size: 1rem; font-weight: 900; color: var(--color-primary);">
                                                 350.00 ر.س
                                             </div>
-                                            <div style="font-size: 0.725rem; color: #94A3B8; text-decoration: line-through;">
+                                            <div style="font-size: 0.725rem; color: var(--color-text-muted); text-decoration: line-through;">
                                                 420.00 ر.س
                                             </div>
                                         </div>
                                     </div>
 
                                     <!-- Numbers & Monospace Sample -->
-                                    <div style="background: rgba(0, 0, 0, 0.04); border-radius: 0.5rem; padding: 0.6rem; text-align: center; font-size: 0.75rem; font-weight: 700; color: #475569;">
+                                    <div class="bz-sandbox-mono-bar">
                                         الأرقام والرموز: 0123456789 • SAR 1,299.00 • VAT 15% (31004829100003)
                                     </div>
                                 </div>
 
-                                <div style="margin-top: 1.1rem; padding-top: 0.85rem; border-top: 1px solid #F1F5F9; font-size: 0.775rem; color: #64748B; line-height: 1.5;">
+                                <div class="bz-sandbox-tip">
                                     <i class="fa-solid fa-lightbulb text-amber-500 mr-1.5 ml-1.5"></i> <strong>{{ app()->getLocale() == 'ar' ? 'المعاينة التفاعلية فورية:' : 'Instant live preview:' }}</strong>
                                     {{ app()->getLocale() == 'ar' ? 'التغييرات تنعكس مباشرة في المعاينة أعلاه. اضغط "حفظ وتطبيق على كامل النظام" لاعتمادها في قاعدة البيانات.' : 'Changes update live in this dashboard. Click "SAVE & APPLY GLOBALLY" to commit to the system database.' }}
                                 </div>
