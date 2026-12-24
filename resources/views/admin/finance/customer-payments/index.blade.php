@@ -40,6 +40,31 @@
         </div>
     </div>
 
+    <!-- Search Toolbar (QA 19: the finance module's list pages search as you type;
+         this page had no search box at all even though the controller supports it) -->
+    <div class="card p-4 sm:p-5 border border-slate-200 dark:border-slate-800 rounded-2xl mb-6 shadow-sm">
+        <form method="GET" action="{{ route('admin.finance.customer-payments.index') }}" class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+            <div class="relative flex-1 sm:max-w-md">
+                <i class="fa-solid fa-magnifying-glass absolute top-3 rtl:right-3 ltr:left-3 text-slate-400 text-xs"></i>
+                <input type="text" name="search" value="{{ $search }}"
+                       placeholder="{{ app()->getLocale() === 'ar' ? 'بحث برقم السند أو رقم الطلب أو العميل' : 'Search by voucher, order or customer' }}"
+                       class="form-control text-xs rtl:pr-8 ltr:pl-8 py-2 rounded-xl border-slate-200 dark:border-slate-700 dark:bg-slate-900 w-full">
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <button type="submit" class="btn btn-secondary btn-sm font-bold">
+                    <i class="fa-solid fa-filter mr-1.5 ml-1.5"></i>
+                    {{ app()->getLocale() === 'ar' ? 'تصفية' : 'Filter' }}
+                </button>
+                @if($search)
+                    <a href="{{ route('admin.finance.customer-payments.index') }}" class="btn btn-ghost btn-sm">
+                        {{ app()->getLocale() === 'ar' ? 'مسح' : 'Clear' }}
+                    </a>
+                @endif
+            </div>
+        </form>
+    </div>
+
     <!-- Payments Ledger Table -->
     <div class="card overflow-hidden shadow-sm border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49]">
         <div class="card-header p-5 bg-slate-50/70 dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between flex-wrap gap-2">
