@@ -2688,27 +2688,6 @@ html.dark .bz-table-row-hover:hover,
   width: 100%;
 }
 
-/* The magnifier keeps its own gutter in both directions. Mirrors
-   resources/css/components/forms.css so the field is right even before the
-   Vite bundle is rebuilt: 12px offset + 16px icon + 18px clearance. */
-.search-icon {
-  position: absolute;
-  inset-inline-start: 0.75rem;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 1rem;
-  height: 1rem;
-  pointer-events: none;
-}
-
-/* Two classes deep on purpose: the compiled bundle carries the old 2.5rem rule
-   with !important and is loaded after this file, so equal specificity would
-   lose. */
-.search-wrapper .search-input,
-.bz-live-search .search-input {
-  padding-inline-start: 2.875rem !important;
-}
-
 .bz-live-search .bz-live-search-spinner {
   display: none;
   position: absolute;
