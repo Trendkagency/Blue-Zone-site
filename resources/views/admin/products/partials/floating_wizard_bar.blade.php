@@ -464,7 +464,10 @@
             const bzToastTitle = bzIsAr ? `تم حفظ الخطوة ${currentStep} بنجاح` : `Step ${currentStep} Saved Successfully`;
             const bzToastMsg = data.message || (bzIsAr ? 'تم تحديث البيانات في قاعدة البيانات.' : 'Changes committed to database.');
             const bzNow = Date.now();
-            const bzQuiet = isSilent && (bzNow - bzLastSuccessToastAt) < 15000;
+            // One confirmation per save burst: an automatic save repeats at most every 15s,
+            // and no save re-announces itself within 2s of the previous message.
+            const bzQuiet = (isSilent && (bzNow - bzLastSuccessToastAt) < 15000)
+                || (bzNow - bzLastSuccessToastAt) < 2000;
             if (!bzQuiet) {
                 bzLastSuccessToastAt = bzNow;
                 if (window.toast && typeof window.toast.success === 'function') {
