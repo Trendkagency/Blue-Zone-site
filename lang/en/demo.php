@@ -6,7 +6,7 @@ return [
     'back_to_demo_accounts' => 'Back to demo accounts',
     'note' => 'This is a demo. The data returns to its original state automatically, so do not enter real information.',
     'banner_title' => 'Demo version',
-    'banner_days' => 'The data returns to its original state in :days day(s).',
+    'banner_days' => 'The data returns to its original state in :days day|The data returns to its original state in :days days',
     'banner_tonight' => 'The data returns to its original state tonight.',
     'banner_no_real' => 'Do not enter real information.',
     'settings_tab' => 'Demo identity',

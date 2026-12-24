@@ -67,4 +67,30 @@ class DemoResetAcceptanceTest extends TestCase
         $this->assertNotNull(Demo::lastResetAt());
         $this->assertFalse(Demo::isResetDue());
     }
+
+    public function test_a_reset_wipes_the_files_a_visitor_uploaded(): void
+    {
+        config(['demo.enabled' => true]);
+
+        $uploads = public_path('uploads/demo-reset-test');
+        $public = storage_path('app/public/demo-reset-test');
+
+        File::ensureDirectoryExists($uploads);
+        File::ensureDirectoryExists($public);
+        File::put($uploads . '/product.jpg', 'visitor upload');
+        File::put($public . '/catalogue.pdf', 'visitor upload');
+
+        $this->artisan('demo:reset', ['--force' => true])->assertSuccessful();
+
+        // the visitor's files are gone, so nothing they uploaded is still served after a reset
+        $this->assertFileDoesNotExist($uploads . '/product.jpg');
+        $this->assertFileDoesNotExist($public . '/catalogue.pdf');
+
+        // and the folders the app writes into are still there, ready for the next visitor
+        $this->assertDirectoryExists(public_path('uploads'));
+        $this->assertDirectoryExists(storage_path('app/public'));
+
+        File::deleteDirectory($uploads);
+        File::deleteDirectory($public);
+    }
 }

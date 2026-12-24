@@ -8,8 +8,11 @@ use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Pages\Dashboard;
+use App\Support\Demo\Demo;
 use Filament\Panel;
 use Filament\PanelProvider;
+use Filament\Support\Colors\Color;
+use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
 use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -23,18 +26,26 @@ class AdminPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
+        // Demo branch: while DEMO_MODE is on this panel carries the demo identity and banner,
+        // never the client's name, logo or colours. Off, it is exactly as it was.
+        // Everything demo-related is a closure so the panel follows the flag at render time,
+        // not the value it happened to have when the panel booted.
         return $panel
             ->default()
             ->id('admin')
             ->path('admin/filament')
             ->login()
-            ->brandName('BLUE ZONE — BZ-OS')
-            ->brandLogo(asset('assets/logo/logo-main.png'))
+            ->brandName(fn (): string => Demo::enabled() ? Demo::brandName() . ' — Demo' : 'BLUE ZONE — BZ-OS')
+            ->brandLogo(fn (): string => Demo::enabled() ? Demo::logoDataUri() : asset('assets/logo/logo-main.png'))
             ->brandLogoHeight('2.5rem')
-            ->favicon(asset('favicon.ico'))
+            ->favicon(fn (): string => Demo::enabled()
+                ? asset((string) (Demo::brand()['favicon'] ?? 'demo/favicon.svg'))
+                : asset('favicon.ico'))
             ->darkMode(true)
             ->defaultThemeMode(ThemeMode::Light)
-            ->colors([
+            ->colors(fn (): array => Demo::enabled() ? [
+                'primary' => Color::hex(Demo::brandColor()),
+            ] : [
                 'primary' => [
                     50 => '#f0f7fb',
                     100 => '#dfedf6',
@@ -63,16 +74,30 @@ class AdminPanelProvider extends PanelProvider
                 'panels::head.end',
                 fn () => view('filament.hooks.custom-font-styles')
             )
+            ->renderHook(
+                PanelsRenderHook::HEAD_END,
+                fn () => Demo::enabled() ? view('filament.hooks.demo-styles') : ''
+            )
+            ->renderHook(
+                PanelsRenderHook::CONTENT_START,
+                fn () => Demo::enabled() ? view('admin.partials.demo-banner') : ''
+            )
+            ->renderHook(
+                PanelsRenderHook::AUTH_LOGIN_FORM_BEFORE,
+                fn () => Demo::enabled() ? view('filament.hooks.demo-login-notice') : ''
+            )
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([
                 Dashboard::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
-            ->widgets([
-                AccountWidget::class,
-                FilamentInfoWidget::class,
-            ])
+            ->widgets(
+                // the demo does not advertise the framework it is built on
+                Demo::enabled()
+                    ? [AccountWidget::class]
+                    : [AccountWidget::class, FilamentInfoWidget::class]
+            )
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,

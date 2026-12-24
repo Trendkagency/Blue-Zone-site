@@ -10,7 +10,7 @@
             @elseif($bzDemoDaysLeft === 0)
                 · {{ __('demo.banner_tonight') }}
             @else
-                · {{ __('demo.banner_days', ['days' => $bzDemoDaysLeft]) }}
+                · {{ trans_choice('demo.banner_days', $bzDemoDaysLeft, ['days' => $bzDemoDaysLeft]) }}
             @endif
         </span>
     </div>

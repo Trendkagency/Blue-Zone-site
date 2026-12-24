@@ -126,6 +126,24 @@ final class Demo
         return (string) (self::brand()['color_dark'] ?? '#134E4A');
     }
 
+    /**
+     * The demo mark as an inline SVG: the brand's first two letters on the brand colour.
+     * Used where the client's logo file would otherwise be printed (the Filament panel).
+     */
+    public static function logoDataUri(): string
+    {
+        $name = self::brandName();
+        $initials = mb_strtoupper(mb_substr($name, 0, 2));
+        $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+            . '<rect width="64" height="64" rx="16" fill="' . self::brandColor() . '"/>'
+            . '<text x="32" y="43" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" '
+            . 'font-size="26" font-weight="700" fill="#ffffff">'
+            . htmlspecialchars($initials, ENT_QUOTES | ENT_XML1)
+            . '</text></svg>';
+
+        return 'data:image/svg+xml;base64,' . base64_encode($svg);
+    }
+
     /** Client name → demo name, longest first (so "X Travel Egypt" is replaced before "X Travel"). */
     public static function replacements(): array
     {

@@ -5,7 +5,7 @@
     $fallbackFontUrl = \App\Services\TypographyService::getFallbackFontsUrl($fontsToLoad);
 @endphp
 
-<!-- Blue Zone Dynamic Typography Injection for Filament Admin (Fast Bunny Edge CDN + Google Fallback) -->
+<!-- Dynamic typography injection for the admin panel (Bunny edge CDN, Google fallback) -->
 <link rel="preconnect" href="https://fonts.bunny.net">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

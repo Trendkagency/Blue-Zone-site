@@ -110,7 +110,7 @@ class DemoResetTest extends TestCase
             ->assertOk()
             ->assertSee('tk-demo-banner', false)
             ->assertSeeText('Demo version')
-            ->assertSeeText('in 2 day(s)');
+            ->assertSeeText('in 2 days');
     }
 
     public function test_the_banner_is_absent_when_the_demo_is_off(): void

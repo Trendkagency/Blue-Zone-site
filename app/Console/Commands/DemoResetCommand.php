@@ -95,5 +95,8 @@ class DemoResetCommand extends Command
                 File::delete($file->getPathname());
             }
         }
+
+        // leave the folder itself in place: the app writes into it again straight away
+        File::ensureDirectoryExists($path);
     }
 }

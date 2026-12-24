@@ -66,7 +66,7 @@ class ProductResource extends Resource
                                             ->placeholder('e.g. Nootropics'),
                                         Forms\Components\TextInput::make('brand')
                                             ->label('Laboratory Brand')
-                                            ->default('Blue Zone Bioceuticals')
+                                            ->default(\App\Support\Demo\Demo::enabled() ? \App\Support\Demo\Demo::brandName() : 'Blue Zone Bioceuticals')
                                             ->required(),
                                     ]),
                                     Grid::make(3)->schema([

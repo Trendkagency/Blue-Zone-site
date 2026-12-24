@@ -231,3 +231,10 @@ body .btn-accent {
 .tk-demo-banner__icon {
     color: var(--demo-brand, #0F766E);
 }
+
+/* the same banner, sitting above the Filament sign-in card */
+.tk-demo-banner--login {
+    margin: 0 0 1rem;
+    justify-content: center;
+    text-align: center;
+}
