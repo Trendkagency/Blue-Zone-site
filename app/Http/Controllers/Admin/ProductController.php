@@ -779,7 +779,9 @@ class ProductController extends Controller
             $product->sale_price = $request->input('sale_price') ? (float) $request->input('sale_price') : null;
             $product->stock_online = 0;
             $product->shelf_life_months = (int) $request->input('shelf_life_months', 24);
-            $product->status = 'inactive';
+            // A record started from the wizard is a draft by definition: creating it must never
+            // publish it, and it must never be stored with a status the wizard does not show.
+            $product->status = 'draft';
             $product->save();
 
             // Ensure linked InventoryItem exists for central inventory tracking
@@ -800,6 +802,8 @@ class ProductController extends Controller
             return response()->json([
                 'success' => true,
                 'product_id' => $product->id,
+                'status' => $product->status,
+                'is_active' => (bool) $product->is_active,
                 'edit_url' => route('admin.products.edit', $product->id),
                 'message' => app()->getLocale() === 'ar' ? 'تم إنشاء مسودة المنتج بنجاح!' : 'Product draft initiated successfully!',
             ]);

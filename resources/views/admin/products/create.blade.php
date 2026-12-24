@@ -999,7 +999,7 @@
                                 'draft' => app()->getLocale() == 'ar' ? 'مسودة سريرية' : 'Draft Protocol',
                                 'inactive' => app()->getLocale() == 'ar' ? 'معطل / غير متاح' : 'Inactive',
                             ]" 
-                            :selected="old('status', 'active')"
+                            :selected="old('status', 'draft')"
                             required 
                         />
 

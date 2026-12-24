@@ -464,10 +464,6 @@ class ProductPersistenceService
                     if (array_key_exists('landing_badge_ar', $data)) {
                         $product->landing_badge_ar = $data['landing_badge_ar'];
                     }
-                    if (!empty($data['status']) && in_array($data['status'], ['active', 'draft', 'inactive'], true)) {
-                        $product->status = $data['status'];
-                    }
-
                     $product->save();
 
                     $this->syncOnlineInventoryItem($product, !$hasBatches && array_key_exists('stock_online', $data) && $data['stock_online'] !== null && $data['stock_online'] !== '');
@@ -498,6 +494,12 @@ class ProductPersistenceService
 
                     $this->syncInitialBatch($product, $request, false);
                     return $product->fresh();
+            }
+
+            // Publication status belongs to every step save, not only the final one: a Draft
+            // chosen on any step has to reach the record immediately.
+            if (!empty($data['status']) && in_array($data['status'], ['active', 'draft', 'inactive'], true)) {
+                $product->status = strtolower((string) $data['status']);
             }
 
             $product->save();
