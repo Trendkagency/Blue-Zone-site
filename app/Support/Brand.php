@@ -31,10 +31,16 @@ final class Brand
         return mb_strtoupper(self::name());
     }
 
+    /** The entity suffix the whole demo uses: "Nova Pharma Labs", "Nova Pharma Labs is committed…". */
+    public static function legalSuffix(): string
+    {
+        return trim((string) config('brand.legal_suffix', 'Labs'));
+    }
+
     /** The legal entity line, built from the name rather than typed beside it. */
     public static function legal(): string
     {
-        return self::name() . ' ' . (string) config('brand.legal_suffix', 'Longevity Research Inc.');
+        return self::name() . ' ' . self::legalSuffix();
     }
 
     /** The domain the brand's addresses hang off: the mail sender's domain, or the app's host. */

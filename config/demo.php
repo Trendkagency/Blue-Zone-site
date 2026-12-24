@@ -27,7 +27,7 @@ return [
         'logo' => 'demo/logo.png',
         'logo_height' => '2.5rem',
         'email' => env('DEMO_BRAND_EMAIL', 'info@demo.test'),
-        'phone' => env('DEMO_BRAND_PHONE', '+20200000000'),
+        'phone' => env('DEMO_BRAND_PHONE', '+20 100 274 9136'),
         'address_en' => env('DEMO_BRAND_ADDRESS', 'Demo House, 12 Corniche Road'),
         'address_ar' => env('DEMO_BRAND_ADDRESS_AR', 'بيت الديمو، ١٢ طريق الكورنيش'),
         // client's name in translated texts (prints, PDFs, emails …) → demo name

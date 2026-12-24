@@ -22,12 +22,21 @@ final class BrandText
         $name = Brand::name();
 
         $map = [
-            'Blue Zone Bioceuticals' => $name,
-            'Blue Zone Pharmaceuticals' => $name,
+            'Blue Zone Bioceuticals' => $name . ' ' . Brand::legalSuffix(),
+            'Blue Zone Pharmaceuticals' => $name . ' ' . Brand::legalSuffix(),
+            // "Blue Zones" is the generic term for longevity regions, not the client's name:
+            // replacing it with the brand produced "Nova Pharmas"
+            'Blue Zones' => 'longevity zones',
+            'BLUE ZONES' => 'LONGEVITY ZONES',
+            'blue zones' => 'longevity zones',
             'BLUE ZONE' => Brand::upper(),
             'Blue Zone' => $name,
             'bluezone.com' => Brand::domain(),
             'example.com' => Brand::domain(),
+            // the entity suffix, so the company is described the same way on every page
+            'Bioceuticals Inc.' => Brand::legalSuffix(),
+            'Longevity Research Inc.' => Brand::legalSuffix(),
+            'Pharmaceuticals' => Brand::legalSuffix(),
             'بلو زون' => Demo::brandName('ar'),
             'Nova Pharma' => $name,
         ];
