@@ -42,30 +42,60 @@
     });
   }
 
-  function toggleWishlist(productId) {
-    const products = window.BLUEZONE_PRODUCTS || [];
-    const product = products.find(p => p.id === productId);
+  function matchesProductKey(item, key) {
+    if (!item || key === undefined || key === null) return false;
+    const keyStr = String(key);
+    return (
+      item.id === key ||
+      String(item.id) === keyStr ||
+      (item.slug !== undefined && item.slug !== null && String(item.slug) === keyStr)
+    );
+  }
+
+  function getSearchableProducts() {
+    const shopProducts = Array.isArray(window.BLUEZONE_SHOP_PRODUCTS) ? window.BLUEZONE_SHOP_PRODUCTS : [];
+    const globalProducts = Array.isArray(window.BLUEZONE_PRODUCTS) ? window.BLUEZONE_PRODUCTS : [];
+    if (shopProducts.length && globalProducts.length && shopProducts !== globalProducts) {
+      return [...shopProducts, ...globalProducts];
+    }
+    return shopProducts.length ? shopProducts : globalProducts;
+  }
+
+  function toggleWishlist(productId, fallbackProduct = null) {
+    let list = getWishlist();
+    const existingItem = list.find(item => matchesProductKey(item, productId));
+    const exists = Boolean(existingItem);
+
+    const products = getSearchableProducts();
+    const catalogProduct = products.find(p => matchesProductKey(p, productId));
+    const product = catalogProduct || existingItem || fallbackProduct;
     if (!product) return;
 
-    let list = getWishlist();
-    const exists = list.some(item => item.id === productId);
-
     const isAr = document.documentElement.lang === 'ar' || document.documentElement.getAttribute('dir') === 'rtl';
-    const prodName = isAr && product.name_ar ? product.name_ar : (product.name || product.name_en);
+    const prodName = isAr && product.name_ar ? product.name_ar : (product.name || product.name_en || '');
 
     if (exists) {
-      list = list.filter(item => item.id !== productId);
+      list = list.filter(item => !matchesProductKey(item, productId));
       if (window.toast) {
         window.toast.info(isAr ? `تمت إزالة [${prodName}] من قائمة الرغبات` : `Removed [${prodName}] from wishlist`);
       } else if (window.BLUEZONE_APP && window.BLUEZONE_APP.showToast) {
-        window.BLUEZONE_APP.showToast(`${product.name} removed from wishlist.`, 'info');
+        window.BLUEZONE_APP.showToast(`${prodName} removed from wishlist.`, 'info');
       }
     } else {
-      list.push(product);
+      const effectivePrice = (product.sale_price !== undefined && product.sale_price !== null && Number(product.sale_price) < Number(product.price))
+        ? Number(product.sale_price)
+        : Number(product.price || 0);
+      list.push({
+        ...product,
+        id: product.id ?? product.slug ?? productId,
+        slug: product.slug ?? product.id ?? productId,
+        name: prodName || product.name || '',
+        price: Number.isFinite(effectivePrice) ? effectivePrice : 0,
+      });
       if (window.toast) {
         window.toast.success(isAr ? `تمت إضافة [${prodName}] إلى قائمة الرغبات` : `Added [${prodName}] to your wishlist`);
       } else if (window.BLUEZONE_APP && window.BLUEZONE_APP.showToast) {
-        window.BLUEZONE_APP.showToast(`${product.name} added to wishlist!`, 'success');
+        window.BLUEZONE_APP.showToast(`${prodName} added to wishlist!`, 'success');
       }
     }
 
@@ -73,7 +103,7 @@
   }
 
   function isInWishlist(productId) {
-    return getWishlist().some(item => item.id === productId);
+    return getWishlist().some(item => matchesProductKey(item, productId));
   }
 
   function openWishlistDrawer() {
@@ -115,25 +145,29 @@
       return;
     }
 
-    container.innerHTML = list.map(item => `
+    container.innerHTML = list.map(item => {
+      const itemKey = String(item.slug || item.id || '').replace(/'/g, "\\'");
+      const itemPrice = Number(item.price || 0);
+      return `
       <div class="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/15 dark:border-[#0A4F78]/30 shadow-sm">
         <div class="w-16 h-16 rounded-lg bg-[#F6F5EF] dark:bg-[#031827] p-2 flex-shrink-0 flex items-center justify-center">
           <img src="${item.image}" alt="${item.name}" onerror="BLUEZONE_APP.handleImageFallback(this)" class="w-full h-full object-contain" />
         </div>
         <div class="flex-1 min-w-0 space-y-1">
           <h4 class="text-sm font-black text-[#031827] dark:text-[#F6F5EF] truncate">${item.name}</h4>
-          <p class="text-xs font-bold text-[#0A4F78] dark:text-[#2A8FC2]">$${(item.price || 0).toFixed(2)}</p>
+          <p class="text-xs font-bold text-[#0A4F78] dark:text-[#2A8FC2]">$${(Number.isFinite(itemPrice) ? itemPrice : 0).toFixed(2)}</p>
           <div class="flex items-center gap-2 pt-1">
-            <button onclick="BLUEZONE_CART.add('${item.id}', 1); BLUEZONE_WISHLIST.toggle('${item.id}');" class="px-3 py-1.5 rounded bg-[#0A4F78] hover:bg-[#062B49] text-white text-[10px] uppercase font-bold tracking-wider cursor-pointer transition-colors">
+            <button onclick="BLUEZONE_CART.add('${itemKey}', 1); BLUEZONE_WISHLIST.toggle('${itemKey}');" class="px-3 py-1.5 rounded bg-[#0A4F78] hover:bg-[#062B49] text-white text-[10px] uppercase font-bold tracking-wider cursor-pointer transition-colors">
               MOVE TO CART
             </button>
-            <button onclick="BLUEZONE_WISHLIST.toggle('${item.id}')" aria-label="Remove from wishlist" class="p-1 text-red-500 hover:text-red-700 ml-auto cursor-pointer">
+            <button onclick="BLUEZONE_WISHLIST.toggle('${itemKey}')" aria-label="Remove from wishlist" class="p-1 text-red-500 hover:text-red-700 ml-auto cursor-pointer">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
             </button>
           </div>
         </div>
       </div>
-    `).join('');
+    `;
+    }).join('');
   }
 
   window.BLUEZONE_WISHLIST = {

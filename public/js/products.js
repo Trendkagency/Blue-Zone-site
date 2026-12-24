@@ -1,5 +1,6 @@
 // BLUE ZONE Centralized Products Data Repository
 
+if (!Array.isArray(window.BLUEZONE_PRODUCTS) || window.BLUEZONE_PRODUCTS.length === 0) {
 window.BLUEZONE_PRODUCTS = [
   {
     id: "blue-mind",
@@ -218,3 +219,4 @@ window.BLUEZONE_PRODUCTS = [
     usage: "Take 2 capsules 30-45 minutes before bedtime."
   }
 ];
+}

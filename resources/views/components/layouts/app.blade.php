@@ -120,12 +120,12 @@
     @if(!request()->is('admin*'))
     <!-- Storefront Modules (Deferred, Storefront Only) -->
     <script defer src="{{ asset('js/cart.js') }}?v={{ file_exists(public_path('js/cart.js')) ? filemtime(public_path('js/cart.js')) : 1 }}"></script>
-    <script defer src="{{ asset('js/wishlist.js') }}"></script>
+    <script defer src="{{ asset('js/wishlist.js') }}?v={{ file_exists(public_path('js/wishlist.js')) ? filemtime(public_path('js/wishlist.js')) : 1 }}"></script>
     <script defer src="{{ asset('js/search.js') }}"></script>
     <script defer src="{{ asset('js/hero-slider.js') }}"></script>
     <script defer src="{{ asset('js/map.js') }}"></script>
     <script defer src="{{ asset('js/product-slider.js') }}"></script>
-    <script defer src="{{ asset('js/products.js') }}"></script>
+    <script defer src="{{ asset('js/products.js') }}?v={{ file_exists(public_path('js/products.js')) ? filemtime(public_path('js/products.js')) : 1 }}"></script>
     <script defer src="{{ asset('js/app.js') }}"></script>
     @endif
 

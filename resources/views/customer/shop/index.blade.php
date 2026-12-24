@@ -182,30 +182,80 @@
         </div>
     </div>
 
+    @php
+        $shopProductsPayload = [];
+        foreach ($products ?? [] as $product) {
+            $isArr = is_array($product);
+            $pId = $isArr ? ($product['id'] ?? $product['slug'] ?? '') : ($product->id ?? $product->slug ?? '');
+            $pSlug = $isArr ? ($product['slug'] ?? $pId) : ($product->slug ?? $pId);
+            $pNameEn = $isArr ? ($product['name_en'] ?? ($product['name'] ?? '')) : ($product->name_en ?? ($product->name ?? ''));
+            $pNameAr = $isArr ? ($product['name_ar'] ?? $pNameEn) : ($product->name_ar ?? $pNameEn);
+            $pName = (app()->getLocale() === 'ar' && !empty($pNameAr)) ? $pNameAr : $pNameEn;
+            $pCat = $isArr
+                ? (app()->getLocale() === 'ar' && !empty($product['category_ar'])
+                    ? $product['category_ar']
+                    : ($product['category_en'] ?? ($product['category']['name'] ?? 'SUPPLEMENT')))
+                : ($product->category?->name ?? ($product->category?->name_en ?? 'SUPPLEMENT'));
+            $pImg = $isArr
+                ? asset($product['image'] ?? 'assets/products/blue-mind.webp')
+                : ($product->primary_image_url ?? asset('assets/products/blue-mind.webp'));
+            $pDesc = $isArr
+                ? (app()->getLocale() === 'ar' && !empty($product['short_description_ar'])
+                    ? $product['short_description_ar']
+                    : ($product['short_description_en'] ?? ($product['short_description'] ?? '')))
+                : ($product->short_description ?? ($product->description ?? ''));
+            $pPriceVal = (float) ($isArr ? ($product['price'] ?? 79) : ($product->price ?? 79));
+            $pSaleRaw = $isArr ? ($product['sale_price'] ?? null) : ($product->sale_price ?? null);
+            $pSaleVal = $pSaleRaw !== null ? (float) $pSaleRaw : null;
+
+            $shopProductsPayload[] = [
+                'id' => $pId,
+                'slug' => $pSlug,
+                'name' => $pName,
+                'name_en' => $pNameEn,
+                'name_ar' => $pNameAr,
+                'category' => $pCat,
+                'price' => $pPriceVal,
+                'sale_price' => $pSaleVal,
+                'rating' => (float) ($isArr ? ($product['rating'] ?? 4.9) : ($product->rating ?? 4.9)),
+                'reviewsCount' => (int) ($isArr ? ($product['reviewsCount'] ?? 120) : ($product->reviews_count ?? 120)),
+                'image' => $pImg,
+                'description' => $pDesc,
+            ];
+        }
+    @endphp
+
     <!-- Client-Side Catalog Controller Script -->
     <script>
+        window.BLUEZONE_SHOP_PRODUCTS = {{ \Illuminate\Support\Js::from($shopProductsPayload) }};
+        if (window.BLUEZONE_SHOP_PRODUCTS.length > 0) {
+            window.BLUEZONE_PRODUCTS = window.BLUEZONE_SHOP_PRODUCTS;
+        }
+
         let currentCategory = 'ALL';
         let currentSort = 'FEATURED';
         const isArabic = '{{ app()->getLocale() }}' === 'ar';
 
         function renderShopGrid() {
-            BLUEZONE_PRODUCTS = 9;
-            if (!window.BLUEZONE_PRODUCTS || !window.BLUEZONE_PRODUCTS.length) return;
+            const sourceProducts = (Array.isArray(window.BLUEZONE_SHOP_PRODUCTS) && window.BLUEZONE_SHOP_PRODUCTS.length)
+                ? window.BLUEZONE_SHOP_PRODUCTS
+                : (Array.isArray(window.BLUEZONE_PRODUCTS) ? window.BLUEZONE_PRODUCTS : []);
+            if (!sourceProducts.length) return;
             const grid = document.getElementById('shop-products-grid');
             if (!grid) return;
 
-            let list = [...window.BLUEZONE_PRODUCTS];
+            let list = [...sourceProducts];
 
             if (currentCategory !== 'ALL') {
-                list = list.filter(p => p.category.toUpperCase() === currentCategory.toUpperCase());
+                list = list.filter(p => String(p.category || '').toUpperCase().includes(currentCategory.toUpperCase()));
             }
 
             if (currentSort === 'PRICE_LOW') {
-                list.sort((a, b) => a.price - b.price);
+                list.sort((a, b) => Number(a.sale_price || a.price || 0) - Number(b.sale_price || b.price || 0));
             } else if (currentSort === 'PRICE_HIGH') {
-                list.sort((a, b) => b.price - a.price);
+                list.sort((a, b) => Number(b.sale_price || b.price || 0) - Number(a.sale_price || a.price || 0));
             } else if (currentSort === 'RATING') {
-                list.sort((a, b) => b.rating - a.rating);
+                list.sort((a, b) => Number(b.rating || 0) - Number(a.rating || 0));
             }
 
             grid.innerHTML = list.map(p => {
@@ -309,8 +359,8 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            if (window.BLUEZONE_PRODUCTS && window.BLUEZONE_PRODUCTS.length) {
-                renderShopGrid();
+            if (Array.isArray(window.BLUEZONE_SHOP_PRODUCTS) && window.BLUEZONE_SHOP_PRODUCTS.length) {
+                window.BLUEZONE_PRODUCTS = window.BLUEZONE_SHOP_PRODUCTS;
             }
         });
     </script>

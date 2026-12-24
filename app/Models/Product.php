@@ -413,6 +413,54 @@ class Product extends Model implements HasMedia
     }
 
     /**
+     * Collapse duplicate slashes and resolve extensionless local asset/product paths
+     * (e.g. '/assets//products/blue-mind' or '/products/blue-mind' -> '/assets/products/blue-mind.webp').
+     */
+    private static function resolveLocalAssetPath(string $path): string
+    {
+        $normalized = preg_replace('#/+#', '/', '/' . ltrim(trim($path), '/'));
+
+        if (str_starts_with($normalized, '/public/storage/')) {
+            $normalized = substr($normalized, 7);
+        }
+
+        // Map accidental product route paths like '/products/blue-mind' (without file extension)
+        if (preg_match('#^/products/([a-zA-Z0-9_-]+)$#', $normalized, $matches)) {
+            $normalized = '/assets/products/' . $matches[1];
+        }
+
+        if (str_starts_with($normalized, '/assets/') || str_starts_with($normalized, '/images/')) {
+            $hasImageExtension = (bool) preg_match('/\.(webp|jpg|jpeg|png|gif|svg|avif)$/i', $normalized);
+
+            if (function_exists('public_path')) {
+                $fullPath = public_path(ltrim($normalized, '/'));
+                if ($hasImageExtension && is_file($fullPath)) {
+                    return $normalized;
+                }
+
+                $basePath = $hasImageExtension
+                    ? preg_replace('/\.[^.]+$/', '', $normalized)
+                    : rtrim($normalized, '/');
+
+                foreach (['.webp', '.jpg', '.jpeg', '.png'] as $ext) {
+                    $candidate = $basePath . $ext;
+                    if (is_file(public_path(ltrim($candidate, '/')))) {
+                        return $candidate;
+                    }
+                }
+
+                if (!$hasImageExtension) {
+                    return '/assets/products/blue-mind.webp';
+                }
+            } elseif (!$hasImageExtension) {
+                return rtrim($normalized, '/') . '.webp';
+            }
+        }
+
+        return $normalized;
+    }
+
+    /**
      * Normalize any product image URL to prevent Mixed Content, port 8000 mismatch, or broken faker strings.
      */
     public static function normalizeUrl(?string $url): string
@@ -427,19 +475,19 @@ class Product extends Model implements HasMedia
         if (str_starts_with($trimmed, 'http://') || str_starts_with($trimmed, 'https://')) {
             $parsedPath = parse_url($trimmed, PHP_URL_PATH);
             if (!empty($parsedPath)) {
-                $cleanedPath = '/' . ltrim($parsedPath, '/');
+                $cleanedPath = preg_replace('#/+#', '/', '/' . ltrim($parsedPath, '/'));
                 if (str_starts_with($cleanedPath, '/public/storage/')) {
                     $cleanedPath = substr($cleanedPath, 7);
                 }
                 // Strip foreign domain if path is internal storage, uploads, assets, or images
                 if (str_starts_with($cleanedPath, '/storage/') || str_starts_with($cleanedPath, '/uploads/') || str_starts_with($cleanedPath, '/assets/') || str_starts_with($cleanedPath, '/images/')) {
-                    return $cleanedPath;
+                    return self::resolveLocalAssetPath($cleanedPath);
                 }
             }
 
             // If it's pointing to a local or dev domain (localhost, 127.0.0.1, .test)
             if (str_contains($trimmed, 'localhost') || str_contains($trimmed, '127.0.0.1') || str_contains($trimmed, '.test')) {
-                return '/' . ltrim($parsedPath ?? '', '/');
+                return self::resolveLocalAssetPath($parsedPath ?? '');
             }
 
             // If current page is HTTPS and URL is insecure HTTP, upgrade to HTTPS
@@ -453,30 +501,23 @@ class Product extends Model implements HasMedia
         if (str_contains($trimmed, '/storage/')) {
             $parsedPath = parse_url($trimmed, PHP_URL_PATH);
             if (!empty($parsedPath)) {
-                $cleaned = '/' . ltrim($parsedPath, '/');
-                if (str_starts_with($cleaned, '/public/storage/')) {
-                    $cleaned = substr($cleaned, 7);
-                }
-                return $cleaned;
+                return self::resolveLocalAssetPath($parsedPath);
             }
         }
 
         // If it starts with public/storage/
         if (str_starts_with($trimmed, 'public/storage/')) {
-            return '/' . substr($trimmed, 7);
+            return self::resolveLocalAssetPath(substr($trimmed, 7));
         }
 
         // If it starts with slash already
         if (str_starts_with($trimmed, '/')) {
-            if (str_starts_with($trimmed, '/public/storage/')) {
-                return substr($trimmed, 7);
-            }
-            return $trimmed;
+            return self::resolveLocalAssetPath($trimmed);
         }
 
         // If it's a known valid asset or starts with assets/ or storage/ or uploads/
         if (str_starts_with($trimmed, 'assets/') || str_starts_with($trimmed, 'storage/') || str_starts_with($trimmed, 'uploads/')) {
-            return '/' . $trimmed;
+            return self::resolveLocalAssetPath($trimmed);
         }
 
         // If it's a raw filename without directory (e.g. 'blue-mind.webp' or 'blue-cell.webp')
@@ -491,7 +532,7 @@ class Product extends Model implements HasMedia
             return '/assets/products/blue-mind.jpg';
         }
 
-        return '/' . ltrim($trimmed, '/');
+        return self::resolveLocalAssetPath($trimmed);
     }
 
     /**

@@ -372,12 +372,15 @@
             $isObj = is_object($product);
             $featuredProductsData[] = [
                 'id' => $isObj ? $product->id : ($product['id'] ?? null),
+                'slug' => $isObj ? ($product->slug ?? '') : ($product['slug'] ?? ''),
                 'name' => $isObj ? ($product->name ?? $product->name_en ?? '') : ($product['name'] ?? $product['name_en'] ?? ''),
                 'category' => $isObj ? ($product->category?->name ?? '') : ($product['category'] ?? ''),
                 'rating' => $isObj ? ($product->rating ?? 0) : ($product['rating'] ?? 0),
-                'image' => $isObj ? ($product->image ?? asset('assets/images/products/blue-mind.jpg.png')) : ($product['image'] ?? asset('assets/images/products/blue-mind.jpg.png')),
+                'image' => $isObj
+                    ? (!empty($product->image) ? \App\Models\Product::normalizeUrl($product->image) : asset('assets/products/blue-mind.webp'))
+                    : (!empty($product['image']) ? \App\Models\Product::normalizeUrl($product['image']) : asset('assets/products/blue-mind.webp')),
                 'shortDesc' => $isObj ? ($product->description ?? '') : ($product['description'] ?? ''),
-                'price' => $isObj ? $product->price : ($product['price'] ?? 0),
+                'price' => (float) ($isObj ? $product->price : ($product['price'] ?? 0)),
                 'url' => route('customer.product.show', $isObj ? $product->slug : ($product['slug'] ?? '')),
             ];
         }

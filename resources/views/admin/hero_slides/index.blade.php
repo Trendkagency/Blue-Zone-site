@@ -1192,13 +1192,19 @@
             if (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('data:')) {
                 return trimmed;
             }
-            if (trimmed.startsWith('/')) {
-                return trimmed;
+            trimmed = trimmed.replace(/\/+/g, '/');
+            if (/^\/?products\/[a-zA-Z0-9_-]+$/.test(trimmed)) {
+                return '/assets/' + trimmed.replace(/^\/+/, '') + '.webp';
             }
             if (trimmed.startsWith('assets/') || trimmed.startsWith('storage/') || trimmed.startsWith('uploads/')) {
-                return '/' + trimmed;
+                trimmed = '/' + trimmed;
+            } else if (!trimmed.startsWith('/')) {
+                trimmed = '/assets/products/' + trimmed;
             }
-            return '/assets/products/' + trimmed;
+            if (trimmed.startsWith('/assets/') && !/\.(webp|jpg|jpeg|png|gif|svg|avif)$/i.test(trimmed)) {
+                return trimmed.replace(/\/+$/, '') + '.webp';
+            }
+            return trimmed;
         }
 
         function updateLiveCardPreview() {
