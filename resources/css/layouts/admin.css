@@ -1291,7 +1291,10 @@ html.dark .table td {
   font-size: 0.8125rem;
   font-weight: 500;
   text-decoration: none;
-  transition: all 0.15s ease;
+  transition: all 0.15s ease;  /* QA 05: hold each row at its natural height while the submenu's
+     max-height animates; otherwise flex shrinks all rows and their text
+     overlaps its neighbours mid-open. */
+  flex: 0 0 auto;
 }
 
 .sidebar-sublink:hover {
