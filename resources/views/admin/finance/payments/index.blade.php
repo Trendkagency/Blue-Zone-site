@@ -1495,7 +1495,9 @@
         }
 
         function updateDynamicTotals() {
-            const rows = document.querySelectorAll('.payment-row');
+            // Only the rows on screen count: the quick filter hides the rest.
+            const rows = Array.prototype.slice.call(document.querySelectorAll('.payment-row'))
+                .filter(function (row) { return row.offsetParent !== null; });
             let exclSum = 0;
             let vatSum = 0;
             let grossSum = 0;
@@ -1511,6 +1513,28 @@
             document.getElementById('footerVatTotal').innerText = vatSum.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
             document.getElementById('footerGrossTotal').innerText = grossSum.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
         }
+
+        /**
+         * QA: the quick filter replaces the ledger with the filtered rows, so the
+         * counters and the footer totals are recounted from the DOM instead of
+         * keeping the numbers from before the filter.
+         */
+        document.addEventListener('bz:results-updated', function () {
+            const loaded = Array.prototype.slice.call(document.querySelectorAll('.payment-row'))
+                .filter(function (row) { return row.offsetParent !== null; }).length;
+            const dispShowing = document.getElementById('displayShowingCount');
+            const lblShowing = document.getElementById('lblShowingCount');
+            const lblTotal = document.getElementById('lblTotalCount');
+            const lblPercent = document.getElementById('lblPercentage');
+            const progress = document.getElementById('hubProgressBar');
+
+            if (dispShowing) dispShowing.innerText = loaded;
+            if (lblShowing) lblShowing.innerText = loaded;
+            if (lblTotal) lblTotal.innerText = loaded;
+            if (lblPercent) lblPercent.innerText = '100%';
+            if (progress) progress.style.width = '100%';
+            updateDynamicTotals();
+        });
 
         // Intersection Observer for Auto-load Sentinel
         document.addEventListener('DOMContentLoaded', () => {

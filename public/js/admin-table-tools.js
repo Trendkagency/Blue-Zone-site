@@ -306,6 +306,13 @@
                 }
                 if (!freshHost) throw new Error('no results block in the response');
                 host.innerHTML = freshHost.innerHTML;
+                // QA: the list's own counters (showing N of N, footer totals) are
+                // written by page scripts that know nothing about this swap, so
+                // they keep the pre-filter numbers while the rows change. Tell
+                // them the results block was replaced.
+                document.dispatchEvent(new CustomEvent('bz:results-updated', {
+                    detail: { host: host, table: table, term: (input.value || '').trim() }
+                }));
                 if (window.history && window.history.replaceState) {
                     window.history.replaceState(null, '', url.toString());
                 }
@@ -314,6 +321,9 @@
             }).catch((error) => {
                 if (error && error.name === 'AbortError') return;
                 this.filterRowsLocally(table, input.value);
+                document.dispatchEvent(new CustomEvent('bz:results-updated', {
+                    detail: { host: null, table: table, term: (input.value || '').trim(), fallback: true }
+                }));
             }).finally(() => {
                 input.classList.remove('bz-live-loading');
             });
