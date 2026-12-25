@@ -496,7 +496,8 @@
                                             <div class="text-[10px] text-slate-400 font-mono">
                                                 admin.{{ $modKey }}
                                             </div>
-                                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 mb-0 leading-snug line-clamp-2">
+                                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 mb-0 leading-snug line-clamp-1"
+                                               title="{{ $isAr ? $modMeta['desc_ar'] : $modMeta['desc_en'] }}">
                                                 {{ $isAr ? $modMeta['desc_ar'] : $modMeta['desc_en'] }}
                                             </p>
                                         </div>
@@ -701,7 +702,7 @@
             }
 
             if (noneGranted) {
-                return `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-400 dark:bg-[#031827] dark:text-slate-600 text-xs" title="${MATRIX_IS_AR ? 'محجوب تماماً' : 'No Access'}">
+                return `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-500 ring-1 ring-slate-200 dark:bg-[#031827] dark:text-slate-400 dark:ring-[#15456E] text-xs" title="${MATRIX_IS_AR ? 'محجوب تماماً' : 'No Access'}">
                     <i class="fa-solid fa-minus"></i>
                 </span>`;
             }

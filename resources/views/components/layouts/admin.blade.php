@@ -1385,6 +1385,22 @@
             }
 
             group.classList.toggle('is-open');
+
+            // QA 05: an expanded group can be taller than the menu's visible
+            // area, so its last rows disappear below the fold and read as
+            // clipped. Bring the group's own heading to the top of the menu
+            // when it opens, which gives the submenu the whole height.
+            if (group.classList.contains('is-open')) {
+                const menu = document.getElementById('adminSidebarMenu');
+                const heading = group.querySelector('.sidebar-dropdown-btn');
+                if (menu && heading) {
+                    requestAnimationFrame(function () {
+                        const menuTop = menu.getBoundingClientRect().top;
+                        const offset = heading.getBoundingClientRect().top - menuTop;
+                        menu.scrollTo({ top: menu.scrollTop + offset, behavior: 'smooth' });
+                    });
+                }
+            }
         }
 
         /* Sidebar Toggle Logic (Desktop Rail Collapse / Expand & Mobile Drawer) */

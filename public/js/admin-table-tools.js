@@ -224,8 +224,17 @@
                 if (bySelector) return bySelector;
             }
             const tables = Array.prototype.slice.call(document.querySelectorAll('table.table'));
+            if (!tables.length) {
+                // QA 19: the finance ledgers (collections, payments, COGS) render a
+                // plain <table> with no .table class, so the search box above them
+                // was never bound and typing did nothing. Use the largest table on
+                // the page instead, which is the ledger rather than a summary strip.
+                const plain = Array.prototype.slice.call(document.querySelectorAll('table'));
+                plain.sort((a, b) => b.rows.length - a.rows.length);
+                return plain[0] || null;
+            }
             if (!form) return tables[0] || null;
-            return tables.find((table) => form.compareDocumentPosition(table) & Node.DOCUMENT_POSITION_FOLLOWING) || null;
+            return tables.find((table) => form.compareDocumentPosition(table) & Node.DOCUMENT_POSITION_FOLLOWING) || tables[0] || null;
         },
 
         liveUrlFor: function (input, form) {
@@ -289,7 +298,7 @@
                 if (marked) {
                     freshHost = marked.id ? doc.querySelector('#' + marked.id) : null;
                 } else {
-                    const selector = table.id ? '#' + table.id : 'table.table';
+                    const selector = table.id ? '#' + table.id : (table.classList.contains('table') ? 'table.table' : 'table');
                     const current = Array.prototype.slice.call(document.querySelectorAll(selector));
                     const index = current.indexOf(table);
                     const fresh = Array.prototype.slice.call(doc.querySelectorAll(selector))[index];
