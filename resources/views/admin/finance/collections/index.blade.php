@@ -1772,11 +1772,30 @@
         }
 
         /**
+         * QA: the quick filter replaces the ledger with the filtered rows, so the
+         * counters have to be recounted from the DOM or they report the numbers
+         * from before the filter ("showing 12 of 12" over an empty table).
+         */
+        document.addEventListener('bz:results-updated', function () {
+            const body = document.getElementById('collectionTableBody');
+            if (!body) return;
+            const loaded = Array.prototype.slice.call(body.querySelectorAll('.collection-row'))
+                .filter(function (row) { return row.offsetParent !== null; }).length;
+            lazyState.currentCount = loaded;
+            lazyState.total = loaded;
+            lazyState.hasMore = false;
+            updateProgressUI();
+            recalculateTotals();
+        });
+
+        /**
          * Recalculate and update loaded totals in the table footer.
          */
         function recalculateTotals() {
             const tableBody = document.getElementById('collectionTableBody');
-            const rows = tableBody.querySelectorAll('.collection-row');
+            // Only the rows on screen count: the quick filter hides the rest.
+            const rows = Array.prototype.slice.call(tableBody.querySelectorAll('.collection-row'))
+                .filter(function (row) { return row.offsetParent !== null; });
 
             let sumExcl = 0;
             let sumVat = 0;
