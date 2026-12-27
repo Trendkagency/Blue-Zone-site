@@ -57,6 +57,9 @@
             <a href="{{ route('admin.settings.geo.index') }}" class="tab-btn" style="text-decoration: none; color: inherit; background: rgba(99, 102, 241, 0.08); border-color: rgba(99, 102, 241, 0.3);">
                 <i class="fa-solid fa-earth-americas text-indigo-500 mr-1.5 ml-1.5"></i> <span>{{ app()->getLocale() === 'ar' ? 'الدول والمدن (Geo)' : 'Countries & Cities' }}</span>
             </a>
+            <a href="{{ route('admin.settings.coming-soon.edit') }}" class="tab-btn" style="text-decoration: none; color: inherit;">
+                <i class="fa-solid fa-hourglass-half text-emerald-500 mr-1.5 ml-1.5"></i> <span>{{ __('coming_soon.admin.menu') }}</span>
+            </a>
         </div>
 
 

@@ -2,17 +2,67 @@
 
 namespace App\Providers;
 
-require_once __DIR__ . '/../Helpers/helpers.php';
+require_once __DIR__.'/../Helpers/helpers.php';
 
+use App\Models\Area;
+use App\Models\AreaBreak;
+use App\Models\Employee;
+use App\Models\EmployeeAssetAssignment;
+use App\Models\EmployeeContract;
+use App\Models\InventoryItem;
+use App\Models\InventoryMovement;
+use App\Models\LeaveRequest;
+use App\Models\Mr\Visit;
+use App\Models\Order;
+use App\Models\Product;
+use App\Models\ProductRecipeItem;
+use App\Models\PurchaseOrder;
+use App\Models\PurchaseReturn;
+use App\Models\QcInspection;
+use App\Models\RawMaterial;
+use App\Models\RawMaterialBatch;
 use App\Models\User;
+use App\Models\WorkOrder;
+use App\Observers\AreaBreakObserver;
+use App\Observers\AreaObserver;
+use App\Observers\EmployeeAssetAssignmentObserver;
+use App\Observers\EmployeeContractObserver;
+use App\Observers\EmployeeObserver;
+use App\Observers\InventoryItemObserver;
+use App\Observers\InventoryMovementObserver;
+use App\Observers\LeaveRequestObserver;
+use App\Observers\OrderObserver;
+use App\Observers\ProductObserver;
+use App\Observers\ProductRecipeItemObserver;
+use App\Observers\PurchaseOrderObserver;
+use App\Observers\PurchaseReturnObserver;
+use App\Observers\QcInspectionObserver;
+use App\Observers\RawMaterialBatchObserver;
+use App\Observers\RawMaterialObserver;
+use App\Observers\UserObserver;
+use App\Observers\VisitObserver;
+use App\Observers\WorkOrderObserver;
+use App\Services\AccountsReceivableStatementService;
+use App\Services\CogsProfitabilityReportService;
+use App\Services\CollectionService;
+use App\Services\FcmService;
+use App\Services\InventoryReportService;
+use App\Services\Mr\AreaTerritoryService;
+use App\Services\Mr\GpsValidationService;
+use App\Services\PaymentService;
+use App\Services\Product\ProductPersistenceService;
+use App\Services\Product\ProductSectionSettingsService;
+use App\Services\RawMaterial\RawMaterialManager;
+use App\Services\RawMaterial\VendorEvaluationEngine;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Gate;
-use App\Services\CurrencyService;
-use Illuminate\Support\Facades\URL;
-use Illuminate\Support\ServiceProvider;
-use Illuminate\Cache\RateLimiting\Limit;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\Vite;
+use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 
 class AppServiceProvider extends ServiceProvider
@@ -23,61 +73,61 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         // Singleton pattern: FcmService
-        $this->app->singleton(\App\Services\FcmService::class, function () {
-            return \App\Services\FcmService::getInstance();
+        $this->app->singleton(FcmService::class, function () {
+            return FcmService::getInstance();
         });
 
         // Singleton pattern: GpsValidationService for Medical Representative visit tracking
-        $this->app->singleton(\App\Services\Mr\GpsValidationService::class, function () {
-            return \App\Services\Mr\GpsValidationService::getInstance();
+        $this->app->singleton(GpsValidationService::class, function () {
+            return GpsValidationService::getInstance();
         });
 
         // Singleton pattern: AreaTerritoryService for MR territory management
-        $this->app->singleton(\App\Services\Mr\AreaTerritoryService::class, function () {
-            return \App\Services\Mr\AreaTerritoryService::getInstance();
+        $this->app->singleton(AreaTerritoryService::class, function () {
+            return AreaTerritoryService::getInstance();
         });
 
         // Singleton pattern: RawMaterialManager for atomic FEFO & batch reservations
-        $this->app->singleton(\App\Services\RawMaterial\RawMaterialManager::class, function () {
-            return \App\Services\RawMaterial\RawMaterialManager::getInstance();
+        $this->app->singleton(RawMaterialManager::class, function () {
+            return RawMaterialManager::getInstance();
         });
 
         // Singleton pattern: VendorEvaluationEngine
-        $this->app->singleton(\App\Services\RawMaterial\VendorEvaluationEngine::class, function () {
-            return \App\Services\RawMaterial\VendorEvaluationEngine::getInstance();
+        $this->app->singleton(VendorEvaluationEngine::class, function () {
+            return VendorEvaluationEngine::getInstance();
         });
 
         // Singleton pattern: PaymentService for financial disbursements
-        $this->app->singleton(\App\Services\PaymentService::class, function () {
-            return new \App\Services\PaymentService();
+        $this->app->singleton(PaymentService::class, function () {
+            return new PaymentService;
         });
 
         // Singleton pattern: CollectionService for financial revenue collections
-        $this->app->singleton(\App\Services\CollectionService::class, function () {
-            return new \App\Services\CollectionService();
+        $this->app->singleton(CollectionService::class, function () {
+            return new CollectionService;
         });
 
         // Singleton pattern: CogsProfitabilityReportService
-        $this->app->singleton(\App\Services\CogsProfitabilityReportService::class, function () {
-            return new \App\Services\CogsProfitabilityReportService();
+        $this->app->singleton(CogsProfitabilityReportService::class, function () {
+            return new CogsProfitabilityReportService;
         });
 
         // Singleton pattern: InventoryReportService
-        $this->app->singleton(\App\Services\InventoryReportService::class, function () {
-            return new \App\Services\InventoryReportService();
+        $this->app->singleton(InventoryReportService::class, function () {
+            return new InventoryReportService;
         });
 
         // Singleton pattern: AccountsReceivableStatementService
-        $this->app->singleton(\App\Services\AccountsReceivableStatementService::class, function () {
-            return new \App\Services\AccountsReceivableStatementService();
+        $this->app->singleton(AccountsReceivableStatementService::class, function () {
+            return new AccountsReceivableStatementService;
         });
 
         // Singleton pattern: Product Section Settings & Transactional Persistence Engines
-        $this->app->singleton(\App\Services\Product\ProductSectionSettingsService::class, function () {
-            return \App\Services\Product\ProductSectionSettingsService::getInstance();
+        $this->app->singleton(ProductSectionSettingsService::class, function () {
+            return ProductSectionSettingsService::getInstance();
         });
-        $this->app->singleton(\App\Services\Product\ProductPersistenceService::class, function () {
-            return \App\Services\Product\ProductPersistenceService::getInstance();
+        $this->app->singleton(ProductPersistenceService::class, function () {
+            return ProductPersistenceService::getInstance();
         });
     }
 
@@ -86,21 +136,21 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        \Illuminate\Database\Eloquent\Model::preventLazyLoading(! app()->isProduction());
+        Model::preventLazyLoading(! app()->isProduction());
 
         // Prevent Vite Hot Module Reloading (HMR) on remote domains or production environments
         // A stray public/hot file deployed to a remote server causes ERR_CONNECTION_REFUSED
-        if (!$this->app->runningInConsole()) {
+        if (! $this->app->runningInConsole()) {
             $host = request()->getHost();
-            $isLocalHost = in_array($host, ['localhost', '127.0.0.1', '::1', 'blue-zone.test', 'blue_zone_site.test'])
+            $isLocalHost = in_array($host, ['localhost', '127.0.0.1', '::1', 'blue-zone.test', 'blue-zone.tld', 'blue_zone_site.test'])
                 || str_ends_with($host, '.local')
                 || str_ends_with($host, '.test');
 
-            if (!app()->environment('local', 'testing') || !$isLocalHost) {
+            if (! app()->environment('local', 'testing') || ! $isLocalHost) {
                 if (file_exists(public_path('hot'))) {
                     @unlink(public_path('hot'));
                 }
-                \Illuminate\Support\Facades\Vite::useHotFile(storage_path('framework/disabled_vite.hot'));
+                Vite::useHotFile(storage_path('framework/disabled_vite.hot'));
             }
         }
 
@@ -116,7 +166,8 @@ class AppServiceProvider extends ServiceProvider
             return "<?php echo \App\Services\CurrencyService::format({$expression}); ?>";
         });
         Blade::directive('currencySymbol', function ($expression = '') {
-            $expr = $expression ? "({$expression})" : "()";
+            $expr = $expression ? "({$expression})" : '()';
+
             return "<?php echo \App\Services\CurrencyService::symbol{$expr}; ?>";
         });
         Blade::directive('currencyCode', function () {
@@ -124,27 +175,27 @@ class AppServiceProvider extends ServiceProvider
         });
 
         // Observer pattern: Orders, Products, Inventory items, movements, MR visits, and Areas observers
-        \App\Models\Product::observe(\App\Observers\ProductObserver::class);
-        \App\Models\Order::observe(\App\Observers\OrderObserver::class);
-        \App\Models\InventoryItem::observe(\App\Observers\InventoryItemObserver::class);
-        \App\Models\InventoryMovement::observe(\App\Observers\InventoryMovementObserver::class);
-        \App\Models\Mr\Visit::observe(\App\Observers\VisitObserver::class);
-        \App\Models\Area::observe(\App\Observers\AreaObserver::class);
-        \App\Models\AreaBreak::observe(\App\Observers\AreaBreakObserver::class);
-        \App\Models\Employee::observe(\App\Observers\EmployeeObserver::class);
-        \App\Models\LeaveRequest::observe(\App\Observers\LeaveRequestObserver::class);
-        \App\Models\EmployeeContract::observe(\App\Observers\EmployeeContractObserver::class);
-        \App\Models\EmployeeAssetAssignment::observe(\App\Observers\EmployeeAssetAssignmentObserver::class);
-        \App\Models\User::observe(\App\Observers\UserObserver::class);
+        Product::observe(ProductObserver::class);
+        Order::observe(OrderObserver::class);
+        InventoryItem::observe(InventoryItemObserver::class);
+        InventoryMovement::observe(InventoryMovementObserver::class);
+        Visit::observe(VisitObserver::class);
+        Area::observe(AreaObserver::class);
+        AreaBreak::observe(AreaBreakObserver::class);
+        Employee::observe(EmployeeObserver::class);
+        LeaveRequest::observe(LeaveRequestObserver::class);
+        EmployeeContract::observe(EmployeeContractObserver::class);
+        EmployeeAssetAssignment::observe(EmployeeAssetAssignmentObserver::class);
+        User::observe(UserObserver::class);
 
         // Supply Chain Observers
-        \App\Models\RawMaterialBatch::observe(\App\Observers\RawMaterialBatchObserver::class);
-        \App\Models\RawMaterial::observe(\App\Observers\RawMaterialObserver::class);
-        \App\Models\ProductRecipeItem::observe(\App\Observers\ProductRecipeItemObserver::class);
-        \App\Models\QcInspection::observe(\App\Observers\QcInspectionObserver::class);
-        \App\Models\PurchaseOrder::observe(\App\Observers\PurchaseOrderObserver::class);
-        \App\Models\PurchaseReturn::observe(\App\Observers\PurchaseReturnObserver::class);
-        \App\Models\WorkOrder::observe(\App\Observers\WorkOrderObserver::class);
+        RawMaterialBatch::observe(RawMaterialBatchObserver::class);
+        RawMaterial::observe(RawMaterialObserver::class);
+        ProductRecipeItem::observe(ProductRecipeItemObserver::class);
+        QcInspection::observe(QcInspectionObserver::class);
+        PurchaseOrder::observe(PurchaseOrderObserver::class);
+        PurchaseReturn::observe(PurchaseReturnObserver::class);
+        WorkOrder::observe(WorkOrderObserver::class);
 
         // Enforce HTTPS scheme on all URLs, assets, forms, and routes:
         // 1) In production or staging environments
@@ -157,10 +208,10 @@ class AppServiceProvider extends ServiceProvider
             || str_starts_with(config('app.url', ''), 'https://')
             || request()->isSecure()
             || request()->header('X-Forwarded-Proto') === 'https'
-            || (!app()->runningInConsole() && !in_array(request()->getHost(), ['localhost', '127.0.0.1', '::1', 'blue-zone.test', 'blue_zone_site.test']) && !str_ends_with(request()->getHost(), '.test') && !str_ends_with(request()->getHost(), '.local'))
+            || (! app()->runningInConsole() && ! in_array(request()->getHost(), ['localhost', '127.0.0.1', '::1', 'blue-zone.test', 'blue-zone.tld', 'blue_zone_site.test']) && ! str_ends_with(request()->getHost(), '.test') && ! str_ends_with(request()->getHost(), '.local'))
         ) {
             URL::forceScheme('https');
-            if (!app()->runningInConsole()) {
+            if (! app()->runningInConsole()) {
                 request()->server->set('HTTPS', 'on');
             }
         }
@@ -233,7 +284,7 @@ class AppServiceProvider extends ServiceProvider
     {
         // 1. Authentication: Login (Customer & Admin) - 5 attempts / minute per IP + email
         RateLimiter::for('login', function (Request $request) {
-            $identifier = Str::transliterate(Str::lower($request->input('email', $request->input('username', ''))) . '|' . $request->ip());
+            $identifier = Str::transliterate(Str::lower($request->input('email', $request->input('username', ''))).'|'.$request->ip());
 
             return Limit::perMinute(5)->by($identifier)->response(function (Request $request, array $headers) {
                 $retryAfter = $headers['Retry-After'] ?? 60;
@@ -281,7 +332,7 @@ class AppServiceProvider extends ServiceProvider
 
         // 3. Authentication: Password Reset - 3 requests / minute per IP + email
         RateLimiter::for('password-reset', function (Request $request) {
-            $identifier = Str::transliterate(Str::lower($request->input('email', '')) . '|' . $request->ip());
+            $identifier = Str::transliterate(Str::lower($request->input('email', '')).'|'.$request->ip());
 
             return Limit::perMinute(3)->by($identifier)->response(function (Request $request, array $headers) {
                 $retryAfter = $headers['Retry-After'] ?? 60;
@@ -310,6 +361,7 @@ class AppServiceProvider extends ServiceProvider
 
             return Limit::perMinute(30)->by($key)->response(function (Request $request, array $headers) {
                 $retryAfter = $headers['Retry-After'] ?? 60;
+
                 return response()->json([
                     'success' => false,
                     'message' => app()->getLocale() === 'ar'

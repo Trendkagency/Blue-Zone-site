@@ -57,6 +57,7 @@ use App\Http\Controllers\Admin\QuotationController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SalesController;
+use App\Http\Controllers\Admin\ComingSoonController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\StockAdjustmentTypeController;
 use App\Http\Controllers\Admin\UserController;
@@ -606,6 +607,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('/purchase-invoice-template/reset', [SettingController::class, 'resetPurchaseInvoiceTemplate'])->middleware('permission:settings.edit')->name('purchase-invoice-template.reset');
             Route::get('/purchase-invoice-template/preview', [SettingController::class, 'previewPurchaseInvoiceTemplate'])->middleware('permission:settings.view')->name('purchase-invoice-template.preview');
             Route::get('/geo', [CountryController::class, 'index'])->middleware('permission:settings.view')->name('geo.index');
+            Route::get('/coming-soon', [ComingSoonController::class, 'edit'])->middleware('permission:settings.view')->name('coming-soon.edit');
+            Route::put('/coming-soon', [ComingSoonController::class, 'update'])->middleware('permission:settings.edit')->name('coming-soon.update');
+            Route::get('/coming-soon/preview', [ComingSoonController::class, 'preview'])->middleware('permission:settings.view')->name('coming-soon.preview');
         });
 
         // Countries Management

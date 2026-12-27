@@ -15,6 +15,7 @@
 @endphp
 
 <x-layouts.app :title="$title" :description="$description">
+    <x-coming-soon-notice />
     @if ($showLoaderEffective)
         <div id="blue-zone-loader" dir="ltr">
             <div class="stage" dir="ltr">

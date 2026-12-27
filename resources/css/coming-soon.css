@@ -1,0 +1,547 @@
+/* Coming soon page. The page takes its light from the local hour of the place in the window. */
+
+/* Registered so the text colours can fade along with the sky. */
+@property --ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #031827;
+}
+
+@property --ink-soft {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #17415c;
+}
+
+@property --mark {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #2f6420;
+}
+
+:root {
+  --navy: #031827;
+  --ocean: #0a4f78;
+  --green: #67b34a;
+  --leaf: #b8d98a;
+  --paper: #f6f5ef;
+
+  --ink: var(--navy);
+  --ink-soft: #17415c;
+  --mark: #2f6420;
+}
+
+html[data-light='dusk'] {
+  --ink: var(--paper);
+  --ink-soft: #d3e4ee;
+  --mark: var(--leaf);
+}
+
+html[data-light='night'] {
+  --ink: var(--paper);
+  --ink-soft: #b5cad8;
+  --mark: var(--leaf);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color: var(--ink);
+  transition: --ink 600ms ease, --ink-soft 600ms ease, --mark 600ms ease;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  overflow-x: clip;
+}
+
+/* One layer for each light, faded in and out. */
+.sky,
+.sky span {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.sky span {
+  opacity: 0;
+  transition: opacity 800ms ease;
+}
+
+.sky-day {
+  background: linear-gradient(#bfdcec, #d9ebf4);
+}
+
+.sky-dawn {
+  background: linear-gradient(#b4d3e5, #dbe6e6 62%, #f5e2c4);
+}
+
+.sky-dusk {
+  background: linear-gradient(#062b49, #0a4f78 70%, #2c6d8f);
+}
+
+.sky-night {
+  background:
+    radial-gradient(circle, #f6f5efb0 1px, transparent 1.6px) 30px 20px / 310px 270px,
+    radial-gradient(circle, #f6f5ef70 1px, transparent 1.6px) 170px 130px / 230px 330px,
+    linear-gradient(#031827, #062b49);
+}
+
+/* The day layer stays underneath, so fading never shows a blank page. */
+.sky .sky-day,
+html[data-light='dawn'] .sky-dawn,
+html[data-light='dusk'] .sky-dusk,
+html[data-light='night'] .sky-night {
+  opacity: 1;
+}
+
+.page {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 112rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 1.8vw, 1.75rem) clamp(1.25rem, 4.5vw, 5rem);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--mark);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* Header */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: grid;
+}
+
+.logo img {
+  grid-area: 1 / 1;
+  display: block;
+  width: clamp(8.5rem, 12vw, 12rem);
+  height: auto;
+  transition: opacity 600ms ease;
+}
+
+.logo .logo-on-dark,
+html:is([data-light='dusk'], [data-light='night']) .logo .logo-on-light {
+  opacity: 0;
+}
+
+html:is([data-light='dusk'], [data-light='night']) .logo .logo-on-dark {
+  opacity: 1;
+}
+
+.language {
+  padding: 0.75rem 0;
+  font-size: 1.0625rem;
+}
+
+/* Words and window */
+.scene {
+  display: grid;
+  gap: 2rem;
+  align-content: center;
+  padding-block: clamp(0.75rem, 1.5vh, 1.5rem);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 14vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+h1.is-long {
+  font-size: clamp(2rem, 9vw, 4rem);
+}
+
+/* Short headlines, such as “Coming soon”, fill the space. */
+h1.is-short {
+  font-size: clamp(3.5rem, 20vw, 11rem);
+  line-height: 0.95;
+}
+
+[lang='ar'] h1 {
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+/* Each word rises into place. The padding keeps tall letters and Arabic dots unclipped. */
+.word {
+  display: inline-block;
+  overflow: clip;
+  padding: 0.12em 0.06em 0.24em;
+  margin: -0.12em -0.06em -0.24em;
+}
+
+.word > span {
+  display: inline-block;
+  animation: rise 900ms cubic-bezier(0.16, 1, 0.3, 1) calc(250ms + var(--order) * 110ms) backwards;
+}
+
+.message,
+.opening,
+.window figcaption,
+.places,
+.contact {
+  animation: appear 800ms ease 1000ms backwards;
+}
+
+.message {
+  max-width: 32em;
+  margin: 1.25rem 0 0;
+  font-size: clamp(1.1875rem, 1.6vw, 1.625rem);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.opening {
+  margin: 1.5rem 0 0;
+  font-size: clamp(1.375rem, 2.2vw, 2.25rem);
+  font-weight: 700 !important;
+  line-height: 1.4;
+  color: var(--mark);
+  font-variant-numeric: tabular-nums;
+}
+
+.window {
+  margin: 0;
+  width: min(100%, 38rem);
+  justify-self: center;
+}
+
+.window svg {
+  display: block;
+  overflow: visible;
+  width: 100%;
+  height: auto;
+}
+
+.window figcaption {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 1.5rem;
+  margin-top: 0.75rem;
+  font-size: clamp(1.1875rem, 1.5vw, 1.5rem);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.tour {
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+
+.tour:hover {
+  color: var(--ink);
+}
+
+/* The sun and moon turn behind the leaf, once a day. */
+.wheel {
+  transform: rotate(calc((var(--hour) - 6) * 15deg));
+  transform-origin: 395px 420px;
+}
+
+.sun {
+  fill: #ffcf5c;
+}
+
+.sun,
+.sun-glow,
+.moon {
+  transition: opacity 600ms ease, fill 600ms ease;
+}
+
+.moon {
+  fill: #e8dcc4;
+}
+
+html[data-light='dusk'] .sun {
+  fill: #f6a04d;
+}
+
+html[data-light='night'] :is(.sun, .sun-glow),
+html:is([data-light='dawn'], [data-light='day']) .moon,
+html[data-light='dusk'] .moon {
+  opacity: 0;
+}
+
+/* The view leans with the pointer and drifts slowly. */
+.view {
+  transform: translate(calc(var(--lean-x, 0) * -34px), calc(var(--lean-y, 0) * -22px));
+}
+
+.photos {
+  transform-origin: 395px 400px;
+  animation: drift 26s ease-in-out infinite alternate;
+}
+
+.photos image {
+  animation: appear 700ms ease 800ms backwards;
+}
+
+.nightfall {
+  fill: #1f4a78;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+html[data-light='dusk'] .nightfall {
+  opacity: 0.55;
+}
+
+html[data-light='night'] .nightfall {
+  opacity: 0.95;
+}
+
+/* The leaf from the logo draws itself, fills, then opens like shutters.
+   It closes again (.is-closed) while the page travels to another place. */
+.shutter {
+  fill: var(--green);
+  stroke: var(--green);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  transform-box: fill-box;
+  transition: transform 520ms cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.shutter-left {
+  transform: scaleX(0);
+  transform-origin: left bottom;
+  animation: draw 900ms ease-in-out backwards, open-sideways 1000ms cubic-bezier(0.7, 0, 0.2, 1) 1700ms backwards;
+}
+
+.shutter-top {
+  transform: scale(0);
+  transform-origin: right top;
+  animation: draw 900ms ease-in-out 120ms backwards, open-corner 1000ms cubic-bezier(0.7, 0, 0.2, 1) 1820ms backwards;
+}
+
+.shutter-bottom {
+  transform: scaleY(0);
+  transform-origin: left bottom;
+  animation: draw 900ms ease-in-out 240ms backwards, open-down 1000ms cubic-bezier(0.7, 0, 0.2, 1) 1940ms backwards;
+}
+
+.has-opened .shutter,
+.has-opened .photos image {
+  animation: none;
+}
+
+.is-closed .shutter {
+  transform: none;
+}
+
+@keyframes draw {
+  0% {
+    stroke-dashoffset: 1;
+    fill-opacity: 0;
+  }
+
+  70% {
+    stroke-dashoffset: 0;
+    fill-opacity: 0;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+  }
+}
+
+@keyframes open-sideways {
+  from {
+    transform: none;
+  }
+}
+
+@keyframes open-corner {
+  from {
+    transform: none;
+  }
+}
+
+@keyframes open-down {
+  from {
+    transform: none;
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: scale(1.07) translateX(-12px);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(115%);
+  }
+}
+
+@keyframes fill-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Places */
+.places {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  column-gap: 1.25rem;
+}
+
+.places button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  position: relative;
+  padding: 0.75rem 0 0.8rem;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  text-align: start;
+  cursor: pointer;
+}
+
+.places button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[dir='rtl'] .places button::after {
+  transform-origin: right;
+}
+
+.places button:is(:hover, [aria-pressed='true']) {
+  color: var(--ink);
+}
+
+.places button:is(:hover, [aria-pressed='true'])::after {
+  transform: none;
+}
+
+.places button[aria-pressed='true']::after {
+  background: var(--mark);
+}
+
+/* On tour, the line fills until the page moves on. */
+.is-touring button[aria-pressed='true']::after {
+  animation: fill-line var(--stay) linear;
+}
+
+.place-name {
+  font-weight: 700;
+}
+
+.place-time {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  padding-top: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.contact a {
+  padding-block: 0.6rem;
+}
+
+@media (min-width: 60rem) {
+  .scene {
+    grid-template-columns: 1fr auto;
+    gap: clamp(2rem, 3.5vw, 4rem);
+    align-items: center;
+  }
+
+  h1 {
+    font-size: clamp(3.25rem, min(7.6vw, 12.5vh), 9rem);
+  }
+
+  [lang='ar'] h1 {
+    font-size: clamp(3rem, min(6.8vw, 12vh), 8rem);
+  }
+
+  html h1.is-long {
+    font-size: clamp(2.5rem, min(4.6vw, 8vh), 5.5rem);
+  }
+
+  html h1.is-short {
+    font-size: clamp(5rem, min(10.8vw, 19vh), 15rem);
+  }
+
+  .window {
+    width: clamp(19rem, min(calc(100vh - 22.5rem), 44vw), 52rem);
+    max-width: 100%;
+    justify-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .shutter {
+    display: none;
+  }
+}

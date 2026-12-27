@@ -30,7 +30,8 @@ return Application::configure(basePath: dirname(__DIR__))
                 return route('filament.admin.auth.login');
             }
 
-            if ($request->is('admin/*') || $request->is('admin')) {
+            // Medical reps are staff: the customer login rejects them.
+            if ($request->is('admin/*', 'admin', 'mr/*', 'mr')) {
                 return route('admin.login');
             }
 
@@ -41,6 +42,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => \App\Http\Middleware\EnsureUserHasRole::class,
             'permission' => \App\Http\Middleware\EnsureUserHasPermission::class,
             'auth.customer' => \App\Http\Middleware\AuthenticateCustomer::class,
+            'coming.soon' => \App\Http\Middleware\ShowComingSoon::class,
             'mr.manager' => \App\Http\Middleware\EnsureCanManageMr::class,
         ]);
     })

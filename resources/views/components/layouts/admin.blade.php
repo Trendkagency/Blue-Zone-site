@@ -765,6 +765,11 @@
                                 <i class="fa-solid fa-earth-americas text-xs text-emerald-400"></i>
                                 <span>{{ app()->getLocale() == 'ar' ? 'الدول والمدن' : 'Countries & Cities' }}</span>
                             </a>
+                            <a href="{{ route('admin.settings.coming-soon.edit') }}"
+                                class="sidebar-sublink {{ request()->routeIs('admin.settings.coming-soon.*') ? 'active' : '' }}">
+                                <i class="fa-solid fa-hourglass-half text-xs text-emerald-400"></i>
+                                <span>{{ __('coming_soon.admin.menu') }}</span>
+                            </a>
                             <a href="{{ route('admin.settings.index') }}#tab-typography"
                                 id="sidebar-link-settings-typography"
                                 class="sidebar-sublink"

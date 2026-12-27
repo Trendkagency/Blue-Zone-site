@@ -89,7 +89,7 @@ Route::get('/public/storage/{path}', function (string $path) {
 })->where('path', '.*')->name('storage.public.fallback');
 
 // Load Customer, Admin, and MR Routes
-require __DIR__ . '/customer.php';
+Route::middleware('coming.soon')->group(__DIR__ . '/customer.php');
 require __DIR__ . '/admin.php';
 require __DIR__ . '/mr.php';
 

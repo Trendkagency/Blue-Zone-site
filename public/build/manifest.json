@@ -28,7 +28,7 @@
     "src": "_instrument-sans-600-normal-B9e8oLYv.woff"
   },
   "resources/css/app.css": {
-    "file": "assets/app-D_6yUQmQ.css",
+    "file": "assets/app-qiBNytc1.css",
     "name": "app",
     "names": [
       "app.css"
@@ -36,10 +36,25 @@
     "src": "resources/css/app.css",
     "isEntry": true
   },
+  "resources/css/coming-soon.css": {
+    "file": "assets/coming-soon-CtDU4eNu.css",
+    "name": "coming-soon",
+    "names": [
+      "coming-soon.css"
+    ],
+    "src": "resources/css/coming-soon.css",
+    "isEntry": true
+  },
   "resources/js/app.js": {
     "file": "assets/app-3btDBJEM.js",
     "name": "app",
     "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "resources/js/coming-soon.js": {
+    "file": "assets/coming-soon-D0iRoO_y.js",
+    "name": "coming-soon",
+    "src": "resources/js/coming-soon.js",
     "isEntry": true
   }
 }
