@@ -1147,7 +1147,7 @@
                         max="100"
                         :label="__('admin.settings.fields.tax_percentage')" 
                         :value="$settings['tax_percentage'] ?? 15" 
-                        :hint="app()->getLocale() == 'ar' ? 'النسبة الضريبية المطبقة على المنتجات والفواتير (افتراضياً 15% VAT).' : 'VAT rate applied to products, cart, and tax invoices.'"
+                        :hint="app()->getLocale() == 'ar' ? 'النسبة الضريبية المطبقة على المنتجات والفواتير (تُقرأ من هذا الإعداد).' : 'VAT rate applied to products, cart, and tax invoices.'"
                         required 
                     />
                     <x-forms.input 

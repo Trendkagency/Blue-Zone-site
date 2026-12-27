@@ -292,7 +292,7 @@
                     <div style="font-size: 1.1rem; font-weight: 800; color: #0A4F78; margin-top: 0.25rem;">@currency($tax['net_taxable'])</div>
                 </div>
                 <div>
-                    <div style="font-size: 0.75rem; font-weight: 700; color: #0A4F78;">VAT 15% Collected</div>
+                    <div style="font-size: 0.75rem; font-weight: 700; color: #0A4F78;">VAT {{ \App\Services\TaxService::formatRate() }}% Collected</div>
                     <div style="font-size: 1.1rem; font-weight: 800; color: #0A4F78; margin-top: 0.25rem;">+@currency($tax['vat_15'])</div>
                 </div>
                 <div>

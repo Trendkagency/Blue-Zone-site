@@ -604,7 +604,7 @@
                         </div>
 
                         <div class="stat-card" style="background: var(--color-bg-surface); padding: 1rem; border-radius: var(--radius-md);">
-                            <div class="text-xs text-muted" style="margin-bottom: 0.25rem;">{{ app()->getLocale() === 'ar' ? 'ضريبة القيمة المضافة (15%)' : 'VAT Tax Amount' }}</div>
+                            <div class="text-xs text-muted" style="margin-bottom: 0.25rem;">{{ app()->getLocale() === 'ar' ? 'ضريبة القيمة المضافة (' . \App\Services\TaxService::formatRate() . '%)' : 'VAT Tax Amount (' . \App\Services\TaxService::formatRate() . '%)' }}</div>
                             <div class="font-bold font-mono text-lg text-warning" id="displayTaxAmount">@currency($taxInfo['tax_amount'])</div>
                         </div>
 
@@ -1995,7 +1995,7 @@
             // Update Dossier Elements
             document.getElementById('prevDossierTitle').innerText = title;
             document.getElementById('prevDossierTagline').innerText = tagline;
-            document.getElementById('prevDossierPrice').innerHTML = formatC(price) + ' <span class="text-xs text-muted" style="font-weight: normal;">' + (isAr ? '(شامل 15% ضريبة)' : '(incl. 15% VAT)') + '</span>';
+            document.getElementById('prevDossierPrice').innerHTML = formatC(price) + ' <span class="text-xs text-muted" style="font-weight: normal;">' + (isAr ? '(شامل ' + {{ \App\Services\TaxService::formatRate() }} + '% ضريبة)' : '(incl. ' + {{ \App\Services\TaxService::formatRate() }} + '% VAT)') + '</span>';
             document.getElementById('prevDossierDesc').innerText = desc;
 
             // Direct Fallback Image sync
@@ -2355,7 +2355,7 @@
                             </div>
                             <h4 id="prevDossierTitle" style="margin: 0 0 0.25rem 0; font-size: 1.05rem; font-weight: 800; color: var(--color-primary);">BLUE MIND</h4>
                             <p id="prevDossierTagline" class="text-xs text-muted" style="margin: 0 0 0.4rem 0; font-style: italic;">Daily Cognitive & Neurogenesis Support</p>
-                            <div class="font-black text-lg text-primary" id="prevDossierPrice">$68.00 <span class="text-xs text-muted" style="font-weight: normal;">(incl. 15% VAT)</span></div>
+                            <div class="font-black text-lg text-primary" id="prevDossierPrice">$68.00 <span class="text-xs text-muted" style="font-weight: normal;">(incl. {{ \App\Services\TaxService::formatRate() }}% VAT)</span></div>
                         </div>
                     </div>
 

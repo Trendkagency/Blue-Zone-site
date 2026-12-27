@@ -929,7 +929,7 @@
                         <span><i class="fa-solid fa-calculator text-primary mr-1 ml-1"></i> {{ app()->getLocale() === 'ar' ? 'احتساب المبالغ والضريبة تلقائياً (Live 2-Way VAT Calculator)' : 'Live 2-Way VAT Calculator' }}</span>
                         <div class="flex items-center gap-1.5 tabular-nums text-xs">
                             <span class="font-bold">VAT Rate:</span>
-                            <input type="number" id="modalVatRate" name="vat_rate" value="15" step="0.01" min="0" max="100" class="w-16 text-center font-bold text-xs py-1 border border-slate-300 dark:border-slate-600 rounded bg-white dark:bg-slate-900 text-slate-900 dark:text-white" oninput="calculateFromGross()">
+                            <input type="number" id="modalVatRate" name="vat_rate" value="{{ \App\Services\TaxService::formatRate() }}" step="0.01" min="0" max="100" class="w-16 text-center font-bold text-xs py-1 border border-slate-300 dark:border-slate-600 rounded bg-white dark:bg-slate-900 text-slate-900 dark:text-white" oninput="calculateFromGross()">
                             <span class="font-bold">%</span>
                         </div>
                     </div>
@@ -1453,7 +1453,7 @@
             if (category === 'equities' || category === 'non_operational_revenue') {
                 vatRateInput.value = 0;
             } else {
-                vatRateInput.value = 15;
+                vatRateInput.value = {{ \App\Services\TaxService::formatRate() }};
             }
             calculateFromGross();
         }

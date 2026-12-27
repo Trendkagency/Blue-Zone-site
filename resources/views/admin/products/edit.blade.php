@@ -2045,7 +2045,7 @@
             // Update Dossier Elements
             document.getElementById('prevDossierTitle').innerText = title;
             document.getElementById('prevDossierTagline').innerText = tagline;
-            document.getElementById('prevDossierPrice').innerHTML = formatC(price) + ' <span class="text-xs text-muted" style="font-weight: normal;">' + (isAr ? '(شامل 15% ضريبة)' : '(incl. 15% VAT)') + '</span>';
+            document.getElementById('prevDossierPrice').innerHTML = formatC(price) + ' <span class="text-xs text-muted" style="font-weight: normal;">' + (isAr ? '(شامل ' + {{ \App\Services\TaxService::formatRate() }} + '% ضريبة)' : '(incl. ' + {{ \App\Services\TaxService::formatRate() }} + '% VAT)') + '</span>';
             document.getElementById('prevDossierDesc').innerText = desc;
 
             // Existing image URL
@@ -2770,7 +2770,7 @@
                             </div>
                             <h4 id="prevDossierTitle" style="margin: 0 0 0.25rem 0; font-size: 1.05rem; font-weight: 800; color: var(--color-primary);">{{ $product['name_' . app()->getLocale()] ?? $product['name_en'] }}</h4>
                             <p id="prevDossierTagline" class="text-xs text-muted" style="margin: 0 0 0.4rem 0; font-style: italic;">{{ $product['tagline_' . app()->getLocale()] ?? ($product['tagline_en'] ?? '') }}</p>
-                            <div class="font-black text-lg text-primary" id="prevDossierPrice">@currency($product['price'] ?? 68) <span class="text-xs text-muted" style="font-weight: normal;">(incl. 15% VAT)</span></div>
+                            <div class="font-black text-lg text-primary" id="prevDossierPrice">@currency($product['price'] ?? 68) <span class="text-xs text-muted" style="font-weight: normal;">(incl. {{ \App\Services\TaxService::formatRate() }}% VAT)</span></div>
                         </div>
                     </div>
 

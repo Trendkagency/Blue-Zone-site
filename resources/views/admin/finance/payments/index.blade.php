@@ -839,7 +839,7 @@
                                 {{ app()->getLocale() === 'ar' ? 'نسبة الضريبة (VAT Rate %)' : 'VAT Rate (%)' }}
                             </label>
                             <div class="flex items-center gap-1.5">
-                                <input type="number" step="0.01" min="0" max="100" name="vat_rate" id="modalVatRate" value="15.00" oninput="recalculateVAT()" class="form-control text-xs font-bold font-mono text-slate-900 dark:text-white bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700">
+                                <input type="number" step="0.01" min="0" max="100" name="vat_rate" id="modalVatRate" value="{{ \App\Services\TaxService::formatRate() }}" oninput="recalculateVAT()" class="form-control text-xs font-bold font-mono text-slate-900 dark:text-white bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700">
                                 <span class="text-xs font-bold text-slate-500">%</span>
                             </div>
                             <span id="displayVatAmount" class="block text-[11px] font-mono font-bold text-amber-600 dark:text-amber-400 mt-1">
@@ -1327,7 +1327,7 @@
         function onCategoryChange(cat) {
             const select = document.getElementById('modalCategory');
             const opt = select.options[select.selectedIndex];
-            const defaultVat = opt.getAttribute('data-vat') || '15.00';
+            const defaultVat = opt.getAttribute('data-vat') || '{{ \App\Services\TaxService::formatRate() }}';
             document.getElementById('modalVatRate').value = parseFloat(defaultVat).toFixed(2);
             recalculateVAT();
         }
