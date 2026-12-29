@@ -30,8 +30,27 @@ class CrmOpportunityController extends Controller
     public function index(Request $request)
     {
         $view = $request->input('view', 'kanban'); // Default to Kanban view
+
+        // Never 404 because of data: prefer an active pipeline, fall back to any
+        // pipeline (even an inactive one), and only give up when none exist at all.
         $pipelines = CrmPipeline::active()->get();
-        $selectedPipelineId = (int) $request->input('pipeline_id', $pipelines->first()?->id ?? 1);
+        if ($pipelines->isEmpty()) {
+            $pipelines = CrmPipeline::orderBy('sort_order')->get();
+        }
+
+        if ($pipelines->isEmpty()) {
+            return redirect()->route('admin.crm.dashboard')->with(
+                'error',
+                __('crm.opportunities.no_pipeline', [
+                    'default' => 'لا يوجد خط بيع (Pipeline) معرّف بعد. أنشئ خط بيع أولاً لعرض الفرص.',
+                ])
+            );
+        }
+
+        $requestedPipelineId = (int) $request->input('pipeline_id');
+        $selectedPipelineId = $pipelines->contains('id', $requestedPipelineId)
+            ? $requestedPipelineId
+            : (int) $pipelines->first()->id;
 
         if ($view === 'kanban') {
             $board = $this->opportunityService->getKanbanBoard($selectedPipelineId);
