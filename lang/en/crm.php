@@ -78,6 +78,7 @@ return [
     'import_subtitle' => 'Upload an Excel or CSV file to import a list of leads',
 ],
     'opportunities' => [
+        'no_pipeline' => 'No sales pipeline is defined yet. Create one first to see opportunities.',
         'title' => 'Sales Deals & Pipelines',
         'subtitle' => 'Manage formulation orders, clinic partnerships, and wholesale pipelines',
         'deal_number' => 'Deal #',
