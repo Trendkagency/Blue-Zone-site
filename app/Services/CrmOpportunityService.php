@@ -220,7 +220,18 @@ class CrmOpportunityService
     {
         $pipeline = CrmPipeline::with(['stages' => function ($q) {
             $q->where('is_active', true)->orderBy('sort_order');
-        }])->findOrFail($pipelineId);
+        }])->find($pipelineId);
+
+        // A missing pipeline is data, not a broken route: return an empty board
+        // instead of throwing ModelNotFoundException, which renders as a 404 page.
+        if (! $pipeline) {
+            return [
+                'pipeline' => null,
+                'stages' => [],
+                'total_value' => 0,
+                'total_weighted' => 0,
+            ];
+        }
 
         // Auto-sync any leads that don't have an opportunity card yet into the initial stage
         $this->syncUnlinkedLeadsToPipeline($pipeline);
