@@ -236,41 +236,52 @@
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 dark:divide-[#15456E]">
-                        @foreach($recentOrders as $order)
+                        @forelse($recentOrders as $order)
+                            @php
+                                $orderNumber = (string) (data_get($order, 'order_number') ?? data_get($order, 'id') ?? '—');
+                                $customerName = (string) (data_get($order, 'customer.name') ?? data_get($order, 'customer_name') ?? 'Corporate Customer');
+                                $custEmail = (string) (data_get($order, 'customer.email') ?? data_get($order, 'customer_email') ?? '');
+                                $orderChannel = (string) (data_get($order, 'channel') ?? 'online');
+                                $orderStatus = (string) (data_get($order, 'status') ?? 'pending');
+                                $orderTotal = (float) (data_get($order, 'total') ?? data_get($order, 'amount') ?? 0);
+                            @endphp
                             <tr class="hover:bg-slate-50/50 dark:hover:bg-[#0A4F78]/15 transition-colors">
                                 <td class="p-3 font-bold text-primary">
-                                    <a href="{{ route('admin.orders.show', $order['order_number'] ?? $order->order_number) }}">
-                                        {{ $order['order_number'] ?? $order->order_number }}
+                                    <a href="{{ route('admin.orders.show', $orderNumber) }}">
+                                        {{ $orderNumber }}
                                     </a>
                                 </td>
                                 <td class="p-3 text-slate-700 dark:text-slate-300 font-medium">
                                     <div class="font-bold text-slate-900 dark:text-white">
-                                        {{ $order->customer?->name ?? ($order->customer_name ?? ($order['customer_name'] ?? 'Corporate Customer')) }}
+                                        {{ $customerName }}
                                     </div>
-                                    @php
-                                        $custEmail = $order->customer?->email ?? ($order->customer_email ?? ($order['customer_email'] ?? ''));
-                                    @endphp
-                                    @if($custEmail)
+                                    @if($custEmail !== '')
                                         <div class="text-[10px] text-slate-400 font-mono">
                                             {{ $custEmail }}
                                         </div>
                                     @endif
                                 </td>
                                 <td class="p-3 text-center">
-                                    <span class="badge {{ ($order['channel'] ?? $order->channel) === 'online' ? 'badge-primary' : 'badge-secondary' }} text-[10px] px-2 py-0.5">
-                                        {{ ucfirst($order['channel'] ?? $order->channel) }}
+                                    <span class="badge {{ strtolower($orderChannel) === 'online' ? 'badge-primary' : 'badge-secondary' }} text-[10px] px-2 py-0.5">
+                                        {{ ucfirst($orderChannel) }}
                                     </span>
                                 </td>
                                 <td class="p-3 text-center">
-                                    <span class="badge {{ in_array(($order['status'] ?? $order->status), ['Delivered', 'delivered']) ? 'badge-success' : 'badge-warning' }} text-[10px] px-2 py-0.5 font-bold">
-                                        {{ ucfirst($order['status'] ?? $order->status) }}
+                                    <span class="badge {{ in_array(strtolower($orderStatus), ['delivered', 'completed'], true) ? 'badge-success' : 'badge-warning' }} text-[10px] px-2 py-0.5 font-bold">
+                                        {{ ucfirst($orderStatus) }}
                                     </span>
                                 </td>
                                 <td class="p-3 text-end font-extrabold text-slate-900 dark:text-white">
-                                    @currency($order['amount'] ?? $order->total)
+                                    @currency($orderTotal)
                                 </td>
                             </tr>
-                        @endforeach
+                        @empty
+                            <tr>
+                                <td colspan="5" class="p-6 text-center text-slate-400">
+                                    {{ app()->getLocale() === 'ar' ? 'لا توجد طلبات مسجلة حتى الآن.' : 'No orders recorded yet.' }}
+                                </td>
+                            </tr>
+                        @endforelse
                     </tbody>
                 </table>
             </div>
