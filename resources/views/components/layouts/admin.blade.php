@@ -1415,48 +1415,47 @@
             }
         }
 
-        /* Sidebar Toggle Logic (Desktop Rail Collapse / Expand & Mobile Drawer) */
-        function toggleAdminSidebar() {
+        /* Sidebar Toggle Logic (Desktop Rail Collapse / Expand & Mobile Drawer — LTR & RTL) */
+        window.toggleAdminSidebar = function toggleAdminSidebar() {
             const sidebar = document.getElementById('adminSidebar');
             const backdrop = document.getElementById('adminSidebarBackdrop');
-            const layout = document.querySelector('.admin-layout');
+            const layout = document.getElementById('adminLayout') || document.querySelector('.admin-layout');
 
             if (window.innerWidth < 1024) {
-                // Mobile Drawer
+                // Mobile / Tablet Off-Canvas Drawer
                 if (sidebar) {
                     const isOpen = sidebar.classList.toggle('is-open');
                     if (backdrop) {
-                        if (isOpen) {
-                            backdrop.classList.add('active');
-                            document.body.style.overflow = 'hidden';
-                        } else {
-                            backdrop.classList.remove('active');
-                            document.body.style.overflow = '';
-                        }
+                        backdrop.classList.toggle('active', isOpen);
                     }
+                    document.body.style.overflow = isOpen ? 'hidden' : '';
                     bzSyncSidebarAria();
                 }
             } else {
-                // Desktop Collapse / Expand
+                // Desktop Collapsible Icon Rail
                 if (layout) {
                     const isCollapsed = layout.classList.toggle('sidebar-collapsed');
                     try {
                         localStorage.setItem('bz_admin_sidebar_collapsed', isCollapsed ? 'true' : 'false');
-                    } catch(e) {}
+                    } catch (e) {}
+                    bzSyncSidebarAria();
                 }
             }
-        }
+        };
 
-        /* Drawer accessibility: aria-expanded on the toggles, aria-hidden on the
-           closed drawer, Escape to close, and closing after a menu link is
-           followed (QA item 28: the toggle had no state and the drawer stayed
-           open behind the new page). */
+        /* Drawer & rail accessibility: aria-expanded on toggles, aria-hidden on
+           closed mobile drawer, Escape to close, and closing after a menu link
+           is followed. */
         function bzSyncSidebarAria() {
             const sidebar = document.getElementById('adminSidebar');
+            const layout = document.getElementById('adminLayout') || document.querySelector('.admin-layout');
             const isMobile = window.innerWidth < 1024;
             const isOpen = !!(sidebar && sidebar.classList.contains('is-open'));
+            const isCollapsed = !!(layout && layout.classList.contains('sidebar-collapsed'));
+            const expanded = isMobile ? isOpen : !isCollapsed;
+
             document.querySelectorAll('.admin-sidebar-toggle').forEach(function (btn) {
-                btn.setAttribute('aria-expanded', (isMobile && isOpen) ? 'true' : 'false');
+                btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
             });
             if (sidebar) {
                 sidebar.setAttribute('aria-hidden', (isMobile && !isOpen) ? 'true' : 'false');
@@ -1481,7 +1480,7 @@
             if (event.key !== 'Escape') return;
             const sidebar = document.getElementById('adminSidebar');
             if (sidebar && sidebar.classList.contains('is-open')) {
-                toggleAdminSidebar();
+                window.toggleAdminSidebar();
             }
         });
 
@@ -1489,16 +1488,21 @@
             const sidebar = document.getElementById('adminSidebar');
             if (!sidebar || !sidebar.classList.contains('is-open') || window.innerWidth >= 1024) return;
             if (event.target.closest('#adminSidebar a')) {
-                toggleAdminSidebar();
+                window.toggleAdminSidebar();
             }
         });
 
         function bzSyncResponsiveRail() {
             try {
-                const layout = document.querySelector('.admin-layout');
+                const layout = document.getElementById('adminLayout') || document.querySelector('.admin-layout');
+                const sidebar = document.getElementById('adminSidebar');
+                const backdrop = document.getElementById('adminSidebarBackdrop');
                 if (!layout) return;
                 const saved = localStorage.getItem('bz_admin_sidebar_collapsed');
                 if (window.innerWidth >= 1024) {
+                    if (sidebar) sidebar.classList.remove('is-open');
+                    if (backdrop) backdrop.classList.remove('active');
+                    document.body.style.overflow = '';
                     if (saved === 'true') {
                         layout.classList.add('sidebar-collapsed');
                     } else if (saved === 'false') {
@@ -1507,6 +1511,7 @@
                         layout.classList.toggle('sidebar-collapsed', window.innerWidth < 1280);
                     }
                 }
+                bzSyncSidebarAria();
             } catch (e) {}
         }
 
@@ -1514,13 +1519,20 @@
         window.addEventListener('resize', function () {
             if (bzResizeTimer) clearTimeout(bzResizeTimer);
             bzResizeTimer = setTimeout(function () {
-                bzSyncSidebarAria();
                 bzSyncResponsiveRail();
             }, 120);
         });
 
         document.addEventListener('DOMContentLoaded', function () {
-            bzSyncSidebarAria();
+            // Ensure collapsed icon-rail dropdown triggers have readable tooltips in both EN & AR
+            document.querySelectorAll('.sidebar-dropdown-btn').forEach(function (btn) {
+                if (!btn.getAttribute('title')) {
+                    const label = btn.querySelector('.sidebar-dropdown-label span');
+                    if (label && label.textContent) {
+                        btn.setAttribute('title', label.textContent.trim());
+                    }
+                }
+            });
             bzSyncResponsiveRail();
         });
 
