@@ -15,9 +15,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ExpenseController extends Controller
 {
-    public function __construct(protected FinanceService $financeService)
-    {
-    }
+    public function __construct(protected FinanceService $financeService) {}
 
     /**
      * List all operational expenses.
@@ -41,16 +39,16 @@ class ExpenseController extends Controller
         if ($search) {
             $query->where(function ($q) use ($search) {
                 $q->where('expense_number', 'like', "%{$search}%")
-                  ->orWhere('title_en', 'like', "%{$search}%")
-                  ->orWhere('title_ar', 'like', "%{$search}%")
-                  ->orWhere('beneficiary_name', 'like', "%{$search}%")
-                  ->orWhere('reference_number', 'like', "%{$search}%");
+                    ->orWhere('title_en', 'like', "%{$search}%")
+                    ->orWhere('title_ar', 'like', "%{$search}%")
+                    ->orWhere('beneficiary_name', 'like', "%{$search}%")
+                    ->orWhere('reference_number', 'like', "%{$search}%");
             });
         }
 
         $expenses = $query->paginate(15)->withQueryString();
 
-        $categories = ExpenseCategory::where('is_active', true)->get();
+        $categories = ExpenseCategory::where('is_active', true)->ordered()->get();
         $accounts = FinancialAccount::where('is_active', true)->get();
 
         $totalExpenses = (float) Expense::sum('total_amount');
@@ -91,7 +89,7 @@ class ExpenseController extends Controller
 
         if ($request->hasFile('receipt')) {
             $path = $request->file('receipt')->store('finance/expenses', 'public');
-            $validated['receipt_path'] = '/storage/' . $path;
+            $validated['receipt_path'] = '/storage/'.$path;
         }
 
         $this->financeService->recordExpense($validated);
@@ -121,10 +119,10 @@ class ExpenseController extends Controller
         if ($search) {
             $query->where(function ($q) use ($search) {
                 $q->where('expense_number', 'like', "%{$search}%")
-                  ->orWhere('title_en', 'like', "%{$search}%")
-                  ->orWhere('title_ar', 'like', "%{$search}%")
-                  ->orWhere('beneficiary_name', 'like', "%{$search}%")
-                  ->orWhere('reference_number', 'like', "%{$search}%");
+                    ->orWhere('title_en', 'like', "%{$search}%")
+                    ->orWhere('title_ar', 'like', "%{$search}%")
+                    ->orWhere('beneficiary_name', 'like', "%{$search}%")
+                    ->orWhere('reference_number', 'like', "%{$search}%");
             });
         }
 

@@ -8,6 +8,10 @@
 >
     <x-slot name="actions">
         <div class="flex items-center gap-2.5 flex-wrap" x-data>
+            <a href="{{ route('admin.finance.expense-categories.index') }}" class="btn btn-secondary font-bold shadow-sm px-4 py-2.5 rounded-xl flex items-center gap-2">
+                <i class="fa-solid fa-tags text-fuchsia-600 dark:text-fuchsia-400"></i>
+                <span>{{ __('finance.manage_categories') }}</span>
+            </a>
             <a href="{{ route('admin.finance.expenses.export', request()->query()) }}" class="btn btn-secondary font-bold shadow-sm px-4 py-2.5 rounded-xl flex items-center gap-2">
                 <i class="fa-solid fa-file-excel text-emerald-600 dark:text-emerald-400"></i>
                 <span>{{ app()->getLocale() === 'ar' ? 'تصدير إكسل' : 'Export Excel' }}</span>
@@ -81,21 +85,25 @@
             </div>
 
             <!-- 3. Active Categories -->
-            <div class="card p-5 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] shadow-sm relative overflow-hidden transition-all hover:shadow-md">
+            <a href="{{ route('admin.finance.expense-categories.index') }}" class="card p-5 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] shadow-sm relative overflow-hidden transition-all hover:shadow-md hover:border-blue-400/60 dark:hover:border-sky-500/60 block">
                 <div class="flex items-center justify-between">
                     <div>
                         <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
                             {{ app()->getLocale() === 'ar' ? 'التصنيفات النشطة' : 'Active Categories' }}
                         </span>
-                        <div class="text-2xl font-black text-blue-600 dark:text-blue-400 mt-1 font-mono">
+                        <div class="text-2xl font-black text-blue-600 dark:text-blue-400 mt-1 font-mono" x-text="activeCategoriesCount">
                             {{ $categories->count() }}
                         </div>
+                        <span class="text-[11px] font-bold text-blue-600/80 dark:text-sky-400/90 mt-1 inline-flex items-center gap-1">
+                            <span>{{ __('finance.manage_categories') }}</span>
+                            <i class="fa-solid {{ app()->getLocale() === 'ar' ? 'fa-arrow-left' : 'fa-arrow-right' }} text-[9px]"></i>
+                        </span>
                     </div>
                     <div class="w-12 h-12 rounded-xl bg-blue-500/10 dark:bg-blue-500/20 border border-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400 text-xl">
                         <i class="fa-solid fa-tags"></i>
                     </div>
                 </div>
-            </div>
+            </a>
 
             <!-- 4. Total Records -->
             <div class="card p-5 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] shadow-sm relative overflow-hidden transition-all hover:shadow-md">
@@ -130,7 +138,7 @@
                 </div>
 
                 <div class="w-full sm:w-48">
-                    <select name="category_id" class="form-select text-xs w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white">
+                    <select id="filter_expense_category_id" name="category_id" class="form-select text-xs w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white">
                         <option value="all">{{ __('finance.all') }} {{ __('finance.expense_category') }}</option>
                         @foreach($categories as $category)
                             <option value="{{ $category->id }}" {{ $selectedCategory == $category->id ? 'selected' : '' }}>
@@ -346,11 +354,23 @@
                         <!-- Row 1: Category & Account -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                                    {{ __('finance.expense_category') }} <span class="text-rose-500">*</span>
-                                </label>
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                                        {{ __('finance.expense_category') }} <span class="text-rose-500">*</span>
+                                    </label>
+                                    <button
+                                        type="button"
+                                        @click="toggleQuickCat()"
+                                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-blue-50 dark:bg-sky-950/60 text-blue-700 dark:text-sky-300 border border-blue-200 dark:border-sky-700/60 hover:bg-blue-100 dark:hover:bg-sky-900/60 transition cursor-pointer"
+                                    >
+                                        <i class="fa-solid" :class="showQuickCat ? 'fa-minus' : 'fa-plus'"></i>
+                                        <span>{{ __('finance.quick_add_category') }}</span>
+                                    </button>
+                                </div>
                                 <select 
-                                    name="expense_category_id" 
+                                    id="modal_expense_category_id"
+                                    name="expense_category_id"
+                                    x-model="selectedCategoryId"
                                     required 
                                     class="form-select text-xs w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-900 py-2"
                                 >
@@ -359,6 +379,10 @@
                                         <option value="{{ $category->id }}">{{ $category->localized_name }}</option>
                                     @endforeach
                                 </select>
+                                <p x-show="activeCategoriesCount === 0 && !showQuickCat" x-cloak class="text-[11px] text-amber-600 dark:text-amber-400 font-semibold mt-1.5 flex items-center gap-1">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    <span>{{ app()->getLocale() === 'ar' ? 'لا توجد تصنيفات نشطة بعد — اضغط «+ تصنيف سريع» لإضافة أول تصنيف فوراً.' : 'No active categories yet — click "+ Quick Add" above to create one instantly.' }}</span>
+                                </p>
                             </div>
 
                             <div>
@@ -375,6 +399,100 @@
                                         <option value="{{ $acc->id }}">{{ $acc->localized_name }} ({{ number_format($acc->current_balance, 2) }} {{ currency_symbol() }})</option>
                                     @endforeach
                                 </select>
+                            </div>
+                        </div>
+
+                        <!-- Inline Collapsible AJAX Quick-Add Expense Category Panel -->
+                        <div
+                            x-show="showQuickCat"
+                            x-cloak
+                            x-transition
+                            class="p-4 rounded-2xl bg-blue-50/70 dark:bg-sky-950/40 border border-blue-200 dark:border-sky-800/70 space-y-3"
+                            @keydown.enter.prevent="saveQuickCategory()"
+                        >
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center text-white text-[11px]" :style="'background-color: ' + quickCat.color">
+                                        <i class="fa-solid fa-tag"></i>
+                                    </span>
+                                    <span class="text-xs font-extrabold text-slate-800 dark:text-sky-100">
+                                        {{ __('finance.new_expense_category') }}
+                                    </span>
+                                </div>
+                                <a href="{{ route('admin.finance.expense-categories.index') }}" class="text-[11px] font-bold text-blue-600 dark:text-sky-400 hover:underline">
+                                    {{ __('finance.manage_categories') }}
+                                </a>
+                            </div>
+
+                            <div x-show="quickCatError" x-cloak class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-bold" x-text="quickCatError"></div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">
+                                        {{ __('finance.category_name_en') }}
+                                    </label>
+                                    <input
+                                        type="text"
+                                        x-model="quickCat.name_en"
+                                        placeholder="e.g. Office Rent"
+                                        class="form-control text-xs w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white py-1.5"
+                                    >
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">
+                                        {{ __('finance.category_name_ar') }}
+                                    </label>
+                                    <input
+                                        type="text"
+                                        x-model="quickCat.name_ar"
+                                        dir="rtl"
+                                        placeholder="مثال: إيجار المكتب"
+                                        class="form-control text-xs w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white py-1.5"
+                                    >
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">
+                                        {{ __('finance.category_code') }}
+                                    </label>
+                                    <input
+                                        type="text"
+                                        x-model="quickCat.code"
+                                        placeholder="{{ app()->getLocale() === 'ar' ? 'تلقائي' : 'Auto' }}"
+                                        class="form-control text-xs font-mono uppercase w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white py-1.5"
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between gap-3 flex-wrap pt-1">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    @foreach(['#0A4F78', '#2A8FC2', '#67B34A', '#EF4444', '#E08E45', '#7C3AED', '#0D9488', '#64748B'] as $qcHex)
+                                        <button
+                                            type="button"
+                                            @click="quickCat.color = '{{ $qcHex }}'"
+                                            class="w-5 h-5 rounded-full border-2 transition-transform hover:scale-110 cursor-pointer"
+                                            :class="quickCat.color.toUpperCase() === '{{ strtoupper($qcHex) }}' ? 'border-slate-900 dark:border-white scale-110' : 'border-transparent'"
+                                            style="background-color: {{ $qcHex }};"
+                                        ></button>
+                                    @endforeach
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button
+                                        type="button"
+                                        @click="showQuickCat = false; quickCatError = ''"
+                                        class="btn btn-xs btn-ghost text-slate-600 dark:text-slate-300 rounded-lg px-3 py-1.5 cursor-pointer"
+                                    >
+                                        {{ __('finance.cancel') }}
+                                    </button>
+                                    <button
+                                        type="button"
+                                        @click="saveQuickCategory()"
+                                        :disabled="quickCatSaving"
+                                        class="btn btn-xs btn-primary font-bold rounded-lg px-3.5 py-1.5 inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                                    >
+                                        <i class="fa-solid" :class="quickCatSaving ? 'fa-spinner fa-spin' : 'fa-check'"></i>
+                                        <span>{{ app()->getLocale() === 'ar' ? 'حفظ واختيار' : 'Save & Select' }}</span>
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
@@ -589,6 +707,89 @@
                 initialY: 0,
                 amount: 0,
                 taxAmount: 0,
+                activeCategoriesCount: {{ $categories->count() }},
+                selectedCategoryId: '',
+                showQuickCat: false,
+                quickCatSaving: false,
+                quickCatError: '',
+                quickCat: {
+                    name_en: '',
+                    name_ar: '',
+                    code: '',
+                    color: '#0A4F78',
+                },
+                toggleQuickCat() {
+                    this.showQuickCat = !this.showQuickCat;
+                    this.quickCatError = '';
+                },
+                async saveQuickCategory() {
+                    if (this.quickCatSaving) return;
+                    const nameEn = (this.quickCat.name_en || '').trim();
+                    const nameAr = (this.quickCat.name_ar || '').trim();
+                    if (!nameEn && !nameAr) {
+                        this.quickCatError = @js(app()->getLocale() === 'ar' ? 'يرجى إدخال اسم التصنيف بالعربي أو الإنجليزي.' : 'Please enter a category name in English or Arabic.');
+                        return;
+                    }
+                    this.quickCatSaving = true;
+                    this.quickCatError = '';
+                    try {
+                        const res = await fetch(@js(route('admin.finance.expense-categories.store')), {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json',
+                                'X-Requested-With': 'XMLHttpRequest',
+                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || @js(csrf_token()),
+                            },
+                            body: JSON.stringify({
+                                name_en: nameEn || nameAr,
+                                name_ar: nameAr || nameEn,
+                                code: (this.quickCat.code || '').trim() || null,
+                                color: this.quickCat.color || '#0A4F78',
+                                is_active: true,
+                            }),
+                        });
+                        const data = await res.json();
+                        if (!res.ok) {
+                            const firstErr = data.errors ? Object.values(data.errors).flat()[0] : (data.message || 'Validation error');
+                            this.quickCatError = firstErr;
+                            return;
+                        }
+                        const cat = data.category;
+                        if (cat && cat.id) {
+                            const modalSelect = document.getElementById('modal_expense_category_id');
+                            if (modalSelect && !Array.from(modalSelect.options).some(o => String(o.value) === String(cat.id))) {
+                                const opt = document.createElement('option');
+                                opt.value = String(cat.id);
+                                opt.textContent = cat.localized_name || cat.name_en || cat.name_ar;
+                                modalSelect.appendChild(opt);
+                            }
+                            const filterSelect = document.getElementById('filter_expense_category_id');
+                            if (filterSelect && !Array.from(filterSelect.options).some(o => String(o.value) === String(cat.id))) {
+                                const opt2 = document.createElement('option');
+                                opt2.value = String(cat.id);
+                                opt2.textContent = cat.localized_name || cat.name_en || cat.name_ar;
+                                filterSelect.appendChild(opt2);
+                            }
+                            this.selectedCategoryId = String(cat.id);
+                            if (modalSelect) modalSelect.value = String(cat.id);
+                            if (typeof data.active_count === 'number') {
+                                this.activeCategoriesCount = data.active_count;
+                            } else {
+                                this.activeCategoriesCount++;
+                            }
+                            this.quickCat = { name_en: '', name_ar: '', code: '', color: '#0A4F78' };
+                            this.showQuickCat = false;
+                            if (window.toast && typeof window.toast.success === 'function') {
+                                window.toast.success(data.message || @js(__('finance.expense_category_created')));
+                            }
+                        }
+                    } catch (err) {
+                        this.quickCatError = err?.message || 'Network error';
+                    } finally {
+                        this.quickCatSaving = false;
+                    }
+                },
                 get totalAmount() {
                     return Math.max(0, (Number(this.amount) || 0) + (Number(this.taxAmount) || 0));
                 },

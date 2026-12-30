@@ -642,6 +642,13 @@
                                 <span>{{ app()->getLocale() === 'ar' ? 'المصروفات التشغيلية' : 'Expenses' }}</span>
                             </a>
 
+                            <!-- 6.b Expense Categories -->
+                            <a href="{{ route('admin.finance.expense-categories.index') }}"
+                                class="sidebar-sublink {{ request()->routeIs('admin.finance.expense-categories.*') ? 'active' : '' }}">
+                                <i class="fa-solid fa-tags text-xs text-fuchsia-400"></i>
+                                <span>{{ app()->getLocale() === 'ar' ? 'تصنيفات المصروفات' : 'Expense Categories' }}</span>
+                            </a>
+
                             <!-- 7. Cash & Bank Accounts -->
                             <a href="{{ route('admin.finance.accounts.index') }}"
                                 class="sidebar-sublink {{ request()->routeIs('admin.finance.accounts.*') ? 'active' : '' }}">

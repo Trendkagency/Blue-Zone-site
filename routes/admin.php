@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\BreakController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CityController;
+use App\Http\Controllers\Admin\ComingSoonController;
 use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\CountryController;
 use App\Http\Controllers\Admin\CrmActivityController;
@@ -12,7 +13,6 @@ use App\Http\Controllers\Admin\CrmCampaignController;
 use App\Http\Controllers\Admin\CrmCompanyController;
 use App\Http\Controllers\Admin\CrmController;
 use App\Http\Controllers\Admin\CrmLeadController;
-use App\Http\Controllers\Admin\CrmLeadImportController;
 use App\Http\Controllers\Admin\CrmOpportunityController;
 use App\Http\Controllers\Admin\CrmPipelineController;
 use App\Http\Controllers\Admin\CrmReportController;
@@ -20,47 +20,23 @@ use App\Http\Controllers\Admin\CrmSalesExcelController;
 use App\Http\Controllers\Admin\CrmSegmentController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\Finance\AccountsPayableStatementController;
+use App\Http\Controllers\Admin\Finance\AccountsReceivableStatementController;
+use App\Http\Controllers\Admin\Finance\CogsProfitabilityController;
+use App\Http\Controllers\Admin\Finance\CollectionEntryController;
+use App\Http\Controllers\Admin\Finance\CustomerPaymentController;
+use App\Http\Controllers\Admin\Finance\ExpenseCategoryController;
+use App\Http\Controllers\Admin\Finance\ExpenseController;
+use App\Http\Controllers\Admin\Finance\FinanceDashboardController;
+use App\Http\Controllers\Admin\Finance\FinancialAccountController;
+use App\Http\Controllers\Admin\Finance\InventoryReportController;
+use App\Http\Controllers\Admin\Finance\PaymentEntryController;
+use App\Http\Controllers\Admin\Finance\PurchaseInvoiceController;
+use App\Http\Controllers\Admin\Finance\SalesInvoiceController;
+use App\Http\Controllers\Admin\Finance\SupplierPaymentController;
+use App\Http\Controllers\Admin\GoodsReceiptController;
 use App\Http\Controllers\Admin\GuideController;
 use App\Http\Controllers\Admin\HeroSlideController;
-use App\Http\Controllers\Admin\InventoryController;
-use App\Http\Controllers\Admin\ProductRecipeController;
-use App\Http\Controllers\Admin\InvoiceController;
-use App\Http\Controllers\Admin\Finance\FinanceDashboardController;
-use App\Http\Controllers\Admin\Finance\CogsProfitabilityController;
-use App\Http\Controllers\Admin\Finance\InventoryReportController;
-use App\Http\Controllers\Admin\Finance\AccountsReceivableStatementController;
-use App\Http\Controllers\Admin\Finance\AccountsPayableStatementController;
-use App\Http\Controllers\Admin\Finance\SalesInvoiceController;
-use App\Http\Controllers\Admin\Finance\PurchaseInvoiceController;
-use App\Http\Controllers\Admin\Finance\CustomerPaymentController;
-use App\Http\Controllers\Admin\Finance\SupplierPaymentController;
-use App\Http\Controllers\Admin\Finance\ExpenseController;
-use App\Http\Controllers\Admin\Finance\FinancialAccountController;
-use App\Http\Controllers\Admin\Finance\CollectionEntryController;
-use App\Http\Controllers\Admin\Finance\PaymentEntryController;
-use App\Http\Controllers\Admin\LocationController;
-use App\Http\Controllers\Admin\Mr\AssignmentController as MrAssignmentController;
-use App\Http\Controllers\Admin\Mr\ClassificationController as MrClassificationController;
-use App\Http\Controllers\Admin\Mr\ContactController as MrContactController;
-use App\Http\Controllers\Admin\Mr\CycleController as MrCycleController;
-use App\Http\Controllers\Admin\Mr\GpsConfigController as MrGpsConfigController;
-use App\Http\Controllers\Admin\Mr\MrDashboardController;
-use App\Http\Controllers\Admin\Mr\MrMapController;
-use App\Http\Controllers\Admin\Mr\MrReportController;
-use App\Http\Controllers\Admin\Mr\SpecialtyController as MrSpecialtyController;
-use App\Http\Controllers\Admin\Mr\VisitController as MrVisitController;
-use App\Http\Controllers\Admin\NotificationController;
-use App\Http\Controllers\Admin\OrderController;
-use App\Http\Controllers\Admin\ProductController;
-use App\Http\Controllers\Admin\ProfileController;
-use App\Http\Controllers\Admin\QuotationController;
-use App\Http\Controllers\Admin\ReportController;
-use App\Http\Controllers\Admin\RoleController;
-use App\Http\Controllers\Admin\SalesController;
-use App\Http\Controllers\Admin\ComingSoonController;
-use App\Http\Controllers\Admin\SettingController;
-use App\Http\Controllers\Admin\StockAdjustmentTypeController;
-use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\Hr\AssetController as HrAssetController;
 use App\Http\Controllers\Admin\Hr\AttendanceController as HrAttendanceController;
 use App\Http\Controllers\Admin\Hr\DepartmentController as HrDepartmentController;
@@ -79,28 +55,54 @@ use App\Http\Controllers\Admin\Hr\RecruitmentController as HrRecruitmentControll
 use App\Http\Controllers\Admin\Hr\SelfServiceController;
 use App\Http\Controllers\Admin\Hr\TrainingController as HrTrainingController;
 use App\Http\Controllers\Admin\Hr\WorkScheduleController as HrWorkScheduleController;
-use App\Http\Controllers\Admin\WarehouseController;
-use App\Http\Controllers\Admin\SupplierController;
-use App\Http\Controllers\Admin\SupplierQuotationController;
-use App\Http\Controllers\Admin\RawMaterialController;
+use App\Http\Controllers\Admin\InventoryController;
+use App\Http\Controllers\Admin\InvoiceController;
+use App\Http\Controllers\Admin\LocationController;
+use App\Http\Controllers\Admin\Mr\AssignmentController as MrAssignmentController;
+use App\Http\Controllers\Admin\Mr\ClassificationController as MrClassificationController;
+use App\Http\Controllers\Admin\Mr\ContactController as MrContactController;
+use App\Http\Controllers\Admin\Mr\CycleController as MrCycleController;
+use App\Http\Controllers\Admin\Mr\GpsConfigController as MrGpsConfigController;
+use App\Http\Controllers\Admin\Mr\MrDashboardController;
+use App\Http\Controllers\Admin\Mr\MrExcelController;
+use App\Http\Controllers\Admin\Mr\MrMapController;
+use App\Http\Controllers\Admin\Mr\MrReportController;
+use App\Http\Controllers\Admin\Mr\SpecialtyController as MrSpecialtyController;
+use App\Http\Controllers\Admin\Mr\VisitController as MrVisitController;
+use App\Http\Controllers\Admin\NotificationController;
+use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\ProductBatchController;
+use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ProductRecipeController;
+use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\PurchaseOrderController;
 use App\Http\Controllers\Admin\PurchaseReturnController;
-use App\Http\Controllers\Admin\GoodsReceiptController;
-use App\Http\Controllers\Admin\RawMaterialBatchController;
-use App\Http\Controllers\Admin\ProductBatchController;
 use App\Http\Controllers\Admin\QcInspectionController;
-use App\Http\Controllers\Admin\WorkOrderController;
+use App\Http\Controllers\Admin\QuotationController;
+use App\Http\Controllers\Admin\RawMaterialBatchController;
+use App\Http\Controllers\Admin\RawMaterialController;
+use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\SalesController;
+use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\StockAdjustmentTypeController;
+use App\Http\Controllers\Admin\SupplierController;
+use App\Http\Controllers\Admin\SupplierQuotationController;
 use App\Http\Controllers\Admin\SupplyChainReportController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\WarehouseController;
+use App\Http\Controllers\Admin\WorkOrderController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->group(function () {
     // Assets proxy fallback to prevent relative 404s when requests are made under /admin/assets/*
     Route::get('/assets/{path}', function ($path) {
-        $filePath = public_path('assets/' . $path);
+        $filePath = public_path('assets/'.$path);
         if (file_exists($filePath)) {
             return response()->file($filePath);
         }
-        return redirect('/assets/' . $path, 301);
+
+        return redirect('/assets/'.$path, 301);
     })->where('path', '.*')->name('assets.fallback');
 
     // Guest Admin Auth Routes
@@ -399,13 +401,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
             // MR Excel Hub (Doctors & Field Operations Batch Import, Multi-criteria Export & Live Spreadsheet Grid)
             Route::prefix('excel')->name('excel.')->group(function () {
-                Route::get('/', [\App\Http\Controllers\Admin\Mr\MrExcelController::class, 'index'])->name('index');
-                Route::post('/import', [\App\Http\Controllers\Admin\Mr\MrExcelController::class, 'import'])->name('import');
-                Route::post('/preview', [\App\Http\Controllers\Admin\Mr\MrExcelController::class, 'preview'])->name('preview');
-                Route::get('/template', [\App\Http\Controllers\Admin\Mr\MrExcelController::class, 'downloadTemplate'])->name('template');
-                Route::get('/export', [\App\Http\Controllers\Admin\Mr\MrExcelController::class, 'export'])->name('export');
-                Route::post('/manual-save', [\App\Http\Controllers\Admin\Mr\MrExcelController::class, 'saveManualGrid'])->name('manual.save');
-                Route::post('/manual-export', [\App\Http\Controllers\Admin\Mr\MrExcelController::class, 'exportManualGrid'])->name('manual.export');
+                Route::get('/', [MrExcelController::class, 'index'])->name('index');
+                Route::post('/import', [MrExcelController::class, 'import'])->name('import');
+                Route::post('/preview', [MrExcelController::class, 'preview'])->name('preview');
+                Route::get('/template', [MrExcelController::class, 'downloadTemplate'])->name('template');
+                Route::get('/export', [MrExcelController::class, 'export'])->name('export');
+                Route::post('/manual-save', [MrExcelController::class, 'saveManualGrid'])->name('manual.save');
+                Route::post('/manual-export', [MrExcelController::class, 'exportManualGrid'])->name('manual.export');
             });
         });
 
@@ -1039,6 +1041,17 @@ Route::prefix('admin')->name('admin.')->group(function () {
                 Route::post('/', [ExpenseController::class, 'store'])->name('store');
             });
 
+            // 6.b Expense Categories
+            Route::prefix('expense-categories')->name('expense-categories.')->group(function () {
+                Route::get('/', [ExpenseCategoryController::class, 'index'])->name('index');
+                Route::get('/export', [ExpenseCategoryController::class, 'export'])->name('export');
+                Route::post('/', [ExpenseCategoryController::class, 'store'])->name('store');
+                Route::post('/seed-defaults', [ExpenseCategoryController::class, 'seedDefaults'])->name('seed-defaults');
+                Route::put('/{expenseCategory}', [ExpenseCategoryController::class, 'update'])->name('update');
+                Route::patch('/{expenseCategory}/toggle-status', [ExpenseCategoryController::class, 'toggleStatus'])->name('toggle-status');
+                Route::delete('/{expenseCategory}', [ExpenseCategoryController::class, 'destroy'])->name('destroy');
+            });
+
             // 7. Cash & Bank Accounts
             Route::prefix('accounts')->name('accounts.')->group(function () {
                 Route::get('/', [FinancialAccountController::class, 'index'])->name('index');
@@ -1059,7 +1072,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/guide', [GuideController::class, 'index'])->name('guide.index');
 
         // Defensive Route Aliases for Compatibility
-        Route::get('/financial-accounts', fn() => redirect()->route('admin.finance.accounts.index'))->name('financial-accounts.index');
-        Route::get('/hero-slider-redirect', fn() => redirect()->route('admin.hero-slides.index'))->name('hero-slider.index');
+        Route::get('/financial-accounts', fn () => redirect()->route('admin.finance.accounts.index'))->name('financial-accounts.index');
+        Route::get('/hero-slider-redirect', fn () => redirect()->route('admin.hero-slides.index'))->name('hero-slider.index');
     });
 });

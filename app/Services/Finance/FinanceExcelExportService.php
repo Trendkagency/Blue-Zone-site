@@ -24,22 +24,37 @@ class FinanceExcelExportService
     private static ?self $instance = null;
 
     private const COLOR_NAVY = '0A4F78';
+
     private const COLOR_NAVY_DARK = '0F3554';
+
     private const COLOR_SKY_BG = 'E0F2FE';
+
     private const COLOR_ZEBRA = 'F8FAFC';
+
     private const COLOR_TOTAL_BG = 'E2EDF6';
+
     private const COLOR_KPI_LABEL_BG = 'F1F5F9';
+
     private const COLOR_BORDER = 'CBD5E1';
+
     private const COLOR_TEXT_DARK = '0F172A';
+
     private const COLOR_TEXT_MUTED = '475569';
+
     private const COLOR_GREEN_FG = '047857';
+
     private const COLOR_GREEN_BG = 'ECFDF5';
+
     private const COLOR_AMBER_FG = 'B45309';
+
     private const COLOR_AMBER_BG = 'FFFBEB';
+
     private const COLOR_ROSE_FG = 'BE123C';
+
     private const COLOR_ROSE_BG = 'FFF1F2';
 
     private const MONEY_FORMAT = '#,##0.00';
+
     private const PERCENT_FORMAT = '0.00"%"';
 
     private function __construct() {}
@@ -49,7 +64,7 @@ class FinanceExcelExportService
     public static function getInstance(): self
     {
         if (self::$instance === null) {
-            self::$instance = new self();
+            self::$instance = new self;
         }
 
         return self::$instance;
@@ -62,7 +77,7 @@ class FinanceExcelExportService
      */
     public function exportDashboard(array $analytics, bool $isAr): StreamedResponse
     {
-        $spreadsheet = new Spreadsheet();
+        $spreadsheet = new Spreadsheet;
         $currency = CurrencyService::code();
 
         // Sheet 1: Executive Summary & Treasury Accounts
@@ -114,7 +129,7 @@ class FinanceExcelExportService
                     $isAr ? ($acc->name_ar ?: $acc->name_en) : ($acc->name_en ?: $acc->name_ar),
                     $this->translateAccountType((string) $acc->type, $isAr),
                     $acc->bank_name ?: ($acc->type === 'cash' ? ($isAr ? 'خزينة نقدية' : 'Cash in Vault') : ($isAr ? 'بوابة دفع' : 'Payment Network')),
-                    trim(($acc->account_number ?? '') . ($acc->iban ? ' / ' . $acc->iban : ''), ' /') ?: '—',
+                    trim(($acc->account_number ?? '').($acc->iban ? ' / '.$acc->iban : ''), ' /') ?: '—',
                     (float) $acc->initial_balance,
                     (float) $acc->current_balance,
                 ], null, "A{$curRow}");
@@ -153,7 +168,7 @@ class FinanceExcelExportService
             $sheet2->setCellValue("B{$c2}", $inVal);
             $sheet2->setCellValue("C{$c2}", $outVal);
             $sheet2->setCellValue("D{$c2}", "=B{$c2}-C{$c2}");
-            $sheet2->setCellValue("E{$c2}", $c2 === $f2 ? "=D{$c2}" : '=E' . ($c2 - 1) . "+D{$c2}");
+            $sheet2->setCellValue("E{$c2}", $c2 === $f2 ? "=D{$c2}" : '=E'.($c2 - 1)."+D{$c2}");
             $c2++;
         }
         if ($c2 > $f2) {
@@ -233,7 +248,7 @@ class FinanceExcelExportService
 
         $spreadsheet->setActiveSheetIndex(0);
 
-        return $this->stream($spreadsheet, 'finance_executive_dashboard_' . date('Y_m_d_His') . '.xlsx');
+        return $this->stream($spreadsheet, 'finance_executive_dashboard_'.date('Y_m_d_His').'.xlsx');
     }
 
     /**
@@ -243,7 +258,7 @@ class FinanceExcelExportService
      */
     public function exportSalesInvoices(Collection $orders, array $filters, bool $isAr): StreamedResponse
     {
-        $spreadsheet = new Spreadsheet();
+        $spreadsheet = new Spreadsheet;
         $sheet = $spreadsheet->getActiveSheet();
         $currency = CurrencyService::code();
         $this->configureSheet($sheet, $isAr ? 'فواتير المبيعات' : 'Sales Invoices', $isAr);
@@ -279,7 +294,7 @@ class FinanceExcelExportService
             $this->renderEmptyNoticeRow($sheet, $curRow, $colCount, $isAr);
         } else {
             foreach ($orders as $order) {
-                $invNum = $order->invoice_number ?: ('INV-' . str_replace(['BZ-', 'ORD-'], '', (string) $order->order_number));
+                $invNum = $order->invoice_number ?: ('INV-'.str_replace(['BZ-', 'ORD-'], '', (string) $order->order_number));
                 $paid = $this->resolveOrderPaidAmount($order);
                 $dateStr = $order->date
                     ? (is_string($order->date) ? $order->date : $order->date->format('Y-m-d'))
@@ -291,7 +306,7 @@ class FinanceExcelExportService
                     $dateStr,
                     ucfirst((string) ($order->channel ?? 'online')),
                     $order->customer_name ?: ($order->customer?->name ?? '—'),
-                    trim(($order->customer_phone ?? '') . ($order->customer_email ? ' / ' . $order->customer_email : ''), ' /') ?: '—',
+                    trim(($order->customer_phone ?? '').($order->customer_email ? ' / '.$order->customer_email : ''), ' /') ?: '—',
                     strtoupper(str_replace('_', ' ', (string) ($order->payment_method ?? '—'))),
                     (string) ($order->payment_status ?? 'Pending'),
                     (float) ($order->subtotal ?? 0),
@@ -311,7 +326,7 @@ class FinanceExcelExportService
         }
         $this->autoSizeColumns($sheet, $colCount);
 
-        return $this->stream($spreadsheet, 'sales_invoices_' . date('Y_m_d_His') . '.xlsx');
+        return $this->stream($spreadsheet, 'sales_invoices_'.date('Y_m_d_His').'.xlsx');
     }
 
     /**
@@ -321,7 +336,7 @@ class FinanceExcelExportService
      */
     public function exportPurchaseInvoices(Collection $invoices, array $filters, bool $isAr): StreamedResponse
     {
-        $spreadsheet = new Spreadsheet();
+        $spreadsheet = new Spreadsheet;
         $sheet = $spreadsheet->getActiveSheet();
         $currency = CurrencyService::code();
         $this->configureSheet($sheet, $isAr ? 'فواتير المشتريات' : 'Purchase Invoices', $isAr);
@@ -386,7 +401,7 @@ class FinanceExcelExportService
         }
         $this->autoSizeColumns($sheet, $colCount);
 
-        return $this->stream($spreadsheet, 'purchase_invoices_' . date('Y_m_d_His') . '.xlsx');
+        return $this->stream($spreadsheet, 'purchase_invoices_'.date('Y_m_d_His').'.xlsx');
     }
 
     /**
@@ -396,7 +411,7 @@ class FinanceExcelExportService
      */
     public function exportCollectionEntries(Collection $records, array $filters, bool $isAr): StreamedResponse
     {
-        $spreadsheet = new Spreadsheet();
+        $spreadsheet = new Spreadsheet;
         $sheet = $spreadsheet->getActiveSheet();
         $currency = CurrencyService::code();
         $this->configureSheet($sheet, $isAr ? 'قيود التحصيل' : 'Collection Entries', $isAr);
@@ -458,7 +473,7 @@ class FinanceExcelExportService
         }
         $this->autoSizeColumns($sheet, $colCount);
 
-        return $this->stream($spreadsheet, 'collection_entries_' . date('Y_m_d_His') . '.xlsx');
+        return $this->stream($spreadsheet, 'collection_entries_'.date('Y_m_d_His').'.xlsx');
     }
 
     /**
@@ -468,7 +483,7 @@ class FinanceExcelExportService
      */
     public function exportCustomerPayments(Collection $payments, array $filters, bool $isAr): StreamedResponse
     {
-        $spreadsheet = new Spreadsheet();
+        $spreadsheet = new Spreadsheet;
         $sheet = $spreadsheet->getActiveSheet();
         $currency = CurrencyService::code();
         $this->configureSheet($sheet, $isAr ? 'مدفوعات العملاء' : 'Customer Payments', $isAr);
@@ -519,7 +534,7 @@ class FinanceExcelExportService
         }
         $this->autoSizeColumns($sheet, $colCount);
 
-        return $this->stream($spreadsheet, 'customer_payments_' . date('Y_m_d_His') . '.xlsx');
+        return $this->stream($spreadsheet, 'customer_payments_'.date('Y_m_d_His').'.xlsx');
     }
 
     /**
@@ -529,7 +544,7 @@ class FinanceExcelExportService
      */
     public function exportPaymentEntries(Collection $records, array $filters, bool $isAr): StreamedResponse
     {
-        $spreadsheet = new Spreadsheet();
+        $spreadsheet = new Spreadsheet;
         $sheet = $spreadsheet->getActiveSheet();
         $currency = CurrencyService::code();
         $this->configureSheet($sheet, $isAr ? 'قيود الصرف' : 'Payment Entries', $isAr);
@@ -591,7 +606,7 @@ class FinanceExcelExportService
         }
         $this->autoSizeColumns($sheet, $colCount);
 
-        return $this->stream($spreadsheet, 'payment_entries_' . date('Y_m_d_His') . '.xlsx');
+        return $this->stream($spreadsheet, 'payment_entries_'.date('Y_m_d_His').'.xlsx');
     }
 
     /**
@@ -601,7 +616,7 @@ class FinanceExcelExportService
      */
     public function exportSupplierPayments(Collection $payments, array $filters, bool $isAr): StreamedResponse
     {
-        $spreadsheet = new Spreadsheet();
+        $spreadsheet = new Spreadsheet;
         $sheet = $spreadsheet->getActiveSheet();
         $currency = CurrencyService::code();
         $this->configureSheet($sheet, $isAr ? 'مدفوعات الموردين' : 'Supplier Payments', $isAr);
@@ -656,7 +671,7 @@ class FinanceExcelExportService
         }
         $this->autoSizeColumns($sheet, $colCount);
 
-        return $this->stream($spreadsheet, 'supplier_payments_' . date('Y_m_d_His') . '.xlsx');
+        return $this->stream($spreadsheet, 'supplier_payments_'.date('Y_m_d_His').'.xlsx');
     }
 
     /**
@@ -666,7 +681,7 @@ class FinanceExcelExportService
      */
     public function exportExpenses(Collection $expenses, array $filters, bool $isAr): StreamedResponse
     {
-        $spreadsheet = new Spreadsheet();
+        $spreadsheet = new Spreadsheet;
         $sheet = $spreadsheet->getActiveSheet();
         $currency = CurrencyService::code();
         $this->configureSheet($sheet, $isAr ? 'سجل المصروفات' : 'Expenses Ledger', $isAr);
@@ -772,7 +787,81 @@ class FinanceExcelExportService
 
         $spreadsheet->setActiveSheetIndex(0);
 
-        return $this->stream($spreadsheet, 'expenses_report_' . date('Y_m_d_His') . '.xlsx');
+        return $this->stream($spreadsheet, 'expenses_report_'.date('Y_m_d_His').'.xlsx');
+    }
+
+    /**
+     * 8.b Expense Categories Catalog & Spend Summary Export.
+     *
+     * @param  array<string, mixed>  $filters
+     */
+    public function exportExpenseCategories(Collection $categories, array $filters, bool $isAr): StreamedResponse
+    {
+        $spreadsheet = new Spreadsheet;
+        $sheet = $spreadsheet->getActiveSheet();
+        $currency = CurrencyService::code();
+        $this->configureSheet($sheet, $isAr ? 'تصنيفات المصروفات' : 'Expense Categories', $isAr);
+
+        $colCount = 8;
+        $row = $this->renderBanner(
+            $sheet,
+            $colCount,
+            $isAr ? 'تقرير تصنيفات المصروفات التشغيلية' : 'Expense Categories & Spend Summary',
+            $this->buildFilterMeta($filters, $categories->count(), $currency, $isAr),
+            $isAr
+        );
+
+        $activeCount = $categories->filter(fn ($c) => (bool) $c->is_active)->count();
+        $totalRecords = (int) $categories->sum(fn ($c) => (int) ($c->expenses_count ?? 0));
+        $totalSpent = (float) $categories->sum(fn ($c) => (float) ($c->total_spent ?? 0));
+
+        $row = $this->renderKpiStrip($sheet, $row + 1, [
+            ['label' => $isAr ? 'إجمالي التصنيفات' : 'Total Categories', 'value' => $categories->count(), 'money' => false, 'color' => self::COLOR_NAVY],
+            ['label' => $isAr ? 'التصنيفات النشطة' : 'Active Categories', 'value' => $activeCount, 'money' => false, 'color' => self::COLOR_GREEN_FG],
+            ['label' => $isAr ? 'عدد المصروفات المرتبطة' : 'Linked Expenses', 'value' => $totalRecords, 'money' => false, 'color' => self::COLOR_NAVY_DARK],
+            ['label' => $isAr ? 'إجمالي الإنفاق المصنّف' : 'Total Categorized Spend', 'value' => $totalSpent, 'money' => true, 'color' => self::COLOR_ROSE_FG],
+        ], $colCount);
+
+        $headerRow = $row + 1;
+        $this->renderTableHeader($sheet, $headerRow, $isAr
+            ? ['الكود', 'الاسم (إنجليزي)', 'الاسم (عربي)', 'اللون', 'الحالة', 'عدد المصروفات', "إجمالي الإنفاق ({$currency})", 'النسبة %']
+            : ['Code', 'Name (EN)', 'Name (AR)', 'Color', 'Status', 'Expenses Count', "Total Spent ({$currency})", 'Share %']);
+
+        $curRow = $headerRow + 1;
+        $firstData = $curRow;
+        if ($categories->isEmpty()) {
+            $this->renderEmptyNoticeRow($sheet, $curRow, $colCount, $isAr);
+        } else {
+            $totRow = $firstData + $categories->count();
+            foreach ($categories as $cat) {
+                $statusLabel = $cat->is_active
+                    ? ($isAr ? 'نشط' : 'Active')
+                    : ($isAr ? 'معطّل' : 'Inactive');
+
+                $sheet->fromArray([
+                    (string) ($cat->code ?? '—'),
+                    (string) ($cat->name_en ?? '—'),
+                    (string) ($cat->name_ar ?? '—'),
+                    (string) ($cat->color ?? '#0A4F78'),
+                    $statusLabel,
+                    (int) ($cat->expenses_count ?? 0),
+                    (float) ($cat->total_spent ?? 0),
+                    "=IF(\$G\${$totRow}=0,0,(G{$curRow}/\$G\${$totRow})*100)",
+                ], null, "A{$curRow}");
+                $this->styleStatusCell($sheet, "E{$curRow}", $cat->is_active ? 'active' : 'cancelled');
+                $curRow++;
+            }
+            $lastData = $curRow - 1;
+            $this->styleDataArea($sheet, $headerRow, $firstData, $lastData, $colCount, [7], [8], [1, 4, 5, 6]);
+            $this->renderTotalsRow($sheet, $curRow, $colCount, $isAr ? 'الإجمالي الكلي' : 'Grand Totals', [6, 7], $firstData, $lastData, [8 => 100]);
+            $sheet->getStyle("F{$curRow}")->getNumberFormat()->setFormatCode('#,##0');
+            $sheet->getStyle("H{$curRow}")->getNumberFormat()->setFormatCode(self::PERCENT_FORMAT);
+        }
+        $this->autoSizeColumns($sheet, $colCount);
+
+        $spreadsheet->setActiveSheetIndex(0);
+
+        return $this->stream($spreadsheet, 'expense_categories_report_'.date('Y_m_d_His').'.xlsx');
     }
 
     /**
@@ -787,13 +876,13 @@ class FinanceExcelExportService
         array $filters,
         bool $isAr
     ): StreamedResponse {
-        $spreadsheet = new Spreadsheet();
+        $spreadsheet = new Spreadsheet;
         $sheet = $spreadsheet->getActiveSheet();
         $this->buildAccountStatementSheet($sheet, $account, $transactions, $openingBalance, $filters, $isAr, []);
 
-        $safeCode = preg_replace('/[^A-Za-z0-9_-]+/', '_', (string) ($account->code ?: ('ACC_' . $account->id)));
+        $safeCode = preg_replace('/[^A-Za-z0-9_-]+/', '_', (string) ($account->code ?: ('ACC_'.$account->id)));
 
-        return $this->stream($spreadsheet, 'account_statement_' . strtolower($safeCode) . '_' . date('Y_m_d_His') . '.xlsx');
+        return $this->stream($spreadsheet, 'account_statement_'.strtolower($safeCode).'_'.date('Y_m_d_His').'.xlsx');
     }
 
     /**
@@ -809,7 +898,7 @@ class FinanceExcelExportService
         array $filters,
         bool $isAr
     ): StreamedResponse {
-        $spreadsheet = new Spreadsheet();
+        $spreadsheet = new Spreadsheet;
         $currency = CurrencyService::code();
         $usedTitles = [];
 
@@ -841,8 +930,8 @@ class FinanceExcelExportService
 
         $headerRow = $row + 1;
         $this->renderTableHeader($summarySheet, $headerRow, $isAr
-            ? ['كود الحساب', 'اسم الحساب', 'النوع', 'البنك / الجهة', 'رقم الحساب', 'IBAN', 'العملة', 'عدد الحركات', "الرصيد الافتتاحي ({$currency})", "إجمالي الوارد (+)", "إجمالي المنصرف (-)", "الرصيد الحالي ({$currency})", 'الحالة']
-            : ['Code', 'Account Name', 'Type', 'Bank / Institution', 'Account Number', 'IBAN', 'Currency', 'Entries', "Initial Balance ({$currency})", "Total Credits (+)", "Total Debits (-)", "Current Balance ({$currency})", 'Status']);
+            ? ['كود الحساب', 'اسم الحساب', 'النوع', 'البنك / الجهة', 'رقم الحساب', 'IBAN', 'العملة', 'عدد الحركات', "الرصيد الافتتاحي ({$currency})", 'إجمالي الوارد (+)', 'إجمالي المنصرف (-)', "الرصيد الحالي ({$currency})", 'الحالة']
+            : ['Code', 'Account Name', 'Type', 'Bank / Institution', 'Account Number', 'IBAN', 'Currency', 'Entries', "Initial Balance ({$currency})", 'Total Credits (+)', 'Total Debits (-)', "Current Balance ({$currency})", 'Status']);
 
         $curRow = $headerRow + 1;
         $firstData = $curRow;
@@ -893,7 +982,7 @@ class FinanceExcelExportService
 
         $spreadsheet->setActiveSheetIndex(0);
 
-        return $this->stream($spreadsheet, 'corporate_treasury_all_accounts_' . date('Y_m_d_His') . '.xlsx');
+        return $this->stream($spreadsheet, 'corporate_treasury_all_accounts_'.date('Y_m_d_His').'.xlsx');
     }
 
     /**
@@ -914,7 +1003,7 @@ class FinanceExcelExportService
     ): string {
         $currency = $account->currency ?: CurrencyService::code();
         $accName = $isAr ? ($account->name_ar ?: $account->name_en) : ($account->name_en ?: $account->name_ar);
-        $sheetLabel = trim(($account->code ? $account->code . ' ' : '') . $accName);
+        $sheetLabel = trim(($account->code ? $account->code.' ' : '').$accName);
         $assignedTitle = $this->configureSheet($sheet, $sheetLabel, $isAr, $usedTitles);
 
         $colCount = 9;
@@ -931,13 +1020,13 @@ class FinanceExcelExportService
         }
         $meta[$isAr ? 'العملة' : 'Currency'] = $currency;
         if (! empty($filters['date_from']) || ! empty($filters['date_to'])) {
-            $meta[$isAr ? 'الفترة' : 'Period'] = ($filters['date_from'] ?: '...') . ' → ' . ($filters['date_to'] ?: '...');
+            $meta[$isAr ? 'الفترة' : 'Period'] = ($filters['date_from'] ?: '...').' → '.($filters['date_to'] ?: '...');
         }
 
         $row = $this->renderBanner(
             $sheet,
             $colCount,
-            ($isAr ? 'كشف حساب: ' : 'Account Statement: ') . $accName,
+            ($isAr ? 'كشف حساب: ' : 'Account Statement: ').$accName,
             $meta,
             $isAr
         );
@@ -980,7 +1069,7 @@ class FinanceExcelExportService
         $firstTxRow = $curRow;
         foreach ($transactions as $tx) {
             $isCredit = $tx->direction === 'credit';
-            $refStr = trim(($tx->receipt_voucher_number ?? '') . ($tx->reference_number ? ' / ' . $tx->reference_number : ''), ' /') ?: '—';
+            $refStr = trim(($tx->receipt_voucher_number ?? '').($tx->reference_number ? ' / '.$tx->reference_number : ''), ' /') ?: '—';
 
             $sheet->fromArray([
                 $tx->transaction_date ? $tx->transaction_date->format('Y-m-d') : '—',
@@ -1074,7 +1163,7 @@ class FinanceExcelExportService
         $n = 2;
         while (in_array(mb_strtolower($candidate, 'UTF-8'), array_map(fn ($t) => mb_strtolower($t, 'UTF-8'), $usedTitles), true)) {
             $suffix = " ({$n})";
-            $candidate = mb_substr($base, 0, 31 - mb_strlen($suffix, 'UTF-8'), 'UTF-8') . $suffix;
+            $candidate = mb_substr($base, 0, 31 - mb_strlen($suffix, 'UTF-8'), 'UTF-8').$suffix;
             $n++;
         }
 
@@ -1089,7 +1178,7 @@ class FinanceExcelExportService
         $lastCol = Coordinate::stringFromColumnIndex($colCount);
 
         $sheet->mergeCells("A1:{$lastCol}1");
-        $sheet->setCellValue('A1', ($isAr ? 'بلو زون (BLUE ZONE) — ' : 'BLUE ZONE — ') . $title);
+        $sheet->setCellValue('A1', ($isAr ? 'بلو زون (BLUE ZONE) — ' : 'BLUE ZONE — ').$title);
         $sheet->getRowDimension(1)->setRowHeight(34);
         $sheet->getStyle("A1:{$lastCol}1")->applyFromArray([
             'font' => ['bold' => true, 'size' => 14, 'color' => ['rgb' => 'FFFFFF']],
@@ -1101,7 +1190,7 @@ class FinanceExcelExportService
             ],
         ]);
 
-        $parts = [($isAr ? 'تاريخ التصدير: ' : 'Generated: ') . now()->format('Y-m-d H:i')];
+        $parts = [($isAr ? 'تاريخ التصدير: ' : 'Generated: ').now()->format('Y-m-d H:i')];
         foreach ($metaPairs as $k => $v) {
             if ($v !== '') {
                 $parts[] = "{$k}: {$v}";
@@ -1465,7 +1554,7 @@ class FinanceExcelExportService
         } elseif ($tx->expense) {
             $parts[] = $tx->expense->localized_title;
         } elseif ($tx->destinationAccount) {
-            $parts[] = ($isAr ? 'إلى: ' : 'To: ') . $tx->destinationAccount->localized_name;
+            $parts[] = ($isAr ? 'إلى: ' : 'To: ').$tx->destinationAccount->localized_name;
         }
 
         if (! empty($tx->notes)) {
@@ -1482,7 +1571,7 @@ class FinanceExcelExportService
             $writer->save('php://output');
         }, 200, [
             'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+            'Content-Disposition' => 'attachment; filename="'.$filename.'"',
             'Cache-Control' => 'max-age=0',
         ]);
     }
