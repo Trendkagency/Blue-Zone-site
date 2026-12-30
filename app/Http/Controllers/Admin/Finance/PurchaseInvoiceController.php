@@ -2,25 +2,27 @@
 
 namespace App\Http\Controllers\Admin\Finance;
 
+use App\Enums\PurchaseReturnStatus;
 use App\Http\Controllers\Controller;
 use App\Models\FinancialAccount;
 use App\Models\Product;
 use App\Models\PurchaseInvoice;
 use App\Models\PurchaseOrder;
+use App\Models\PurchaseReturn;
 use App\Models\RawMaterial;
 use App\Models\Supplier;
 use App\Services\Finance\FinanceExcelExportService;
 use App\Services\FinanceService;
+use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class PurchaseInvoiceController extends Controller
 {
-    public function __construct(protected FinanceService $financeService)
-    {
-    }
+    public function __construct(protected FinanceService $financeService) {}
 
     /**
      * List all vendor bills and purchase invoices.
@@ -44,11 +46,11 @@ class PurchaseInvoiceController extends Controller
         if ($search) {
             $query->where(function ($q) use ($search) {
                 $q->where('invoice_number', 'like', "%{$search}%")
-                  ->orWhere('reference_number', 'like', "%{$search}%")
-                  ->orWhereHas('supplier', function ($sq) use ($search) {
-                      $sq->where('name_en', 'like', "%{$search}%")
-                        ->orWhere('name_ar', 'like', "%{$search}%");
-                  });
+                    ->orWhere('reference_number', 'like', "%{$search}%")
+                    ->orWhereHas('supplier', function ($sq) use ($search) {
+                        $sq->where('name_en', 'like', "%{$search}%")
+                            ->orWhere('name_ar', 'like', "%{$search}%");
+                    });
             });
         }
 
@@ -97,11 +99,11 @@ class PurchaseInvoiceController extends Controller
         if ($search) {
             $query->where(function ($q) use ($search) {
                 $q->where('invoice_number', 'like', "%{$search}%")
-                  ->orWhere('reference_number', 'like', "%{$search}%")
-                  ->orWhereHas('supplier', function ($sq) use ($search) {
-                      $sq->where('name_en', 'like', "%{$search}%")
-                        ->orWhere('name_ar', 'like', "%{$search}%");
-                  });
+                    ->orWhere('reference_number', 'like', "%{$search}%")
+                    ->orWhereHas('supplier', function ($sq) use ($search) {
+                        $sq->where('name_en', 'like', "%{$search}%")
+                            ->orWhere('name_ar', 'like', "%{$search}%");
+                    });
             });
         }
 
@@ -147,12 +149,13 @@ class PurchaseInvoiceController extends Controller
         // Default due date to 30 days from invoice date if not passed or empty
         if (! $request->filled('due_date')) {
             $baseDate = $request->input('invoice_date', now()->toDateString());
-            $request->merge(['due_date' => \Carbon\Carbon::parse($baseDate)->addDays(30)->toDateString()]);
+            $request->merge(['due_date' => Carbon::parse($baseDate)->addDays(30)->toDateString()]);
         }
 
         $validated = $request->validate([
             'supplier_id' => 'required|exists:suppliers,id',
             'purchase_order_id' => 'nullable|exists:purchase_orders,id',
+            'location_id' => 'nullable|string|exists:locations,id',
             'invoice_number' => 'nullable|string|max:60|unique:purchase_invoices,invoice_number',
             'invoice_date' => 'required|date',
             'due_date' => 'nullable|date',
@@ -173,7 +176,7 @@ class PurchaseInvoiceController extends Controller
             'items.*.expiry_date' => 'required|date|after:today',
         ]);
 
-        $po = !empty($validated['purchase_order_id']) ? PurchaseOrder::find($validated['purchase_order_id']) : null;
+        $po = ! empty($validated['purchase_order_id']) ? PurchaseOrder::find($validated['purchase_order_id']) : null;
 
         $invoice = $this->financeService->createPurchaseInvoice($validated, $po);
 
@@ -191,7 +194,7 @@ class PurchaseInvoiceController extends Controller
 
         $accounts = FinancialAccount::where('is_active', true)->get();
 
-        $approvedReturns = \App\Models\PurchaseReturn::where('status', \App\Enums\PurchaseReturnStatus::Approved->value)
+        $approvedReturns = PurchaseReturn::where('status', PurchaseReturnStatus::Approved->value)
             ->where(function ($q) use ($invoice) {
                 $q->where('purchase_invoice_id', $invoice->id);
                 if ($invoice->purchase_order_id) {
@@ -242,7 +245,7 @@ class PurchaseInvoiceController extends Controller
         $invoice = PurchaseInvoice::findOrFail($id);
 
         $validated = $request->validate([
-            'amount' => 'required|numeric|min:0.01|max:' . ($invoice->due_balance + 0.01),
+            'amount' => 'required|numeric|min:0.01|max:'.($invoice->due_balance + 0.01),
             'financial_account_id' => 'required|exists:financial_accounts,id',
             'payment_method' => 'required|string|max:50',
             'payment_date' => 'required|date',
@@ -274,7 +277,7 @@ class PurchaseInvoiceController extends Controller
             'expiry_date' => 'required|date|after:today',
         ]);
 
-        \Illuminate\Support\Facades\DB::transaction(function () use ($item, $validated) {
+        DB::transaction(function () use ($item, $validated) {
             $batchNumber = isset($validated['batch_number']) && trim($validated['batch_number']) !== ''
                 ? trim($validated['batch_number'])
                 : $item->batch_number;

@@ -184,9 +184,7 @@ class WorkOrder extends Model
             if (empty($wo->target_finished_lot)) {
                 $wo->target_finished_lot = self::generateFinishedLot();
             }
-            if ($wo->location_id === null) {
-                $wo->location_id = Location::first()?->id ?? 'central_wh';
-            }
+            $wo->location_id = Location::resolveDefaultId($wo->location_id ?: null);
         });
     }
 }

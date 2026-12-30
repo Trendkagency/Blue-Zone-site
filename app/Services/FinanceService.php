@@ -7,6 +7,7 @@ use App\Enums\RawMaterialMovementType;
 use App\Models\Expense;
 use App\Models\FinancialAccount;
 use App\Models\FinancialTransaction;
+use App\Models\Location;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductBatch;
@@ -18,6 +19,7 @@ use App\Models\RawMaterialBatch;
 use App\Models\RawMaterialMovement;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class FinanceService
 {
@@ -44,8 +46,8 @@ class FinanceService
             $account->refresh();
 
             $txCount = FinancialTransaction::count() + 1;
-            $txNum = 'TXN-' . date('Y') . '-' . str_pad((string) $txCount, 5, '0', STR_PAD_LEFT);
-            $rcpNum = 'RCP-' . date('Y') . '-' . str_pad((string) $txCount, 5, '0', STR_PAD_LEFT);
+            $txNum = 'TXN-'.date('Y').'-'.str_pad((string) $txCount, 5, '0', STR_PAD_LEFT);
+            $rcpNum = 'RCP-'.date('Y').'-'.str_pad((string) $txCount, 5, '0', STR_PAD_LEFT);
 
             $transaction = FinancialTransaction::create([
                 'transaction_number' => $txNum,
@@ -60,7 +62,7 @@ class FinanceService
                 'transaction_date' => $data['payment_date'] ?? now()->toDateString(),
                 'reference_number' => $data['reference_number'] ?? null,
                 'receipt_voucher_number' => $rcpNum,
-                'notes' => $data['notes'] ?? ('Customer payment for Order #' . $lockedOrder->order_number),
+                'notes' => $data['notes'] ?? ('Customer payment for Order #'.$lockedOrder->order_number),
                 'created_by' => auth()->id(),
             ]);
 
@@ -75,9 +77,9 @@ class FinanceService
                     'due_balance' => 0.00,
                 ]);
                 try {
-                    app(\App\Services\CollectionService::class)->syncOrder($lockedOrder);
+                    app(CollectionService::class)->syncOrder($lockedOrder);
                 } catch (\Throwable $e) {
-                    \Illuminate\Support\Facades\Log::warning('Collection auto-sync failed: ' . $e->getMessage());
+                    Log::warning('Collection auto-sync failed: '.$e->getMessage());
                 }
             } elseif ($totalCollected > 0) {
                 $lockedOrder->update([
@@ -115,8 +117,8 @@ class FinanceService
             $lockedAccount->refresh();
 
             $txCount = FinancialTransaction::count() + 1;
-            $txNum = 'TXN-' . date('Y') . '-' . str_pad((string) $txCount, 5, '0', STR_PAD_LEFT);
-            $vchNum = 'VCH-' . date('Y') . '-' . str_pad((string) $txCount, 5, '0', STR_PAD_LEFT);
+            $txNum = 'TXN-'.date('Y').'-'.str_pad((string) $txCount, 5, '0', STR_PAD_LEFT);
+            $vchNum = 'VCH-'.date('Y').'-'.str_pad((string) $txCount, 5, '0', STR_PAD_LEFT);
 
             $transaction = FinancialTransaction::create([
                 'transaction_number' => $txNum,
@@ -131,7 +133,7 @@ class FinanceService
                 'transaction_date' => $data['payment_date'] ?? now()->toDateString(),
                 'reference_number' => $data['reference_number'] ?? null,
                 'receipt_voucher_number' => $vchNum,
-                'notes' => $data['notes'] ?? ('Supplier payment for Bill #' . $lockedInvoice->invoice_number),
+                'notes' => $data['notes'] ?? ('Supplier payment for Bill #'.$lockedInvoice->invoice_number),
                 'created_by' => auth()->id(),
             ]);
 
@@ -165,7 +167,7 @@ class FinanceService
             $totalAmount = (float) ($data['total_amount'] ?? ($amount + $taxAmount));
 
             $expCount = Expense::count() + 1;
-            $expNum = 'EXP-' . date('Y') . '-' . str_pad((string) $expCount, 5, '0', STR_PAD_LEFT);
+            $expNum = 'EXP-'.date('Y').'-'.str_pad((string) $expCount, 5, '0', STR_PAD_LEFT);
 
             $expense = Expense::create([
                 'expense_number' => $expNum,
@@ -191,7 +193,7 @@ class FinanceService
             $account->refresh();
 
             $txCount = FinancialTransaction::count() + 1;
-            $txNum = 'TXN-' . date('Y') . '-' . str_pad((string) $txCount, 5, '0', STR_PAD_LEFT);
+            $txNum = 'TXN-'.date('Y').'-'.str_pad((string) $txCount, 5, '0', STR_PAD_LEFT);
 
             FinancialTransaction::create([
                 'transaction_number' => $txNum,
@@ -204,8 +206,8 @@ class FinanceService
                 'payment_method' => $expense->payment_method,
                 'transaction_date' => $expense->expense_date,
                 'reference_number' => $expense->reference_number,
-                'receipt_voucher_number' => 'VCH-EXP-' . $expense->id,
-                'notes' => 'Expense: ' . $expense->title_en,
+                'receipt_voucher_number' => 'VCH-EXP-'.$expense->id,
+                'notes' => 'Expense: '.$expense->title_en,
                 'created_by' => auth()->id(),
             ]);
 
@@ -227,10 +229,10 @@ class FinanceService
 
             $date = $data['date'] ?? now()->toDateString();
             $ref = $data['reference_number'] ?? null;
-            $notes = $data['notes'] ?? ('Funds transfer from ' . $from->name_en . ' to ' . $to->name_en);
+            $notes = $data['notes'] ?? ('Funds transfer from '.$from->name_en.' to '.$to->name_en);
 
             $txCount = FinancialTransaction::count() + 1;
-            $txOutNum = 'TXN-' . date('Y') . '-' . str_pad((string) $txCount, 5, '0', STR_PAD_LEFT);
+            $txOutNum = 'TXN-'.date('Y').'-'.str_pad((string) $txCount, 5, '0', STR_PAD_LEFT);
 
             $out = FinancialTransaction::create([
                 'transaction_number' => $txOutNum,
@@ -248,7 +250,7 @@ class FinanceService
             ]);
 
             $txCount++;
-            $txInNum = 'TXN-' . date('Y') . '-' . str_pad((string) $txCount, 5, '0', STR_PAD_LEFT);
+            $txInNum = 'TXN-'.date('Y').'-'.str_pad((string) $txCount, 5, '0', STR_PAD_LEFT);
 
             $in = FinancialTransaction::create([
                 'transaction_number' => $txInNum,
@@ -276,7 +278,7 @@ class FinanceService
     {
         return DB::transaction(function () use ($data, $po) {
             $invCount = PurchaseInvoice::count() + 1;
-            $invNum = 'PINV-' . date('Y') . '-' . str_pad((string) $invCount, 5, '0', STR_PAD_LEFT);
+            $invNum = 'PINV-'.date('Y').'-'.str_pad((string) $invCount, 5, '0', STR_PAD_LEFT);
 
             $invoice = PurchaseInvoice::create([
                 'invoice_number' => $data['invoice_number'] ?? $invNum,
@@ -295,7 +297,9 @@ class FinanceService
                 'notes' => $data['notes'] ?? null,
             ]);
 
-            if (!empty($data['items']) && is_array($data['items'])) {
+            if (! empty($data['items']) && is_array($data['items'])) {
+                $targetLocationId = Location::resolveDefaultId($data['location_id'] ?? $po?->destination_location_id ?? null);
+
                 foreach ($data['items'] as $item) {
                     $qty = (float) ($item['quantity'] ?? 1);
                     $price = (float) ($item['unit_price'] ?? 0);
@@ -303,11 +307,11 @@ class FinanceService
                     $taxRate = isset($item['tax_rate']) && $item['tax_rate'] !== '' ? (float) $item['tax_rate'] : TaxService::getTaxRate();
                     $tax = TaxService::calculateTax($sub, $taxRate);
 
-                    $itemType = $item['item_type'] ?? (!empty($item['product_id']) ? 'product' : 'raw_material');
+                    $itemType = $item['item_type'] ?? (! empty($item['product_id']) ? 'product' : 'raw_material');
                     $rawMaterialId = $item['raw_material_id'] ?? null;
                     $productId = $item['product_id'] ?? null;
-                    $batchNumber = !empty($item['batch_number']) ? trim($item['batch_number']) : null;
-                    $expiryDate = !empty($item['expiry_date']) ? $item['expiry_date'] : null;
+                    $batchNumber = ! empty($item['batch_number']) ? trim($item['batch_number']) : null;
+                    $expiryDate = ! empty($item['expiry_date']) ? $item['expiry_date'] : null;
 
                     $rawMaterialBatchId = $item['raw_material_batch_id'] ?? null;
                     $productBatchId = $item['product_batch_id'] ?? null;
@@ -321,7 +325,7 @@ class FinanceService
                             $rawMat->standard_cost = $price;
                             $rawMat->save();
 
-                            if (!$rawMaterialBatchId) {
+                            if (! $rawMaterialBatchId) {
                                 $supplierLot = $batchNumber;
                                 if (empty($batchNumber) || RawMaterialBatch::where('batch_number', $batchNumber)->exists()) {
                                     $batchNumber = RawMaterialBatch::generateBatchNumber();
@@ -337,7 +341,7 @@ class FinanceService
                                     'batch_number' => $batchNumber,
                                     'supplier_lot' => $supplierLot ?? $batchNumber,
                                     'supplier_id' => $invoice->supplier_id,
-                                    'location_id' => 'central_wh',
+                                    'location_id' => $targetLocationId,
                                     'initial_qty' => $qty,
                                     'current_qty' => $qty,
                                     'available_qty' => $qty,
@@ -353,8 +357,8 @@ class FinanceService
                                 RawMaterialMovement::create([
                                     'raw_material_batch_id' => $createdRawBatch->id,
                                     'movement_type' => RawMaterialMovementType::Receipt,
-                                    'from_location' => 'Supplier: ' . ($invoice->supplier?->name_en ?? 'Direct Vendor Intake'),
-                                    'to_location' => 'central_wh',
+                                    'from_location' => 'Supplier: '.($invoice->supplier?->name_en ?? 'Direct Vendor Intake'),
+                                    'to_location' => $targetLocationId,
                                     'quantity' => $qty,
                                     'previous_qty' => 0,
                                     'new_qty' => $qty,
@@ -369,7 +373,7 @@ class FinanceService
                         }
                     } elseif ($itemType === 'product' && $productId) {
                         $prod = Product::find($productId);
-                        if ($prod && !$productBatchId) {
+                        if ($prod && ! $productBatchId) {
                             $supplierLot = $batchNumber;
                             if (empty($batchNumber) || ProductBatch::where('batch_number', $batchNumber)->exists()) {
                                 $batchNumber = ProductBatch::generateBatchNumber();
@@ -384,7 +388,7 @@ class FinanceService
                                 'product_id' => $prod->id,
                                 'batch_number' => $batchNumber,
                                 'supplier_lot' => $supplierLot ?? $batchNumber,
-                                'location_id' => 'central_wh',
+                                'location_id' => $targetLocationId,
                                 'initial_qty' => $intQty,
                                 'current_qty' => $intQty,
                                 'available_qty' => $intQty,
@@ -400,7 +404,7 @@ class FinanceService
                             if ($intQty > 0) {
                                 InventoryService::adjustStock(
                                     $prod,
-                                    'central_wh',
+                                    $targetLocationId,
                                     $intQty,
                                     'Purchase Receipt',
                                     "Bill {$invoice->invoice_number} | Batch: {$batchNumber}",

@@ -4,11 +4,13 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Location extends Model
 {
     public $incrementing = false;
+
     protected $keyType = 'string';
 
     protected $fillable = [
@@ -39,12 +41,12 @@ class Location extends Model
         ];
     }
 
-    public function country(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    public function country(): BelongsTo
     {
         return $this->belongsTo(Country::class);
     }
 
-    public function cityModel(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    public function cityModel(): BelongsTo
     {
         return $this->belongsTo(City::class, 'city_id');
     }
@@ -56,7 +58,7 @@ class Location extends Model
 
     public function getNameAttribute(): string
     {
-        return app()->getLocale() === 'ar' && !empty($this->name_ar) ? $this->name_ar : $this->name_en;
+        return app()->getLocale() === 'ar' && ! empty($this->name_ar) ? $this->name_ar : $this->name_en;
     }
 
     public function getCityNameAttribute(): string
@@ -64,6 +66,7 @@ class Location extends Model
         if ($this->cityModel) {
             return $this->cityModel->name;
         }
+
         return $this->city ?: '';
     }
 
@@ -72,13 +75,15 @@ class Location extends Model
         if ($this->country) {
             return $this->country->name;
         }
+
         return '';
     }
 
     public function getDisplayLocationAttribute(): string
     {
         $parts = array_filter([$this->city_name, $this->country_name]);
-        return !empty($parts) ? implode(', ', $parts) : ($this->address ?: '—');
+
+        return ! empty($parts) ? implode(', ', $parts) : ($this->address ?: '—');
     }
 
     public function getPhoneWithCodeAttribute(): string
@@ -90,7 +95,8 @@ class Location extends Model
             return $this->phone;
         }
         $code = $this->country?->phone_code ?? '+966';
-        return $code . ' ' . ltrim($this->phone, '0');
+
+        return $code.' '.ltrim($this->phone, '0');
     }
 
     /**
@@ -156,6 +162,7 @@ class Location extends Model
         ];
 
         $lang = app()->getLocale();
+
         return $types[$this->type][$lang] ?? ucfirst($this->type);
     }
 
@@ -181,5 +188,56 @@ class Location extends Model
     public function scopeByType(Builder $query, string $type): Builder
     {
         return $query->where('type', $type);
+    }
+
+    /**
+     * Resolve a guaranteed-existing location ID to satisfy FK constraints even if
+     * 'central_wh' was renamed, deactivated, or never seeded in a deployment.
+     */
+    public static function resolveDefaultId(?string $preferredId = null): string
+    {
+        $preferred = is_string($preferredId) ? trim($preferredId) : '';
+        if ($preferred !== '' && self::query()->where('id', $preferred)->exists()) {
+            return $preferred;
+        }
+
+        if (self::query()->where('id', 'central_wh')->exists()) {
+            return 'central_wh';
+        }
+
+        $activeWarehouse = self::query()
+            ->where('is_active', true)
+            ->where('type', 'warehouse')
+            ->value('id');
+        if (is_string($activeWarehouse) && $activeWarehouse !== '') {
+            return $activeWarehouse;
+        }
+
+        $anyActive = self::query()->where('is_active', true)->value('id');
+        if (is_string($anyActive) && $anyActive !== '') {
+            return $anyActive;
+        }
+
+        $anyExisting = self::query()->value('id');
+        if (is_string($anyExisting) && $anyExisting !== '') {
+            return $anyExisting;
+        }
+
+        $code = self::query()->where('code', 'LOC-CWH')->exists()
+            ? 'LOC-CWH-'.strtoupper(substr(uniqid('', true), -4))
+            : 'LOC-CWH';
+
+        $created = self::query()->firstOrCreate(
+            ['id' => 'central_wh'],
+            [
+                'name_en' => 'Central Quarantine Warehouse',
+                'name_ar' => 'المستودع المركزي الرئيسي',
+                'code' => $code,
+                'type' => 'warehouse',
+                'is_active' => true,
+            ]
+        );
+
+        return (string) $created->id;
     }
 }

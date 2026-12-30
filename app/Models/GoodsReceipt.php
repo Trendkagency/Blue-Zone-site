@@ -101,9 +101,7 @@ class GoodsReceipt extends Model
             if (empty($grn->grn_number)) {
                 $grn->grn_number = self::generateGrnNumber();
             }
-            if (empty($grn->location_id)) {
-                $grn->location_id = 'central_wh';
-            }
+            $grn->location_id = Location::resolveDefaultId($grn->location_id ?: null);
             if (empty($grn->status)) {
                 $grn->status = GoodsReceiptStatus::Received;
             }

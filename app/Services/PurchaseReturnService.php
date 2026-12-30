@@ -2,12 +2,9 @@
 
 namespace App\Services;
 
-use App\Enums\PurchaseOrderStatus;
 use App\Enums\PurchaseReturnStatus;
 use App\Enums\RawMaterialBatchStatus;
 use App\Enums\RawMaterialMovementType;
-use App\Models\GoodsReceipt;
-use App\Models\InventoryItem;
 use App\Models\Location;
 use App\Models\Product;
 use App\Models\ProductBatch;
@@ -38,7 +35,7 @@ class PurchaseReturnService
     public static function getInstance(): self
     {
         if (self::$instance === null) {
-            self::$instance = new self();
+            self::$instance = new self;
         }
 
         return self::$instance;
@@ -61,7 +58,7 @@ class PurchaseReturnService
             'goodsReceipts',
         ]);
 
-        $destLocationId = (string) ($po->destination_location_id ?: 'central_wh');
+        $destLocationId = Location::resolveDefaultId($po->destination_location_id ?: null);
         $destLocationName = $po->destinationLocation?->name
             ?? Location::find($destLocationId)?->name
             ?? $destLocationId;
@@ -302,7 +299,7 @@ class PurchaseReturnService
                 'details' => [
                     'po_item_id' => $poItem->id,
                     'item_type' => $poItem->item_type,
-                    'item_key' => $poItem->item_type . ':' . ($isProduct ? $poItem->product_id : $poItem->raw_material_id),
+                    'item_key' => $poItem->item_type.':'.($isProduct ? $poItem->product_id : $poItem->raw_material_id),
                     'specs' => $specs,
                     'po_context' => [
                         'po_number' => $po->po_number,
@@ -594,7 +591,7 @@ class PurchaseReturnService
 
             $debitNoteNumber = PurchaseReturn::generateDebitNoteNumber();
             $po = $locked->purchaseOrder;
-            $locationId = (string) ($locked->location_id ?: $po?->destination_location_id ?: 'central_wh');
+            $locationId = Location::resolveDefaultId($locked->location_id ?: $po?->destination_location_id ?: null);
             $grnIds = $po ? $po->goodsReceipts->pluck('id')->all() : [];
             $returnableMap = $po
                 ? collect($this->getReturnableItemsForPo($po, $locked->id))->keyBy(fn ($r) => $r['po_item']->id)
@@ -924,8 +921,8 @@ class PurchaseReturnService
         RawMaterialMovement::create([
             'raw_material_batch_id' => $batch->id,
             'movement_type' => RawMaterialMovementType::ReturnToVendor,
-            'from_location' => $batch->location_id . ($batch->storage_bin ? " ({$batch->storage_bin})" : ''),
-            'to_location' => 'Supplier: ' . ($return->supplier?->name_en ?? 'Vendor'),
+            'from_location' => $batch->location_id.($batch->storage_bin ? " ({$batch->storage_bin})" : ''),
+            'to_location' => 'Supplier: '.($return->supplier?->name_en ?? 'Vendor'),
             'quantity' => $returnQty,
             'previous_qty' => $prevQty,
             'new_qty' => $batch->current_qty,

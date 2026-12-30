@@ -48,7 +48,7 @@ class RawMaterialManager
             $unitCost = ($item->purchaseOrderItem?->landed_unit_cost && $item->purchaseOrderItem->landed_unit_cost > 0)
                 ? (float) $item->purchaseOrderItem->landed_unit_cost
                 : (float) ($item->purchaseOrderItem?->unit_price ?? 0);
-            $locId = $locationId ?? $grn?->location_id ?? Location::first()?->id ?? 'central_wh';
+            $locId = Location::resolveDefaultId($locationId ?? $grn?->location_id);
 
             $batch = new RawMaterialBatch([
                 'raw_material_id' => $rawMaterial->id,
