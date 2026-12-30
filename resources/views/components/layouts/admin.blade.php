@@ -939,13 +939,20 @@
                         $headerEmployee = $authUser ? ($authUser->relationLoaded('employee') ? $authUser->employee : $authUser->employee) : null;
                         $headerTodayAtt = $headerEmployee
                             ? \Illuminate\Support\Facades\Cache::remember(
-                                'bz_hdr_att_' . $headerEmployee->id . '_' . now()->toDateString(),
+                                'bz_hdr_att_v2_' . $headerEmployee->id . '_' . now()->toDateString(),
                                 60,
-                                fn () => \App\Models\AttendanceRecord::where('employee_id', $headerEmployee->id)->where('attendance_date', now()->toDateString())->first()
+                                function () use ($headerEmployee) {
+                                    $rec = \App\Models\AttendanceRecord::where('employee_id', $headerEmployee->id)
+                                        ->where('attendance_date', now()->toDateString())
+                                        ->first(['check_in', 'check_out']);
+                                    return $rec ? ['check_in' => $rec->check_in, 'check_out' => $rec->check_out] : null;
+                                }
                             )
                             : null;
-                        $headerCheckedIn = !empty($headerTodayAtt?->check_in);
-                        $headerCheckedOut = !empty($headerTodayAtt?->check_out);
+                        $headerCheckInTime = is_array($headerTodayAtt) ? ($headerTodayAtt['check_in'] ?? null) : ($headerTodayAtt->check_in ?? null);
+                        $headerCheckOutTime = is_array($headerTodayAtt) ? ($headerTodayAtt['check_out'] ?? null) : ($headerTodayAtt->check_out ?? null);
+                        $headerCheckedIn = !empty($headerCheckInTime);
+                        $headerCheckedOut = !empty($headerCheckOutTime);
                     @endphp
 
                     <!-- Employee Quick Punch / Self-Service Widget Button -->
@@ -954,7 +961,7 @@
                         <i class="fa-solid {{ $headerCheckedIn && !$headerCheckedOut ? 'fa-user-check' : ($headerCheckedOut ? 'fa-clock-rotate-left' : 'fa-fingerprint') }} text-xs"></i>
                         <span class="hidden xl:inline">
                             @if($headerCheckedIn && !$headerCheckedOut)
-                                {{ app()->getLocale() === 'ar' ? 'حاضر (' . substr($headerTodayAtt->check_in, 0, 5) . ')' : 'Clocked In (' . substr($headerTodayAtt->check_in, 0, 5) . ')' }}
+                                {{ app()->getLocale() === 'ar' ? 'حاضر (' . substr((string) $headerCheckInTime, 0, 5) . ')' : 'Clocked In (' . substr((string) $headerCheckInTime, 0, 5) . ')' }}
                             @elseif($headerCheckedOut)
                                 {{ app()->getLocale() === 'ar' ? 'انصرف' : 'Checked Out' }}
                             @else
@@ -967,16 +974,25 @@
                     @php
                         $bzHeaderNotifData = $authUser
                             ? \Illuminate\Support\Facades\Cache::remember(
-                                'bz_hdr_notifs_' . $authUser->id,
+                                'bz_hdr_notifs_v2_' . $authUser->id . '_' . app()->getLocale(),
                                 30,
-                                fn () => [
-                                    'items' => $authUser->notifications()->latest()->limit(8)->get(),
-                                    'unread' => $authUser->unreadNotifications()->count(),
-                                ]
+                                function () use ($authUser) {
+                                    return [
+                                        'items' => $authUser->notifications()->latest()->limit(8)->get()->map(function ($n) {
+                                            return [
+                                                'id' => (string) $n->id,
+                                                'read_at' => $n->read_at ? $n->read_at->toIso8601String() : null,
+                                                'data' => is_array($n->data) ? $n->data : [],
+                                                'created_at_human' => $n->created_at ? $n->created_at->diffForHumans() : '',
+                                            ];
+                                        })->all(),
+                                        'unread' => (int) $authUser->unreadNotifications()->count(),
+                                    ];
+                                }
                             )
-                            : ['items' => collect(), 'unread' => 0];
-                        $adminNotifications = $bzHeaderNotifData['items'];
-                        $adminUnreadCount = $bzHeaderNotifData['unread'];
+                            : ['items' => [], 'unread' => 0];
+                        $adminNotifications = is_array($bzHeaderNotifData['items'] ?? null) ? $bzHeaderNotifData['items'] : [];
+                        $adminUnreadCount = (int) ($bzHeaderNotifData['unread'] ?? 0);
                     @endphp
                     <div class="admin-notification-wrapper" id="adminNotificationWrapper">
                         <button type="button" id="adminNotificationBtn" class="admin-notification-btn"
@@ -1024,8 +1040,19 @@
                             <div class="notification-dropdown-body" id="adminNotificationList">
                                 @forelse($adminNotifications as $notif)
                                     @php
-                                        $isUnread = is_null($notif->read_at);
-                                        $nData = $notif->data ?? [];
+                                        if (!is_array($notif) && !is_object($notif)) {
+                                            continue;
+                                        }
+                                        $notifId = is_array($notif) ? (string) ($notif['id'] ?? '') : (string) ($notif->id ?? '');
+                                        $notifReadAt = is_array($notif) ? ($notif['read_at'] ?? null) : ($notif->read_at ?? null);
+                                        $isUnread = is_null($notifReadAt);
+                                        $nData = is_array($notif) ? ($notif['data'] ?? []) : ($notif->data ?? []);
+                                        if (!is_array($nData)) {
+                                            $nData = [];
+                                        }
+                                        $nCreatedHuman = is_array($notif)
+                                            ? ($notif['created_at_human'] ?? '')
+                                            : ($notif->created_at ? $notif->created_at->diffForHumans() : '');
                                         $nTitle = $nData['title'] ?? 'Notification';
                                         $isStockAlert = str_contains(strtolower($nTitle), 'stock') || str_contains(strtolower($nTitle), 'critical');
                                         $isOrderAlert = str_contains(strtolower($nTitle), 'order') || str_contains(strtolower($nTitle), 'invoice') || str_contains(strtolower($nTitle), 'quotation');
@@ -1043,10 +1070,10 @@
                                         $nUrl = $rawUrl;
                                     @endphp
                                     <a href="{{ $nUrl ?? 'javascript:void(0)' }}"
-                                        onclick="handleNotificationClick('{{ $notif->id }}', '{{ $nUrl }}', event)"
+                                        onclick="handleNotificationClick('{{ $notifId }}', '{{ $nUrl }}', event)"
                                         class="notification-item-row {{ $isUnread ? 'is-unread' : '' }} hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors"
                                         style="border-bottom: 1px solid var(--color-border-subtle, #F1F5F9); display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.875rem 1.25rem; text-decoration: none;"
-                                        data-notif-id="{{ $notif->id }}">
+                                        data-notif-id="{{ $notifId }}">
                                         <div
                                             class="w-8 h-8 rounded-lg {{ $iconWrapBg }} flex items-center justify-center flex-shrink-0 mt-0.5 shadow-xs">
                                             <i class="{{ $nIcon }} text-sm"></i>
@@ -1062,7 +1089,7 @@
                                             <div
                                                 class="text-[10px] text-slate-400 dark:text-slate-500 mt-1 flex items-center gap-1">
                                                 <i class="fa-regular fa-clock text-[9px]"></i>
-                                                <span>{{ $notif->created_at ? $notif->created_at->diffForHumans() : '' }}</span>
+                                                <span>{{ $nCreatedHuman }}</span>
                                             </div>
                                         </div>
                                         @if($isUnread)
