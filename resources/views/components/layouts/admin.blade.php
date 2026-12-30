@@ -2598,104 +2598,11 @@
 
     <!-- ===================================================================
          Shared UI Primitives (QA 2026-12-21)
-         1. bzConfirmModal  : one styled confirmation dialog for every action
-                              that used to call the native confirm()
+         1. Confirmation dialogs are handled centrally by public/js/confirm.js
          2. bzLiveSearch    : debounced, server-backed real-time search
          3. bz-stack-table  : label-driven responsive/accordion tables
          =================================================================== -->
-    <div id="bzConfirmModal" class="modal-backdrop"
-        onclick="if(event.target === this) closeModal('bzConfirmModal')">
-        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="bzConfirmTitle">
-            <div class="modal-header">
-                <h4 class="modal-title" style="display: flex; align-items: center; gap: 0.625rem; margin: 0;">
-                    <i id="bzConfirmIcon" class="fa-solid fa-circle-question text-primary"></i>
-                    <span id="bzConfirmTitle">{{ __('app.actions.confirm') }}</span>
-                </h4>
-                <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('bzConfirmModal')"
-                    aria-label="{{ __('app.actions.cancel') }}">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <div class="modal-body">
-                <p id="bzConfirmMessage"
-                    style="color: var(--color-text-secondary); margin: 0; line-height: 1.6;"></p>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" onclick="closeModal('bzConfirmModal')">
-                    {{ __('app.actions.cancel') }}
-                </button>
-                <button type="button" id="bzConfirmSubmit" class="btn btn-primary font-bold"
-                    onclick="bzConfirmProceed()">
-                    <span id="bzConfirmSubmitText">{{ __('app.actions.confirm') }}</span>
-                </button>
-            </div>
-        </div>
-    </div>
-
     <script>
-        /* ---------- 1. Shared confirmation dialog ---------- */
-        (function () {
-            var pendingCallback = null;
-
-            window.bzConfirm = function (options) {
-                var opts = options || {};
-                var modal = document.getElementById('bzConfirmModal');
-                if (!modal) {
-                    if (typeof opts.onConfirm === 'function') opts.onConfirm();
-                    return;
-                }
-                var isAr = document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl';
-                var title = document.getElementById('bzConfirmTitle');
-                var message = document.getElementById('bzConfirmMessage');
-                var submit = document.getElementById('bzConfirmSubmit');
-                var submitText = document.getElementById('bzConfirmSubmitText');
-                var icon = document.getElementById('bzConfirmIcon');
-
-                title.textContent = opts.title || (isAr ? 'تأكيد الإجراء' : 'Confirm Action');
-                message.textContent = opts.message || '';
-                submitText.textContent = opts.confirmText || (isAr ? 'تأكيد ومتابعة' : 'Confirm & Continue');
-
-                var danger = opts.type === 'danger';
-                submit.className = 'btn ' + (danger ? 'btn-danger' : 'btn-primary') + ' font-bold';
-                icon.className = 'fa-solid ' + (danger ? 'fa-triangle-exclamation text-danger' : 'fa-circle-question text-primary');
-
-                pendingCallback = typeof opts.onConfirm === 'function' ? opts.onConfirm : null;
-                openModal('bzConfirmModal');
-            };
-
-            window.bzConfirmProceed = function () {
-                var callback = pendingCallback;
-                pendingCallback = null;
-                closeModal('bzConfirmModal');
-                if (typeof callback === 'function') callback();
-            };
-
-            /* Any form carrying data-confirm="message" goes through the dialog. */
-            document.addEventListener('submit', function (event) {
-                var form = event.target;
-                if (!form || form.tagName !== 'FORM' || !form.hasAttribute('data-confirm')) return;
-                if (form.dataset.bzConfirmed === '1') {
-                    delete form.dataset.bzConfirmed;
-                    return;
-                }
-                event.preventDefault();
-                bzConfirm({
-                    title: form.dataset.confirmTitle || '',
-                    message: form.getAttribute('data-confirm') || '',
-                    confirmText: form.dataset.confirmButton || '',
-                    type: form.dataset.confirmType || 'danger',
-                    onConfirm: function () {
-                        form.dataset.bzConfirmed = '1';
-                        if (typeof form.requestSubmit === 'function') {
-                            form.requestSubmit();
-                        } else {
-                            form.submit();
-                        }
-                    }
-                });
-            }, true);
-        })();
-
         /* ---------- 2. Real-time (debounced) search ---------- */
         (function () {
             var DEBOUNCE_MS = 350;

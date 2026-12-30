@@ -801,58 +801,73 @@ class PurchaseReturnService
     }
 
     /**
-     * Deduct returned quantity from linked ProductBatch (or latest GRN batch for the PO).
+     * Deduct returned quantity from linked ProductBatch (or across GRN batches for the PO when Auto).
      *
      * @param  array<int, int>  $grnIds
      */
     protected function deductProductBatch(PurchaseReturnItem $item, array $grnIds, int $qtyInt): void
     {
-        $batch = null;
         if ($item->product_batch_id) {
-            $batch = ProductBatch::where('id', $item->product_batch_id)->lockForUpdate()->first();
+            $batches = ProductBatch::where('id', $item->product_batch_id)->lockForUpdate()->get();
         } elseif (! empty($grnIds)) {
-            $batch = ProductBatch::whereIn('goods_receipt_id', $grnIds)
+            $batches = ProductBatch::whereIn('goods_receipt_id', $grnIds)
                 ->where('product_id', $item->product_id)
                 ->where('current_qty', '>', 0)
                 ->orderBy('expiry_date', 'asc')
                 ->lockForUpdate()
-                ->first();
-        }
-
-        if (! $batch) {
+                ->get();
+        } else {
             return;
         }
 
-        $deduct = min($qtyInt, max(0, (int) $batch->current_qty));
-        if ((int) $batch->current_qty < $qtyInt) {
+        if ($batches->isEmpty()) {
+            return;
+        }
+
+        $totalAvailable = (int) $batches->sum('current_qty');
+        if ($totalAvailable < $qtyInt) {
+            $firstBatchNo = $batches->first()?->batch_number ?? 'AUTO';
             throw new DomainException(app()->getLocale() === 'ar'
-                ? "رصيد تشغيلة المنتج [{$batch->batch_number}] ({$batch->current_qty}) لم يعد كافياً لاعتماد إرجاع ({$qtyInt})."
-                : "Insufficient product batch stock on [{$batch->batch_number}]. Available: {$batch->current_qty}, Requested Return: {$qtyInt}.");
-        }
-        if ($deduct <= 0) {
-            return;
+                ? "رصيد تشغيلة المنتج [{$firstBatchNo}] ({$totalAvailable}) لم يعد كافياً لاعتماد إرجاع ({$qtyInt})."
+                : "Insufficient product batch stock on [{$firstBatchNo}]. Available: {$totalAvailable}, Requested Return: {$qtyInt}.");
         }
 
-        $remaining = $deduct;
-        $quarantineTake = min($remaining, max(0, (int) $batch->quarantine_qty));
-        $batch->quarantine_qty = max(0, (int) $batch->quarantine_qty - $quarantineTake);
-        $remaining -= $quarantineTake;
+        $remainingToDeduct = $qtyInt;
 
-        if ($remaining > 0) {
-            $availTake = min($remaining, max(0, (int) $batch->available_qty));
-            $batch->available_qty = max(0, (int) $batch->available_qty - $availTake);
-        }
+        foreach ($batches as $batch) {
+            if ($remainingToDeduct <= 0) {
+                break;
+            }
 
-        $batch->current_qty = max(0, (int) $batch->current_qty - $deduct);
-        if ($batch->current_qty === 0) {
-            $batch->status = 'depleted';
+            $deduct = min($remainingToDeduct, max(0, (int) $batch->current_qty));
+            if ($deduct <= 0) {
+                continue;
+            }
+
+            $remaining = $deduct;
+            $quarantineTake = min($remaining, max(0, (int) $batch->quarantine_qty));
+            $batch->quarantine_qty = max(0, (int) $batch->quarantine_qty - $quarantineTake);
+            $remaining -= $quarantineTake;
+
+            if ($remaining > 0) {
+                $availTake = min($remaining, max(0, (int) $batch->available_qty));
+                $batch->available_qty = max(0, (int) $batch->available_qty - $availTake);
+            }
+
+            $batch->current_qty = max(0, (int) $batch->current_qty - $deduct);
+            if ($batch->current_qty === 0) {
+                $batch->status = 'depleted';
+            }
+            $batch->save();
+
+            $remainingToDeduct -= $deduct;
         }
-        $batch->save();
     }
 
     /**
      * Deduct returned quantity from RawMaterialBatch (quarantine/rejected first, then available),
-     * enforce mathematical invariant, and log immutable RawMaterialMovement.
+     * supporting multi-batch deduction when Batch is Auto, enforce mathematical invariant,
+     * and log immutable RawMaterialMovement per deducted batch.
      */
     protected function deductRawMaterialBatch(
         PurchaseReturn $return,
@@ -862,75 +877,93 @@ class PurchaseReturnService
         float $returnQty,
         string $debitNoteNumber
     ): void {
-        $batch = null;
         if ($item->raw_material_batch_id) {
-            $batch = RawMaterialBatch::where('id', $item->raw_material_batch_id)->lockForUpdate()->first();
+            $batches = RawMaterialBatch::where('id', $item->raw_material_batch_id)->lockForUpdate()->get();
         } elseif ($po) {
-            $batch = RawMaterialBatch::where('purchase_order_id', $po->id)
+            $batches = RawMaterialBatch::where('purchase_order_id', $po->id)
                 ->where('raw_material_id', $item->raw_material_id)
                 ->where('current_qty', '>', 0)
                 ->orderByRaw("CASE WHEN status = 'rejected' THEN 0 WHEN status = 'quarantine' THEN 1 ELSE 2 END")
                 ->orderBy('expiry_date', 'asc')
                 ->lockForUpdate()
-                ->first();
-        }
-
-        if (! $batch) {
+                ->get();
+        } else {
             return;
         }
 
-        $prevQty = (float) $batch->current_qty;
-        if ($prevQty + 0.0001 < $returnQty) {
-            throw new DomainException("Insufficient raw material batch stock on [{$batch->batch_number}]. Available: {$prevQty}, Requested Return: {$returnQty}.");
+        if ($batches->isEmpty()) {
+            return;
         }
 
-        $remaining = $returnQty;
-
-        // Deduct from quarantine_qty first (covers QC-rejected & quarantine batches)
-        $quarantineTake = min($remaining, (float) $batch->quarantine_qty);
-        if ($quarantineTake > 0) {
-            $batch->quarantine_qty = round(max(0.0, (float) $batch->quarantine_qty - $quarantineTake), 4);
-            $remaining = round(max(0.0, $remaining - $quarantineTake), 4);
+        $totalAvailable = round((float) $batches->sum('current_qty'), 4);
+        if ($totalAvailable + 0.0001 < $returnQty) {
+            $firstBatchNo = $batches->first()?->batch_number ?? 'AUTO';
+            throw new DomainException("Insufficient raw material batch stock on [{$firstBatchNo}]. Available: {$totalAvailable}, Requested Return: {$returnQty}.");
         }
 
-        // Then deduct from available_qty
-        if ($remaining > 0) {
-            $availTake = min($remaining, (float) $batch->available_qty);
-            $batch->available_qty = round(max(0.0, (float) $batch->available_qty - $availTake), 4);
-            $remaining = round(max(0.0, $remaining - $availTake), 4);
+        $remainingToDeduct = $returnQty;
+
+        foreach ($batches as $batch) {
+            if ($remainingToDeduct <= 0.0001) {
+                break;
+            }
+
+            $prevQty = (float) $batch->current_qty;
+            $take = round(min($remainingToDeduct, max(0.0, $prevQty)), 4);
+            if ($take <= 0.0001) {
+                continue;
+            }
+
+            $remaining = $take;
+
+            // Deduct from quarantine_qty first (covers QC-rejected & quarantine batches)
+            $quarantineTake = min($remaining, (float) $batch->quarantine_qty);
+            if ($quarantineTake > 0) {
+                $batch->quarantine_qty = round(max(0.0, (float) $batch->quarantine_qty - $quarantineTake), 4);
+                $remaining = round(max(0.0, $remaining - $quarantineTake), 4);
+            }
+
+            // Then deduct from available_qty
+            if ($remaining > 0) {
+                $availTake = min($remaining, (float) $batch->available_qty);
+                $batch->available_qty = round(max(0.0, (float) $batch->available_qty - $availTake), 4);
+                $remaining = round(max(0.0, $remaining - $availTake), 4);
+            }
+
+            // Finally, if still remaining (rare reserved case), deduct from reserved_qty
+            if ($remaining > 0) {
+                $batch->reserved_qty = round(max(0.0, (float) $batch->reserved_qty - $remaining), 4);
+            }
+
+            $batch->current_qty = round(max(0.0, $prevQty - $take), 4);
+
+            if ($batch->current_qty <= 0.0001) {
+                $batch->current_qty = 0.0000;
+                $batch->available_qty = 0.0000;
+                $batch->quarantine_qty = 0.0000;
+                $batch->reserved_qty = 0.0000;
+                $batch->status = RawMaterialBatchStatus::Exhausted;
+            }
+
+            $batch->save();
+            $batch->assertInvariant();
+
+            RawMaterialMovement::create([
+                'raw_material_batch_id' => $batch->id,
+                'movement_type' => RawMaterialMovementType::ReturnToVendor,
+                'from_location' => $batch->location_id.($batch->storage_bin ? " ({$batch->storage_bin})" : ''),
+                'to_location' => 'Supplier: '.($return->supplier?->name_en ?? 'Vendor'),
+                'quantity' => $take,
+                'previous_qty' => $prevQty,
+                'new_qty' => $batch->current_qty,
+                'user_id' => $approver->id,
+                'reference_type' => 'RTV',
+                'reference_id' => $return->return_number,
+                'note' => "Approved PO Return ({$return->return_number} / {$debitNoteNumber}) for PO {$po?->po_number}. Reason: {$return->reason}",
+                'ip_address' => request()?->ip(),
+            ]);
+
+            $remainingToDeduct = round(max(0.0, $remainingToDeduct - $take), 4);
         }
-
-        // Finally, if still remaining (rare reserved case), deduct from reserved_qty
-        if ($remaining > 0) {
-            $batch->reserved_qty = round(max(0.0, (float) $batch->reserved_qty - $remaining), 4);
-        }
-
-        $batch->current_qty = round(max(0.0, $prevQty - $returnQty), 4);
-
-        if ($batch->current_qty <= 0.0001) {
-            $batch->current_qty = 0.0000;
-            $batch->available_qty = 0.0000;
-            $batch->quarantine_qty = 0.0000;
-            $batch->reserved_qty = 0.0000;
-            $batch->status = RawMaterialBatchStatus::Exhausted;
-        }
-
-        $batch->save();
-        $batch->assertInvariant();
-
-        RawMaterialMovement::create([
-            'raw_material_batch_id' => $batch->id,
-            'movement_type' => RawMaterialMovementType::ReturnToVendor,
-            'from_location' => $batch->location_id.($batch->storage_bin ? " ({$batch->storage_bin})" : ''),
-            'to_location' => 'Supplier: '.($return->supplier?->name_en ?? 'Vendor'),
-            'quantity' => $returnQty,
-            'previous_qty' => $prevQty,
-            'new_qty' => $batch->current_qty,
-            'user_id' => $approver->id,
-            'reference_type' => 'RTV',
-            'reference_id' => $return->return_number,
-            'note' => "Approved PO Return ({$return->return_number} / {$debitNoteNumber}) for PO {$po?->po_number}. Reason: {$return->reason}",
-            'ip_address' => request()?->ip(),
-        ]);
     }
 }

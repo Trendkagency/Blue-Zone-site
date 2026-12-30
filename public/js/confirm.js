@@ -10,6 +10,9 @@
 (function () {
   'use strict';
 
+  if (window.__bzConfirmInitialized) return;
+  window.__bzConfirmInitialized = true;
+
   var dialog = null;
   var resolver = null;
 
@@ -73,22 +76,34 @@
   }
 
   /**
-   * @param {string} message
-   * @param {{title?: string, confirmText?: string, cancelText?: string}} [options]
+   * Supports both:
+   *   bzConfirm('Delete?', { title, confirmText, cancelText })
+   *   bzConfirm({ title, message, confirmText, cancelText, onConfirm, onCancel })
+   *
+   * @param {string|object} messageOrOpts
+   * @param {{title?: string, confirmText?: string, cancelText?: string, onConfirm?: Function, onCancel?: Function}} [options]
    * @returns {Promise<boolean>}
    */
-  function bzConfirm(message, options) {
-    options = options || {};
+  function bzConfirm(messageOrOpts, options) {
+    var message = '';
+    var opts = options || {};
+    if (messageOrOpts && typeof messageOrOpts === 'object') {
+      opts = messageOrOpts;
+      message = opts.message || '';
+    } else {
+      message = messageOrOpts || '';
+    }
+
     var ar = isArabic();
     build();
 
     dialog.querySelector('[data-bz-confirm-title]').textContent =
-      options.title || (ar ? 'تأكيد الإجراء' : 'Confirm Action');
-    dialog.querySelector('[data-bz-confirm-message]').textContent = message || '';
+      opts.title || (ar ? 'تأكيد الإجراء' : 'Confirm Action');
+    dialog.querySelector('[data-bz-confirm-message]').textContent = message;
     var ok = dialog.querySelector('[data-bz-confirm-ok]');
     var cancel = dialog.querySelector('[data-bz-confirm-cancel]');
-    ok.textContent = options.confirmText || (ar ? 'تأكيد' : 'Confirm');
-    cancel.textContent = options.cancelText || (ar ? 'إلغاء' : 'Cancel');
+    ok.textContent = opts.confirmText || (ar ? 'تأكيد' : 'Confirm');
+    cancel.textContent = opts.cancelText || (ar ? 'إلغاء' : 'Cancel');
 
     dialog.classList.add('is-active');
     dialog.setAttribute('aria-hidden', 'false');
@@ -96,7 +111,14 @@
     cancel.focus();
 
     return new Promise(function (resolve) {
-      resolver = resolve;
+      resolver = function (answer) {
+        if (answer && typeof opts.onConfirm === 'function') {
+          opts.onConfirm();
+        } else if (!answer && typeof opts.onCancel === 'function') {
+          opts.onCancel();
+        }
+        resolve(answer);
+      };
     });
   }
 
@@ -107,14 +129,16 @@
     var form = event.target;
     if (!form || form.tagName !== 'FORM' || !form.hasAttribute('data-confirm')) return;
     if (form.dataset.bzConfirmed === '1') {
-      delete form.dataset.bzConfirmed;
+      Promise.resolve().then(function () {
+        delete form.dataset.bzConfirmed;
+      });
       return;
     }
     event.preventDefault();
     event.stopImmediatePropagation();
     bzConfirm(form.getAttribute('data-confirm'), {
       title: form.getAttribute('data-confirm-title') || undefined,
-      confirmText: form.getAttribute('data-confirm-label') || undefined,
+      confirmText: form.getAttribute('data-confirm-label') || form.getAttribute('data-confirm-button') || undefined,
     }).then(function (ok) {
       if (!ok) return;
       form.dataset.bzConfirmed = '1';
@@ -128,14 +152,16 @@
     var el = event.target.closest('[data-confirm]');
     if (!el || el.tagName === 'FORM') return;
     if (el.dataset.bzConfirmed === '1') {
-      delete el.dataset.bzConfirmed;
+      Promise.resolve().then(function () {
+        delete el.dataset.bzConfirmed;
+      });
       return;
     }
     event.preventDefault();
     event.stopImmediatePropagation();
     bzConfirm(el.getAttribute('data-confirm'), {
       title: el.getAttribute('data-confirm-title') || undefined,
-      confirmText: el.getAttribute('data-confirm-label') || undefined,
+      confirmText: el.getAttribute('data-confirm-label') || el.getAttribute('data-confirm-button') || undefined,
     }).then(function (ok) {
       if (!ok) return;
       el.dataset.bzConfirmed = '1';

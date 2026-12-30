@@ -388,9 +388,12 @@
     }
 
     // 5. Automatic Form Submit Button Spinner & Full Page Spinner
+    // Bubble phase so capture-phase validators / data-confirm dialogs can cancel first.
     document.addEventListener('submit', function(e) {
+        if (e.defaultPrevented) return;
         const form = e.target;
         if (!form || form.getAttribute('data-no-loading') === 'true' || form.getAttribute('data-no-spinner') === 'true') return;
+        if (form.hasAttribute('data-confirm') && form.dataset.bzConfirmed !== '1') return;
         if (form.target && form.target !== '_self') return;
 
         showSpinner();
@@ -414,7 +417,7 @@
                 }
             }, 8000);
         }
-    }, true);
+    }, false);
 
     // 6. Navigation progress and Spinner on Section / Link clicks
     document.addEventListener('click', function(e) {
