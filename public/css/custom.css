@@ -2787,17 +2787,16 @@ html.dark .bz-live-search .bz-live-search-spinner,
    public/css/custom.css so the fix ships without a Vite rebuild.
    ========================================================================== */
 
-/* ---- 1. Header: themed in both modes, never overflows ------------------- */
+/* ---- 1. Header: themed in both modes, zero overlap across all widths ---- */
 .admin-header {
   gap: 0.75rem;
+  padding-inline: clamp(0.75rem, 2vw, 1.75rem);
   background-color: var(--color-bg-surface, #FFFFFF);
   border-bottom: 1px solid var(--color-border, #E2E8F0);
-  /* was backdrop-filter: blur(12px). The bar is opaque, so the filter bought
-     nothing and left a stale dark paint on the sticky bar after a theme
-     switch (QA item 28: "with light mode the navbar still same colour"). */
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  contain: layout style;
+  transition: background-color 140ms ease-out, border-color 140ms ease-out;
 }
 
 .dark .admin-header {
@@ -2806,13 +2805,45 @@ html.dark .bz-live-search .bz-live-search-spinner,
 }
 
 .header-left {
-  flex: 0 0 auto;
+  flex: 1 1 auto;
   min-width: 0;
+  overflow: hidden;
   gap: 0.625rem;
 }
 
-.header-right {
+.breadcrumbs {
   flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.breadcrumbs .breadcrumb-link,
+.breadcrumbs .breadcrumb-current {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.breadcrumbs .breadcrumb-link {
+  max-width: 11rem;
+  flex: 0 1 auto;
+}
+
+.breadcrumbs .breadcrumb-current {
+  flex: 1 1 auto;
+}
+
+.breadcrumbs .breadcrumb-separator {
+  flex: 0 0 auto;
+}
+
+.header-right {
+  flex: 0 0 auto;
+  flex-shrink: 0;
   min-width: 0;
   justify-content: flex-end;
   gap: 0.5rem;
@@ -2861,8 +2892,16 @@ html.dark .bz-live-search .bz-live-search-spinner,
   white-space: nowrap;
 }
 
-@media (max-width: 1023.98px) {
-  /* Role line is the first thing to go on tablet / phone */
+@media (max-width: 1279.98px) {
+  /* Progressive compacting for split-screen / compact desktop (1024px–1279px) */
+  .header-right {
+    gap: 0.375rem;
+  }
+
+  .breadcrumbs .breadcrumb-link {
+    max-width: 7.5rem;
+  }
+
   .admin-profile-meta > span:last-child {
     display: none;
   }
@@ -2930,12 +2969,17 @@ html.dark .bz-live-search .bz-live-search-spinner,
 }
 
 /* ---- 2. Sidebar: off-canvas drawer below 1024, rail above -------------- */
+.admin-sidebar {
+  contain: layout style;
+}
+
 @media (max-width: 1023.98px) {
   .admin-sidebar {
     width: min(280px, 86vw);
     max-width: 86vw;
     visibility: hidden;
-    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.25s;
+    will-change: transform;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 220ms;
   }
 
   .admin-sidebar.is-open {
@@ -2945,6 +2989,45 @@ html.dark .bz-live-search .bz-live-search-spinner,
   .sidebar-menu {
     -webkit-overflow-scrolling: touch;
   }
+}
+
+/* ---- 2b. Dark Mode Tabs & Performance Containment ---------------------- */
+html.dark .product-tabs-nav,
+html.dark .admin-tabs-nav {
+  border-bottom-color: rgba(148, 163, 184, 0.16) !important;
+}
+
+html.dark .product-tabs-nav .tab-btn,
+html.dark .admin-tabs-nav .tab-btn {
+  background-color: #062B49 !important;
+  color: #CBD5E1 !important;
+  border-color: #1A4E7A !important;
+}
+
+html.dark .product-tabs-nav .tab-btn:hover,
+html.dark .admin-tabs-nav .tab-btn:hover {
+  background-color: #0B3A61 !important;
+  color: #38BDF8 !important;
+  border-color: #38BDF8 !important;
+}
+
+html.dark .product-tabs-nav .tab-btn.active,
+html.dark .admin-tabs-nav .tab-btn.active {
+  background: linear-gradient(135deg, #0A4F78 0%, #2A8FC2 100%) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 12px rgba(10, 79, 120, 0.28) !important;
+}
+
+.admin-content-body > .card,
+[data-tab-content] {
+  contain: layout style;
+}
+
+[data-tab-content] .card {
+  contain: layout style;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 360px;
 }
 
 /* ---- 3. Content shell + page header ------------------------------------ */

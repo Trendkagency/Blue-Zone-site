@@ -22,27 +22,26 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    window.toggleTheme = (evt) => {
+    window.toggleTheme = () => {
         if (window.BLUEZONE_THEME) {
-            return window.BLUEZONE_THEME.toggle(evt);
+            return window.BLUEZONE_THEME.toggle();
         }
         const root = document.documentElement;
-        root.classList.add('bz-theme-switching');
         const isDark = root.classList.toggle('dark');
         root.style.colorScheme = isDark ? 'dark' : 'light';
-        void root.offsetHeight;
-        requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('bz-theme-switching')));
         const theme = isDark ? 'dark' : 'light';
-        try {
-            localStorage.setItem(THEME_KEY, theme);
-            localStorage.setItem(LEGACY_KEY, theme);
-        } catch(e) {}
+        requestAnimationFrame(() => {
+            try {
+                localStorage.setItem(THEME_KEY, theme);
+                localStorage.setItem(LEGACY_KEY, theme);
+            } catch (e) {}
+        });
         return theme;
     };
 
     initTheme();
 
-    // 2. Tab Navigation Component Handler (with URL hash & deep-link support)
+    // 2. Tab Navigation Component Handler (optimized for low INP + URL hash support)
     const activateTabElement = (tab, { updateHash = false, scrollIntoView = false } = {}) => {
         if (!tab) return false;
         const group = tab.closest('[data-tab-group]');
@@ -52,29 +51,47 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!targetId) return false;
 
         const groupName = group.getAttribute('data-tab-group');
-        const tabs = group.querySelectorAll('[data-tab-target]');
-        const contents = document.querySelectorAll(`[data-tab-content="${groupName}"]`);
+        const currentActiveTab = group.querySelector('[data-tab-target].active');
+        if (currentActiveTab && currentActiveTab !== tab) {
+            currentActiveTab.classList.remove('active');
+        }
+        if (!tab.classList.contains('active')) {
+            tab.classList.add('active');
+        }
 
-        tabs.forEach(t => t.classList.remove('active'));
-        contents.forEach(c => {
-            c.style.display = c.id === targetId ? 'block' : 'none';
+        const contents = document.querySelectorAll(`[data-tab-content="${groupName}"]`);
+        contents.forEach((c) => {
+            const shouldShow = c.id === targetId;
+            const targetDisplay = shouldShow ? 'block' : 'none';
+            if (c.style.display !== targetDisplay) {
+                c.style.display = targetDisplay;
+            }
         });
 
-        tab.classList.add('active');
+        // Defer non-critical side effects until after paint so click INP stays minimal
+        const postPaint = () => {
+            if (scrollIntoView && typeof tab.scrollIntoView === 'function') {
+                tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
 
-        if (scrollIntoView && typeof tab.scrollIntoView === 'function') {
-            tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            if (updateHash && groupName === 'admin-settings') {
+                try {
+                    if (window.location.hash !== `#${targetId}`) {
+                        window.history.replaceState(null, '', `#${targetId}`);
+                    }
+                } catch (e) {}
+            }
+
+            window.dispatchEvent(new CustomEvent('bz:tab-activated', {
+                detail: { groupName, targetId },
+            }));
+        };
+
+        if (typeof window.requestAnimationFrame === 'function') {
+            window.requestAnimationFrame(postPaint);
+        } else {
+            setTimeout(postPaint, 0);
         }
-
-        if (updateHash && groupName === 'admin-settings') {
-            try {
-                window.history.replaceState(null, '', `#${targetId}`);
-            } catch (e) {}
-        }
-
-        window.dispatchEvent(new CustomEvent('bz:tab-activated', {
-            detail: { groupName, targetId },
-        }));
 
         return true;
     };

@@ -138,33 +138,29 @@ html.dark {
 }
 
 /* =========================================================================
-   Zero-Lag GPU-Composited Theme Transition Engine (View Transitions API)
+   Ultra-Fast Scoped Theme Transitions (Core Shell Surfaces Only — INP < 50ms)
    ========================================================================= */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+body,
+.admin-header,
+.admin-sidebar,
+.card,
+.page-header {
+  transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out;
 }
 
-::view-transition-old(root) {
-  z-index: 1;
-}
-
-::view-transition-new(root) {
-  z-index: 9999;
-}
-
-/* Suppress chaotic per-element CSS transition storms during atomic theme swap */
-html.bz-theme-switching *,
-html.bz-theme-switching *::before,
-html.bz-theme-switching *::after {
-  transition: none !important;
-  animation-play-state: paused !important;
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .admin-header,
+  .admin-sidebar,
+  .card,
+  .page-header {
+    transition: none;
+  }
 }
 
 /* Theme Toggle Icon Polish */
 [data-theme-toggle] i.fa-circle-half-stroke {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html.dark [data-theme-toggle] i.fa-circle-half-stroke {

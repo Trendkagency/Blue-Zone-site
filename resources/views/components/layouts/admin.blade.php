@@ -8,7 +8,7 @@
 <x-layouts.app :title="($title ?? $pageTitle ?? 'Admin') . ' — ' . __('admin.portal_title')">
     <div class="admin-layout" id="adminLayout">
         <script>
-            (function(){try{if(window.innerWidth>=1024&&localStorage.getItem('bz_admin_sidebar_collapsed')==='true'){document.getElementById('adminLayout').classList.add('sidebar-collapsed');}}catch(e){}})();
+            (function(){try{var saved=localStorage.getItem('bz_admin_sidebar_collapsed');if(window.innerWidth>=1024&&(saved==='true'||(saved===null&&window.innerWidth<1280))){document.getElementById('adminLayout').classList.add('sidebar-collapsed');}}catch(e){}})();
         </script>
         <!-- Mobile Sidebar Backdrop -->
         <div id="adminSidebarBackdrop" class="admin-sidebar-backdrop" onclick="toggleAdminSidebar()"></div>
@@ -897,7 +897,7 @@
                         <i class="fa-solid fa-bars-staggered text-lg"></i>
                     </button>
 
-                    <div class="breadcrumbs hidden sm:flex">
+                    <div class="breadcrumbs hidden md:flex">
                         <a href="{{ route('admin.dashboard') }}"
                             class="breadcrumb-link">{{ __('admin.menu.dashboard') }}</a>
                         @foreach($breadcrumbs as $label => $url)
@@ -943,10 +943,10 @@
                     @endphp
 
                     <!-- Employee Quick Punch / Self-Service Widget Button -->
-                    <button type="button" onclick="openEmployeeSelfServiceModal()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold transition-all shadow-xs cursor-pointer border {{ $headerCheckedIn && !$headerCheckedOut ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20' : ($headerCheckedOut ? 'bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/30 hover:bg-slate-500/20' : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30 hover:bg-amber-500/20 animate-pulse') }}" title="{{ app()->getLocale() === 'ar' ? 'تسجيل الحضور وتقديم الإجازات' : 'Punch Attendance & Leave Requests' }}">
-                        <span class="w-2 h-2 rounded-full {{ $headerCheckedIn && !$headerCheckedOut ? 'bg-emerald-500 animate-ping' : ($headerCheckedOut ? 'bg-slate-400' : 'bg-amber-500') }}"></span>
+                    <button type="button" onclick="openEmployeeSelfServiceModal()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold transition-colors shadow-xs cursor-pointer border {{ $headerCheckedIn && !$headerCheckedOut ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20' : ($headerCheckedOut ? 'bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/30 hover:bg-slate-500/20' : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30 hover:bg-amber-500/20') }}" title="{{ app()->getLocale() === 'ar' ? 'تسجيل الحضور وتقديم الإجازات' : 'Punch Attendance & Leave Requests' }}" aria-label="{{ app()->getLocale() === 'ar' ? 'تسجيل الحضور وتقديم الإجازات' : 'Punch Attendance & Leave Requests' }}">
+                        <span class="w-2 h-2 rounded-full {{ $headerCheckedIn && !$headerCheckedOut ? 'bg-emerald-500' : ($headerCheckedOut ? 'bg-slate-400' : 'bg-amber-500') }}"></span>
                         <i class="fa-solid {{ $headerCheckedIn && !$headerCheckedOut ? 'fa-user-check' : ($headerCheckedOut ? 'fa-clock-rotate-left' : 'fa-fingerprint') }} text-xs"></i>
-                        <span class="hidden md:inline">
+                        <span class="hidden xl:inline">
                             @if($headerCheckedIn && !$headerCheckedOut)
                                 {{ app()->getLocale() === 'ar' ? 'حاضر (' . substr($headerTodayAtt->check_in, 0, 5) . ')' : 'Clocked In (' . substr($headerTodayAtt->check_in, 0, 5) . ')' }}
                             @elseif($headerCheckedOut)
@@ -1081,9 +1081,9 @@
                     </div>
 
                     <!-- View Storefront Link -->
-                    <a href="{{ route('customer.home') }}" class="btn btn-outline btn-sm hidden md:inline-flex"
-                        target="_blank">
-                        {{ __('app.nav.home') }} <i class="fa-solid fa-arrow-up-right-from-square mr-1 ml-1"></i>
+                    <a href="{{ route('customer.home') }}" class="btn btn-outline btn-sm hidden md:inline-flex items-center gap-1"
+                        target="_blank" title="{{ __('app.nav.home') }}" aria-label="{{ __('app.nav.home') }}">
+                        <span class="hidden xl:inline">{{ __('app.nav.home') }}</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     </a>
 
                     <!-- User Profile Pill & Dropdown -->
@@ -1493,27 +1493,35 @@
             }
         });
 
-        window.addEventListener('resize', bzSyncSidebarAria);
+        function bzSyncResponsiveRail() {
+            try {
+                const layout = document.querySelector('.admin-layout');
+                if (!layout) return;
+                const saved = localStorage.getItem('bz_admin_sidebar_collapsed');
+                if (window.innerWidth >= 1024) {
+                    if (saved === 'true') {
+                        layout.classList.add('sidebar-collapsed');
+                    } else if (saved === 'false') {
+                        layout.classList.remove('sidebar-collapsed');
+                    } else {
+                        layout.classList.toggle('sidebar-collapsed', window.innerWidth < 1280);
+                    }
+                }
+            } catch (e) {}
+        }
 
-        /* The sticky header keeps its own paint layer; nudge it once after a
-           theme switch so the new light/dark colour is painted immediately. */
-        window.addEventListener('themechanged', function () {
-            const header = document.querySelector('.admin-header');
-            if (!header) return;
-            header.style.opacity = '0.999';
-            requestAnimationFrame(function () { header.style.opacity = ''; });
+        let bzResizeTimer = null;
+        window.addEventListener('resize', function () {
+            if (bzResizeTimer) clearTimeout(bzResizeTimer);
+            bzResizeTimer = setTimeout(function () {
+                bzSyncSidebarAria();
+                bzSyncResponsiveRail();
+            }, 120);
         });
 
-        document.addEventListener('DOMContentLoaded', function () { bzSyncSidebarAria(); });
-
-        // Restore desktop collapsed state on DOMContentLoaded
-        document.addEventListener('DOMContentLoaded', function() {
-            try {
-                if (window.innerWidth >= 1024 && localStorage.getItem('bz_admin_sidebar_collapsed') === 'true') {
-                    const layout = document.querySelector('.admin-layout');
-                    if (layout) layout.classList.add('sidebar-collapsed');
-                }
-            } catch(e) {}
+        document.addEventListener('DOMContentLoaded', function () {
+            bzSyncSidebarAria();
+            bzSyncResponsiveRail();
         });
 
         /* Profile Dropdown Logic */
