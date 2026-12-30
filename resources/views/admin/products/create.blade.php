@@ -669,7 +669,7 @@
                                     <img id="primaryHeroLiveImg" 
                                          src="{{ asset(old('image', 'assets/products/blue-mind.webp')) }}" 
                                          alt="Product Hero Preview" 
-                                         class="w-full h-full object-contain rounded-xl transition-all duration-300 group-hover:scale-105"
+                                         class="w-full h-full object-contain rounded-xl group-hover:scale-105"
                                          onerror="this.onerror=null; this.src='{{ asset('image.jpg') }}';">
                                     <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-xl pointer-events-none">
                                         <span class="px-2.5 py-1 bg-white/90 dark:bg-slate-900/90 rounded-lg text-[11px] font-bold text-slate-800 dark:text-slate-200 shadow flex items-center gap-1.5">
@@ -686,7 +686,7 @@
                             <!-- Upload & Fallback Controls -->
                             <div class="md:col-span-8 space-y-4">
                                 <!-- File Upload Trigger Card -->
-                                <div class="relative border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-sky-500 dark:hover:border-sky-400 bg-white dark:bg-slate-950/60 rounded-2xl p-6 text-center cursor-pointer transition-all group"
+                                <div class="relative border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-sky-500 dark:hover:border-sky-400 bg-white dark:bg-slate-950/60 rounded-2xl p-6 text-center cursor-pointer group"
                                      onclick="document.getElementById('primary_image_file').click()"
                                      ondragover="event.preventDefault(); this.classList.add('border-sky-500')"
                                      ondragleave="this.classList.remove('border-sky-500')"
@@ -706,7 +706,7 @@
                                     <p class="text-xs text-slate-400">
                                         WebP, PNG, JPG ({{ app()->getLocale() === 'ar' ? 'حتى 10 ميغابايت' : 'up to 10MB' }})
                                     </p>
-                                    <button type="button" class="mt-3 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white transition-all shadow-xs inline-flex items-center gap-1.5">
+                                    <button type="button" class="mt-3 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white transition-colors duration-150 shadow-xs inline-flex items-center gap-1.5">
                                         <i class="fa-solid fa-folder-open text-[11px]"></i>
                                         {{ app()->getLocale() === 'ar' ? 'اختيار ملف من جهازك' : 'Choose Local File' }}
                                     </button>
@@ -748,7 +748,7 @@
 
                         <!-- Multi-File Drag & Drop Upload Zone for Gallery Photos -->
                         <div class="space-y-3">
-                            <div class="relative border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-purple-500 dark:hover:border-purple-400 bg-white dark:bg-slate-950/60 rounded-2xl p-6 text-center cursor-pointer transition-all group"
+                            <div class="relative border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-purple-500 dark:hover:border-purple-400 bg-white dark:bg-slate-950/60 rounded-2xl p-6 text-center cursor-pointer group"
                                  onclick="document.getElementById('gallery_files_input').click()"
                                  ondragover="event.preventDefault(); this.classList.add('border-purple-500')"
                                  ondragleave="this.classList.remove('border-purple-500')"
@@ -770,7 +770,7 @@
                                 <p class="text-xs text-slate-400">
                                     {{ app()->getLocale() === 'ar' ? 'يمكنك اختيار عدة ملفات دفعة واحدة (WebP, PNG, JPG حتى 10 ميغابايت لكل صورة)' : 'You can select multiple files at once (WebP, PNG, JPG up to 10MB each)' }}
                                 </p>
-                                <button type="button" class="mt-3 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-purple-600 hover:bg-purple-700 text-white transition-all shadow-xs inline-flex items-center gap-1.5">
+                                <button type="button" class="mt-3 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-purple-600 hover:bg-purple-700 text-white transition-colors duration-150 shadow-xs inline-flex items-center gap-1.5">
                                     <i class="fa-solid fa-images text-[11px]"></i>
                                     {{ app()->getLocale() === 'ar' ? 'اختيار صور المعرض' : 'Select Gallery Photos' }}
                                 </button>

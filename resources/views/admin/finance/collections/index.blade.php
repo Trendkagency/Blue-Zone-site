@@ -115,7 +115,7 @@
                     {{ $totalAutoSynced }} <span class="text-xs font-bold text-slate-500 dark:text-slate-400">{{ app()->getLocale() === 'ar' ? 'طلب' : 'Orders' }}</span>
                 </div>
                 <div class="text-[11px] font-bold text-cyan-700 dark:text-cyan-400 mt-1 flex items-center gap-1">
-                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-500 animate-pulse"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>
                     {{ app()->getLocale() === 'ar' ? 'مزامنة فورية مع السلة' : 'Realtime Gateway Ingestion' }}
                 </div>
             </div>
@@ -179,7 +179,7 @@
         </div>
 
         <!-- Creative Corporate Ledger Table (Executive SaaS Edition) -->
-        <div id="collectionLedgerCard" class="card border border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl overflow-hidden bg-white dark:bg-slate-900 transition-all duration-200">
+        <div id="collectionLedgerCard" class="card border border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl overflow-hidden bg-white dark:bg-slate-900 duration-200">
             <!-- Executive Header Ribbon: High-Contrast Light & Dark Mode -->
             <div class="px-5 py-4 bg-slate-50/95 dark:bg-[#062B49] border-b border-slate-200 dark:border-slate-700/80 flex flex-col md:flex-row md:items-center justify-between gap-3.5 transition-colors">
                 <div class="flex items-center gap-3 flex-wrap">
@@ -204,7 +204,7 @@
                             <span>Financial Ledger System</span>
                             <span class="text-slate-300 dark:text-slate-600">&bull;</span>
                             <span class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-bold">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                 Live Audit Trail
                             </span>
                         </p>
@@ -459,7 +459,7 @@
                         <!-- Animated Progress Track -->
                         <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden shadow-inner">
                             <div id="hubProgressBar"
-                                 class="h-full bg-gradient-to-r from-[#0A4F78] to-[#2A8FC2] rounded-full transition-all duration-300"
+                                 class="h-full bg-gradient-to-r from-[#0A4F78] to-[#2A8FC2] rounded-full"
                                  style="width: {{ $collections->total() > 0 ? min(100, round(($collections->count() / $collections->total()) * 100)) : 100 }}%;">
                             </div>
                         </div>
@@ -499,7 +499,7 @@
     </div>
 
     <!-- Interactive Professional Collection Entry Modal -->
-    <div id="newCollectionModal" data-bz-modal class="fixed inset-0 z-[100000] bg-slate-950/75 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4">
+    <div id="newCollectionModal" data-bz-modal class="fixed inset-0 z-[100000] bg-slate-950/75 hidden flex items-center justify-center p-3 sm:p-4">
         <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-300 dark:border-slate-800 w-full max-w-3xl max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
             
             <!-- Top Accent Stripe -->
@@ -517,7 +517,7 @@
                                 {{ app()->getLocale() === 'ar' ? 'تسجيل سند وقيد تحصيل جديد' : 'New Collection Entry' }}
                             </h3>
                             <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100/80 dark:bg-sky-950/60 text-[#0A4F78] dark:text-sky-300 border border-sky-200 dark:border-sky-800/70">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                 {{ app()->getLocale() === 'ar' ? 'سند تحصيل فوري' : 'Revenue Ingestion' }}
                             </span>
                         </div>

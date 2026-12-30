@@ -54,7 +54,7 @@
                                 <td class="px-5 py-4 text-center">
                                     @if($c->status === 'active')
                                         <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-400">
-                                            <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
+                                            <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>
                                             Active
                                         </span>
                                     @elseif($c->status === 'upcoming')

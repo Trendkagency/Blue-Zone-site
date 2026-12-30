@@ -33,7 +33,7 @@
     <!-- Navigation Tabs (Today's Agenda vs Executed Visits Log) -->
     <div class="flex items-center gap-2 border-b border-gray-200 dark:border-gray-700 mb-6">
         <a href="{{ route('admin.mr.visits.index', array_merge(request()->except(['tab', 'page']), ['tab' => 'today'])) }}" 
-           class="inline-flex items-center gap-2 px-4 py-2.5 font-bold text-sm border-b-2 transition-all {{ $activeTab === 'today' ? 'border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-300' : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200' }}">
+           class="inline-flex items-center gap-2 px-4 py-2.5 font-bold text-sm border-b-2 {{ $activeTab === 'today' ? 'border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-300' : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200' }}">
             <i class="fa-solid fa-calendar-day"></i>
             <span>{{ app()->getLocale() === 'ar' ? 'أجندة زيارات اليوم والمجدولة' : "Today's Agenda & Planned Visits" }}</span>
             <span class="px-2 py-0.5 rounded-full text-xs font-bold {{ $activeTab === 'today' ? 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300' : 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300' }}">
@@ -42,7 +42,7 @@
         </a>
 
         <a href="{{ route('admin.mr.visits.index', array_merge(request()->except(['tab', 'page']), ['tab' => 'history'])) }}" 
-           class="inline-flex items-center gap-2 px-4 py-2.5 font-bold text-sm border-b-2 transition-all {{ $activeTab === 'history' ? 'border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-300' : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200' }}">
+           class="inline-flex items-center gap-2 px-4 py-2.5 font-bold text-sm border-b-2 {{ $activeTab === 'history' ? 'border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-300' : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200' }}">
             <i class="fa-solid fa-clock-rotate-left"></i>
             <span>{{ app()->getLocale() === 'ar' ? 'سجل الزيارات المنفذة والـ GPS' : 'Executed Visits & GPS Audit' }}</span>
             <span class="px-2 py-0.5 rounded-full text-xs font-bold {{ $activeTab === 'history' ? 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300' : 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300' }}">
@@ -534,7 +534,7 @@
     @endif
 
     <!-- MODAL 1: Schedule Visit for MR Modal -->
-    <div id="schedule-visit-modal" data-bz-modal class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/70 p-3 sm:p-4 hidden backdrop-blur-sm" onclick="if(event.target === this) closeScheduleModal()">
+    <div id="schedule-visit-modal" data-bz-modal class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/70 p-3 sm:p-4 hidden" onclick="if(event.target === this) closeScheduleModal()">
         <div class="min-h-full flex items-center justify-center p-0" onclick="if(event.target === this) closeScheduleModal()">
             <div class="card max-w-xl w-full p-0 shadow-2xl relative flex flex-col max-h-[88vh] border border-gray-100 dark:border-gray-800 rounded-2xl overflow-hidden bg-white dark:bg-gray-850">
                 <div class="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 px-6 py-3.5 flex-shrink-0 bg-white dark:bg-gray-800">
@@ -641,7 +641,7 @@
     </div>
 
     <!-- MODAL 2: Record Direct Completed Visit for MR Modal -->
-    <div id="record-visit-modal" data-bz-modal class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/70 p-3 sm:p-4 hidden backdrop-blur-sm" onclick="if(event.target === this) closeRecordModal()">
+    <div id="record-visit-modal" data-bz-modal class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/70 p-3 sm:p-4 hidden" onclick="if(event.target === this) closeRecordModal()">
         <div class="min-h-full flex items-center justify-center p-0" onclick="if(event.target === this) closeRecordModal()">
             <div class="card max-w-xl w-full p-0 shadow-2xl relative flex flex-col max-h-[88vh] border border-gray-100 dark:border-gray-800 rounded-2xl overflow-hidden bg-white dark:bg-gray-850">
                 <div class="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 px-6 py-3.5 flex-shrink-0 bg-white dark:bg-gray-800">

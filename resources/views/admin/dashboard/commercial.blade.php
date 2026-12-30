@@ -13,7 +13,7 @@
         <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
             <!-- Left Info -->
             <div class="flex items-start sm:items-center gap-4">
-                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-3xl font-black text-blue-300 shadow-inner">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-3xl font-black text-blue-300 shadow-inner">
                     <i class="fa-solid fa-briefcase"></i>
                 </div>
 
@@ -27,7 +27,7 @@
                             {{ auth()->user()->role?->name ?? (app()->getLocale() === 'ar' ? 'مندوب مبيعات الشركات (B2B)' : 'Commercial Accounts Rep') }}
                         </span>
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/10 text-white border border-white/15">
-                            <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+                            <span class="w-2 h-2 rounded-full bg-blue-400"></span>
                             {{ app()->getLocale() === 'ar' ? 'مبيعات الجملة والصيدليات' : 'Pharmacy Chains & B2B' }}
                         </span>
                     </div>
@@ -97,7 +97,7 @@
     <!-- 2. TOP 4 VIBRANT COMMERCIAL KPI CARDS -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <!-- 1. Total Commercial Revenue -->
-        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden transition-all hover:shadow-md hover:border-blue-400">
+        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden hover:shadow-md hover:border-blue-400">
             <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {{ app()->getLocale() === 'ar' ? 'إجمالي المبيعات التجارية' : 'Commercial Revenue' }}
@@ -116,7 +116,7 @@
         </div>
 
         <!-- 2. Active Corporate Clients -->
-        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden transition-all hover:shadow-md hover:border-emerald-400">
+        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden hover:shadow-md hover:border-emerald-400">
             <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {{ app()->getLocale() === 'ar' ? 'عملاء وسلاسل الصيدليات' : 'Corporate Clients' }}
@@ -138,7 +138,7 @@
         </div>
 
         <!-- 3. Wholesale Orders Processed -->
-        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden transition-all hover:shadow-md hover:border-amber-400">
+        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden hover:shadow-md hover:border-amber-400">
             <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {{ app()->getLocale() === 'ar' ? 'طلبيات التوزيع المنفذة' : 'Wholesale Orders' }}
@@ -160,7 +160,7 @@
         </div>
 
         <!-- 4. Commercial Products Stock -->
-        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden transition-all hover:shadow-md hover:border-purple-400">
+        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden hover:shadow-md hover:border-purple-400">
             <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {{ app()->getLocale() === 'ar' ? 'المنتجات الطبية الجاهزة' : 'Catalog Products' }}

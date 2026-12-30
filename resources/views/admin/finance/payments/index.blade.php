@@ -107,7 +107,7 @@
                     {{ number_format($totalPendingCheques, 2) }} <span class="text-xs font-bold text-slate-500 dark:text-slate-400">{{ currency_symbol() }}</span>
                 </div>
                 <div class="text-[11px] font-bold text-purple-700 dark:text-purple-400 mt-1 flex items-center gap-1">
-                    <span class="w-1.5 h-1.5 rounded-full bg-purple-500 animate-pulse"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
                     {{ app()->getLocale() === 'ar' ? 'التزامات شيكات مؤجلة الصرف' : 'Pending Bank Clearance' }}
                 </div>
             </div>
@@ -180,7 +180,7 @@
         </div>
 
         <!-- Corporate Ledger Table (Executive SaaS Edition) -->
-        <div id="paymentLedgerCard" class="card border border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl overflow-hidden bg-white dark:bg-slate-900 transition-all duration-200">
+        <div id="paymentLedgerCard" class="card border border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl overflow-hidden bg-white dark:bg-slate-900 duration-200">
             <!-- Executive Header Ribbon: High-Contrast Light & Dark Mode -->
             <div class="px-5 py-4 bg-slate-50/95 dark:bg-[#062B49] border-b border-slate-200 dark:border-slate-700/80 flex flex-col md:flex-row md:items-center justify-between gap-3.5 transition-colors">
                 <div class="flex items-center gap-3 flex-wrap">
@@ -205,7 +205,7 @@
                             <span>Financial Disbursement Ledger</span>
                             <span class="text-slate-300 dark:text-slate-600">&bull;</span>
                             <span class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-bold">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                 Live Outflow Audit
                             </span>
                         </p>
@@ -460,7 +460,7 @@
                         <!-- Animated Progress Track -->
                         <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden shadow-inner">
                             <div id="hubProgressBar"
-                                 class="h-full bg-gradient-to-r from-rose-600 to-amber-600 rounded-full transition-all duration-300"
+                                 class="h-full bg-gradient-to-r from-rose-600 to-amber-600 rounded-full"
                                  style="width: {{ $payments->total() > 0 ? min(100, round(($payments->count() / $payments->total()) * 100)) : 100 }}%;">
                             </div>
                         </div>
@@ -498,7 +498,7 @@
     </div>
 
     <!-- Interactive Professional Payment Entry Modal -->
-    <div id="newPaymentModal" data-bz-modal class="fixed inset-0 z-[100000] bg-slate-950/75 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4">
+    <div id="newPaymentModal" data-bz-modal class="fixed inset-0 z-[100000] bg-slate-950/75 hidden flex items-center justify-center p-3 sm:p-4">
         <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-300 dark:border-slate-800 w-full max-w-3xl max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
             
             <!-- Top Accent Stripe -->
@@ -516,7 +516,7 @@
                                 {{ app()->getLocale() === 'ar' ? 'تسجيل سند وقيد صرف مالي جديد' : 'New Payment Entry' }}
                             </h3>
                             <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100/80 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70">
-                                <span class="w-1.5 h-1.5 rounded-full bg-rose-600 dark:bg-rose-400 animate-pulse"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-rose-600 dark:bg-rose-400"></span>
                                 {{ app()->getLocale() === 'ar' ? 'سند صرف مالي' : 'Disbursement Voucher' }}
                             </span>
                         </div>

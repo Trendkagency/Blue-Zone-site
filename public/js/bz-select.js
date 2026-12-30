@@ -655,6 +655,10 @@
         if (select.closest('.fi-ta-content') || select.closest('.fi-input-wrp')) {
           return;
         }
+        // Skip hidden selects inside collapsed panels / inactive tabs / closed modals until revealed
+        if (select.offsetParent === null && !select.closest('dialog[open]')) {
+          return;
+        }
         new BZSelect(select);
       });
     },

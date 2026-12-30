@@ -135,7 +135,7 @@
                                                                    dark:border-[#0A4F78]/30
                                                                    shadow-sm
                                                                    hover:shadow-2xl
-                                                                   transition-all duration-500
+                                                                    duration-500
                                                                    hover:-translate-y-1">
 
                         {{-- Accent --}}
@@ -538,7 +538,7 @@
                              COLLAPSIBLE FULL OUR SCIENCE DETAILS DOSSIER
                              ========================================================= --}}
                         <div id="{{ $collapseId }}" 
-                             class="bz-science-collapse hidden border-t border-[#0A4F78]/15 dark:border-[#0A4F78]/30 bg-[#F6F5EF]/60 dark:bg-[#031827]/70 p-6 sm:p-10 transition-all duration-500">
+                             class="bz-science-collapse hidden border-t border-[#0A4F78]/15 dark:border-[#0A4F78]/30 bg-[#F6F5EF]/60 dark:bg-[#031827]/70 p-6 sm:p-10">
                             
                             <div class="max-w-6xl mx-auto space-y-8">
                                 {{-- Dossier Header Strip --}}
@@ -705,7 +705,7 @@
                                     <div class="flex items-center gap-3 w-full sm:w-auto">
                                         <button type="button"
                                                 onclick="addScienceCardToCart(this, '{{ $pSlug }}', {{ $pId }})"
-                                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs font-black uppercase tracking-wider transition-all shadow-md cursor-pointer">
+                                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs font-black uppercase tracking-wider shadow-md cursor-pointer">
                                             <i class="fa-solid fa-cart-plus"></i>
                                             <span>{{ __('app.add_to_cart') }}</span>
                                         </button>
@@ -1104,7 +1104,7 @@
                                 'bg-[#67B34A] text-white flex items-center justify-center ' +
                                 'font-mono text-xs font-black ' +
                                 'shadow-[0_0_15px_rgba(103,179,74,0.4)] ' +
-                                'scale-110 border-2 border-[#67B34A] transition-all';
+                                'scale-110 border-2 border-[#67B34A] ';
                         }
 
                         if (title) {
@@ -1123,7 +1123,7 @@
                                 'flex items-center justify-center ' +
                                 'font-mono text-xs font-bold ' +
                                 'text-[#031827]/50 dark:text-[#F6F5EF]/50 ' +
-                                'transition-all group-hover:border-[#67B34A]';
+                                ' group-hover:border-[#67B34A]';
                         }
 
                         if (title) {

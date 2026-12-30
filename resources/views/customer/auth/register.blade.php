@@ -1,5 +1,5 @@
 <x-layouts.auth :title="__('app.nav.register')">
-    <div class="card p-6 sm:p-10 rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/15 dark:border-[#0A4F78]/30 shadow-2xl transition-all">
+    <div class="card p-6 sm:p-10 rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/15 dark:border-[#0A4F78]/30 shadow-2xl">
         <div class="text-center space-y-2 mb-8">
             <span class="text-[10px] font-black uppercase tracking-[0.25em] text-[#67B34A]">
                 {{ app()->getLocale() === 'ar' ? 'إنشاء حساب عميل جديد' : 'CREATE ACCOUNT' }}
@@ -38,7 +38,7 @@
                     placeholder="e.g. Dr. Sarah Mansoor" 
                     value="{{ old('name') }}" 
                     required 
-                    class="w-full px-4 py-3 rounded-xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/20 focus:border-[#2A8FC2] text-[#031827] dark:text-[#F6F5EF] placeholder-[#031827]/40 dark:placeholder-[#F6F5EF]/40 text-sm focus:outline-none transition-all"
+                    class="w-full px-4 py-3 rounded-xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/20 focus:border-[#2A8FC2] text-[#031827] dark:text-[#F6F5EF] placeholder-[#031827]/40 dark:placeholder-[#F6F5EF]/40 text-sm focus:outline-none"
                 />
             </div>
 
@@ -54,7 +54,7 @@
                     placeholder="name@example.com" 
                     value="{{ old('email') }}" 
                     required 
-                    class="w-full px-4 py-3 rounded-xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/20 focus:border-[#2A8FC2] text-[#031827] dark:text-[#F6F5EF] placeholder-[#031827]/40 dark:placeholder-[#F6F5EF]/40 text-sm focus:outline-none transition-all"
+                    class="w-full px-4 py-3 rounded-xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/20 focus:border-[#2A8FC2] text-[#031827] dark:text-[#F6F5EF] placeholder-[#031827]/40 dark:placeholder-[#F6F5EF]/40 text-sm focus:outline-none"
                 />
             </div>
 
@@ -70,7 +70,7 @@
                             id="country_select" 
                             name="country_id" 
                             required
-                            class="w-full px-4 py-3 rounded-xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/20 focus:border-[#2A8FC2] text-[#031827] dark:text-[#F6F5EF] text-sm focus:outline-none transition-all cursor-pointer">
+                            class="w-full px-4 py-3 rounded-xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/20 focus:border-[#2A8FC2] text-[#031827] dark:text-[#F6F5EF] text-sm focus:outline-none cursor-pointer">
                             @foreach($countries as $c)
                                 <option 
                                     value="{{ $c->id }}" 
@@ -97,7 +97,7 @@
                         <select 
                             id="city_select" 
                             name="city_id" 
-                            class="w-full px-4 py-3 rounded-xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/20 focus:border-[#2A8FC2] text-[#031827] dark:text-[#F6F5EF] text-sm focus:outline-none transition-all cursor-pointer">
+                            class="w-full px-4 py-3 rounded-xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/20 focus:border-[#2A8FC2] text-[#031827] dark:text-[#F6F5EF] text-sm focus:outline-none cursor-pointer">
                             <option value="">{{ app()->getLocale() === 'ar' ? 'جاري تحميل المدن...' : 'Loading cities...' }}</option>
                         </select>
                         <input 
@@ -106,7 +106,7 @@
                             name="city" 
                             placeholder="{{ app()->getLocale() === 'ar' ? 'اكتب اسم المدينة هنا' : 'Enter city name' }}"
                             value="{{ old('city') }}"
-                            class="hidden w-full mt-2 px-4 py-3 rounded-xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/20 focus:border-[#2A8FC2] text-[#031827] dark:text-[#F6F5EF] placeholder-[#031827]/40 dark:placeholder-[#F6F5EF]/40 text-sm focus:outline-none transition-all"
+                            class="hidden w-full mt-2 px-4 py-3 rounded-xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/20 focus:border-[#2A8FC2] text-[#031827] dark:text-[#F6F5EF] placeholder-[#031827]/40 dark:placeholder-[#F6F5EF]/40 text-sm focus:outline-none"
                         />
                     </div>
                 </div>
@@ -117,7 +117,7 @@
                 <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-[#031827] dark:text-[#F6F5EF]">
                     {{ app()->getLocale() === 'ar' ? 'رقم الجوال' : 'Mobile Number' }} *
                 </label>
-                <div class="flex rounded-xl overflow-hidden border border-[#0A4F78]/20 focus-within:border-[#2A8FC2] transition-all bg-[#F6F5EF] dark:bg-[#031827]" dir="ltr">
+                <div class="flex rounded-xl overflow-hidden border border-[#0A4F78]/20 focus-within:border-[#2A8FC2] bg-[#F6F5EF] dark:bg-[#031827]" dir="ltr">
                     <div id="phone_code_badge" class="px-3.5 py-3 bg-[#0A4F78]/10 dark:bg-[#0A4F78]/20 text-[#031827] dark:text-[#F6F5EF] font-bold text-xs flex items-center gap-1.5 border-r border-[#0A4F78]/20 select-none whitespace-nowrap min-w-[90px] justify-center">
                         <span id="badge_flag">{{ $defaultCountry?->flag_emoji ?? '🇸🇦' }}</span>
                         <span id="badge_dial" class="font-mono">{{ $defaultCountry?->phone_code ?? '+966' }}</span>
@@ -150,7 +150,7 @@
                     type="text" 
                     placeholder="e.g. King Fahd Road, Al-Olaya District" 
                     value="{{ old('address') }}" 
-                    class="w-full px-4 py-3 rounded-xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/20 focus:border-[#2A8FC2] text-[#031827] dark:text-[#F6F5EF] placeholder-[#031827]/40 dark:placeholder-[#F6F5EF]/40 text-sm focus:outline-none transition-all"
+                    class="w-full px-4 py-3 rounded-xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/20 focus:border-[#2A8FC2] text-[#031827] dark:text-[#F6F5EF] placeholder-[#031827]/40 dark:placeholder-[#F6F5EF]/40 text-sm focus:outline-none"
                 />
             </div>
 
@@ -166,7 +166,7 @@
                         type="password" 
                         placeholder="Min 8 characters" 
                         required 
-                        class="w-full px-4 py-3 rounded-xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/20 focus:border-[#2A8FC2] text-[#031827] dark:text-[#F6F5EF] placeholder-[#031827]/40 dark:placeholder-[#F6F5EF]/40 text-sm focus:outline-none transition-all"
+                        class="w-full px-4 py-3 rounded-xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/20 focus:border-[#2A8FC2] text-[#031827] dark:text-[#F6F5EF] placeholder-[#031827]/40 dark:placeholder-[#F6F5EF]/40 text-sm focus:outline-none"
                     />
                 </div>
 
@@ -180,7 +180,7 @@
                         type="password" 
                         placeholder="••••••••" 
                         required 
-                        class="w-full px-4 py-3 rounded-xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/20 focus:border-[#2A8FC2] text-[#031827] dark:text-[#F6F5EF] placeholder-[#031827]/40 dark:placeholder-[#F6F5EF]/40 text-sm focus:outline-none transition-all"
+                        class="w-full px-4 py-3 rounded-xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/20 focus:border-[#2A8FC2] text-[#031827] dark:text-[#F6F5EF] placeholder-[#031827]/40 dark:placeholder-[#F6F5EF]/40 text-sm focus:outline-none"
                     />
                 </div>
             </div>
@@ -196,7 +196,7 @@
 
             <x-captcha context="register" />
 
-            <button type="submit" class="w-full py-4 bg-[#67B34A] hover:bg-[#589c3e] text-white text-xs font-black uppercase tracking-widest rounded-xl transition-all shadow-xl btn-sheen cursor-pointer mt-2">
+            <button type="submit" class="w-full py-4 bg-[#67B34A] hover:bg-[#589c3e] text-white text-xs font-black uppercase tracking-widest rounded-xl transition-colors duration-150 shadow-xl btn-sheen cursor-pointer mt-2">
                 {{ __('app.nav.register') }} <i class="fa-solid fa-arrow-right rtl:rotate-180 ml-1.5"></i>
             </button>
         </form>

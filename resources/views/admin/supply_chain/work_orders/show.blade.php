@@ -77,7 +77,7 @@
             @endif
 
             <!-- Dispense Modal -->
-            <div x-cloak x-show="dispenseOpen" data-bz-modal @click.self="dispenseOpen = false" @keydown.escape.window="dispenseOpen = false" class="fixed inset-0 z-[100000] overflow-y-auto flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" style="display: none;">
+            <div x-cloak x-show="dispenseOpen" data-bz-modal @click.self="dispenseOpen = false" @keydown.escape.window="dispenseOpen = false" class="fixed inset-0 z-[100000] overflow-y-auto flex items-center justify-center p-4 bg-slate-950/70" style="display: none;">
                 <div class="card max-w-lg w-full p-6 shadow-2xl space-y-4 border border-gray-100 dark:border-gray-800" @click.away="dispenseOpen = false">
                     <div class="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 pb-3">
                         <h3 class="text-base font-bold text-slate-800 dark:text-white flex items-center gap-2">
@@ -126,7 +126,7 @@
             </div>
 
             <!-- Complete Modal -->
-            <div x-cloak x-show="completeOpen" data-bz-modal @click.self="completeOpen = false" @keydown.escape.window="completeOpen = false" class="fixed inset-0 z-[100000] overflow-y-auto flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" style="display: none;">
+            <div x-cloak x-show="completeOpen" data-bz-modal @click.self="completeOpen = false" @keydown.escape.window="completeOpen = false" class="fixed inset-0 z-[100000] overflow-y-auto flex items-center justify-center p-4 bg-slate-950/70" style="display: none;">
                 <div class="card max-w-md w-full p-6 shadow-2xl space-y-4 border border-gray-100 dark:border-gray-800" @click.away="completeOpen = false">
                     <div class="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 pb-3">
                         <h3 class="text-base font-bold text-slate-800 dark:text-white flex items-center gap-2">
@@ -175,7 +175,7 @@
             </div>
 
             <!-- Cancel Confirmation Modal -->
-            <div x-cloak x-show="cancelOpen" data-bz-modal @click.self="cancelOpen = false" @keydown.escape.window="cancelOpen = false" class="fixed inset-0 z-[100000] overflow-y-auto flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" style="display: none;">
+            <div x-cloak x-show="cancelOpen" data-bz-modal @click.self="cancelOpen = false" @keydown.escape.window="cancelOpen = false" class="fixed inset-0 z-[100000] overflow-y-auto flex items-center justify-center p-4 bg-slate-950/70" style="display: none;">
                 <div class="card max-w-md w-full p-6 shadow-2xl space-y-4 border border-rose-100 dark:border-rose-900" @click.away="cancelOpen = false">
                     <div class="flex items-center gap-3 text-rose-600">
                         <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
@@ -268,7 +268,7 @@
                     $isPassed = $workOrder->status->value !== 'cancelled' && $currentStepIndex > $stepNum;
                     $isCurrent = $workOrder->status->value === $st['key'];
                 @endphp
-                <div class="p-2.5 rounded-lg border text-center transition-all {{ $isCurrent ? 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-300 dark:border-indigo-700 font-bold text-indigo-700 dark:text-indigo-300' : ($isPassed ? 'bg-emerald-50/40 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400' : 'bg-gray-50/50 dark:bg-slate-800/30 border-gray-100 dark:border-gray-800 text-gray-400') }}">
+                <div class="p-2.5 rounded-lg border text-center {{ $isCurrent ? 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-300 dark:border-indigo-700 font-bold text-indigo-700 dark:text-indigo-300' : ($isPassed ? 'bg-emerald-50/40 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400' : 'bg-gray-50/50 dark:bg-slate-800/30 border-gray-100 dark:border-gray-800 text-gray-400') }}">
                     <div class="text-sm mb-1">
                         @if($isPassed)
                             <i class="fa-solid fa-check text-emerald-600"></i>

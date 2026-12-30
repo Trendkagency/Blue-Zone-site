@@ -33,15 +33,15 @@
 
             <!-- Header Quick Action Buttons -->
             <div class="flex items-center gap-3">
-                <a href="{{ Route::has('admin.locations.index') ? route('admin.locations.index') : (Route::has('admin.warehouses.index') ? route('admin.warehouses.index') : url('/admin/locations')) }}" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 font-semibold text-sm transition-all flex items-center gap-2">
+                <a href="{{ Route::has('admin.locations.index') ? route('admin.locations.index') : (Route::has('admin.warehouses.index') ? route('admin.warehouses.index') : url('/admin/locations')) }}" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 font-semibold text-sm transition-colors duration-150 flex items-center gap-2">
                     <i class="fa-solid fa-building-columns text-indigo-500"></i>
                     <span>{{ app()->getLocale() === 'ar' ? 'عرض المستودعات والمواقع' : 'View Storage Hubs' }}</span>
                 </a>
-                <button @click="showAddCountryModal = true" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md shadow-indigo-600/20 transition-all flex items-center gap-2">
+                <button @click="showAddCountryModal = true" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md shadow-indigo-600/20 transition-colors duration-150 flex items-center gap-2">
                     <i class="fa-solid fa-plus text-xs"></i>
                     <span>{{ app()->getLocale() === 'ar' ? 'إضافة دولة جديدة' : 'Add Country' }}</span>
                 </button>
-                <button @click="showAddCityModal = true" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-md shadow-emerald-600/20 transition-all flex items-center gap-2">
+                <button @click="showAddCityModal = true" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-md shadow-emerald-600/20 transition-colors duration-150 flex items-center gap-2">
                     <i class="fa-solid fa-plus text-xs"></i>
                     <span>{{ app()->getLocale() === 'ar' ? 'إضافة مدينة جديدة' : 'Add City' }}</span>
                 </button>
@@ -154,19 +154,19 @@
         <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 shadow-sm">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
                 <div class="flex flex-wrap items-center gap-2 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-2xl w-fit">
-                    <button @click="activeTab = 'countries'" :class="activeTab === 'countries' ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'" class="px-5 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2">
+                    <button @click="activeTab = 'countries'" :class="activeTab === 'countries' ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'" class="px-5 py-2.5 rounded-xl font-bold text-sm transition-colors duration-150 flex items-center gap-2">
                         <i class="fa-solid fa-flag"></i>
                         <span>{{ app()->getLocale() === 'ar' ? 'الدول وأكواد الاتصال' : 'Countries & Dial Codes' }} ({{ count($countries) }})</span>
                     </button>
-                    <button @click="activeTab = 'cities'" :class="activeTab === 'cities' ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'" class="px-5 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2">
+                    <button @click="activeTab = 'cities'" :class="activeTab === 'cities' ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'" class="px-5 py-2.5 rounded-xl font-bold text-sm transition-colors duration-150 flex items-center gap-2">
                         <i class="fa-solid fa-city"></i>
                         <span>{{ app()->getLocale() === 'ar' ? 'المدن ومناطق الشحن' : 'Cities & Shipping' }} ({{ $totalCitiesCount }})</span>
                     </button>
-                    <a href="{{ route('admin.mr.areas.index') }}" class="px-4 py-2.5 rounded-xl font-bold text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all flex items-center gap-2">
+                    <a href="{{ route('admin.mr.areas.index') }}" class="px-4 py-2.5 rounded-xl font-bold text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors duration-150 flex items-center gap-2">
                         <i class="fa-solid fa-map-location-dot text-teal-500"></i>
                         <span>{{ app()->getLocale() === 'ar' ? 'المناطق (Areas) ↗' : 'Areas ↗' }}</span>
                     </a>
-                    <a href="{{ route('admin.mr.breaks.index') }}" class="px-4 py-2.5 rounded-xl font-bold text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all flex items-center gap-2">
+                    <a href="{{ route('admin.mr.breaks.index') }}" class="px-4 py-2.5 rounded-xl font-bold text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors duration-150 flex items-center gap-2">
                         <i class="fa-solid fa-network-wired text-sky-500"></i>
                         <span>{{ app()->getLocale() === 'ar' ? 'البريكات (Breaks) ↗' : 'Breaks ↗' }}</span>
                     </a>
@@ -238,7 +238,7 @@
                                     <td class="px-5 py-4">
                                         <form action="{{ route('admin.countries.toggle-status', $country->id) }}" method="POST">
                                             @csrf
-                                            <button type="submit" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-all {{ $country->is_active ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20' : 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 hover:bg-rose-500/20' }}">
+                                            <button type="submit" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-colors duration-150 {{ $country->is_active ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20' : 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 hover:bg-rose-500/20' }}">
                                                 <span class="w-1.5 h-1.5 rounded-full {{ $country->is_active ? 'bg-emerald-500' : 'bg-rose-500' }}"></span>
                                                 <span>{{ $country->is_active ? (app()->getLocale() === 'ar' ? 'نشط' : 'Active') : (app()->getLocale() === 'ar' ? 'معطل' : 'Inactive') }}</span>
                                             </button>
@@ -307,7 +307,7 @@
                             <a href="{{ route('admin.settings.geo.index') }}" class="text-xs text-rose-500 hover:underline font-semibold">{{ app()->getLocale() === 'ar' ? 'إلغاء التصفية' : 'Clear' }}</a>
                         @endif
                     </form>
-                    <button @click="showAddCityModal = true" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-all flex items-center gap-1.5 self-end sm:self-auto">
+                    <button @click="showAddCityModal = true" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-colors duration-150 flex items-center gap-1.5 self-end sm:self-auto">
                         <i class="fa-solid fa-plus"></i>
                         <span>{{ app()->getLocale() === 'ar' ? 'إضافة مدينة' : 'Add City' }}</span>
                     </button>
@@ -359,7 +359,7 @@
                                     <td class="px-5 py-4">
                                         <form action="{{ route('admin.cities.toggle-status', $city->id) }}" method="POST">
                                             @csrf
-                                            <button type="submit" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-all {{ $city->is_active ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20' : 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 hover:bg-rose-500/20' }}">
+                                            <button type="submit" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-colors duration-150 {{ $city->is_active ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20' : 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 hover:bg-rose-500/20' }}">
                                                 <span class="w-1.5 h-1.5 rounded-full {{ $city->is_active ? 'bg-emerald-500' : 'bg-rose-500' }}"></span>
                                                 <span>{{ $city->is_active ? (app()->getLocale() === 'ar' ? 'نشط' : 'Active') : (app()->getLocale() === 'ar' ? 'معطل' : 'Inactive') }}</span>
                                             </button>
@@ -416,7 +416,7 @@
         </div>
 
         <!-- ================= MODAL: ADD COUNTRY ================= -->
-        <div x-cloak x-show="showAddCountryModal" data-bz-modal @click.self="showAddCountryModal = false" @keydown.escape.window="showAddCountryModal = false" class="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md" style="display: none;">
+        <div x-cloak x-show="showAddCountryModal" data-bz-modal @click.self="showAddCountryModal = false" @keydown.escape.window="showAddCountryModal = false" class="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-slate-950/75" style="display: none;">
             <div @click.away="showAddCountryModal = false" class="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl relative max-h-[90vh] overflow-y-auto animate-fadeIn" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
                 <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
                     <div class="flex items-center gap-3">
@@ -483,7 +483,7 @@
         </div>
 
         <!-- ================= MODAL: EDIT COUNTRY ================= -->
-        <div x-cloak x-show="showEditCountryModal" data-bz-modal @click.self="showEditCountryModal = false" @keydown.escape.window="showEditCountryModal = false" class="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md" style="display: none;">
+        <div x-cloak x-show="showEditCountryModal" data-bz-modal @click.self="showEditCountryModal = false" @keydown.escape.window="showEditCountryModal = false" class="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-slate-950/75" style="display: none;">
             <div @click.away="showEditCountryModal = false" class="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl relative max-h-[90vh] overflow-y-auto animate-fadeIn" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
                 <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
                     <div class="flex items-center gap-3">
@@ -550,7 +550,7 @@
         </div>
 
         <!-- ================= MODAL: ADD CITY ================= -->
-        <div x-cloak x-show="showAddCityModal" data-bz-modal @click.self="showAddCityModal = false" @keydown.escape.window="showAddCityModal = false" class="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md" style="display: none;">
+        <div x-cloak x-show="showAddCityModal" data-bz-modal @click.self="showAddCityModal = false" @keydown.escape.window="showAddCityModal = false" class="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-slate-950/75" style="display: none;">
             <div @click.away="showAddCityModal = false" class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl relative max-h-[90vh] overflow-y-auto animate-fadeIn" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
                 <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
                     <div class="flex items-center gap-3">
@@ -604,7 +604,7 @@
         </div>
 
         <!-- ================= MODAL: EDIT CITY ================= -->
-        <div x-cloak x-show="showEditCityModal" data-bz-modal @click.self="showEditCityModal = false" @keydown.escape.window="showEditCityModal = false" class="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md" style="display: none;">
+        <div x-cloak x-show="showEditCityModal" data-bz-modal @click.self="showEditCityModal = false" @keydown.escape.window="showEditCityModal = false" class="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-slate-950/75" style="display: none;">
             <div @click.away="showEditCityModal = false" class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl relative max-h-[90vh] overflow-y-auto animate-fadeIn" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
                 <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
                     <div class="flex items-center gap-3">

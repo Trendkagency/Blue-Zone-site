@@ -61,7 +61,7 @@
                 $btn1Classes = match ($btn1Style) {
                     'cyan' => 'bg-[#2A8FC2] hover:bg-[#0A4F78] text-white shadow-[#2A8FC2]/30',
                     'white' => 'bg-white hover:bg-slate-100 text-[#031827] shadow-white/20',
-                    'glass' => 'bg-white/10 hover:bg-white/25 text-white border border-white/30 backdrop-blur-md shadow-black/20',
+                    'glass' => 'bg-white/10 hover:bg-white/25 text-white border border-white/30  shadow-black/20',
                     default => 'bg-[#67B34A] hover:bg-[#589c3e] text-white shadow-[#67B34A]/30',
                 };
 
@@ -73,7 +73,7 @@
                     'emerald' => 'bg-[#67B34A] hover:bg-[#589c3e] text-white shadow-[#67B34A]/30',
                     'cyan' => 'bg-[#2A8FC2] hover:bg-[#0A4F78] text-white shadow-[#2A8FC2]/30',
                     'white' => 'bg-white hover:bg-slate-100 text-[#031827] shadow-white/20',
-                    default => 'bg-white/10 hover:bg-white/25 text-white border border-white/30 backdrop-blur-md shadow-black/20',
+                    default => 'bg-white/10 hover:bg-white/25 text-white border border-white/30  shadow-black/20',
                 };
 
                 $showCard = (bool) ($slide->show_floating_card ?? true);
@@ -100,7 +100,7 @@
                     <div class="max-w-4xl space-y-4 sm:space-y-6">
                         @if (!empty($badgeText))
                             <span
-                                class="inline-block px-4 py-1.5 rounded-full {{ $badgeClasses }} text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.3em] backdrop-blur-md border shadow-lg">
+                                class="inline-block px-4 py-1.5 rounded-full {{ $badgeClasses }} text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.3em] border shadow-lg">
                                 {{ $badgeText }}
                             </span>
                         @endif
@@ -119,14 +119,14 @@
                             <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-2 sm:pt-4">
                                 @if ($showBtn1)
                                     <a href="{{ $btn1Link }}"
-                                        class="w-full sm:w-auto px-8 py-4 {{ $btn1Classes }} text-xs font-black uppercase tracking-widest rounded-full transition-all shadow-xl hover:scale-105 btn-sheen text-center cursor-pointer">
+                                        class="w-full sm:w-auto px-8 py-4 {{ $btn1Classes }} text-xs font-black uppercase tracking-widest rounded-full transition-colors duration-150 shadow-xl hover:scale-105 btn-sheen text-center cursor-pointer">
                                         {{ $btn1Text }}
                                     </a>
                                 @endif
 
                                 @if ($showBtn2)
                                     <a href="{{ $btn2Link }}"
-                                        class="w-full sm:w-auto px-8 py-4 {{ $btn2Classes }} text-xs font-black uppercase tracking-widest rounded-full backdrop-blur-md transition-all shadow-lg hover:scale-105 text-center cursor-pointer">
+                                        class="w-full sm:w-auto px-8 py-4 {{ $btn2Classes }} text-xs font-black uppercase tracking-widest rounded-full shadow-lg hover:scale-105 text-center cursor-pointer">
                                         {{ $btn2Text }}
                                     </a>
                                 @endif
@@ -137,7 +137,7 @@
 
                 <!-- Floating Glassmorphic Product / Regional Hotspot Badge -->
                 @if ($showCard)
-                    <div class="hidden lg:flex absolute bottom-24 sm:bottom-28 ltr:right-8 sm:ltr:right-12 rtl:left-8 sm:rtl:left-12 z-20 p-4 rounded-2xl bg-[#031827]/85 border border-white/15 dark:border-[#2A8FC2]/40 backdrop-blur-md items-center gap-4 text-white shadow-2xl hover:scale-105 transition-transform cursor-pointer"
+                    <div class="hidden lg:flex absolute bottom-24 sm:bottom-28 ltr:right-8 sm:ltr:right-12 rtl:left-8 sm:rtl:left-12 z-20 p-4 rounded-2xl bg-[#031827]/85 border border-white/15 dark:border-[#2A8FC2]/40 items-center gap-4 text-white shadow-2xl hover:scale-105 transition-transform cursor-pointer"
                         onclick="window.location.href='{{ $cardLink }}'">
                         <div class="w-12 h-12 rounded-xl overflow-hidden bg-white/10 p-1 flex items-center justify-center">
                             <img src="{{ $cardImage }}"
@@ -165,11 +165,11 @@
         @if ($slides->count() > 1)
             <!-- Navigation Arrows -->
             <button onclick="BLUEZONE_HERO.prev()" aria-label="{{ $isAr ? 'الشريحة السابقة' : 'Previous slide' }}"
-                class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full bg-black/30 hover:bg-black/60 text-white backdrop-blur-md transition-all cursor-pointer border border-white/20 hover:scale-110">
+                class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full bg-black/30 hover:bg-black/60 text-white cursor-pointer border border-white/20 hover:scale-110">
                 ‹
             </button>
             <button onclick="BLUEZONE_HERO.next()" aria-label="{{ $isAr ? 'الشريحة التالية' : 'Next slide' }}"
-                class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full bg-black/30 hover:bg-black/60 text-white backdrop-blur-md transition-all cursor-pointer border border-white/20 hover:scale-110">
+                class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full bg-black/30 hover:bg-black/60 text-white cursor-pointer border border-white/20 hover:scale-110">
                 ›
             </button>
 
@@ -180,7 +180,7 @@
                         class="hero-dot p-2 inline-flex items-center justify-center cursor-pointer min-w-[32px] min-h-[32px]"
                         aria-label="Go to slide {{ $idx + 1 }}">
                         <span
-                            class="hero-dot-indicator {{ $idx === 0 ? 'w-8 h-2 rounded-full bg-[#67B34A]' : 'w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/80' }} transition-all duration-300 block pointer-events-none"></span>
+                            class="hero-dot-indicator {{ $idx === 0 ? 'w-8 h-2 rounded-full bg-[#67B34A]' : 'w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/80' }} block pointer-events-none"></span>
                     </button>
                 @endforeach
             </div>

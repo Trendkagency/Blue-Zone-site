@@ -35,7 +35,7 @@
                 <i class="fa-solid fa-business-time text-indigo-500"></i>
                 <span>{{ $isAr ? 'ورديات العمل' : 'Work Schedules' }}</span>
             </a>
-            <button type="button" onclick="openAddDeptModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white shadow-md shadow-teal-600/25 transition-all">
+            <button type="button" onclick="openAddDeptModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white shadow-md shadow-teal-600/25 transition-colors duration-150">
                 <i class="fa-solid fa-plus text-xs"></i>
                 <span>{{ $isAr ? 'إضافة قسم جديد' : 'Add New Department' }}</span>
             </button>
@@ -187,7 +187,7 @@
                             <td class="py-3 px-3 text-center">
                                 @if($dept->is_active)
                                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                         {{ $isAr ? 'نشط' : 'Active' }}
                                     </span>
                                 @else
@@ -236,7 +236,7 @@
     <!-- ========================================== -->
     <!-- MODAL: ADD NEW DEPARTMENT                  -->
     <!-- ========================================== -->
-    <div id="addDeptModal" data-bz-modal class="fixed inset-0 z-[100000] flex items-center justify-center bg-slate-950/70 backdrop-blur-sm hidden p-4">
+    <div id="addDeptModal" data-bz-modal class="fixed inset-0 z-[100000] flex items-center justify-center bg-slate-950/70 hidden p-4">
         <div class="w-full max-w-lg bg-white dark:bg-[#071F33] rounded-3xl border border-slate-200 dark:border-[#133957] p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
                 <div class="flex items-center gap-2.5">
@@ -308,7 +308,7 @@
                     <button type="button" onclick="closeAddDeptModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                         {{ $isAr ? 'إلغاء' : 'Cancel' }}
                     </button>
-                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-black bg-teal-600 hover:bg-teal-500 text-white shadow-md transition-all">
+                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-black bg-teal-600 hover:bg-teal-500 text-white shadow-md transition-colors duration-150">
                         {{ $isAr ? 'حفظ القسم' : 'Save Department' }}
                     </button>
                 </div>
@@ -319,7 +319,7 @@
     <!-- ========================================== -->
     <!-- MODAL: EDIT DEPARTMENT                     -->
     <!-- ========================================== -->
-    <div id="editDeptModal" data-bz-modal class="fixed inset-0 z-[100000] flex items-center justify-center bg-slate-950/70 backdrop-blur-sm hidden p-4">
+    <div id="editDeptModal" data-bz-modal class="fixed inset-0 z-[100000] flex items-center justify-center bg-slate-950/70 hidden p-4">
         <div class="w-full max-w-lg bg-white dark:bg-[#071F33] rounded-3xl border border-slate-200 dark:border-[#133957] p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
                 <div class="flex items-center gap-2.5">
@@ -392,7 +392,7 @@
                     <button type="button" onclick="closeEditDeptModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                         {{ $isAr ? 'إلغاء' : 'Cancel' }}
                     </button>
-                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-black bg-sky-600 hover:bg-sky-500 text-white shadow-md transition-all">
+                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-black bg-sky-600 hover:bg-sky-500 text-white shadow-md transition-colors duration-150">
                         {{ $isAr ? 'حفظ التعديلات' : 'Update Department' }}
                     </button>
                 </div>

@@ -61,7 +61,7 @@
                     <span>{{ $isAr ? 'تخصيص مختلف عن Step 5' : 'Override Step 5' }}</span>
                 </label>
                 <button type="button" onclick="addSec1CompoundRow()" 
-                        class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black transition-all flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
+                        class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
                     <i class="fa-solid fa-plus text-[10px]"></i>
                     <span>{{ $isAr ? 'إضافة مادة فعالة' : 'Add Compound' }}</span>
                 </button>

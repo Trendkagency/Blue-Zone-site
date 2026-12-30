@@ -119,7 +119,7 @@
         <div class="lg:col-span-2 card p-0 overflow-hidden shadow-sm border border-gray-200 dark:border-gray-800">
             <div class="p-4 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between bg-gray-50/50 dark:bg-gray-800/40">
                 <div class="flex items-center gap-2">
-                    <span class="inline-block w-3 h-3 bg-emerald-500 rounded-full animate-pulse"></span>
+                    <span class="inline-block w-3 h-3 bg-emerald-500 rounded-full"></span>
                     <h3 class="font-bold text-sm text-gray-900 dark:text-white">
                         {{ app()->getLocale() === 'ar' ? 'خريطة التغطية الميدانية المباشرة' : 'Active Field Operations Map' }}
                     </h3>
@@ -144,7 +144,7 @@
 
             <div class="p-4 overflow-y-auto space-y-3 flex-1">
                 @forelse($latestVisits as $v)
-                    <div class="p-3 rounded-xl border border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/30 hover:border-sky-300 dark:hover:border-sky-700 transition-all">
+                    <div class="p-3 rounded-xl border border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/30 hover:border-sky-300 dark:hover:border-sky-700">
                         <div class="flex items-start justify-between gap-2">
                             <div class="flex items-start gap-2.5">
                                 <div class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs {{ $v->gps_verified ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400' : 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-400' }}">

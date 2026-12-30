@@ -338,7 +338,7 @@
     </div>
 
     <!-- Quick Restock Modal -->
-    <div id="quickRestockModal" data-bz-modal class="fixed inset-0 z-[100000] flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 hidden transition-opacity">
+    <div id="quickRestockModal" data-bz-modal class="fixed inset-0 z-[100000] flex items-center justify-center bg-slate-950/70 p-4 hidden transition-opacity">
         <div class="bg-white dark:bg-[#062B49] border border-slate-200 dark:border-[#0E4A7A] rounded-2xl shadow-2xl w-full max-w-md max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200">
             <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                 <div class="flex items-center gap-2.5">

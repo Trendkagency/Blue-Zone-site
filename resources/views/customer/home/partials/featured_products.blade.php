@@ -52,7 +52,7 @@
 
             {{-- View catalog --}}
             <a href="{{ route('customer.products') }}"
-                class="inline-flex w-fit items-center gap-2 rounded-xl border border-[#0A4F78]/20 px-5 py-3 text-xs font-black uppercase tracking-widest text-[#0A4F78] transition-all hover:border-[#0A4F78] hover:bg-[#0A4F78] hover:text-white dark:border-[#2A8FC2]/30 dark:text-[#2A8FC2] dark:hover:border-[#2A8FC2] dark:hover:bg-[#2A8FC2] dark:hover:text-white">
+                class="inline-flex w-fit items-center gap-2 rounded-xl border border-[#0A4F78]/20 px-5 py-3 text-xs font-black uppercase tracking-widest text-[#0A4F78] hover:border-[#0A4F78] hover:bg-[#0A4F78] hover:text-white dark:border-[#2A8FC2]/30 dark:text-[#2A8FC2] dark:hover:border-[#2A8FC2] dark:hover:bg-[#2A8FC2] dark:hover:text-white">
                 <span>
                     {{ $ctaText ?: __('app.view_all_products') }}
                 </span>
@@ -136,7 +136,7 @@
                         PRODUCT
                     ================================================== --}}
                             <article
-                                class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#0A4F78]/10 bg-[#F6F5EF] transition-all duration-300 hover:-translate-y-1 hover:border-[#2A8FC2]/30 hover:shadow-xl dark:border-[#2A8FC2]/20 dark:bg-[#031827]">
+                                class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#0A4F78]/10 bg-[#F6F5EF] hover:-translate-y-1 hover:border-[#2A8FC2]/30 hover:shadow-xl dark:border-[#2A8FC2]/20 dark:bg-[#031827]">
 
                                 {{-- =================================================
                             PRODUCT IMAGE
@@ -160,7 +160,7 @@
                                         $customLandingBadge = $locale === 'ar' ? ($product['landing_badge_ar'] ?? null) : ($product['landing_badge_en'] ?? null);
                                     @endphp
                                     <div
-                                        class="absolute left-4 top-4 z-20 inline-flex items-center gap-1.5 rounded-lg border border-white/30 bg-white/90 px-2.5 py-1.5 text-[9px] font-black uppercase tracking-wider text-[#0A4F78] shadow-md backdrop-blur-md dark:border-[#2A8FC2]/40 dark:bg-[#031827]/90 dark:text-[#2A8FC2]">
+                                        class="absolute left-4 top-4 z-20 inline-flex items-center gap-1.5 rounded-lg border border-white/30 bg-white/90 px-2.5 py-1.5 text-[9px] font-black uppercase tracking-wider text-[#0A4F78] shadow-md dark:border-[#2A8FC2]/40 dark:bg-[#031827]/90 dark:text-[#2A8FC2]">
                                         <i class="fa-solid fa-flask-vial" aria-hidden="true"></i>
                                         {{ $customLandingBadge ?: __('app.clinical_formulation') }}
                                     </div>
@@ -174,7 +174,7 @@
                                                 : ($locale === 'ar' ? 'عرض خاص' : 'SALE');
                                         @endphp
                                         <div
-                                            class="absolute right-4 top-4 rtl:right-auto rtl:left-4 z-20 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-red-600 to-rose-500 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-white shadow-lg shadow-red-500/30 border border-white/25 backdrop-blur-md">
+                                            class="absolute right-4 top-4 rtl:right-auto rtl:left-4 z-20 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-red-600 to-rose-500 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-white shadow-lg shadow-red-500/30 border border-white/25">
                                             <i class="fa-solid fa-bolt text-[9px]"></i>
                                             <span>{{ $discLabel }}</span>
                                         </div>
@@ -288,7 +288,7 @@
                                             <a href="{{ $productUrl }}"
                                                 aria-label="{{ __('app.quick_view') }} {{ $productName }}"
                                                 title="{{ __('app.quick_view') }}"
-                                                class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#0A4F78]/15 text-[#0A4F78] transition-all hover:border-[#2A8FC2] hover:bg-[#2A8FC2] hover:text-white dark:border-[#2A8FC2]/30 dark:text-[#2A8FC2]">
+                                                class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#0A4F78]/15 text-[#0A4F78] hover:border-[#2A8FC2] hover:bg-[#2A8FC2] hover:text-white dark:border-[#2A8FC2]/30 dark:text-[#2A8FC2]">
 
                                                 <i class="fa-solid fa-arrow-up-right-from-square text-xs"
                                                     aria-hidden="true"></i>
@@ -301,7 +301,7 @@
                                                 onclick="if(window.BLUEZONE_CART){window.BLUEZONE_CART.add('{{ $slug }}', 1);}"
                                                 aria-label="{{ __('app.add_to_cart') }} {{ $productName }}"
                                                 title="{{ __('app.add_to_cart') }}"
-                                                class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#2A8FC2] text-white shadow-sm transition-all hover:bg-[#0A4F78] hover:shadow-md">
+                                                class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#2A8FC2] text-white shadow-sm hover:bg-[#0A4F78] hover:shadow-md">
 
                                                 <i class="fa-solid fa-cart-plus text-xs" aria-hidden="true"></i>
 

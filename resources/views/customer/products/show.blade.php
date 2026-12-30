@@ -395,7 +395,7 @@
               <div class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10 rounded-3xl"></div>
               
               <!-- Category Badge -->
-              <span class="absolute top-4 left-4 rtl:left-auto rtl:right-4 z-20 text-[11px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full bg-white/95 dark:bg-[#031827]/95 text-[#0A4F78] dark:text-[#2A8FC2] backdrop-blur-md shadow-md border border-white/40 dark:border-[#2A8FC2]/40">
+              <span class="absolute top-4 left-4 rtl:left-auto rtl:right-4 z-20 text-[11px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full bg-white/95 dark:bg-[#031827]/95 text-[#0A4F78] dark:text-[#2A8FC2] shadow-md border border-white/40 dark:border-[#2A8FC2]/40">
                 {{ $pCategory }}
               </span>
 
@@ -414,7 +414,7 @@
                         $bFull = $isRtl && !empty($bdg['full_ar']) ? $bdg['full_ar'] : ($bdg['full_en'] ?? $bText);
                       @endphp
                       @if(!empty($bText))
-                        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#031827]/80 dark:bg-[#031827]/90 backdrop-blur-md border border-white/20 text-[10px] text-white font-mono shadow-md hover:bg-[#031827]/95 transition-all max-w-full" title="{{ $bFull }}">
+                        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#031827]/80 dark:bg-[#031827]/90 border border-white/20 text-[10px] text-white font-mono shadow-md hover:bg-[#031827]/95 max-w-full" title="{{ $bFull }}">
                           @if(!empty($bdg['icon']))
                             <i class="fa-solid {{ $bdg['icon'] }} text-[#67B34A] text-xs shrink-0"></i>
                           @endif
@@ -434,7 +434,7 @@
                         $bFull = $isRtl && !empty($bdg['full_ar']) ? $bdg['full_ar'] : ($bdg['full_en'] ?? $bText);
                       @endphp
                       @if(!empty($bText))
-                        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#031827]/80 dark:bg-[#031827]/90 backdrop-blur-md border border-white/20 text-[10px] text-white font-mono shadow-md hover:bg-[#031827]/95 transition-all max-w-full" title="{{ $bFull }}">
+                        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#031827]/80 dark:bg-[#031827]/90 border border-white/20 text-[10px] text-white font-mono shadow-md hover:bg-[#031827]/95 max-w-full" title="{{ $bFull }}">
                           @if(($bdg['style'] ?? 'pill') === 'pulse_dot')
                             <span class="w-2 h-2 rounded-full bg-[#67B34A] bz-pulse-dot shrink-0"></span>
                           @elseif(!empty($bdg['icon']))
@@ -456,7 +456,7 @@
                         $bFull = $isRtl && !empty($bdg['full_ar']) ? $bdg['full_ar'] : ($bdg['full_en'] ?? $bText);
                       @endphp
                       @if(!empty($bText))
-                        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#031827]/85 backdrop-blur-md border border-white/20 text-[10px] sm:text-[11px] text-white font-mono shadow-md" title="{{ $bFull }}">
+                        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#031827]/85 border border-white/20 text-[10px] sm:text-[11px] text-white font-mono shadow-md" title="{{ $bFull }}">
                           @if(($bdg['style'] ?? 'pill') === 'pulse_dot')
                             <span class="w-2 h-2 rounded-full bg-[#67B34A] bz-pulse-dot shrink-0"></span>
                           @elseif(!empty($bdg['icon']))
@@ -478,7 +478,7 @@
                         $bFull = $isRtl && !empty($bdg['full_ar']) ? $bdg['full_ar'] : ($bdg['full_en'] ?? $bText);
                       @endphp
                       @if(!empty($bText))
-                        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#031827]/85 backdrop-blur-md border border-white/20 text-[10px] sm:text-[11px] text-white font-mono shadow-md" title="{{ $bFull }}">
+                        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#031827]/85 border border-white/20 text-[10px] sm:text-[11px] text-white font-mono shadow-md" title="{{ $bFull }}">
                           @if(($bdg['style'] ?? 'pill') === 'pulse_dot')
                             <span class="w-2 h-2 rounded-full bg-[#67B34A] bz-pulse-dot shrink-0"></span>
                           @elseif(!empty($bdg['icon']))
@@ -499,7 +499,7 @@
                 @endif
               @elseif(!empty($heroOverlays['is_visible']) && empty($heroOverlays['badges_customized']))
                 <!-- Fallback Live Verification Pill only when Hero Overlays has never been customized -->
-                <div class="absolute bottom-4 left-4 rtl:left-auto rtl:right-4 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#031827]/85 backdrop-blur-md border border-white/20 text-[10px] sm:text-[11px] text-white font-mono {{ $heroOverlays['responsive_class'] ?? '' }}">
+                <div class="absolute bottom-4 left-4 rtl:left-auto rtl:right-4 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#031827]/85 border border-white/20 text-[10px] sm:text-[11px] text-white font-mono {{ $heroOverlays['responsive_class'] ?? '' }}">
                   <span class="w-2 h-2 rounded-full bg-[#67B34A] bz-pulse-dot"></span>
                   <span>HPLC TRIPLE-ASSAYED</span>
                 </div>
@@ -534,7 +534,7 @@
               <div class="flex gap-3 overflow-x-auto pb-2 scrollbar-none" id="product-thumbnails-container">
                 @foreach($pImages as $idx => $tImg)
                   <button type="button" onclick="switchMainImage('{{ $tImg }}', this)" 
-                    class="w-20 h-20 rounded-xl overflow-hidden border-2 transition-all shrink-0 cursor-pointer {{ $idx === 0 ? 'border-[#67B34A] ring-2 ring-[#67B34A]/30' : 'border-[#0A4F78]/20 opacity-70 hover:opacity-100' }}">
+                    class="w-20 h-20 rounded-xl overflow-hidden border-2 shrink-0 cursor-pointer {{ $idx === 0 ? 'border-[#67B34A] ring-2 ring-[#67B34A]/30' : 'border-[#0A4F78]/20 opacity-70 hover:opacity-100' }}">
                     <img src="{{ $tImg }}" 
                          alt="{{ $pName }} thumbnail {{ $idx + 1 }}" 
                          width="80"
@@ -589,7 +589,7 @@
                 @currency($initialOriginalPrice)
               </div>
               <span id="detail-savings-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#02131F]/90 dark:bg-[#062B49]/95 text-white border border-emerald-500/30 shadow-md {{ $initialShowDiscount ? '' : 'hidden' }}">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                 <span id="detail-savings-badge-text" class="font-mono text-emerald-400 dark:text-[#B8D98A] font-black text-xs tracking-tight">
                   {{ $initialBadgeText }}
                 </span>
@@ -630,7 +630,7 @@
                     data-tier-savings="{{ $tier['total_savings'] }}"
                     data-tier-title-en="{{ $tier['title_en'] }}"
                     data-tier-title-ar="{{ $tier['title_ar'] }}"
-                    class="protocol-variant-btn p-3.5 rounded-2xl border-2 text-start transition-all cursor-pointer relative overflow-hidden shadow-sm {{ $isFirst ? 'border-[#67B34A] bg-[#67B34A]/5' : 'border-[#0A4F78]/20 bg-white/50 dark:bg-white/5 hover:border-[#2A8FC2]' }}">
+                    class="protocol-variant-btn p-3.5 rounded-2xl border-2 text-start transition-colors duration-150 cursor-pointer relative overflow-hidden shadow-sm {{ $isFirst ? 'border-[#67B34A] bg-[#67B34A]/5' : 'border-[#0A4F78]/20 bg-white/50 dark:bg-white/5 hover:border-[#2A8FC2]' }}">
                     
                     @if(!empty($tier['display_badge']))
                       <span class="absolute top-0 right-0 rtl:right-auto rtl:left-0 text-[10px] font-mono font-black uppercase tracking-wider bg-[#02131F] dark:bg-[#0A4F78] text-emerald-400 dark:text-[#B8D98A] border-b border-l rtl:border-l-0 rtl:border-r border-emerald-500/30 px-2.5 py-0.5 rounded-bl-xl rtl:rounded-bl-none rtl:rounded-br-xl shadow-xs">
@@ -690,20 +690,20 @@
               <div class="space-y-2">
                 <div class="flex gap-4">
                   <button type="button" onclick="addSelectedProtocolToCart()" 
-                    class="flex-1 py-4 px-6 rounded-2xl bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs uppercase font-extrabold tracking-widest shadow-xl cursor-pointer transition-all active:scale-95 flex items-center justify-center gap-3">
+                    class="flex-1 py-4 px-6 rounded-2xl bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs uppercase font-extrabold tracking-widest shadow-xl cursor-pointer active:scale-95 flex items-center justify-center gap-3">
                     <i class="fa-solid {{ $buyBtnIcon ?: 'fa-cart-shopping' }}"></i>
                     <span>{{ $buyBtnText }}</span>
                   </button>
 
                   <button type="button" onclick="BLUEZONE_WISHLIST.toggle('{{ $pSlug }}')" aria-label="Wishlist" 
-                    class="p-4 rounded-2xl border-2 border-[#0A4F78]/30 dark:border-[#2A8FC2]/40 text-[#0A4F78] dark:text-[#2A8FC2] hover:bg-[#0A4F78]/10 font-bold cursor-pointer transition-all">
+                    class="p-4 rounded-2xl border-2 border-[#0A4F78]/30 dark:border-[#2A8FC2]/40 text-[#0A4F78] dark:text-[#2A8FC2] hover:bg-[#0A4F78]/10 font-bold cursor-pointer">
                     <i class="fa-regular fa-heart text-lg"></i>
                   </button>
                 </div>
 
                 @if(!empty($buyBoxConf['show_buy_now']) && !empty($buyBoxConf['btn_buy_now']))
                   <button type="button" onclick="buyNowSelectedProtocol()"
-                    class="w-full py-3.5 px-6 rounded-2xl bg-[#67B34A] hover:bg-[#589c3f] text-[#031827] text-xs uppercase font-black tracking-widest shadow-md cursor-pointer transition-all active:scale-95 flex items-center justify-center gap-2.5 dark:text-slate-50">
+                    class="w-full py-3.5 px-6 rounded-2xl bg-[#67B34A] hover:bg-[#589c3f] text-[#031827] text-xs uppercase font-black tracking-widest shadow-md cursor-pointer active:scale-95 flex items-center justify-center gap-2.5 dark:text-slate-50">
                     <i class="fa-solid fa-bolt"></i>
                     <span>{{ $buyBoxConf['btn_buy_now'] }}</span>
                   </button>
@@ -807,7 +807,7 @@
               @if(isset($pillMetaMap[$pillKey]) && !empty($pillMetaMap[$pillKey]['conf']['is_visible']))
                 @php $pm = $pillMetaMap[$pillKey]; @endphp
                 <button type="button" onclick="openAndScrollToAccordion('{{ $pm['id'] }}', this)" 
-                  class="filter-tab-pill px-4 py-2 rounded-full border border-[#0A4F78]/20 text-[#031827] dark:text-[#F6F5EF] hover:border-[#0A4F78] transition-all shrink-0 flex items-center gap-2 cursor-pointer {{ $pm['conf']['responsive_class'] }}">
+                  class="filter-tab-pill px-4 py-2 rounded-full border border-[#0A4F78]/20 text-[#031827] dark:text-[#F6F5EF] hover:border-[#0A4F78] shrink-0 flex items-center gap-2 cursor-pointer {{ $pm['conf']['responsive_class'] }}">
                   <i class="fa-solid {{ $pm['icon'] }}"></i>
                   <span>{{ $pm['conf']['title'] ?: $pm['fallback'] }}</span>
                 </button>
@@ -821,7 +821,7 @@
 
             @if($secKey === 'sec1' && $sec1['is_visible'])
             <!-- 1. ACCORDION: ACTIVE BIO-COMPOUNDS & INGREDIENTS -->
-            <div id="accordion-ingredients" class="bz-collapsible-item {{ $sec1['default_open'] ? 'is-open' : '' }} {{ $sec1['responsive_class'] }} rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 transition-all duration-300 overflow-hidden">
+            <div id="accordion-ingredients" class="bz-collapsible-item {{ $sec1['default_open'] ? 'is-open' : '' }} {{ $sec1['responsive_class'] }} rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 overflow-hidden">
               <button type="button" onclick="toggleProductDetailItem('accordion-ingredients')" 
                 class="w-full p-5 sm:p-7 flex justify-between items-center text-start cursor-pointer select-none group">
                 <div class="flex items-center gap-4">
@@ -931,7 +931,7 @@
 
             @if($secKey === 'sec2' && $sec2['is_visible'])
             <!-- 2. ACCORDION: CLINICAL BENEFITS & TIMELINE -->
-            <div id="accordion-benefits" class="bz-collapsible-item {{ $sec2['default_open'] ? 'is-open' : '' }} {{ $sec2['responsive_class'] }} rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 transition-all duration-300 overflow-hidden">
+            <div id="accordion-benefits" class="bz-collapsible-item {{ $sec2['default_open'] ? 'is-open' : '' }} {{ $sec2['responsive_class'] }} rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 overflow-hidden">
               <button type="button" onclick="toggleProductDetailItem('accordion-benefits')" 
                 class="w-full p-5 sm:p-7 flex justify-between items-center text-start cursor-pointer select-none group">
                 <div class="flex items-center gap-4">
@@ -1092,7 +1092,7 @@
 
             @if($secKey === 'sec3' && $sec3['is_visible'])
             <!-- 3. ACCORDION: PROTOCOL & USAGE INSTRUCTIONS -->
-            <div id="accordion-usage" class="bz-collapsible-item {{ $sec3['default_open'] ? 'is-open' : '' }} {{ $sec3['responsive_class'] }} rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 transition-all duration-300 overflow-hidden">
+            <div id="accordion-usage" class="bz-collapsible-item {{ $sec3['default_open'] ? 'is-open' : '' }} {{ $sec3['responsive_class'] }} rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 overflow-hidden">
               <button type="button" onclick="toggleProductDetailItem('accordion-usage')" 
                 class="w-full p-5 sm:p-7 flex justify-between items-center text-start cursor-pointer select-none group">
                 <div class="flex items-center gap-4">
@@ -1194,7 +1194,7 @@
 
             @if($secKey === 'sec4' && $sec4['is_visible'])
             <!-- 4. ACCORDION: CELLULAR SCIENCE & PHARMACOKINETICS -->
-            <div id="accordion-science" class="bz-collapsible-item {{ $sec4['default_open'] ? 'is-open' : '' }} {{ $sec4['responsive_class'] }} rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 transition-all duration-300 overflow-hidden">
+            <div id="accordion-science" class="bz-collapsible-item {{ $sec4['default_open'] ? 'is-open' : '' }} {{ $sec4['responsive_class'] }} rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 overflow-hidden">
               <button type="button" onclick="toggleProductDetailItem('accordion-science')" 
                 class="w-full p-5 sm:p-7 flex justify-between items-center text-start cursor-pointer select-none group">
                 <div class="flex items-center gap-4">
@@ -1316,7 +1316,7 @@
 
             @if($secKey === 'sec5' && $sec5['is_visible'])
             <!-- 5. ACCORDION: SAFETY, WARNINGS & QUALITY CONTROLS -->
-            <div id="accordion-safety" class="bz-collapsible-item {{ $sec5['default_open'] ? 'is-open' : '' }} {{ $sec5['responsive_class'] }} rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 transition-all duration-300 overflow-hidden">
+            <div id="accordion-safety" class="bz-collapsible-item {{ $sec5['default_open'] ? 'is-open' : '' }} {{ $sec5['responsive_class'] }} rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 overflow-hidden">
               <button type="button" onclick="toggleProductDetailItem('accordion-safety')" 
                 class="w-full p-5 sm:p-7 flex justify-between items-center text-start cursor-pointer select-none group">
                 <div class="flex items-center gap-4">
@@ -1420,7 +1420,7 @@
 
             @if($secKey === 'sec6' && $sec6['is_visible'])
             <!-- 6. ACCORDION: CLINICAL MONOGRAPH & SUPPLY SPECIFICATIONS -->
-            <div id="accordion-specs" class="bz-collapsible-item {{ $sec6['default_open'] ? 'is-open' : '' }} {{ $sec6['responsive_class'] }} rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 transition-all duration-300 overflow-hidden">
+            <div id="accordion-specs" class="bz-collapsible-item {{ $sec6['default_open'] ? 'is-open' : '' }} {{ $sec6['responsive_class'] }} rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/20 overflow-hidden">
               <button type="button" onclick="toggleProductDetailItem('accordion-specs')" 
                 class="w-full p-5 sm:p-7 flex justify-between items-center text-start cursor-pointer select-none group">
                 <div class="flex items-center gap-4">
@@ -1695,7 +1695,7 @@
                     <div class="lg:col-span-8 flex flex-col sm:flex-row items-center gap-4 flex-wrap">
                       
                       <!-- 1. Primary Product Card (Locked) -->
-                      <div class="w-full sm:w-44 p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md flex flex-col items-center text-center space-y-2 relative shadow-lg">
+                      <div class="w-full sm:w-44 p-4 rounded-2xl bg-white/10 border border-white/15 flex flex-col items-center text-center space-y-2 relative shadow-lg">
                         <span class="absolute top-2.5 start-2.5 px-2 py-0.5 rounded-md bg-[#67B34A] text-white text-[9px] font-mono font-black uppercase">
                           {{ $bundleData['primary_tag'] }}
                         </span>
@@ -1722,7 +1722,7 @@
                           $bImg = \App\Models\Product::normalizeUrl($bProd->primary_image_url ?? $bProd->image);
                           $bPrice = (float) ($bProd->sale_price ?: $bProd->price);
                         @endphp
-                        <label class="w-full sm:w-44 p-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 backdrop-blur-md flex flex-col items-center text-center space-y-2 relative shadow-lg cursor-pointer transition-all bz-bundle-store-item"
+                        <label class="w-full sm:w-44 p-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 flex flex-col items-center text-center space-y-2 relative shadow-lg cursor-pointer transition-colors duration-150 bz-bundle-store-item"
                                data-prod-id="{{ $bProd->id }}"
                                data-prod-price="{{ $bPrice }}"
                                data-prod-name-en="{{ $bProd->name_en }}"
@@ -1755,7 +1755,7 @@
                     </div>
 
                     <!-- Equal & Bundle Summary Action Card (lg:col-span-4) -->
-                    <div class="lg:col-span-4 p-5 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-xl space-y-4 shadow-xl">
+                    <div class="lg:col-span-4 p-5 rounded-2xl bg-white/10 border border-white/20 space-y-4 shadow-xl">
                       <div class="space-y-2 border-b border-white/10 pb-3">
                         <div class="flex items-center justify-between text-xs text-white/70 font-mono">
                           <span>{{ $bundleData['original_total_label'] }}</span>
@@ -1775,7 +1775,7 @@
                       <button type="button" 
                               id="btnBuyStorefrontBundle"
                               onclick="addCompleteBundleToCart()" 
-                              class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-600 hover:to-rose-600 text-white text-xs font-black uppercase tracking-wider shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer border border-white/20">
+                              class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-600 hover:to-rose-600 text-white text-xs font-black uppercase tracking-wider shadow-lg active:scale-95 flex items-center justify-center gap-2 cursor-pointer border border-white/20">
                         <i class="fa-solid fa-cart-plus text-sm" id="bundleBtnIcon"></i>
                         <span id="bundleBtnText">{{ $bundleBtnText }}</span>
                       </button>
@@ -1991,7 +1991,7 @@
                           : 'LONGEVITY')
                       : ($isRtl && !empty($relProduct['category_ar']) ? $relProduct['category_ar'] : ($relProduct['category_en'] ?? 'LONGEVITY'));
                 @endphp
-                <div class="rounded-3xl bg-white dark:bg-[#062B49] border border-slate-200/90 dark:border-[#0A4F78]/30 overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between group hover:border-[#67B34A]/50">
+                <div class="rounded-3xl bg-white dark:bg-[#062B49] border border-slate-200/90 dark:border-[#0A4F78]/30 overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-2 flex flex-col justify-between group hover:border-[#67B34A]/50">
                   <div>
                     <!-- Product Image Container (Object-Contain with Subtle Fluent Frame) -->
                     <a href="{{ route('customer.product.show', $relSlug) }}" class="block aspect-[4/3] sm:aspect-square relative overflow-hidden bg-slate-50/80 dark:bg-[#02131F]/90 p-5 sm:p-6 flex items-center justify-center">
@@ -2002,7 +2002,7 @@
                         decoding="async"
                         onerror="this.onerror=null; this.src='{{ asset('assets/products/blue-cell.webp') }}';"
                         class="w-full h-full object-contain group-hover:scale-108 transition-transform duration-500 drop-shadow-md" />
-                      <span class="absolute top-4 left-4 rtl:left-auto rtl:right-4 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-white/95 dark:bg-[#031827]/95 text-[#0A4F78] dark:text-[#2A8FC2] backdrop-blur-md border border-slate-200/60 dark:border-white/10 shadow-sm">
+                      <span class="absolute top-4 left-4 rtl:left-auto rtl:right-4 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-white/95 dark:bg-[#031827]/95 text-[#0A4F78] dark:text-[#2A8FC2] border border-slate-200/60 dark:border-white/10 shadow-sm">
                         {{ $relCategory }}
                       </span>
                     </a>
@@ -2035,7 +2035,7 @@
                   </div>
 
                   <div class="p-5 sm:p-6 pt-0 space-y-2">
-                    <a href="{{ route('customer.product.show', $relSlug) }}" class="block w-full py-3 text-center text-xs font-black uppercase tracking-wider rounded-xl bg-slate-100 dark:bg-[#031827] hover:bg-[#0A4F78] dark:hover:bg-[#67B34A] text-[#0A4F78] dark:text-white hover:text-white dark:hover:text-[#031827] border border-slate-200 dark:border-[#0A4F78]/40 transition-all shadow-xs flex items-center justify-center gap-2">
+                    <a href="{{ route('customer.product.show', $relSlug) }}" class="block w-full py-3 text-center text-xs font-black uppercase tracking-wider rounded-xl bg-slate-100 dark:bg-[#031827] hover:bg-[#0A4F78] dark:hover:bg-[#67B34A] text-[#0A4F78] dark:text-white hover:text-white dark:hover:text-[#031827] border border-slate-200 dark:border-[#0A4F78]/40 transition-colors duration-150 shadow-xs flex items-center justify-center gap-2">
                       <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
                       <span>{{ $secRelated['card_cta'] }}</span>
                     </a>

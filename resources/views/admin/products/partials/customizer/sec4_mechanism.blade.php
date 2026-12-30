@@ -61,7 +61,7 @@
                 <textarea name="section_settings[sec4][mechanism_en]" 
                           rows="4" 
                           placeholder="Explain cellular pathways, mitochondrial cascade, and kinetic bio-absorption..."
-                          class="w-full p-3.5 text-xs text-slate-900 dark:text-white bg-slate-50 dark:bg-[#062B49] rounded-xl border border-slate-300 dark:border-slate-600 outline-none focus:ring-2 focus:ring-purple-500/30 transition-all shadow-inner leading-relaxed">{{ $mechanismEn }}</textarea>
+                          class="w-full p-3.5 text-xs text-slate-900 dark:text-white bg-slate-50 dark:bg-[#062B49] rounded-xl border border-slate-300 dark:border-slate-600 outline-none focus:ring-2 focus:ring-purple-500/30 shadow-inner leading-relaxed">{{ $mechanismEn }}</textarea>
             </div>
             <div>
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
@@ -72,7 +72,7 @@
                           rows="4" 
                           dir="rtl" 
                           placeholder="شرح المسارات الحيوية، تجديد خلايا الميتوكوندريا والتوافر الحيوي في الجسم..."
-                          class="w-full p-3.5 text-xs text-slate-900 dark:text-white bg-slate-50 dark:bg-[#062B49] rounded-xl border border-slate-300 dark:border-slate-600 outline-none focus:ring-2 focus:ring-purple-500/30 transition-all font-tajawal shadow-inner leading-relaxed">{{ $mechanismAr }}</textarea>
+                          class="w-full p-3.5 text-xs text-slate-900 dark:text-white bg-slate-50 dark:bg-[#062B49] rounded-xl border border-slate-300 dark:border-slate-600 outline-none focus:ring-2 focus:ring-purple-500/30 font-tajawal shadow-inner leading-relaxed">{{ $mechanismAr }}</textarea>
             </div>
         </div>
     </div>
@@ -94,7 +94,7 @@
                 </div>
             </div>
             <button type="button" onclick="addPathwayRow()" 
-                    class="px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-black transition-all flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
+                    class="px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-black flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
                 <i class="fa-solid fa-plus text-[10px]"></i>
                 <span>{{ $isAr ? 'إضافة مسار' : 'Add Pathway' }}</span>
             </button>
@@ -181,7 +181,7 @@
                 <textarea name="section_settings[sec4][research_note_en]" 
                           rows="2" 
                           placeholder="Validated against empirical longevity data from centenarian cohort studies..."
-                          class="w-full p-3 text-xs text-slate-900 dark:text-white bg-slate-50 dark:bg-[#062B49] rounded-xl border border-slate-300 dark:border-slate-600 outline-none focus:ring-2 focus:ring-purple-500/30 transition-all shadow-inner leading-relaxed">{{ $researchNoteEn }}</textarea>
+                          class="w-full p-3 text-xs text-slate-900 dark:text-white bg-slate-50 dark:bg-[#062B49] rounded-xl border border-slate-300 dark:border-slate-600 outline-none focus:ring-2 focus:ring-purple-500/30 shadow-inner leading-relaxed">{{ $researchNoteEn }}</textarea>
             </div>
             <div>
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
@@ -192,7 +192,7 @@
                           rows="2" 
                           dir="rtl" 
                           placeholder="مبني على أبحاث طول العمر المستوحاة من دراسات المعمرين في المناطق الزرقاء الخمس..."
-                          class="w-full p-3 text-xs text-slate-900 dark:text-white bg-slate-50 dark:bg-[#062B49] rounded-xl border border-slate-300 dark:border-slate-600 outline-none focus:ring-2 focus:ring-purple-500/30 transition-all font-tajawal shadow-inner leading-relaxed">{{ $researchNoteAr }}</textarea>
+                          class="w-full p-3 text-xs text-slate-900 dark:text-white bg-slate-50 dark:bg-[#062B49] rounded-xl border border-slate-300 dark:border-slate-600 outline-none focus:ring-2 focus:ring-purple-500/30 font-tajawal shadow-inner leading-relaxed">{{ $researchNoteAr }}</textarea>
             </div>
         </div>
     </div>

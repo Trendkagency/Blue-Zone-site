@@ -141,7 +141,7 @@
                 </div>
             </div>
             <button type="button" onclick="addOverlayBadgeRow()" 
-                    class="px-3 py-1.5 rounded-xl bg-[#0ea5e9] hover:bg-[#0284c7] text-white text-xs font-black transition-all flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
+                    class="px-3 py-1.5 rounded-xl bg-[#0ea5e9] hover:bg-[#0284c7] text-white text-xs font-black flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
                 <i class="fa-solid fa-plus text-[10px]"></i>
                 <span>{{ $isAr ? 'إضافة شارة عائمة' : 'Add Badge' }}</span>
             </button>

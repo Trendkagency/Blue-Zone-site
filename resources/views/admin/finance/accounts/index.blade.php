@@ -49,7 +49,7 @@
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
                 <div>
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950/60 text-[#0A4F78] dark:text-sky-300 text-xs font-black uppercase tracking-wider mb-2 border border-sky-200 dark:border-sky-800/60">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                         Reconciled Corporate Treasury
                     </span>
                     <h2 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mt-1">
@@ -95,7 +95,7 @@
         <!-- Accounts Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             @forelse($accounts as $acc)
-                <div class="card p-5 sm:p-6 bg-white dark:bg-[#062B49] border border-slate-200 dark:border-slate-800 hover:border-sky-400 dark:hover:border-sky-500/50 rounded-2xl sm:rounded-3xl transition-all duration-300 relative group overflow-hidden shadow-sm hover:shadow-md flex flex-col justify-between">
+                <div class="card p-5 sm:p-6 bg-white dark:bg-[#062B49] border border-slate-200 dark:border-slate-800 hover:border-sky-400 dark:hover:border-sky-500/50 rounded-2xl sm:rounded-3xl relative group overflow-hidden shadow-sm hover:shadow-md flex flex-col justify-between">
                     
                     <!-- Type Accent Top Bar -->
                     <div class="absolute top-0 inset-x-0 h-1 

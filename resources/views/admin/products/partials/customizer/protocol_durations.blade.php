@@ -33,7 +33,7 @@
                         Heading (EN):
                     </label>
                     <button type="button" onclick="(function(){ const el = document.getElementById('inputDurationHeadingEn'); if(el){ el.value = ''; el.dispatchEvent(new Event('change', {bubbles:true})); syncProtocolDurationsPreview(); } })()"
-                            class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[10px] font-bold text-slate-600 dark:text-slate-300 transition-all cursor-pointer flex items-center gap-1 border border-slate-200 dark:border-slate-700"
+                            class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[10px] font-bold text-slate-600 dark:text-slate-300 cursor-pointer flex items-center gap-1 border border-slate-200 dark:border-slate-700"
                             title="{{ $isAr ? 'استعادة النص الافتراضي' : 'Reset to default heading' }}">
                         <i class="fa-solid fa-rotate-left text-[9px]"></i>
                         <span>{{ $isAr ? 'استعادة' : 'Reset' }}</span>
@@ -53,7 +53,7 @@
                         Heading (AR):
                     </label>
                     <button type="button" onclick="(function(){ const el = document.getElementById('inputDurationHeadingAr'); if(el){ el.value = ''; el.dispatchEvent(new Event('change', {bubbles:true})); syncProtocolDurationsPreview(); } })()"
-                            class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[10px] font-bold text-slate-600 dark:text-slate-300 transition-all cursor-pointer flex items-center gap-1 border border-slate-200 dark:border-slate-700"
+                            class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[10px] font-bold text-slate-600 dark:text-slate-300 cursor-pointer flex items-center gap-1 border border-slate-200 dark:border-slate-700"
                             title="{{ $isAr ? 'استعادة النص الافتراضي' : 'Reset to default heading' }}">
                         <i class="fa-solid fa-rotate-left text-[9px]"></i>
                         <span>{{ $isAr ? 'استعادة' : 'Reset' }}</span>
@@ -110,7 +110,7 @@
                 </div>
             </div>
             <button type="button" onclick="addDurationTierRow()" 
-                    class="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-black transition-all flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
+                    class="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-black flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
                 <i class="fa-solid fa-plus text-[10px]"></i>
                 <span>{{ $isAr ? 'إضافة خطة مدة' : 'Add Duration Plan' }}</span>
             </button>

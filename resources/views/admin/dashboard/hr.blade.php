@@ -13,7 +13,7 @@
         <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
             <!-- Left Info -->
             <div class="flex items-start sm:items-center gap-4">
-                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-3xl font-black text-purple-300 shadow-inner">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-3xl font-black text-purple-300 shadow-inner">
                     <i class="fa-solid fa-users-gear"></i>
                 </div>
 
@@ -27,7 +27,7 @@
                             {{ auth()->user()->role?->name ?? (app()->getLocale() === 'ar' ? 'مدير الموارد البشرية' : 'HR Manager') }}
                         </span>
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/10 text-white border border-white/15">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                             {{ app()->getLocale() === 'ar' ? 'سجل الدوام نشط' : 'Attendance Active' }}
                         </span>
                     </div>
@@ -102,7 +102,7 @@
     <!-- 2. TOP 4 VIBRANT HR KPI CARDS -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <!-- 1. Total Active Workforce -->
-        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden transition-all hover:shadow-md hover:border-purple-400">
+        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden hover:shadow-md hover:border-purple-400">
             <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {{ app()->getLocale() === 'ar' ? 'إجمالي القوى العاملة' : 'Total Workforce' }}
@@ -126,7 +126,7 @@
         </div>
 
         <!-- 2. Present Today -->
-        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden transition-all hover:shadow-md hover:border-emerald-400">
+        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden hover:shadow-md hover:border-emerald-400">
             <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {{ app()->getLocale() === 'ar' ? 'حضور اليوم' : 'Present Today' }}
@@ -151,7 +151,7 @@
         </div>
 
         <!-- 3. Late Check-ins Today -->
-        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden transition-all hover:shadow-md hover:border-amber-400">
+        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden hover:shadow-md hover:border-amber-400">
             <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {{ app()->getLocale() === 'ar' ? 'تسجيلات التأخير اليوم' : 'Late Check-ins' }}
@@ -173,7 +173,7 @@
         </div>
 
         <!-- 4. Absent / On Leave Today -->
-        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden transition-all hover:shadow-md hover:border-blue-400">
+        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden hover:shadow-md hover:border-blue-400">
             <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {{ app()->getLocale() === 'ar' ? 'إجازات وغياب اليوم' : 'Absent / On Leave' }}

@@ -443,7 +443,7 @@
                         <span class="w-2 h-2 rounded-full bg-[#67B34A] bz-live-dot"></span>
                         {{ $isAr ? 'الخطوة 6 من 7' : 'STEP 6 OF 7' }}
                     </span>
-                    <span class="px-3 py-1 rounded-full bg-white/10 text-white font-mono text-[11px] font-bold border border-white/15 backdrop-blur-md">
+                    <span class="px-3 py-1 rounded-full bg-white/10 text-white font-mono text-[11px] font-bold border border-white/15">
                         <i class="fa-solid fa-layer-group text-[#2A8FC2] mr-1.5 ml-1.5"></i>
                         {{ $isAr ? 'استوديو استجابة الشاشات والأقسام' : 'RESPONSIVE VIEWPORT STUDIO' }}
                     </span>
@@ -466,31 +466,31 @@
             </div>
 
             <!-- Global Action Presets Toolbar -->
-            <div class="grid grid-cols-2 sm:flex sm:flex-row items-stretch sm:items-center gap-2 shrink-0 bg-white/10 p-1.5 sm:p-2 rounded-2xl border border-white/15 backdrop-blur-md shadow-lg">
+            <div class="grid grid-cols-2 sm:flex sm:flex-row items-stretch sm:items-center gap-2 shrink-0 bg-white/10 p-1.5 sm:p-2 rounded-2xl border border-white/15 shadow-lg">
                 <button type="button" onclick="customizerApplyPreset('expand_cards')" 
-                        class="px-3 sm:px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] sm:text-xs font-bold transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer border border-white/15 shadow-sm active:scale-95"
+                        class="px-3 sm:px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer border border-white/15 shadow-sm active:scale-95"
                         title="{{ $isAr ? 'توسيع جميع بطاقات التعديل' : 'Expand all section editing panels' }}">
                     <i class="fa-solid fa-angles-down text-[#67B34A]"></i>
                     <span>{{ $isAr ? 'توسيع البطاقات' : 'Expand All' }}</span>
                 </button>
                 <button type="button" onclick="customizerApplyPreset('collapse_cards')" 
-                        class="px-3 sm:px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] sm:text-xs font-bold transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer border border-white/15 shadow-sm active:scale-95"
+                        class="px-3 sm:px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer border border-white/15 shadow-sm active:scale-95"
                         title="{{ $isAr ? 'طي جميع بطاقات التعديل' : 'Collapse all section editing panels' }}">
                     <i class="fa-solid fa-angles-up text-amber-400"></i>
                     <span>{{ $isAr ? 'طي البطاقات' : 'Collapse All' }}</span>
                 </button>
                 <button type="button" onclick="customizerApplyPreset('enable_all')" 
-                        class="px-3.5 sm:px-4 py-2 rounded-xl bg-[#67B34A] hover:bg-[#5aa13f] text-white text-[11px] sm:text-xs font-black transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer shadow-md active:scale-95">
+                        class="px-3.5 sm:px-4 py-2 rounded-xl bg-[#67B34A] hover:bg-[#5aa13f] text-white text-[11px] sm:text-xs font-black flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer shadow-md active:scale-95">
                     <i class="fa-solid fa-check-double"></i>
                     <span>{{ $isAr ? 'تفعيل الكل' : 'Enable All' }}</span>
                 </button>
                 <button type="button" onclick="customizerApplyPreset('disable_all')" 
-                        class="px-3.5 sm:px-4 py-2 rounded-xl bg-rose-500/25 hover:bg-rose-500/35 text-rose-200 text-[11px] sm:text-xs font-black transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer border border-rose-500/30 shadow-md active:scale-95">
+                        class="px-3.5 sm:px-4 py-2 rounded-xl bg-rose-500/25 hover:bg-rose-500/35 text-rose-200 text-[11px] sm:text-xs font-black flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer border border-rose-500/30 shadow-md active:scale-95">
                     <i class="fa-solid fa-eye-slash"></i>
                     <span>{{ $isAr ? 'إخفاء الكل' : 'Hide All' }}</span>
                 </button>
                 <button type="button" onclick="triggerStickyPreviewSync()" 
-                        class="px-3 sm:px-3.5 py-2 rounded-xl bg-[#2A8FC2] hover:bg-[#2277a3] text-white text-[11px] sm:text-xs font-black transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer shadow-md active:scale-95">
+                        class="px-3 sm:px-3.5 py-2 rounded-xl bg-[#2A8FC2] hover:bg-[#2277a3] text-white text-[11px] sm:text-xs font-black flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer shadow-md active:scale-95">
                     <i class="fa-solid fa-rotate"></i>
                     <span>{{ $isAr ? 'تحديث المعاينة' : 'Refresh Preview' }}</span>
                 </button>
@@ -510,18 +510,18 @@
 
             <div class="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-[#031827] border border-slate-200 dark:border-slate-700 shadow-inner">
                 <button type="button" onclick="filterCustomizerView('all', this)" 
-                        class="bz-customizer-scope-btn active px-4 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer flex items-center gap-1.5">
+                        class="bz-customizer-scope-btn active px-4 py-1.5 rounded-lg text-xs font-extrabold transition-colors duration-150 cursor-pointer flex items-center gap-1.5">
                     <i class="fa-solid fa-globe text-[11px]"></i>
                     <span>{{ $isAr ? 'جميع الأجهزة' : 'All Devices' }}</span>
                     <span class="px-1.5 py-0.2 rounded-full bg-[#0A4F78]/10 dark:bg-white/20 text-[10px] font-mono">8</span>
                 </button>
                 <button type="button" onclick="filterCustomizerView('desktop', this)" 
-                        class="bz-customizer-scope-btn px-4 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-400 hover:text-[#0A4F78] dark:hover:text-white transition-all cursor-pointer flex items-center gap-1.5">
+                        class="bz-customizer-scope-btn px-4 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-400 hover:text-[#0A4F78] dark:hover:text-white transition-colors duration-150 cursor-pointer flex items-center gap-1.5">
                     <i class="fa-solid fa-display text-[11px]"></i>
                     <span>{{ $isAr ? 'سطح المكتب' : 'Desktop' }}</span>
                 </button>
                 <button type="button" onclick="filterCustomizerView('mobile', this)" 
-                        class="bz-customizer-scope-btn px-4 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-400 hover:text-[#0A4F78] dark:hover:text-white transition-all cursor-pointer flex items-center gap-1.5">
+                        class="bz-customizer-scope-btn px-4 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-400 hover:text-[#0A4F78] dark:hover:text-white transition-colors duration-150 cursor-pointer flex items-center gap-1.5">
                     <i class="fa-solid fa-mobile-screen text-[11px]"></i>
                     <span>{{ $isAr ? 'الهواتف الذكية' : 'Mobile' }}</span>
                 </button>
@@ -653,7 +653,7 @@
 
                             <!-- Expand / Collapse Drawer Chevron Button -->
                             <button type="button" 
-                                    class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 flex items-center justify-center transition-all cursor-pointer shrink-0 mt-0.5"
+                                    class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 flex items-center justify-center cursor-pointer shrink-0 mt-0.5"
                                     onclick="event.stopPropagation(); toggleSectionCardDrawer('{{ $sKey }}')">
                                 <i class="fa-solid fa-chevron-down text-xs transition-transform duration-300 {{ $isCardDrawerOpen ? 'rotate-180' : '' }}" 
                                    id="chevron-icon-{{ $sKey }}"></i>
@@ -682,7 +682,7 @@
 
                                 <button type="button" 
                                         onclick="event.stopPropagation(); toggleSectionMasterVisibility('{{ $sKey }}')"
-                                        class="bz-master-toggle-btn px-2.5 py-1 rounded-full text-[10px] font-bold transition-all flex items-center gap-1.5 border shadow-xs cursor-pointer {{ ($enDesktop || $enMobile) ? 'bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-600 border-slate-200 hover:border-rose-300 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-rose-950/40 dark:hover:text-rose-400' : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20' }}"
+                                        class="bz-master-toggle-btn px-2.5 py-1 rounded-full text-[10px] font-bold transition-colors duration-150 flex items-center gap-1.5 border shadow-xs cursor-pointer {{ ($enDesktop || $enMobile) ? 'bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-600 border-slate-200 hover:border-rose-300 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-rose-950/40 dark:hover:text-rose-400' : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20' }}"
                                         id="master-toggle-btn-{{ $sKey }}"
                                         title="{{ $isAr ? 'إخفاء أو إظهار هذا القسم بنقرة واحدة' : 'Quick toggle section on/off everywhere' }}">
                                     <i class="fa-solid {{ ($enDesktop || $enMobile) ? 'fa-eye-slash text-slate-400 hover:text-rose-500' : 'fa-eye text-emerald-500' }}" id="master-toggle-icon-{{ $sKey }}"></i>
@@ -769,7 +769,7 @@
 
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                                     <!-- Title EN -->
-                                    <div class="space-y-3 bg-white dark:bg-[#031827] p-5 rounded-2xl border-2 border-slate-200 dark:border-slate-700/80 shadow-md hover:border-[#0A4F78]/50 transition-all">
+                                    <div class="space-y-3 bg-white dark:bg-[#031827] p-5 rounded-2xl border-2 border-slate-200 dark:border-slate-700/80 shadow-md hover:border-[#0A4F78]/50">
                                         <div class="flex items-center justify-between gap-2">
                                             <div class="flex items-center gap-2">
                                                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0A4F78]/10 dark:bg-[#2A8FC2]/20 text-[11px] font-mono text-[#0A4F78] dark:text-[#2A8FC2] font-black border border-[#0A4F78]/20">
@@ -781,7 +781,7 @@
                                             </div>
 
                                             <button type="button" onclick="resetFieldToDefault('title_en', '{{ $sKey }}', '{{ addslashes($sDef['default_title_en']) }}')" 
-                                                    class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-200 hover:text-[#0A4F78] dark:hover:text-[#2A8FC2] transition-all cursor-pointer flex items-center gap-1.5 border border-slate-200 dark:border-slate-700"
+                                                    class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-200 hover:text-[#0A4F78] dark:hover:text-[#2A8FC2] cursor-pointer flex items-center gap-1.5 border border-slate-200 dark:border-slate-700"
                                                     title="{{ $isAr ? 'استعادة النص الافتراضي' : 'Reset to default title' }}">
                                                 <i class="fa-solid fa-rotate-left text-[10px]"></i>
                                                 <span>{{ $isAr ? 'استعادة الافتراضي' : 'Reset' }}</span>
@@ -794,7 +794,7 @@
                                                    value="{{ $titleEn }}" 
                                                    placeholder="{{ $sDef['default_title_en'] }}" 
                                                    oninput="syncPreviewTitle('{{ $sKey }}', this.value, 'en')"
-                                                   class="w-full px-4 py-3 text-sm font-bold text-slate-900 dark:text-white bg-slate-50/80 hover:bg-white focus:bg-white dark:bg-[#062B49] rounded-xl border-2 border-slate-300 dark:border-slate-600 focus:border-[#0A4F78] dark:focus:border-[#2A8FC2] focus:ring-4 focus:ring-[#0A4F78]/15 transition-all outline-none placeholder:text-slate-400 dark:placeholder:text-slate-500 shadow-inner">
+                                                   class="w-full px-4 py-3 text-sm font-bold text-slate-900 dark:text-white bg-slate-50/80 hover:bg-white focus:bg-white dark:bg-[#062B49] rounded-xl border-2 border-slate-300 dark:border-slate-600 focus:border-[#0A4F78] dark:focus:border-[#2A8FC2] focus:ring-4 focus:ring-[#0A4F78]/15 outline-none placeholder:text-slate-400 dark:placeholder:text-slate-500 shadow-inner">
                                         </div>
 
                                         <!-- Default Reference Box with high contrast -->
@@ -814,7 +814,7 @@
                                     </div>
 
                                     <!-- Title AR -->
-                                    <div class="space-y-3 bg-white dark:bg-[#031827] p-5 rounded-2xl border-2 border-slate-200 dark:border-slate-700/80 shadow-md hover:border-[#67B34A]/50 transition-all">
+                                    <div class="space-y-3 bg-white dark:bg-[#031827] p-5 rounded-2xl border-2 border-slate-200 dark:border-slate-700/80 shadow-md hover:border-[#67B34A]/50">
                                         <div class="flex items-center justify-between gap-2">
                                             <div class="flex items-center gap-2">
                                                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#67B34A]/15 text-[11px] font-mono text-[#67B34A] font-black border border-[#67B34A]/25">
@@ -826,7 +826,7 @@
                                             </div>
 
                                             <button type="button" onclick="resetFieldToDefault('title_ar', '{{ $sKey }}', '{{ addslashes($sDef['default_title_ar']) }}')" 
-                                                    class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-200 hover:text-[#67B34A] transition-all cursor-pointer flex items-center gap-1.5 border border-slate-200 dark:border-slate-700"
+                                                    class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-200 hover:text-[#67B34A] cursor-pointer flex items-center gap-1.5 border border-slate-200 dark:border-slate-700"
                                                     title="{{ $isAr ? 'استعادة النص الافتراضي' : 'Reset to default title' }}">
                                                 <i class="fa-solid fa-rotate-left text-[10px]"></i>
                                                 <span>{{ $isAr ? 'استعادة الافتراضي' : 'Reset' }}</span>
@@ -840,7 +840,7 @@
                                                    placeholder="{{ $sDef['default_title_ar'] }}" 
                                                    dir="rtl" 
                                                    oninput="syncPreviewTitle('{{ $sKey }}', this.value, 'ar')"
-                                                   class="w-full px-4 py-3 text-sm font-bold text-slate-900 dark:text-white bg-slate-50/80 hover:bg-white focus:bg-white dark:bg-[#062B49] rounded-xl border-2 border-slate-300 dark:border-slate-600 focus:border-[#67B34A] focus:ring-4 focus:ring-[#67B34A]/15 transition-all outline-none placeholder:text-slate-400 dark:placeholder:text-slate-500 font-tajawal shadow-inner">
+                                                   class="w-full px-4 py-3 text-sm font-bold text-slate-900 dark:text-white bg-slate-50/80 hover:bg-white focus:bg-white dark:bg-[#062B49] rounded-xl border-2 border-slate-300 dark:border-slate-600 focus:border-[#67B34A] focus:ring-4 focus:ring-[#67B34A]/15 outline-none placeholder:text-slate-400 dark:placeholder:text-slate-500 font-tajawal shadow-inner">
                                         </div>
 
                                         <!-- Default Reference Box with high contrast -->
@@ -887,7 +887,7 @@
                                         <input type="text" name="section_settings[{{ $sKey }}][badge_en]" 
                                                value="{{ $badgeEn }}" 
                                                placeholder="{{ $sDef['default_badge_en'] }}" 
-                                               class="w-full px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider rounded-xl border-2 border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white focus:border-[#0A4F78] focus:ring-4 focus:ring-[#0A4F78]/15 transition-all outline-none shadow-inner">
+                                               class="w-full px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider rounded-xl border-2 border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white focus:border-[#0A4F78] focus:ring-4 focus:ring-[#0A4F78]/15 outline-none shadow-inner">
                                     </div>
 
                                     <!-- Badge AR -->
@@ -905,7 +905,7 @@
                                                value="{{ $badgeAr }}" 
                                                placeholder="{{ $sDef['default_badge_ar'] }}" 
                                                dir="rtl" 
-                                               class="w-full px-4 py-2.5 text-xs font-tajawal font-bold rounded-xl border-2 border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white focus:border-[#67B34A] focus:ring-4 focus:ring-[#67B34A]/15 transition-all outline-none shadow-inner">
+                                               class="w-full px-4 py-2.5 text-xs font-tajawal font-bold rounded-xl border-2 border-slate-300 dark:border-slate-600 dark:bg-[#062B49] text-slate-900 dark:text-white focus:border-[#67B34A] focus:ring-4 focus:ring-[#67B34A]/15 outline-none shadow-inner">
                                     </div>
                                 </div>
 
@@ -1072,7 +1072,7 @@
                                                     {{ $isAr ? 'نوع الخصم المطبق على الباقة:' : 'Bundle Discount Type:' }}
                                                 </label>
                                                 <div class="grid grid-cols-2 gap-2">
-                                                    <label class="flex items-center justify-center gap-2 p-2.5 rounded-xl border cursor-pointer font-bold text-xs transition-all {{ $bundleDiscType === 'percentage' ? 'bg-pink-500 text-white border-pink-600 shadow-md' : 'bg-white dark:bg-[#031827] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700' }}"
+                                                    <label class="flex items-center justify-center gap-2 p-2.5 rounded-xl border cursor-pointer font-bold text-xs transition-colors duration-150 {{ $bundleDiscType === 'percentage' ? 'bg-pink-500 text-white border-pink-600 shadow-md' : 'bg-white dark:bg-[#031827] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700' }}"
                                                            id="btnDiscTypePercentage">
                                                         <input type="radio" name="section_settings[related][bundle][discount_type]" value="percentage" 
                                                                {{ $bundleDiscType === 'percentage' ? 'checked' : '' }} 
@@ -1081,7 +1081,7 @@
                                                         <i class="fa-solid fa-percent"></i>
                                                         <span>{{ $isAr ? 'نسبة مئوية (%)' : 'Percentage (%)' }}</span>
                                                     </label>
-                                                    <label class="flex items-center justify-center gap-2 p-2.5 rounded-xl border cursor-pointer font-bold text-xs transition-all {{ $bundleDiscType === 'fixed' ? 'bg-pink-500 text-white border-pink-600 shadow-md' : 'bg-white dark:bg-[#031827] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700' }}"
+                                                    <label class="flex items-center justify-center gap-2 p-2.5 rounded-xl border cursor-pointer font-bold text-xs transition-colors duration-150 {{ $bundleDiscType === 'fixed' ? 'bg-pink-500 text-white border-pink-600 shadow-md' : 'bg-white dark:bg-[#031827] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700' }}"
                                                            id="btnDiscTypeFixed">
                                                         <input type="radio" name="section_settings[related][bundle][discount_type]" value="fixed" 
                                                                {{ $bundleDiscType === 'fixed' ? 'checked' : '' }} 
@@ -1269,7 +1269,7 @@
                         <div class="mt-6 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-slate-100/70 dark:bg-[#02131F]/90 p-3 sm:p-4 rounded-2xl">
                             <button type="button" 
                                     onclick="toggleSectionMasterVisibility('{{ $sKey }}')" 
-                                    class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer shadow-sm border {{ ($enDesktop || $enMobile) ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20 hover:bg-rose-500/20' : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/20' }}"
+                                    class="px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer shadow-sm border {{ ($enDesktop || $enMobile) ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20 hover:bg-rose-500/20' : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/20' }}"
                                     id="drawer-toggle-btn-{{ $sKey }}">
                                 <i class="fa-solid {{ ($enDesktop || $enMobile) ? 'fa-eye-slash' : 'fa-eye' }}" id="drawer-toggle-icon-{{ $sKey }}"></i>
                                 <span id="drawer-toggle-text-{{ $sKey }}">{{ ($enDesktop || $enMobile) ? ($isAr ? 'إخفاء هذا القسم من المتجر' : 'Hide Section Everywhere') : ($isAr ? 'إظهار هذا القسم في المتجر' : 'Enable Section Everywhere') }}</span>
@@ -1277,7 +1277,7 @@
 
                             <button type="button" 
                                     onclick="toggleSectionCardDrawer('{{ $sKey }}')" 
-                                    class="px-4 py-2 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-bold transition-all flex items-center gap-2 cursor-pointer border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95">
+                                    class="px-4 py-2 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-bold flex items-center gap-2 cursor-pointer border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95">
                                 <i class="fa-solid fa-chevron-up text-xs text-slate-400"></i>
                                 <span>{{ $isAr ? 'إغلاق نافذة التعديل' : 'Close Section Editor' }}</span>
                             </button>
@@ -1317,12 +1317,12 @@
                         <!-- Preview Device Toggle -->
                         <div class="inline-flex rounded-lg p-0.5" style="background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.2);">
                             <button type="button" onclick="setStudioPreviewMode('desktop')" id="btnPreviewDesktop"
-                                    class="px-2.5 py-1 rounded-md text-[10px] font-bold text-white bg-white/20 transition-all flex items-center gap-1 cursor-pointer">
+                                    class="px-2.5 py-1 rounded-md text-[10px] font-bold text-white bg-white/20 flex items-center gap-1 cursor-pointer">
                                 <i class="fa-solid fa-display"></i>
                                 <span>Desktop</span>
                             </button>
                             <button type="button" onclick="setStudioPreviewMode('mobile')" id="btnPreviewMobile"
-                                    class="px-2.5 py-1 rounded-md text-[10px] font-bold text-white/80 hover:text-white transition-all flex items-center gap-1 cursor-pointer">
+                                    class="px-2.5 py-1 rounded-md text-[10px] font-bold text-white/80 hover:text-white flex items-center gap-1 cursor-pointer">
                                 <i class="fa-solid fa-mobile-screen"></i>
                                 <span>Mobile</span>
                             </button>
@@ -1330,7 +1330,7 @@
 
                         <!-- Expand / Collapse All Simulator Sections -->
                         <button type="button" onclick="toggleAllSimAccordions()" id="btnSimExpandAll"
-                                class="px-2 py-1 rounded-lg text-[10px] font-bold text-white transition-all cursor-pointer flex items-center gap-1"
+                                class="px-2 py-1 rounded-lg text-[10px] font-bold text-white cursor-pointer flex items-center gap-1"
                                 style="background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25);"
                                 title="{{ $isAr ? 'توسيع أو طي جميع الأقسام في المعاينة' : 'Expand or collapse all sections in simulator' }}">
                             <i class="fa-solid fa-angles-down text-[9px]" id="iconSimExpandAll"></i>
@@ -1339,7 +1339,7 @@
 
                         <!-- Language Switch -->
                         <button type="button" onclick="toggleStudioPreviewLang()" id="btnPreviewLang"
-                                class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold text-white transition-all cursor-pointer"
+                                class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold text-white cursor-pointer"
                                 style="background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25);">
                             {{ $isAr ? 'AR' : 'EN' }}
                         </button>
@@ -1398,7 +1398,7 @@
                                     : (!empty($simTitleEnVal) ? $simTitleEnVal : (!empty($simTitleArVal) ? $simTitleArVal : $defaultSimTitleEn));
                                 $simDrawerOpen = $defOpen || in_array($sKey, ['buy_box', 'sec1'], true);
                             @endphp
-                            <div class="sim-section-card rounded-xl bg-white dark:bg-[#062B49] border border-slate-200/70 dark:border-slate-800 overflow-hidden transition-all duration-200"
+                            <div class="sim-section-card rounded-xl bg-white dark:bg-[#062B49] border border-slate-200/70 dark:border-slate-800 overflow-hidden duration-200"
                                  id="sim-sec-{{ $sKey }}"
                                  data-section-key="{{ $sKey }}"
                                  data-desktop="{{ $enDesktop ? '1' : '0' }}"
@@ -1532,7 +1532,7 @@
         const isAr = {{ $isAr ? 'true' : 'false' }};
         const isAnyEnabled = isDesktop || isMobile;
 
-        chip.className = 'bz-status-chip text-[10px] font-mono font-bold px-2 py-0.5 rounded-full transition-all';
+        chip.className = 'bz-status-chip text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ';
         if (isDesktop && isMobile) {
             chip.classList.add('bg-emerald-500/10', 'text-emerald-600', 'dark:text-emerald-400', 'border', 'border-emerald-500/20');
             chip.innerHTML = '<i class="fa-solid fa-check text-[9px] mr-1 ml-1"></i> ' + (isAr ? 'مفعل على جميع الشاشات' : 'All Viewports');
@@ -1560,11 +1560,11 @@
         const masterText = document.getElementById('master-toggle-text-' + secKey);
         if (masterBtn && masterIcon && masterText) {
             if (isAnyEnabled) {
-                masterBtn.className = 'bz-master-toggle-btn px-2.5 py-1 rounded-full text-[10px] font-bold transition-all flex items-center gap-1.5 border shadow-xs cursor-pointer bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-600 border-slate-200 hover:border-rose-300 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-rose-950/40 dark:hover:text-rose-400';
+                masterBtn.className = 'bz-master-toggle-btn px-2.5 py-1 rounded-full text-[10px] font-bold transition-colors duration-150 flex items-center gap-1.5 border shadow-xs cursor-pointer bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-600 border-slate-200 hover:border-rose-300 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-rose-950/40 dark:hover:text-rose-400';
                 masterIcon.className = 'fa-solid fa-eye-slash text-slate-400 hover:text-rose-500';
                 masterText.textContent = isAr ? 'إخفاء' : 'Hide';
             } else {
-                masterBtn.className = 'bz-master-toggle-btn px-2.5 py-1 rounded-full text-[10px] font-bold transition-all flex items-center gap-1.5 border shadow-xs cursor-pointer bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20';
+                masterBtn.className = 'bz-master-toggle-btn px-2.5 py-1 rounded-full text-[10px] font-bold transition-colors duration-150 flex items-center gap-1.5 border shadow-xs cursor-pointer bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20';
                 masterIcon.className = 'fa-solid fa-eye text-emerald-500';
                 masterText.textContent = isAr ? 'إظهار' : 'Show';
             }
@@ -1576,11 +1576,11 @@
         const drawerText = document.getElementById('drawer-toggle-text-' + secKey);
         if (drawerBtn && drawerIcon && drawerText) {
             if (isAnyEnabled) {
-                drawerBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer shadow-sm border bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20 hover:bg-rose-500/20';
+                drawerBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold  flex items-center gap-2 cursor-pointer shadow-sm border bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20 hover:bg-rose-500/20';
                 drawerIcon.className = 'fa-solid fa-eye-slash';
                 drawerText.textContent = isAr ? 'إخفاء هذا القسم من المتجر' : 'Hide Section Everywhere';
             } else {
-                drawerBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer shadow-sm border bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/20';
+                drawerBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold  flex items-center gap-2 cursor-pointer shadow-sm border bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/20';
                 drawerIcon.className = 'fa-solid fa-eye';
                 drawerText.textContent = isAr ? 'إظهار هذا القسم في المتجر' : 'Enable Section Everywhere';
             }
@@ -1783,12 +1783,12 @@
         const unitLbl = document.getElementById('bundleDiscountUnitLabel');
 
         if (type === 'percentage') {
-            btnPct.className = 'flex items-center justify-center gap-2 p-2.5 rounded-xl border cursor-pointer font-bold text-xs transition-all bg-pink-500 text-white border-pink-600 shadow-md';
-            btnFix.className = 'flex items-center justify-center gap-2 p-2.5 rounded-xl border cursor-pointer font-bold text-xs transition-all bg-white dark:bg-[#031827] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+            btnPct.className = 'flex items-center justify-center gap-2 p-2.5 rounded-xl border cursor-pointer font-bold text-xs  bg-pink-500 text-white border-pink-600 shadow-md';
+            btnFix.className = 'flex items-center justify-center gap-2 p-2.5 rounded-xl border cursor-pointer font-bold text-xs  bg-white dark:bg-[#031827] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
             if (unitLbl) unitLbl.textContent = '%';
         } else {
-            btnFix.className = 'flex items-center justify-center gap-2 p-2.5 rounded-xl border cursor-pointer font-bold text-xs transition-all bg-pink-500 text-white border-pink-600 shadow-md';
-            btnPct.className = 'flex items-center justify-center gap-2 p-2.5 rounded-xl border cursor-pointer font-bold text-xs transition-all bg-white dark:bg-[#031827] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+            btnFix.className = 'flex items-center justify-center gap-2 p-2.5 rounded-xl border cursor-pointer font-bold text-xs  bg-pink-500 text-white border-pink-600 shadow-md';
+            btnPct.className = 'flex items-center justify-center gap-2 p-2.5 rounded-xl border cursor-pointer font-bold text-xs  bg-white dark:bg-[#031827] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
             if (unitLbl) unitLbl.textContent = @json(currency_symbol());
         }
 
@@ -2602,7 +2602,7 @@
                     : `<div class="text-[9px] text-slate-400 italic">${lang === 'ar' ? 'لا توجد أسئلة مضافة بعد' : 'No FAQ items yet'}</div>`;
             }
 
-            return `<div class="rounded-xl bg-white dark:bg-[#062B49] border border-purple-500/30 overflow-hidden transition-all" style="opacity:${visible ? '1' : '0.4'};filter:${visible ? 'none' : 'grayscale(100%)'};">
+            return `<div class="rounded-xl bg-white dark:bg-[#062B49] border border-purple-500/30 overflow-hidden" style="opacity:${visible ? '1' : '0.4'};filter:${visible ? 'none' : 'grayscale(100%)'};">
                 <div class="p-3 flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800/60">
                     <div class="flex items-center gap-2 min-w-0">
                         <span class="w-6 h-6 rounded-lg bg-purple-500/15 text-purple-600 dark:text-purple-300 flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-cubes-stacked"></i></span>
@@ -2626,12 +2626,12 @@
         const simBody = document.getElementById('previewDeviceBody');
 
         if (mode === 'desktop') {
-            if (btnD) btnD.className = 'px-2.5 py-1 rounded-md text-[10px] font-bold text-white bg-white/20 transition-all flex items-center gap-1 cursor-pointer';
-            if (btnM) btnM.className = 'px-2.5 py-1 rounded-md text-[10px] font-bold text-white/80 hover:text-white transition-all flex items-center gap-1 cursor-pointer';
+            if (btnD) btnD.className = 'px-2.5 py-1 rounded-md text-[10px] font-bold text-white bg-white/20  flex items-center gap-1 cursor-pointer';
+            if (btnM) btnM.className = 'px-2.5 py-1 rounded-md text-[10px] font-bold text-white/80 hover:text-white  flex items-center gap-1 cursor-pointer';
             simBody?.classList.remove('bz-preview-device', 'is-mobile-mode');
         } else {
-            if (btnM) btnM.className = 'px-2.5 py-1 rounded-md text-[10px] font-bold text-white bg-white/20 transition-all flex items-center gap-1 cursor-pointer';
-            if (btnD) btnD.className = 'px-2.5 py-1 rounded-md text-[10px] font-bold text-white/80 hover:text-white transition-all flex items-center gap-1 cursor-pointer';
+            if (btnM) btnM.className = 'px-2.5 py-1 rounded-md text-[10px] font-bold text-white bg-white/20  flex items-center gap-1 cursor-pointer';
+            if (btnD) btnD.className = 'px-2.5 py-1 rounded-md text-[10px] font-bold text-white/80 hover:text-white  flex items-center gap-1 cursor-pointer';
             simBody?.classList.add('bz-preview-device', 'is-mobile-mode');
         }
 
@@ -3155,7 +3155,7 @@
             pill.querySelector('.bz-switch-thumb i').className = 'fa-solid fa-wand-magic-sparkles';
             if (drawer) drawer.classList.remove('hidden');
             if (badge) {
-                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500 text-white font-mono text-[10px] font-black uppercase tracking-wider transition-all';
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500 text-white font-mono text-[10px] font-black uppercase tracking-wider ';
                 badge.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> <span>' + (isAr ? 'عناصر مخصصة مفعلة' : 'BESPOKE ELEMENTS ACTIVE') + '</span>';
             }
         } else {
@@ -3169,7 +3169,7 @@
             pill.querySelector('.bz-switch-thumb i').className = 'fa-solid fa-xmark';
             if (drawer) drawer.classList.add('hidden');
             if (badge) {
-                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-[10px] font-black uppercase tracking-wider transition-all';
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-[10px] font-black uppercase tracking-wider ';
                 badge.innerHTML = '<i class="fa-solid fa-cubes"></i> <span>' + (isAr ? 'القالب التلقائي الافتراضي' : 'STANDARD SYSTEM TEMPLATE') + '</span>';
             }
         }
@@ -3184,13 +3184,13 @@
         const wrapMobileAr = document.getElementById('wrapper-mobile-ar-' + secKey);
 
         if (mode === 'unified') {
-            if (lblUnified) lblUnified.className = 'px-3 py-1 rounded-lg text-xs font-extrabold cursor-pointer transition-all flex items-center gap-1.5 bg-[#0A4F78] text-white shadow-xs';
-            if (lblPerScreen) lblPerScreen.className = 'px-3 py-1 rounded-lg text-xs font-extrabold cursor-pointer transition-all flex items-center gap-1.5 text-slate-700 dark:text-slate-300 hover:text-slate-900';
+            if (lblUnified) lblUnified.className = 'px-3 py-1 rounded-lg text-xs font-extrabold cursor-pointer  flex items-center gap-1.5 bg-[#0A4F78] text-white shadow-xs';
+            if (lblPerScreen) lblPerScreen.className = 'px-3 py-1 rounded-lg text-xs font-extrabold cursor-pointer  flex items-center gap-1.5 text-slate-700 dark:text-slate-300 hover:text-slate-900';
             if (wrapMobileEn) wrapMobileEn.classList.add('hidden');
             if (wrapMobileAr) wrapMobileAr.classList.add('hidden');
         } else {
-            if (lblPerScreen) lblPerScreen.className = 'px-3 py-1 rounded-lg text-xs font-extrabold cursor-pointer transition-all flex items-center gap-1.5 bg-[#0A4F78] text-white shadow-xs';
-            if (lblUnified) lblUnified.className = 'px-3 py-1 rounded-lg text-xs font-extrabold cursor-pointer transition-all flex items-center gap-1.5 text-slate-700 dark:text-slate-300 hover:text-slate-900';
+            if (lblPerScreen) lblPerScreen.className = 'px-3 py-1 rounded-lg text-xs font-extrabold cursor-pointer  flex items-center gap-1.5 bg-[#0A4F78] text-white shadow-xs';
+            if (lblUnified) lblUnified.className = 'px-3 py-1 rounded-lg text-xs font-extrabold cursor-pointer  flex items-center gap-1.5 text-slate-700 dark:text-slate-300 hover:text-slate-900';
             if (wrapMobileEn) wrapMobileEn.classList.remove('hidden');
             if (wrapMobileAr) wrapMobileAr.classList.remove('hidden');
         }
@@ -3205,13 +3205,13 @@
         const paneAr = document.getElementById('pane-lang-ar-' + secKey);
 
         if (lang === 'en') {
-            if (btnEn) btnEn.className = 'px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-2 cursor-pointer bg-[#0A4F78] text-white shadow-xs';
-            if (btnAr) btnAr.className = 'px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-2 cursor-pointer bg-slate-100 dark:bg-[#062B49] text-slate-700 dark:text-slate-300 hover:text-[#67B34A]';
+            if (btnEn) btnEn.className = 'px-4 py-2 rounded-xl text-xs font-black  flex items-center gap-2 cursor-pointer bg-[#0A4F78] text-white shadow-xs';
+            if (btnAr) btnAr.className = 'px-4 py-2 rounded-xl text-xs font-black  flex items-center gap-2 cursor-pointer bg-slate-100 dark:bg-[#062B49] text-slate-700 dark:text-slate-300 hover:text-[#67B34A]';
             if (paneEn) paneEn.classList.remove('hidden');
             if (paneAr) paneAr.classList.add('hidden');
         } else {
-            if (btnAr) btnAr.className = 'px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-2 cursor-pointer bg-[#67B34A] text-white shadow-xs';
-            if (btnEn) btnEn.className = 'px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-2 cursor-pointer bg-slate-100 dark:bg-[#062B49] text-slate-700 dark:text-slate-300 hover:text-[#0A4F78]';
+            if (btnAr) btnAr.className = 'px-4 py-2 rounded-xl text-xs font-black  flex items-center gap-2 cursor-pointer bg-[#67B34A] text-white shadow-xs';
+            if (btnEn) btnEn.className = 'px-4 py-2 rounded-xl text-xs font-black  flex items-center gap-2 cursor-pointer bg-slate-100 dark:bg-[#062B49] text-slate-700 dark:text-slate-300 hover:text-[#0A4F78]';
             if (paneAr) paneAr.classList.remove('hidden');
             if (paneEn) paneEn.classList.add('hidden');
         }

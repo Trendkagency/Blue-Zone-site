@@ -124,14 +124,14 @@
         <div class="flex items-center gap-2.5 flex-wrap">
             <!-- Download Doctors Template -->
             <a href="{{ route('admin.mr.excel.template', ['type' => 'doctors', 'format' => 'xlsx']) }}" 
-                class="btn btn-sm rounded-xl font-bold bg-white dark:bg-[#071F33] border border-slate-200 dark:border-[#1E4E73] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#0B2942] shadow-xs flex items-center gap-1.5 transition-all">
+                class="btn btn-sm rounded-xl font-bold bg-white dark:bg-[#071F33] border border-slate-200 dark:border-[#1E4E73] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#0B2942] shadow-xs flex items-center gap-1.5 transition-colors duration-150">
                 <i class="fa-solid fa-user-doctor text-sky-500"></i>
                 <span>{{ $isAr ? 'قالب الأطباء والعيادات (XLSX)' : 'Doctors Template (XLSX)' }}</span>
             </a>
 
             <!-- Download Visits Template -->
             <a href="{{ route('admin.mr.excel.template', ['type' => 'visits', 'format' => 'xlsx']) }}" 
-                class="btn btn-sm rounded-xl font-bold bg-white dark:bg-[#071F33] border border-slate-200 dark:border-[#1E4E73] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#0B2942] shadow-xs flex items-center gap-1.5 transition-all">
+                class="btn btn-sm rounded-xl font-bold bg-white dark:bg-[#071F33] border border-slate-200 dark:border-[#1E4E73] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#0B2942] shadow-xs flex items-center gap-1.5 transition-colors duration-150">
                 <i class="fa-solid fa-location-dot text-emerald-500"></i>
                 <span>{{ $isAr ? 'قالب سجل الزيارات (XLSX)' : 'Visits Template (XLSX)' }}</span>
             </a>
@@ -277,7 +277,7 @@
 
             <!-- Quick Action Info / Indicator -->
             <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                 <span>{{ $isAr ? 'النظام متزامن مع قاعدة بيانات الأطباء' : 'Live Synced with MR Contacts' }}</span>
             </div>
         </div>
@@ -519,7 +519,7 @@
                         <!-- Mode 1: Doctors & Clinics -->
                         <div @click="importType = 'doctors'" 
                             :class="importType === 'doctors' ? 'border-sky-500 bg-sky-50/40 dark:bg-sky-950/20 dark:border-sky-500 ring-2 ring-sky-500/20' : 'border-slate-200/90 dark:border-[#133957] bg-white dark:bg-[#071F33]'"
-                            class="p-4 rounded-2xl border transition-all cursor-pointer">
+                            class="p-4 rounded-2xl border cursor-pointer">
                             <div class="flex items-center justify-between mb-2">
                                 <div class="w-9 h-9 rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center text-base">
                                     <i class="fa-solid fa-user-doctor"></i>
@@ -537,7 +537,7 @@
                         <!-- Mode 2: Visit Logs & Call Reports -->
                         <div @click="importType = 'visits'" 
                             :class="importType === 'visits' ? 'border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/20 dark:border-emerald-500 ring-2 ring-emerald-500/20' : 'border-slate-200/90 dark:border-[#133957] bg-white dark:bg-[#071F33]'"
-                            class="p-4 rounded-2xl border transition-all cursor-pointer">
+                            class="p-4 rounded-2xl border cursor-pointer">
                             <div class="flex items-center justify-between mb-2">
                                 <div class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-base">
                                     <i class="fa-solid fa-location-dot"></i>
@@ -650,7 +650,7 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <!-- Dataset 1: Contacts Directory -->
-                        <label class="p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-3"
+                        <label class="p-4 rounded-2xl border transition-colors duration-150 cursor-pointer flex items-start gap-3"
                             :class="exportType === 'contacts' ? 'border-sky-500 bg-sky-50/40 dark:bg-sky-950/20 ring-2 ring-sky-500/20' : 'border-slate-200 dark:border-[#133957] bg-white dark:bg-[#071F33]'">
                             <input type="radio" name="export_type" value="contacts" x-model="exportType" class="mt-1 text-sky-600">
                             <div>
@@ -660,7 +660,7 @@
                         </label>
 
                         <!-- Dataset 2: Executed Visits Log -->
-                        <label class="p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-3"
+                        <label class="p-4 rounded-2xl border transition-colors duration-150 cursor-pointer flex items-start gap-3"
                             :class="exportType === 'visits' ? 'border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/20 ring-2 ring-emerald-500/20' : 'border-slate-200 dark:border-[#133957] bg-white dark:bg-[#071F33]'">
                             <input type="radio" name="export_type" value="visits" x-model="exportType" class="mt-1 text-emerald-600">
                             <div>
@@ -670,7 +670,7 @@
                         </label>
 
                         <!-- Dataset 3: Coverage & Deficit Report -->
-                        <label class="p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-3"
+                        <label class="p-4 rounded-2xl border transition-colors duration-150 cursor-pointer flex items-start gap-3"
                             :class="exportType === 'coverage' ? 'border-amber-500 bg-amber-50/40 dark:bg-amber-950/20 ring-2 ring-amber-500/20' : 'border-slate-200 dark:border-[#133957] bg-white dark:bg-[#071F33]'">
                             <input type="radio" name="export_type" value="coverage" x-model="exportType" class="mt-1 text-amber-600">
                             <div>
@@ -766,7 +766,7 @@
         <!-- PRE-FLIGHT FILE INSPECTION MODAL                                     -->
         <!-- ==================================================================== -->
         <div x-show="showInspectModal" data-bz-modal x-cloak style="display: none;" 
-            class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/75 backdrop-blur-md p-3 sm:p-6 flex items-center justify-center transition-all duration-300"
+            class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/75 p-3 sm:p-6 flex items-center justify-center"
             @click.self="showInspectModal = false"
             @keydown.escape.window="showInspectModal = false">
             

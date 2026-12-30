@@ -32,7 +32,7 @@
             
             <!-- Mode Radio Cards -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <label class="cursor-pointer relative flex flex-col p-4 rounded-xl border-2 transition-all {{ request('direction', $searchType ?? 'forward') === 'forward' ? 'border-[#0A4F78] dark:border-sky-500 bg-sky-50/40 dark:bg-sky-950/20 shadow-sm' : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-slate-50/50 dark:bg-[#031827]/40' }}">
+                <label class="cursor-pointer relative flex flex-col p-4 rounded-xl border-2 transition-colors duration-150 {{ request('direction', $searchType ?? 'forward') === 'forward' ? 'border-[#0A4F78] dark:border-sky-500 bg-sky-50/40 dark:bg-sky-950/20 shadow-sm' : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-slate-50/50 dark:bg-[#031827]/40' }}">
                     <input type="radio" name="direction" value="forward" class="sr-only" onchange="document.getElementById('traceForm').submit()" {{ request('direction', $searchType ?? 'forward') === 'forward' ? 'checked' : '' }}>
                     <div class="flex items-center justify-between mb-1.5">
                         <div class="flex items-center gap-2">
@@ -54,7 +54,7 @@
                     </p>
                 </label>
 
-                <label class="cursor-pointer relative flex flex-col p-4 rounded-xl border-2 transition-all {{ request('direction', $searchType ?? 'forward') === 'backward' ? 'border-purple-600 dark:border-purple-400 bg-purple-50/40 dark:bg-purple-950/20 shadow-sm' : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-slate-50/50 dark:bg-[#031827]/40' }}">
+                <label class="cursor-pointer relative flex flex-col p-4 rounded-xl border-2 transition-colors duration-150 {{ request('direction', $searchType ?? 'forward') === 'backward' ? 'border-purple-600 dark:border-purple-400 bg-purple-50/40 dark:bg-purple-950/20 shadow-sm' : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-slate-50/50 dark:bg-[#031827]/40' }}">
                     <input type="radio" name="direction" value="backward" class="sr-only" onchange="document.getElementById('traceForm').submit()" {{ request('direction', $searchType ?? 'forward') === 'backward' ? 'checked' : '' }}>
                     <div class="flex items-center justify-between mb-1.5">
                         <div class="flex items-center gap-2">
@@ -120,7 +120,7 @@
                             <button 
                                 type="button" 
                                 onclick="quickTrace('{{ $sample->batch_number }}', 'forward')"
-                                class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/40 dark:hover:bg-sky-900/60 text-[#0A4F78] dark:text-sky-300 font-mono text-[11px] font-bold border border-sky-200/80 dark:border-sky-800 transition-all flex items-center gap-1.5"
+                                class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/40 dark:hover:bg-sky-900/60 text-[#0A4F78] dark:text-sky-300 font-mono text-[11px] font-bold border border-sky-200/80 dark:border-sky-800 flex items-center gap-1.5"
                             >
                                 <i class="fa-solid fa-flask text-[10px]"></i>
                                 <span>{{ $sample->batch_number }}</span>
@@ -134,7 +134,7 @@
                             <button 
                                 type="button" 
                                 onclick="quickTrace('{{ $sampleWo->target_finished_lot }}', 'backward')"
-                                class="px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/40 dark:hover:bg-purple-900/60 text-purple-700 dark:text-purple-300 font-mono text-[11px] font-bold border border-purple-200/80 dark:border-purple-800 transition-all flex items-center gap-1.5"
+                                class="px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/40 dark:hover:bg-purple-900/60 text-purple-700 dark:text-purple-300 font-mono text-[11px] font-bold border border-purple-200/80 dark:border-purple-800 flex items-center gap-1.5"
                             >
                                 <i class="fa-solid fa-box-open text-[10px]"></i>
                                 <span>{{ $sampleWo->target_finished_lot }}</span>
@@ -622,7 +622,7 @@
                     <span class="text-[11px] font-bold text-slate-400 block mb-2">{{ app()->getLocale() === 'ar' ? 'أمثلة لتشغيلات مواد خام جاهزة للفحص:' : 'Sample Raw Material Batches to test:' }}</span>
                     <div class="flex items-center gap-1.5 flex-wrap">
                         @forelse($sampleRawBatches ?? [] as $sample)
-                            <button type="button" onclick="quickTrace('{{ $sample->batch_number }}', 'forward')" class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sky-50 dark:bg-[#031827] text-[#0A4F78] dark:text-sky-300 border border-slate-200 dark:border-[#15456E] transition-all">
+                            <button type="button" onclick="quickTrace('{{ $sample->batch_number }}', 'forward')" class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sky-50 dark:bg-[#031827] text-[#0A4F78] dark:text-sky-300 border border-slate-200 dark:border-[#15456E] transition-colors duration-150">
                                 {{ $sample->batch_number }}
                             </button>
                         @empty
@@ -648,7 +648,7 @@
                     <span class="text-[11px] font-bold text-slate-400 block mb-2">{{ app()->getLocale() === 'ar' ? 'أمثلة لمنتجات تامة جاهزة للفحص:' : 'Sample Finished Lots to test:' }}</span>
                     <div class="flex items-center gap-1.5 flex-wrap">
                         @forelse($sampleWorkOrders ?? [] as $sampleWo)
-                            <button type="button" onclick="quickTrace('{{ $sampleWo->target_finished_lot }}', 'backward')" class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-purple-50 dark:bg-[#031827] text-purple-700 dark:text-purple-300 border border-slate-200 dark:border-[#15456E] transition-all">
+                            <button type="button" onclick="quickTrace('{{ $sampleWo->target_finished_lot }}', 'backward')" class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-purple-50 dark:bg-[#031827] text-purple-700 dark:text-purple-300 border border-slate-200 dark:border-[#15456E] transition-colors duration-150">
                                 {{ $sampleWo->target_finished_lot }}
                             </button>
                         @empty

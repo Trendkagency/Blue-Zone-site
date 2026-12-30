@@ -10,7 +10,7 @@
     </x-slot>
 
     <!-- Global Landing Page Products Section Configuration Card -->
-    <div class="mb-6 rounded-2xl border border-[#0A4F78]/20 dark:border-[#2A8FC2]/25 bg-gradient-to-br from-white via-white to-slate-50 dark:from-[#062B49] dark:via-[#031827] dark:to-[#02131F] p-5 sm:p-6 shadow-md transition-all">
+    <div class="mb-6 rounded-2xl border border-[#0A4F78]/20 dark:border-[#2A8FC2]/25 bg-gradient-to-br from-white via-white to-slate-50 dark:from-[#062B49] dark:via-[#031827] dark:to-[#02131F] p-5 sm:p-6 shadow-md">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#0A4F78]/10 dark:border-white/10">
             <div class="flex items-start sm:items-center gap-3.5">
                 <div class="w-11 h-11 rounded-xl bg-[#0A4F78]/10 dark:bg-[#2A8FC2]/20 text-[#0A4F78] dark:text-[#2A8FC2] flex items-center justify-center text-xl shrink-0 shadow-xs">
@@ -23,7 +23,7 @@
                         </h3>
                         @if(!empty($landingSettings['landing_featured_products_enabled']))
                             <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700">
-                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                                 {{ app()->getLocale() === 'ar' ? 'القسم معروض (OPEN)' : 'Section is OPEN' }}
                             </span>
                         @else
@@ -78,8 +78,9 @@
         </div>
 
         <!-- Collapsible Content & Titles Customization Form -->
-        <div id="landingSettingsCollapseBody" class="mt-5 pt-4 border-t border-dashed border-[#0A4F78]/15 dark:border-white/10 hidden">
-            <form method="POST" action="{{ route('admin.products.landing-section-settings') }}" id="landingSectionGlobalForm" class="space-y-4">
+        <div id="landingSettingsCollapseBody" class="bz-collapse">
+            <div class="bz-collapse-inner">
+            <form method="POST" action="{{ route('admin.products.landing-section-settings') }}" id="landingSectionGlobalForm" class="space-y-4 mt-5 pt-4 border-t border-dashed border-[#0A4F78]/15 dark:border-white/10">
                 @csrf
 
                 <!-- Section Visibility Switch & Display Mode -->
@@ -179,11 +180,12 @@
                     </button>
                 </div>
             </form>
+            </div>
         </div>
     </div>
 
     <!-- Product Details Page Sections Customization Control Hub -->
-    <div class="mb-6 rounded-2xl border border-[#0A4F78]/20 dark:border-[#2A8FC2]/25 bg-gradient-to-br from-white via-white to-slate-50 dark:from-[#062B49] dark:via-[#031827] dark:to-[#02131F] p-5 sm:p-6 shadow-md transition-all">
+    <div class="mb-6 rounded-2xl border border-[#0A4F78]/20 dark:border-[#2A8FC2]/25 bg-gradient-to-br from-white via-white to-slate-50 dark:from-[#062B49] dark:via-[#031827] dark:to-[#02131F] p-5 sm:p-6 shadow-md">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#0A4F78]/10 dark:border-white/10">
             <div class="flex items-start sm:items-center gap-3.5">
                 <div class="w-11 h-11 rounded-xl bg-purple-500/10 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl shrink-0 shadow-xs">
@@ -221,8 +223,9 @@
         </div>
 
         <!-- Collapsible Product Details Sections Customization Form -->
-        <div id="detailsSettingsCollapseBody" class="mt-5 pt-4 border-t border-dashed border-[#0A4F78]/15 dark:border-white/10 hidden">
-            <form method="POST" action="{{ route('admin.products.details-section-settings') }}" id="detailsSectionGlobalForm" class="space-y-6">
+        <div id="detailsSettingsCollapseBody" class="bz-collapse">
+            <div class="bz-collapse-inner">
+            <form method="POST" action="{{ route('admin.products.details-section-settings') }}" id="detailsSectionGlobalForm" class="space-y-6 mt-5 pt-4 border-t border-dashed border-[#0A4F78]/15 dark:border-white/10">
                 @csrf
 
                 <!-- 1. Master Dossier Header -->
@@ -454,13 +457,14 @@
                     </button>
                 </div>
             </form>
+            </div>
         </div>
     </div>
 
     <!-- ==========================================================
          SECTION SETTING 3: PRODUCT ACTION BUTTONS & CTA CONTROLLER (ADD TO CLINICAL PROTOCOL)
          ========================================================== -->
-    <div class="mb-6 p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/15 dark:border-white/10 shadow-sm transition-all duration-300">
+    <div class="mb-6 p-5 sm:p-6 rounded-2xl border border-[#0A4F78]/20 dark:border-[#2A8FC2]/25 bg-gradient-to-br from-white via-white to-slate-50 dark:from-[#062B49] dark:via-[#031827] dark:to-[#02131F] shadow-md">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div class="flex items-start sm:items-center gap-3.5">
                 <div class="w-11 h-11 rounded-xl bg-pink-500/10 dark:bg-pink-500/20 text-pink-600 dark:text-pink-400 flex items-center justify-center text-lg shrink-0 border border-pink-500/25">
@@ -497,22 +501,23 @@
         </div>
 
         <!-- Collapsible Buttons Customization Form -->
-        <div id="buttonSettingsCollapseBody" class="mt-5 pt-4 border-t border-dashed border-pink-500/20 dark:border-white/10 hidden">
-            <form method="POST" action="{{ route('admin.products.button-settings') }}" id="productButtonsGlobalForm" class="space-y-6">
+        <div id="buttonSettingsCollapseBody" class="bz-collapse">
+            <div class="bz-collapse-inner">
+            <form method="POST" action="{{ route('admin.products.button-settings') }}" id="productButtonsGlobalForm" class="space-y-6 mt-5 pt-4 border-t border-dashed border-pink-500/20 dark:border-white/10">
                 @csrf
 
                 <!-- Live Button Preview Simulator -->
                 <div class="p-5 rounded-2xl bg-gradient-to-br from-[#02131F] to-[#0A4F78] text-white space-y-4 border border-white/10 shadow-lg">
                     <div class="flex items-center justify-between border-b border-white/10 pb-3 flex-wrap gap-2">
                         <div class="flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-[#67B34A] animate-pulse"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#67B34A]"></span>
                             <span class="font-mono text-xs font-black uppercase text-pink-300">{{ app()->getLocale() === 'ar' ? 'معاينة حية لأزرار المتجر' : 'Live Interactive Button Previews' }}</span>
                         </div>
                         <div class="flex items-center gap-1.5">
                             <span class="text-[10px] text-white/60 font-mono">{{ app()->getLocale() === 'ar' ? 'نماذج سريعة:' : 'Quick Presets:' }}</span>
-                            <button type="button" onclick="applyButtonPreset('clinical')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[10px] font-bold transition-all border border-white/15">Clinical</button>
-                            <button type="button" onclick="applyButtonPreset('longevity')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[10px] font-bold transition-all border border-white/15">Longevity</button>
-                            <button type="button" onclick="applyButtonPreset('ecommerce')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[10px] font-bold transition-all border border-white/15">Classic</button>
+                            <button type="button" onclick="applyButtonPreset('clinical')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[10px] font-bold transition-colors duration-150 border border-white/15">Clinical</button>
+                            <button type="button" onclick="applyButtonPreset('longevity')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[10px] font-bold transition-colors duration-150 border border-white/15">Longevity</button>
+                            <button type="button" onclick="applyButtonPreset('ecommerce')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[10px] font-bold transition-colors duration-150 border border-white/15">Classic</button>
                         </div>
                     </div>
 
@@ -723,6 +728,7 @@
                     </button>
                 </div>
             </form>
+            </div>
         </div>
     </div>
 
@@ -890,7 +896,7 @@
                                             onclick="toggleProductLanding(this, {{ $pId }})"
                                             data-product-id="{{ $pId }}"
                                             data-active="{{ $pShowLanding ? '1' : '0' }}"
-                                            class="landing-toggle-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold transition-all shadow-xs border cursor-pointer {{ $pShowLanding ? 'bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800' : 'bg-gray-100 text-gray-500 border-gray-200 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-700' }}"
+                                            class="landing-toggle-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold transition-colors duration-150 shadow-xs border cursor-pointer {{ $pShowLanding ? 'bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800' : 'bg-gray-100 text-gray-500 border-gray-200 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-700' }}"
                                             title="{{ app()->getLocale() === 'ar' ? 'تبديل الظهور في الصفحة الرئيسية' : 'Toggle landing showcase' }}">
                                         <span class="w-2 h-2 rounded-full {{ $pShowLanding ? 'bg-emerald-500 ring-2 ring-emerald-300/50 dark:ring-emerald-700/50' : 'bg-gray-400' }} indicator-dot"></span>
                                         <span class="indicator-text">
@@ -986,47 +992,35 @@
 
     <!-- Scripts for Landing Section Settings & Interactive Toggle -->
     <script>
-        function toggleLandingSettingsCollapse() {
-            const body = document.getElementById('landingSettingsCollapseBody');
-            const icon = document.getElementById('toggleLandingSettingsIcon');
-            const isHidden = body.classList.contains('hidden');
-
-            if (isHidden) {
-                body.classList.remove('hidden');
-                icon.classList.add('rotate-180');
-            } else {
-                body.classList.add('hidden');
-                icon.classList.remove('rotate-180');
+        function bzToggleStudioPanel(bodyId, iconId) {
+            const body = document.getElementById(bodyId);
+            const icon = document.getElementById(iconId);
+            if (!body) return;
+            const willOpen = !body.classList.contains('is-open');
+            body.classList.toggle('is-open', willOpen);
+            if (icon) icon.classList.toggle('rotate-180', willOpen);
+            if (willOpen) {
+                requestAnimationFrame(() => {
+                    if (window.BZSelect && typeof window.BZSelect.init === 'function') {
+                        window.BZSelect.init(body);
+                    }
+                    if (window.BZ_FORM_INFO && typeof window.BZ_FORM_INFO.scan === 'function') {
+                        window.BZ_FORM_INFO.scan(body);
+                    }
+                });
             }
+        }
+
+        function toggleLandingSettingsCollapse() {
+            bzToggleStudioPanel('landingSettingsCollapseBody', 'toggleLandingSettingsIcon');
         }
 
         function toggleDetailsSettingsCollapse() {
-            const body = document.getElementById('detailsSettingsCollapseBody');
-            const icon = document.getElementById('toggleDetailsSettingsIcon');
-            const isHidden = body.classList.contains('hidden');
-
-            if (isHidden) {
-                body.classList.remove('hidden');
-                icon.classList.add('rotate-180');
-            } else {
-                body.classList.add('hidden');
-                icon.classList.remove('rotate-180');
-            }
+            bzToggleStudioPanel('detailsSettingsCollapseBody', 'toggleDetailsSettingsIcon');
         }
 
         function toggleButtonSettingsCollapse() {
-            const body = document.getElementById('buttonSettingsCollapseBody');
-            const icon = document.getElementById('toggleButtonSettingsIcon');
-            if (!body) return;
-            const isHidden = body.classList.contains('hidden');
-
-            if (isHidden) {
-                body.classList.remove('hidden');
-                if (icon) icon.classList.add('rotate-180');
-            } else {
-                body.classList.add('hidden');
-                if (icon) icon.classList.remove('rotate-180');
-            }
+            bzToggleStudioPanel('buttonSettingsCollapseBody', 'toggleButtonSettingsIcon');
         }
 
         function updateButtonPreview() {
@@ -1155,13 +1149,13 @@
 
                     // Reset classes
                     if (newActive) {
-                        button.className = "landing-toggle-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold transition-all shadow-xs border cursor-pointer bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800";
+                        button.className = "landing-toggle-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold transition-colors duration-150 shadow-xs border cursor-pointer bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800";
                         button.innerHTML = `
                             <span class="w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-emerald-300/50 dark:ring-emerald-700/50 indicator-dot"></span>
                             <span class="indicator-text">${textLabel}</span>
                         `;
                     } else {
-                        button.className = "landing-toggle-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold transition-all shadow-xs border cursor-pointer bg-gray-100 text-gray-500 border-gray-200 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-700";
+                        button.className = "landing-toggle-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold transition-colors duration-150 shadow-xs border cursor-pointer bg-gray-100 text-gray-500 border-gray-200 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-700";
                         button.innerHTML = `
                             <span class="w-2 h-2 rounded-full bg-gray-400 indicator-dot"></span>
                             <span class="indicator-text">${textLabel}</span>

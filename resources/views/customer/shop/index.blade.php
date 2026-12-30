@@ -22,15 +22,15 @@
                     <!-- Category Tabs -->
                     <div class="flex flex-wrap gap-2" id="shop-category-tabs">
                         <button onclick="filterShopCategory('ALL')"
-                            class="shop-cat-btn px-4 py-2 rounded-xl text-xs uppercase font-extrabold tracking-wider bg-[#0A4F78] text-white cursor-pointer transition-all">ALL</button>
+                            class="shop-cat-btn px-4 py-2 rounded-xl text-xs uppercase font-extrabold tracking-wider bg-[#0A4F78] text-white cursor-pointer transition-colors duration-150">ALL</button>
                         <button onclick="filterShopCategory('COGNITIVE')"
-                            class="shop-cat-btn px-4 py-2 rounded-xl text-xs uppercase font-extrabold tracking-wider bg-transparent text-[#031827] dark:text-white border border-[#0A4F78]/20 hover:border-[#0A4F78] cursor-pointer transition-all">COGNITIVE</button>
+                            class="shop-cat-btn px-4 py-2 rounded-xl text-xs uppercase font-extrabold tracking-wider bg-transparent text-[#031827] dark:text-white border border-[#0A4F78]/20 hover:border-[#0A4F78] cursor-pointer transition-colors duration-150">COGNITIVE</button>
                         <button onclick="filterShopCategory('ENERGY')"
-                            class="shop-cat-btn px-4 py-2 rounded-xl text-xs uppercase font-extrabold tracking-wider bg-transparent text-[#031827] dark:text-white border border-[#0A4F78]/20 hover:border-[#0A4F78] cursor-pointer transition-all">ENERGY</button>
+                            class="shop-cat-btn px-4 py-2 rounded-xl text-xs uppercase font-extrabold tracking-wider bg-transparent text-[#031827] dark:text-white border border-[#0A4F78]/20 hover:border-[#0A4F78] cursor-pointer transition-colors duration-150">ENERGY</button>
                         <button onclick="filterShopCategory('IMMUNITY')"
-                            class="shop-cat-btn px-4 py-2 rounded-xl text-xs uppercase font-extrabold tracking-wider bg-transparent text-[#031827] dark:text-white border border-[#0A4F78]/20 hover:border-[#0A4F78] cursor-pointer transition-all">IMMUNITY</button>
+                            class="shop-cat-btn px-4 py-2 rounded-xl text-xs uppercase font-extrabold tracking-wider bg-transparent text-[#031827] dark:text-white border border-[#0A4F78]/20 hover:border-[#0A4F78] cursor-pointer transition-colors duration-150">IMMUNITY</button>
                         <button onclick="filterShopCategory('WELLNESS')"
-                            class="shop-cat-btn px-4 py-2 rounded-xl text-xs uppercase font-extrabold tracking-wider bg-transparent text-[#031827] dark:text-white border border-[#0A4F78]/20 hover:border-[#0A4F78] cursor-pointer transition-all">WELLNESS</button>
+                            class="shop-cat-btn px-4 py-2 rounded-xl text-xs uppercase font-extrabold tracking-wider bg-transparent text-[#031827] dark:text-white border border-[#0A4F78]/20 hover:border-[#0A4F78] cursor-pointer transition-colors duration-150">WELLNESS</button>
                     </div>
 
                     <!-- Sort Selector -->
@@ -97,7 +97,7 @@
                                     <div class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10 rounded-2xl"></div>
                                 </a>
                                 <span
-                                    class="absolute top-3 left-3 z-10 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/90 dark:bg-[#031827]/90 text-[#0A4F78] dark:text-[#2A8FC2] backdrop-blur-md shadow-sm border border-white/30 dark:border-[#2A8FC2]/30">
+                                    class="absolute top-3 left-3 z-10 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/90 dark:bg-[#031827]/90 text-[#0A4F78] dark:text-[#2A8FC2] shadow-sm border border-white/30 dark:border-[#2A8FC2]/30">
                                     {{ $pCategory }}
                                 </span>
 
@@ -109,8 +109,8 @@
                                             : (app()->getLocale() === 'ar' ? 'عرض خاص' : 'SALE');
                                     @endphp
                                     <div class="absolute top-3 right-3 rtl:right-auto rtl:left-3 z-20 pointer-events-none">
-                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#02131F]/90 dark:bg-[#062B49]/95 text-white shadow-xl backdrop-blur-md border border-white/20 dark:border-[#2A8FC2]/40 transition-transform hover:scale-105">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-[#67B34A] animate-pulse"></span>
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#02131F]/90 dark:bg-[#062B49]/95 text-white shadow-xl border border-white/20 dark:border-[#2A8FC2]/40 transition-transform hover:scale-105">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-[#67B34A]"></span>
                                             <span class="font-mono text-[#B8D98A] font-black text-[11px] tracking-tight">{{ $pDiscountBadgeText }}</span>
                                         </span>
                                     </div>
@@ -137,7 +137,7 @@
                         <div class="pt-4 border-t border-[#0A4F78]/10 mt-5 space-y-3">
                             <!-- Our Science Details -->
                             <a href="{{ route('customer.science.product', $pSlug) }}"
-                                class="w-full py-2 px-4 rounded-xl bg-[#0A4F78]/10 hover:bg-[#0A4F78] dark:bg-[#2A8FC2]/15 dark:hover:bg-[#2A8FC2] text-[#0A4F78] hover:text-white dark:text-[#2A8FC2] dark:hover:text-white border border-[#0A4F78]/20 dark:border-[#2A8FC2]/30 text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 group/btn cursor-pointer shadow-sm">
+                                class="w-full py-2 px-4 rounded-xl bg-[#0A4F78]/10 hover:bg-[#0A4F78] dark:bg-[#2A8FC2]/15 dark:hover:bg-[#2A8FC2] text-[#0A4F78] hover:text-white dark:text-[#2A8FC2] dark:hover:text-white border border-[#0A4F78]/20 dark:border-[#2A8FC2]/30 text-xs font-black uppercase tracking-wider transition-colors duration-150 flex items-center justify-center gap-2 group/btn cursor-pointer shadow-sm">
                                 <i class="fa-solid fa-flask-vial group-hover/btn:rotate-12 transition-transform"></i>
                                 <span>{{ app()->getLocale() === 'ar' ? 'تفاصيل العلوم والتركيبة' : 'Our Science Details' }}</span>
                                 <i class="fa-solid {{ app()->getLocale() === 'ar' ? 'fa-arrow-left' : 'fa-arrow-right' }} text-[10px] opacity-70 group-hover/btn:translate-x-1 rtl:group-hover/btn:-translate-x-1 transition-transform"></i>
@@ -145,7 +145,7 @@
 
                             <!-- Product Details Direct Action -->
                             <a href="{{ route('customer.product.show', $pSlug) }}"
-                                class="w-full py-2.5 px-4 rounded-xl bg-[#0A4F78]/10 hover:bg-[#0A4F78] dark:bg-[#2A8FC2]/15 dark:hover:bg-[#2A8FC2] text-[#0A4F78] hover:text-white dark:text-[#2A8FC2] dark:hover:text-white border border-[#0A4F78]/20 dark:border-[#2A8FC2]/30 text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 group/btn cursor-pointer shadow-sm">
+                                class="w-full py-2.5 px-4 rounded-xl bg-[#0A4F78]/10 hover:bg-[#0A4F78] dark:bg-[#2A8FC2]/15 dark:hover:bg-[#2A8FC2] text-[#0A4F78] hover:text-white dark:text-[#2A8FC2] dark:hover:text-white border border-[#0A4F78]/20 dark:border-[#2A8FC2]/30 text-xs font-black uppercase tracking-wider transition-colors duration-150 flex items-center justify-center gap-2 group/btn cursor-pointer shadow-sm">
                                 <i class="fa-solid fa-file-waveform group-hover/btn:scale-110 transition-transform"></i>
                                 <span>{{ app()->getLocale() === 'ar' ? 'عرض تفاصيل المنتج' : 'View Product Details' }}</span>
                                 <i class="fa-solid {{ app()->getLocale() === 'ar' ? 'fa-arrow-left' : 'fa-arrow-right' }} text-[10px] opacity-70 group-hover/btn:translate-x-1 rtl:group-hover/btn:-translate-x-1 transition-transform"></i>
@@ -169,7 +169,7 @@
                                         <i class="fa-solid fa-heart"></i>
                                     </button>
                                     <button onclick="BLUEZONE_CART.add('{{ $pSlug }}', 1)"
-                                        class="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs font-black uppercase tracking-wider transition-all btn-sheen cursor-pointer shrink-0 whitespace-nowrap">
+                                        class="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs font-black uppercase tracking-wider transition-colors duration-150 btn-sheen cursor-pointer shrink-0 whitespace-nowrap">
                                         {{ $shopCartBtnText }}
                                     </button>
                                 </div>
@@ -270,8 +270,8 @@
                 </span>
                 ${p.sale_price && Number(p.sale_price) < Number(p.price) ? `
                   <div class="absolute top-3 right-3 rtl:right-auto rtl:left-3 z-20 pointer-events-none">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#02131F]/90 dark:bg-[#062B49]/95 text-white shadow-xl backdrop-blur-md border border-white/20 dark:border-[#2A8FC2]/40">
-                      <span class="w-1.5 h-1.5 rounded-full bg-[#67B34A] animate-pulse"></span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#02131F]/90 dark:bg-[#062B49]/95 text-white shadow-xl border border-white/20 dark:border-[#2A8FC2]/40">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[#67B34A]"></span>
                       <span class="font-mono text-[#B8D98A] font-black text-[11px] tracking-tight">
                         ${Math.round(((Number(p.price) - Number(p.sale_price)) / Number(p.price)) * 100) > 0 ? (isArabic ? 'خصم ' + Math.round(((Number(p.price) - Number(p.sale_price)) / Number(p.price)) * 100) + '%' : '-' + Math.round(((Number(p.price) - Number(p.sale_price)) / Number(p.price)) * 100) + '% OFF') : (isArabic ? 'عرض خاص' : 'SALE')}
                       </span>
@@ -301,7 +301,7 @@
             <div class="pt-4 border-t border-[#0A4F78]/10 mt-5 space-y-3">
               <!-- Our Science Details (Commented out for future use)
               <a href="/our-science/${productSlug}" 
-                 class="w-full py-2.5 px-4 rounded-xl bg-[#0A4F78]/10 hover:bg-[#0A4F78] dark:bg-[#2A8FC2]/15 dark:hover:bg-[#2A8FC2] text-[#0A4F78] hover:text-white dark:text-[#2A8FC2] dark:hover:text-white border border-[#0A4F78]/20 dark:border-[#2A8FC2]/30 text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 group/btn cursor-pointer shadow-sm">
+                 class="w-full py-2.5 px-4 rounded-xl bg-[#0A4F78]/10 hover:bg-[#0A4F78] dark:bg-[#2A8FC2]/15 dark:hover:bg-[#2A8FC2] text-[#0A4F78] hover:text-white dark:text-[#2A8FC2] dark:hover:text-white border border-[#0A4F78]/20 dark:border-[#2A8FC2]/30 text-xs font-black uppercase tracking-wider transition-colors duration-150 flex items-center justify-center gap-2 group/btn cursor-pointer shadow-sm">
                 <i class="fa-solid fa-flask-vial group-hover/btn:rotate-12 transition-transform"></i>
                 <span>${isArabic ? 'تفاصيل العلوم والتركيبة' : 'Our Science Details'}</span>
                 <i class="fa-solid ${isArabic ? 'fa-arrow-left' : 'fa-arrow-right'} text-[10px] opacity-70 group-hover/btn:translate-x-1 rtl:group-hover/btn:-translate-x-1 transition-transform"></i>
@@ -310,7 +310,7 @@
 
               <!-- Product Details Direct Action -->
               <a href="/products/${productSlug}" 
-                 class="w-full py-2.5 px-4 rounded-xl bg-[#0A4F78]/10 hover:bg-[#0A4F78] dark:bg-[#2A8FC2]/15 dark:hover:bg-[#2A8FC2] text-[#0A4F78] hover:text-white dark:text-[#2A8FC2] dark:hover:text-white border border-[#0A4F78]/20 dark:border-[#2A8FC2]/30 text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 group/btn cursor-pointer shadow-sm">
+                 class="w-full py-2.5 px-4 rounded-xl bg-[#0A4F78]/10 hover:bg-[#0A4F78] dark:bg-[#2A8FC2]/15 dark:hover:bg-[#2A8FC2] text-[#0A4F78] hover:text-white dark:text-[#2A8FC2] dark:hover:text-white border border-[#0A4F78]/20 dark:border-[#2A8FC2]/30 text-xs font-black uppercase tracking-wider transition-colors duration-150 flex items-center justify-center gap-2 group/btn cursor-pointer shadow-sm">
                 <i class="fa-solid fa-file-waveform group-hover/btn:scale-110 transition-transform"></i>
                 <span>${isArabic ? 'عرض تفاصيل المنتج' : 'View Product Details'}</span>
                 <i class="fa-solid ${isArabic ? 'fa-arrow-left' : 'fa-arrow-right'} text-[10px] opacity-70 group-hover/btn:translate-x-1 rtl:group-hover/btn:-translate-x-1 transition-transform"></i>
@@ -327,7 +327,7 @@
                   <button onclick="BLUEZONE_WISHLIST.toggle('${productSlug}')" class="p-2.5 sm:p-3 rounded-xl border border-[#0A4F78]/30 hover:border-[#67B34A] text-[#0A4F78] dark:text-[#2A8FC2] hover:text-[#67B34A] transition-colors cursor-pointer shrink-0" title="${isArabic ? 'المفضلة' : 'Wishlist'}">
                     <i class="fa-solid fa-heart"></i>
                   </button>
-                  <button onclick="BLUEZONE_CART.add('${productSlug}', 1)" class="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs font-black uppercase tracking-wider transition-all btn-sheen cursor-pointer shrink-0 whitespace-nowrap">
+                  <button onclick="BLUEZONE_CART.add('${productSlug}', 1)" class="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs font-black uppercase tracking-wider transition-colors duration-150 btn-sheen cursor-pointer shrink-0 whitespace-nowrap">
                     ${isArabic ? '{{ addslashes(\App\Models\Setting::get("btn_quick_add_text_ar", "أضف للسلة")) }}' : '{{ addslashes(\App\Models\Setting::get("btn_quick_add_text_en", "ADD TO CART")) }}'}
                   </button>
                 </div>
@@ -344,10 +344,10 @@
             btns.forEach(b => {
                 if (b.textContent.trim().toUpperCase() === cat.toUpperCase()) {
                     b.className =
-                        'shop-cat-btn px-4 py-2 rounded-xl text-xs uppercase font-extrabold tracking-wider bg-[#0A4F78] text-white cursor-pointer transition-all';
+                        'shop-cat-btn px-4 py-2 rounded-xl text-xs uppercase font-extrabold tracking-wider bg-[#0A4F78] text-white cursor-pointer transition-colors duration-150';
                 } else {
                     b.className =
-                        'shop-cat-btn px-4 py-2 rounded-xl text-xs uppercase font-extrabold tracking-wider bg-transparent text-[#031827] dark:text-white border border-[#0A4F78]/20 hover:border-[#0A4F78] cursor-pointer transition-all';
+                        'shop-cat-btn px-4 py-2 rounded-xl text-xs uppercase font-extrabold tracking-wider bg-transparent text-[#031827] dark:text-white border border-[#0A4F78]/20 hover:border-[#0A4F78] cursor-pointer transition-colors duration-150';
                 }
             });
             renderShopGrid();

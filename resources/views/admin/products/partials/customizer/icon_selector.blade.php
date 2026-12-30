@@ -21,7 +21,7 @@
     <button type="button" 
             onclick="BZIconPicker.open(this)"
             title="{{ $isAr ?? false ? 'اضغط لتغيير الأيقونة من المكتبة' : 'Click to select icon from clinical library' }}"
-            class="w-full flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#031827] text-slate-800 dark:text-slate-200 hover:border-teal-500 hover:shadow-sm transition-all text-xs font-mono cursor-pointer group shadow-inner">
+            class="w-full flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#031827] text-slate-800 dark:text-slate-200 hover:border-teal-500 hover:shadow-sm text-xs font-mono cursor-pointer group shadow-inner">
         <span class="flex items-center gap-2 truncate">
             <span class="w-6 h-6 rounded-lg bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center text-xs shrink-0 group-hover:scale-110 transition-transform bz-icon-preview">
                 <i class="fa-solid {{ $cleanVal }}"></i>

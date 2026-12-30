@@ -46,7 +46,7 @@
 
                 <div class="flex items-center gap-2 flex-wrap">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold {{ $warehouse->is_active ? 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20' : 'bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-500/20' }}">
-                        <span class="w-2 h-2 rounded-full {{ $warehouse->is_active ? 'bg-emerald-500 animate-pulse' : 'bg-rose-500' }}"></span>
+                        <span class="w-2 h-2 rounded-full {{ $warehouse->is_active ? 'bg-emerald-500 ' : 'bg-rose-500' }}"></span>
                         {{ $warehouse->is_active ? (app()->getLocale() === 'ar' ? 'منشأة نشطة وتعمل' : 'Active Facility') : (app()->getLocale() === 'ar' ? 'منشأة معطلة' : 'Inactive Facility') }}
                     </span>
                 </div>

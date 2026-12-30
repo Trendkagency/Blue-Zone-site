@@ -53,7 +53,7 @@
                     </span>
                 </div>
                 <div class="w-full h-2 rounded-full bg-[#0A4F78]/10 dark:bg-[#031827] overflow-hidden">
-                    <div class="h-full rounded-full transition-all duration-500 {{ $freeShippingUnlocked ? 'bg-[#67B34A]' : 'bg-gradient-to-r from-[#0A4F78] to-[#2A8FC2]' }}" 
+                    <div class="h-full rounded-full {{ $freeShippingUnlocked ? 'bg-[#67B34A]' : 'bg-gradient-to-r from-[#0A4F78] to-[#2A8FC2]' }}" 
                          style="width: {{ min(100, ($subtotal / $freeShippingThreshold) * 100) }}%;">
                     </div>
                 </div>
@@ -172,7 +172,7 @@
                                        value="{{ $coupon['code'] ?? '' }}"
                                        class="flex-1 px-4 py-2.5 rounded-xl border border-[#0A4F78]/25 dark:border-[#0A4F78]/40 bg-white dark:bg-[#031827] text-xs font-bold uppercase text-[#031827] dark:text-[#F6F5EF] focus:outline-none focus:border-[#0A4F78] shadow-xs" 
                                        required />
-                                <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs font-extrabold uppercase tracking-wider transition-all shadow-xs cursor-pointer btn-sheen">
+                                <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs font-extrabold uppercase tracking-wider transition-colors duration-150 shadow-xs cursor-pointer btn-sheen">
                                     {{ __('shop.cart.apply_coupon') }}
                                 </button>
                             </form>
@@ -229,7 +229,7 @@
 
                         <!-- Checkout Button -->
                         <div class="pt-2">
-                            <a href="{{ route('customer.checkout') }}" class="w-full block text-center py-4 rounded-2xl bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs font-black uppercase tracking-widest shadow-xl transition-all cursor-pointer btn-sheen">
+                            <a href="{{ route('customer.checkout') }}" class="w-full block text-center py-4 rounded-2xl bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs font-black uppercase tracking-widest shadow-xl transition-colors duration-150 cursor-pointer btn-sheen">
                                 {{ __('app.actions.checkout') }} <i class="fa-solid fa-arrow-right rtl:rotate-180 ml-1.5"></i>
                             </a>
                         </div>
@@ -262,7 +262,7 @@
                     </p>
                 </div>
                 <div>
-                    <a href="{{ route('customer.products') }}" class="inline-block px-8 py-4 rounded-2xl bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs font-black uppercase tracking-widest shadow-xl transition-all btn-sheen cursor-pointer">
+                    <a href="{{ route('customer.products') }}" class="inline-block px-8 py-4 rounded-2xl bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs font-black uppercase tracking-widest shadow-xl transition-colors duration-150 btn-sheen cursor-pointer">
                         {{ __('app.actions.continue_shopping') }}
                     </a>
                 </div>

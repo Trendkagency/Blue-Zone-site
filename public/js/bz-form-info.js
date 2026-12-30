@@ -414,13 +414,19 @@
         bindExistingButton(btn);
     }
 
-    function scanAll() {
-        // 1. Bind any pre-rendered .bz-info-btn (from Blade component)
-        document.querySelectorAll('.bz-info-btn').forEach(bindExistingButton);
+    function scanAll(root = document) {
+        const scope = (root && typeof root.querySelectorAll === 'function') ? root : document;
 
-        // 2. Discover raw inputs without tooltips
-        if (!document.querySelector('form, [data-field-info]')) return;
-        document.querySelectorAll('form input, form select, form textarea').forEach(processInput);
+        // 1. Bind any pre-rendered .bz-info-btn (from Blade component)
+        scope.querySelectorAll('.bz-info-btn').forEach(bindExistingButton);
+
+        // 2. Discover visible raw inputs without tooltips (skip hidden panels until opened)
+        if (!scope.querySelector('form, [data-field-info]') && !(scope.matches && scope.matches('form'))) return;
+        scope.querySelectorAll('form input, form select, form textarea, input, select, textarea').forEach((el) => {
+            if (!el.closest('form')) return;
+            if (el.offsetParent === null && !el.closest('dialog[open]')) return;
+            processInput(el);
+        });
     }
 
     function bootFormInfo() {

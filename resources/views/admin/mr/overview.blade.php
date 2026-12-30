@@ -83,7 +83,7 @@
             <!-- Left Info -->
             <div class="flex items-start sm:items-center gap-4">
                 <div class="relative">
-                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-2xl sm:text-3xl font-black text-white shadow-inner">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-2xl sm:text-3xl font-black text-white shadow-inner">
                         @if($repUser->avatar_url)
                             <img src="{{ $repUser->avatar_url }}" alt="{{ $repUser->name }}" class="w-full h-full object-cover rounded-2xl">
                         @else
@@ -91,7 +91,7 @@
                         @endif
                     </div>
                     <span class="absolute -bottom-1 -right-1 flex h-4 w-4">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                         <span class="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 border-2 border-[#062B49]"></span>
                     </span>
                 </div>
@@ -197,7 +197,7 @@
     <!-- 2. TOP 4 VIBRANT MR KPI METRIC CARDS -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <!-- 1. Today's Planned Visits -->
-        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden transition-all hover:shadow-md hover:border-[#0A4F78]">
+        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden hover:shadow-md hover:border-[#0A4F78]">
             <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {{ app()->getLocale() === 'ar' ? 'جدول زيارات اليوم' : "Today's Field Route" }}
@@ -225,7 +225,7 @@
         </div>
 
         <!-- 2. Monthly Cycle Coverage Target -->
-        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden transition-all hover:shadow-md hover:border-[#0A4F78]">
+        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden hover:shadow-md hover:border-[#0A4F78]">
             <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {{ app()->getLocale() === 'ar' ? 'مستهدف الدورة الشهرية' : 'Monthly Cycle Target' }}
@@ -246,13 +246,13 @@
                     <span class="text-slate-400">{{ $daysRemainingInCycle }} {{ app()->getLocale() === 'ar' ? 'أيام متبقية' : 'days left' }}</span>
                 </div>
                 <div class="w-full bg-slate-100 dark:bg-[#031827] rounded-full h-1.5 overflow-hidden">
-                    <div class="bg-blue-600 h-1.5 rounded-full transition-all duration-700" style="width: {{ min(100, $cycleProgressPct) }}%"></div>
+                    <div class="bg-blue-600 h-1.5 rounded-full" style="width: {{ min(100, $cycleProgressPct) }}%"></div>
                 </div>
             </div>
         </div>
 
         <!-- 3. Assigned Doctor Portfolio -->
-        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden transition-all hover:shadow-md hover:border-[#0A4F78]">
+        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden hover:shadow-md hover:border-[#0A4F78]">
             <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {{ app()->getLocale() === 'ar' ? 'محفظة الأطباء المعتمدة' : 'Assigned Doctor Portfolio' }}
@@ -276,7 +276,7 @@
         </div>
 
         <!-- 4. GPS Geofence Accuracy & Field Compliance -->
-        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden transition-all hover:shadow-md hover:border-[#0A4F78]">
+        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden hover:shadow-md hover:border-[#0A4F78]">
             <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {{ app()->getLocale() === 'ar' ? 'دقة التحقق الجغرافي GPS' : 'GPS Geofence Compliance' }}
@@ -328,7 +328,7 @@
                     </div>
 
                     <div class="flex items-center gap-2">
-                        <button type="button" onclick="openScheduleModal()" class="btn btn-primary text-xs font-bold px-3.5 py-1.5 rounded-xl bg-[#0A4F78] hover:bg-[#062B49] text-white flex items-center gap-1.5 shadow-sm transition-all hover:shadow">
+                        <button type="button" onclick="openScheduleModal()" class="btn btn-primary text-xs font-bold px-3.5 py-1.5 rounded-xl bg-[#0A4F78] hover:bg-[#062B49] text-white flex items-center gap-1.5 shadow-sm transition-colors duration-150 hover:shadow">
                             <i class="fa-solid fa-calendar-plus text-xs"></i>
                             <span>{{ app()->getLocale() === 'ar' ? 'جدولة زيارة طبيب' : 'Schedule Visit' }}</span>
                         </button>
@@ -350,7 +350,7 @@
                                     $classCode = $doc?->classification?->code ?? 'A';
                                     $quota = $doc?->quota_info;
                                 @endphp
-                                <div class="p-4 rounded-2xl border transition-all duration-200 {{ $isDone ? 'bg-emerald-50/40 dark:bg-emerald-950/10 border-emerald-200/80 dark:border-emerald-900/50' : ($isInProg ? 'bg-cyan-50/60 dark:bg-cyan-950/20 border-cyan-300 dark:border-cyan-800 ring-2 ring-cyan-500/20' : 'bg-slate-50/60 dark:bg-[#031827]/70 border-slate-200 dark:border-[#15456E] hover:border-[#0A4F78]') }}">
+                                <div class="p-4 rounded-2xl border duration-200 {{ $isDone ? 'bg-emerald-50/40 dark:bg-emerald-950/10 border-emerald-200/80 dark:border-emerald-900/50' : ($isInProg ? 'bg-cyan-50/60 dark:bg-cyan-950/20 border-cyan-300 dark:border-cyan-800 ring-2 ring-cyan-500/20' : 'bg-slate-50/60 dark:bg-[#031827]/70 border-slate-200 dark:border-[#15456E] hover:border-[#0A4F78]') }}">
                                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                         <!-- Doctor & Clinic Info -->
                                         <div class="flex items-start gap-3.5">
@@ -424,7 +424,7 @@
                                                     {{ app()->getLocale() === 'ar' ? 'تمت الزيارة' : 'Completed' }}
                                                 </span>
                                             @elseif($isInProg)
-                                                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-cyan-100 text-cyan-800 dark:bg-cyan-950/80 dark:text-cyan-300 border border-cyan-300 animate-pulse">
+                                                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-cyan-100 text-cyan-800 dark:bg-cyan-950/80 dark:text-cyan-300 border border-cyan-300">
                                                     <i class="fa-solid fa-spinner fa-spin text-[10px]"></i>
                                                     {{ app()->getLocale() === 'ar' ? 'جارية الآن' : 'In Progress' }}
                                                 </span>
@@ -698,7 +698,7 @@
     <!-- ========================================================================= -->
     <!-- MODAL 1: FULL DOCTOR & VISIT 360° DETAILS MODAL                           -->
     <!-- ========================================================================= -->
-    <div id="visit-details-modal" data-bz-modal class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/70 p-3 sm:p-4 hidden backdrop-blur-sm" onclick="if(event.target === this) closeVisitDetailsModal()">
+    <div id="visit-details-modal" data-bz-modal class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/70 p-3 sm:p-4 hidden" onclick="if(event.target === this) closeVisitDetailsModal()">
         <div class="min-h-full flex items-center justify-center p-0" onclick="if(event.target === this) closeVisitDetailsModal()">
             <div class="card max-w-2xl w-full p-0 shadow-2xl relative flex flex-col max-h-[90vh] border border-slate-200 dark:border-[#15456E] rounded-3xl overflow-hidden bg-white dark:bg-[#062B49]">
                 <!-- Modal Header -->
@@ -733,7 +733,7 @@
                             <span id="vdm-quota-count" class="text-xs font-black text-[#0A4F78] dark:text-cyan-400">0 / 0 Visits</span>
                         </div>
                         <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-2 overflow-hidden mb-2">
-                            <div id="vdm-quota-bar" class="h-2 rounded-full transition-all duration-300 bg-[#0A4F78]" style="width: 0%"></div>
+                            <div id="vdm-quota-bar" class="h-2 rounded-full bg-[#0A4F78]" style="width: 0%"></div>
                         </div>
                         <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
                             <span id="vdm-quota-rule">Class limit rule</span>
@@ -854,7 +854,7 @@
     <!-- ========================================================================= -->
     <!-- MODAL 2: SCHEDULE DOCTOR VISIT MODAL (WITH STRICT CLASS QUOTA LOGIC)      -->
     <!-- ========================================================================= -->
-    <div id="schedule-doctor-modal" data-bz-modal class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/70 p-3 sm:p-4 hidden backdrop-blur-sm" onclick="if(event.target === this) closeScheduleModal()">
+    <div id="schedule-doctor-modal" data-bz-modal class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/70 p-3 sm:p-4 hidden" onclick="if(event.target === this) closeScheduleModal()">
         <div class="min-h-full flex items-center justify-center p-0" onclick="if(event.target === this) closeScheduleModal()">
             <div class="card max-w-xl w-full p-0 shadow-2xl relative flex flex-col max-h-[90vh] border border-slate-200 dark:border-[#15456E] rounded-3xl overflow-hidden bg-white dark:bg-[#062B49]">
                 <!-- Modal Header -->
@@ -900,7 +900,7 @@
                         </div>
 
                         <!-- LIVE QUOTA EVALUATION CARD -->
-                        <div id="sch-quota-box" class="p-4 rounded-2xl border transition-all duration-200 bg-slate-50 dark:bg-[#031827] border-slate-200 dark:border-[#15456E]">
+                        <div id="sch-quota-box" class="p-4 rounded-2xl border duration-200 bg-slate-50 dark:bg-[#031827] border-slate-200 dark:border-[#15456E]">
                             <div class="flex items-center justify-between mb-2">
                                 <div class="flex items-center gap-2">
                                     <span id="sch-quota-class-badge" class="px-2 py-0.5 rounded text-[10px] font-black bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">Class -</span>
@@ -909,7 +909,7 @@
                                 <span id="sch-quota-stat" class="text-xs font-black text-slate-800 dark:text-white">0 / 0</span>
                             </div>
                             <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-2 overflow-hidden mb-2">
-                                <div id="sch-quota-bar" class="h-2 rounded-full bg-[#0A4F78] transition-all duration-300" style="width: 0%"></div>
+                                <div id="sch-quota-bar" class="h-2 rounded-full bg-[#0A4F78]" style="width: 0%"></div>
                             </div>
                             <p id="sch-quota-feedback" class="text-[11px] text-slate-500 dark:text-slate-400 mb-0">
                                 {{ app()->getLocale() === 'ar' ? 'حدد طبيباً للتحقق من الحصة المتاحة بناءً على تصنيفه.' : 'Select a doctor to verify remaining visit quota.' }}
@@ -963,7 +963,7 @@
                         <button type="button" onclick="closeScheduleModal()" class="btn btn-secondary text-xs font-bold px-4 py-2 rounded-xl">
                             {{ app()->getLocale() === 'ar' ? 'إلغاء' : 'Cancel' }}
                         </button>
-                        <button id="sch-submit-btn" type="submit" class="btn btn-primary text-xs font-bold px-5 py-2.5 rounded-xl bg-[#0A4F78] hover:bg-[#062B49] text-white flex items-center gap-1.5 shadow-sm transition-all">
+                        <button id="sch-submit-btn" type="submit" class="btn btn-primary text-xs font-bold px-5 py-2.5 rounded-xl bg-[#0A4F78] hover:bg-[#062B49] text-white flex items-center gap-1.5 shadow-sm transition-colors duration-150">
                             <i class="fa-solid fa-check"></i>
                             <span id="sch-submit-label">{{ app()->getLocale() === 'ar' ? 'تأكيد وحفظ الجدولة' : 'Confirm & Schedule Visit' }}</span>
                         </button>
@@ -1159,8 +1159,8 @@
             barEl.style.width = pct + '%';
 
             if (!canSchedule) {
-                box.className = 'p-4 rounded-2xl border transition-all duration-200 bg-rose-50 dark:bg-rose-950/20 border-rose-300 dark:border-rose-900';
-                barEl.className = 'h-2 rounded-full bg-rose-500 transition-all duration-300';
+                box.className = 'p-4 rounded-2xl border  duration-200 bg-rose-50 dark:bg-rose-950/20 border-rose-300 dark:border-rose-900';
+                barEl.className = 'h-2 rounded-full bg-rose-500 ';
                 feedbackEl.textContent = '{{ app()->getLocale() === "ar" ? "تم استنفاد الحد الأقصى للزيارات لهذا الطبيب." : "Doctor visit quota reached for this cycle." }}';
                 
                 warningEl.className = 'mt-2.5 p-3 rounded-xl text-xs font-black bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 border border-rose-300 dark:border-rose-900 block';
@@ -1170,8 +1170,8 @@
                 submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
                 submitLabel.textContent = '{{ app()->getLocale() === "ar" ? "تم استنفاد الحصة المسموحة" : "Quota Reached (Blocked)" }}';
             } else {
-                box.className = 'p-4 rounded-2xl border transition-all duration-200 bg-emerald-50/60 dark:bg-emerald-950/20 border-emerald-300 dark:border-emerald-900';
-                barEl.className = 'h-2 rounded-full bg-emerald-500 transition-all duration-300';
+                box.className = 'p-4 rounded-2xl border  duration-200 bg-emerald-50/60 dark:bg-emerald-950/20 border-emerald-300 dark:border-emerald-900';
+                barEl.className = 'h-2 rounded-full bg-emerald-500 ';
                 feedbackEl.textContent = rem + ' {{ app()->getLocale() === "ar" ? "زيارات متبقية مسموح بها في هذه الدورة." : "visits remaining allowed in this cycle." }}';
 
                 warningEl.className = 'mt-2.5 p-3 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-900 block';

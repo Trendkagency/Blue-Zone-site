@@ -198,7 +198,7 @@
                 </div>
 
                 <!-- Dynamic Vendor Intelligence Card (Populated when vendor selected) -->
-                <div id="vendorIntelCard" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 transition-all">
+                <div id="vendorIntelCard" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80">
                     <div class="flex items-center justify-between flex-wrap gap-3 text-xs">
                         <div class="flex items-center gap-3">
                             <div class="w-8 h-8 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center text-sm font-bold">
@@ -414,7 +414,7 @@
                     <i class="fa-solid fa-arrow-left {{ app()->getLocale() === 'ar' ? 'fa-flip-horizontal' : '' }}"></i>
                     <span>{{ __('supplier_quotations.cancel_return') }}</span>
                 </a>
-                <button type="submit" class="btn btn-primary text-sm font-bold shadow-md hover:shadow-lg transition-all px-8 py-2.5 flex items-center gap-2 cursor-pointer">
+                <button type="submit" class="btn btn-primary text-sm font-bold shadow-md hover:shadow-lg transition-colors duration-150 px-8 py-2.5 flex items-center gap-2 cursor-pointer">
                     <i class="fa-solid fa-floppy-disk"></i>
                     <span>{{ __('supplier_quotations.save_changes') }}</span>
                 </button>

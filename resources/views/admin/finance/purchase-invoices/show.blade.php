@@ -158,7 +158,7 @@
                     'theme-dark': sheetTheme === 'dark',
                     'theme-auto': sheetTheme === 'auto'
                 }"
-                class="pi-sheet w-full max-w-[920px] transition-all duration-300"
+                class="pi-sheet w-full max-w-[920px]"
             >
                 <!-- 1. Header Grid -->
                 <div class="pi-header-grid">
@@ -740,7 +740,7 @@
     @endpush
 
     <!-- Edit Batch & Expiry Modal -->
-    <div id="batchExpiryModal" data-bz-modal class="fixed inset-0 z-[100000] hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 print:hidden">
+    <div id="batchExpiryModal" data-bz-modal class="fixed inset-0 z-[100000] hidden items-center justify-center bg-slate-950/70 p-4 print:hidden">
         <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-5">
             <div class="flex items-center justify-between mb-3">
                 <h3 class="text-sm font-black text-slate-900 dark:text-white">Update Real Batch & Expiry Date</h3>

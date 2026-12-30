@@ -152,7 +152,7 @@
                 <span class="text-xs text-gray-500 dark:text-gray-400 font-semibold">/ {{ $kpis['total_reps'] }} {{ app()->getLocale() === 'ar' ? 'مندوب كلي' : 'total' }}</span>
             </div>
             <div class="mt-2 flex items-center gap-1.5 text-xs text-cyan-600 dark:text-cyan-400 font-medium">
-                <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
                 <span>{{ $kpis['total_reps'] > 0 ? round(($kpis['active_reps_today'] / $kpis['total_reps']) * 100) : 0 }}% {{ app()->getLocale() === 'ar' ? 'في الميدان اليوم' : 'in field today' }}</span>
             </div>
         </div>
@@ -172,7 +172,7 @@
                 <span class="text-xs text-gray-500 dark:text-gray-400 font-semibold">/ {{ $kpis['today_total'] }} {{ app()->getLocale() === 'ar' ? 'مجدولة' : 'planned' }}</span>
             </div>
             <div class="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 overflow-hidden">
-                <div class="bg-emerald-500 h-1.5 rounded-full transition-all duration-500" style="width: {{ $kpis['today_completion_rate'] }}%"></div>
+                <div class="bg-emerald-500 h-1.5 rounded-full" style="width: {{ $kpis['today_completion_rate'] }}%"></div>
             </div>
             <div class="mt-1.5 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
                 <span>{{ $kpis['today_completion_rate'] }}% {{ app()->getLocale() === 'ar' ? 'مكتمل' : 'completed' }}</span>
@@ -195,7 +195,7 @@
                 <span class="text-xs text-gray-500 dark:text-gray-400 font-semibold">/ {{ $kpis['cycle_target_visits'] }} {{ app()->getLocale() === 'ar' ? 'مطلوبة' : 'target' }}</span>
             </div>
             <div class="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 overflow-hidden">
-                <div class="bg-indigo-500 h-1.5 rounded-full transition-all duration-500" style="width: {{ min(100, $kpis['cycle_visit_progress_rate']) }}%"></div>
+                <div class="bg-indigo-500 h-1.5 rounded-full" style="width: {{ min(100, $kpis['cycle_visit_progress_rate']) }}%"></div>
             </div>
             <div class="mt-1.5 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
                 <span class="font-bold text-indigo-600 dark:text-indigo-300">{{ $kpis['cycle_visit_progress_rate'] }}%</span>
@@ -258,7 +258,7 @@
                         <div class="flex items-center gap-2">
                             <h4 class="text-sm font-black text-gray-900 dark:text-white">{{ $currentUser->name }}</h4>
                             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                 {{ app()->getLocale() === 'ar' ? 'نشط في الميدان' : 'Field Active' }}
                             </span>
                         </div>
@@ -295,7 +295,7 @@
         @else
             <div class="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-thin">
                 <!-- All Reps Pill -->
-                <button type="button" onclick="selectRepFilter('')" class="flex-shrink-0 p-3 rounded-xl border text-start transition-all cursor-pointer {{ empty($selectedMrId) ? 'border-cyan-500 bg-cyan-50/50 dark:bg-cyan-950/40 shadow-xs ring-2 ring-cyan-500/20' : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-cyan-300' }}">
+                <button type="button" onclick="selectRepFilter('')" class="flex-shrink-0 p-3 rounded-xl border text-start transition-colors duration-150 cursor-pointer {{ empty($selectedMrId) ? 'border-cyan-500 bg-cyan-50/50 dark:bg-cyan-950/40 shadow-xs ring-2 ring-cyan-500/20' : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-cyan-300' }}">
                     <div class="flex items-center gap-2.5">
                         <div class="w-9 h-9 rounded-lg bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-gray-700 dark:text-gray-300 font-bold text-xs">
                             <i class="fa-solid fa-users"></i>
@@ -312,7 +312,7 @@
                     @php
                         $isSelected = ($selectedMrId == $rep['id']);
                     @endphp
-                    <div class="flex-shrink-0 p-3 rounded-xl border text-start transition-all relative group {{ $isSelected ? 'border-cyan-500 bg-cyan-50/50 dark:bg-cyan-950/40 shadow-xs ring-2 ring-cyan-500/20' : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-cyan-400' }}">
+                    <div class="flex-shrink-0 p-3 rounded-xl border text-start relative group {{ $isSelected ? 'border-cyan-500 bg-cyan-50/50 dark:bg-cyan-950/40 shadow-xs ring-2 ring-cyan-500/20' : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-cyan-400' }}">
                         <div class="flex items-center gap-2.5">
                             <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-cyan-600 to-indigo-600 text-white flex items-center justify-center font-black text-xs relative cursor-pointer" onclick="selectRepFilter('{{ $rep['id'] }}')">
                                 {{ substr($rep['name'], 0, 1) }}
@@ -381,33 +381,33 @@
                 <!-- View Switcher Pills -->
                 <div class="inline-flex rounded-xl p-1 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs font-bold gap-1 self-start lg:self-auto overflow-x-auto max-w-full">
                     <!-- 1. Interactive Calendar View (NEW) -->
-                    <button type="button" onclick="setViewAndSubmit('calendar')" class="px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer {{ $viewMode === 'calendar' ? 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-xs' : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white' }}">
+                    <button type="button" onclick="setViewAndSubmit('calendar')" class="px-3 py-1.5 rounded-lg transition-colors duration-150 flex items-center gap-1.5 cursor-pointer {{ $viewMode === 'calendar' ? 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-xs' : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white' }}">
                         <i class="fa-regular fa-calendar-days text-xs"></i>
                         <span>{{ app()->getLocale() === 'ar' ? 'التقويم الشامل (Calender)' : 'Interactive Calendar' }}</span>
                         <span class="px-1.5 py-0.2 rounded-full text-[10px] {{ $viewMode === 'calendar' ? 'bg-white/20 text-white' : 'bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300' }}">{{ count($calendarEvents) }}</span>
                     </button>
 
                     <!-- 2. Daily Agenda List -->
-                    <button type="button" onclick="setViewAndSubmit('day')" class="px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer {{ $viewMode === 'day' ? 'bg-white dark:bg-gray-700 text-cyan-600 dark:text-cyan-400 shadow-xs' : 'text-gray-600 dark:text-gray-400 hover:text-gray-900' }}">
+                    <button type="button" onclick="setViewAndSubmit('day')" class="px-3 py-1.5 rounded-lg transition-colors duration-150 flex items-center gap-1.5 cursor-pointer {{ $viewMode === 'day' ? 'bg-white dark:bg-gray-700 text-cyan-600 dark:text-cyan-400 shadow-xs' : 'text-gray-600 dark:text-gray-400 hover:text-gray-900' }}">
                         <i class="fa-solid fa-list-check"></i>
                         <span>{{ app()->getLocale() === 'ar' ? 'بطاقات اليوم' : 'Daily Cards' }}</span>
                         <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300">{{ $scheduledVisits->count() }}</span>
                     </button>
 
                     <!-- 3. Hourly Timeline -->
-                    <button type="button" onclick="setViewAndSubmit('timeline')" class="px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer {{ $viewMode === 'timeline' ? 'bg-white dark:bg-gray-700 text-cyan-600 dark:text-cyan-400 shadow-xs' : 'text-gray-600 dark:text-gray-400 hover:text-gray-900' }}">
+                    <button type="button" onclick="setViewAndSubmit('timeline')" class="px-3 py-1.5 rounded-lg transition-colors duration-150 flex items-center gap-1.5 cursor-pointer {{ $viewMode === 'timeline' ? 'bg-white dark:bg-gray-700 text-cyan-600 dark:text-cyan-400 shadow-xs' : 'text-gray-600 dark:text-gray-400 hover:text-gray-900' }}">
                         <i class="fa-solid fa-timeline"></i>
                         <span>{{ app()->getLocale() === 'ar' ? 'خط زمني' : 'Timeline' }}</span>
                     </button>
 
                     <!-- 4. 7-Day Week Matrix -->
-                    <button type="button" onclick="setViewAndSubmit('week')" class="px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer {{ $viewMode === 'week' ? 'bg-white dark:bg-gray-700 text-cyan-600 dark:text-cyan-400 shadow-xs' : 'text-gray-600 dark:text-gray-400 hover:text-gray-900' }}">
+                    <button type="button" onclick="setViewAndSubmit('week')" class="px-3 py-1.5 rounded-lg transition-colors duration-150 flex items-center gap-1.5 cursor-pointer {{ $viewMode === 'week' ? 'bg-white dark:bg-gray-700 text-cyan-600 dark:text-cyan-400 shadow-xs' : 'text-gray-600 dark:text-gray-400 hover:text-gray-900' }}">
                         <i class="fa-solid fa-calendar-week"></i>
                         <span>{{ app()->getLocale() === 'ar' ? '7 أيام' : '7 Days' }}</span>
                     </button>
 
                     <!-- 5. Reps 360 Hub -->
-                    <button type="button" onclick="setViewAndSubmit('reps')" class="px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer {{ $viewMode === 'reps' ? 'bg-white dark:bg-gray-700 text-cyan-600 dark:text-cyan-400 shadow-xs' : 'text-gray-600 dark:text-gray-400 hover:text-gray-900' }}">
+                    <button type="button" onclick="setViewAndSubmit('reps')" class="px-3 py-1.5 rounded-lg transition-colors duration-150 flex items-center gap-1.5 cursor-pointer {{ $viewMode === 'reps' ? 'bg-white dark:bg-gray-700 text-cyan-600 dark:text-cyan-400 shadow-xs' : 'text-gray-600 dark:text-gray-400 hover:text-gray-900' }}">
                         <i class="fa-solid fa-users-gear text-indigo-500"></i>
                         <span>{{ $isRep ? (app()->getLocale() === 'ar' ? 'ملفي 360°' : 'My 360° Profile') : (app()->getLocale() === 'ar' ? 'ملفات 360°' : 'Reps 360°') }}</span>
                         <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">{{ $medicalReps->count() }}</span>
@@ -564,7 +564,7 @@
                     <div class="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-gray-700/60 mb-3">
                         <div>
                             <div class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-cyan-500 animate-pulse"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-cyan-500"></span>
                                 <h3 class="font-black text-sm text-gray-900 dark:text-white">
                                     {{ app()->getLocale() === 'ar' ? 'أجندة مواعيد اليوم' : "Day's Scheduled Visits" }}
                                 </h3>
@@ -624,7 +624,7 @@
                                 }
                                 $classCode = $contact?->classification?->code ?? 'C';
                             @endphp
-                            <div class="p-3 rounded-xl border border-gray-200 dark:border-gray-700/80 bg-gray-50/50 dark:bg-gray-900/30 hover:border-cyan-400 dark:hover:border-cyan-500 transition-all text-xs"
+                            <div class="p-3 rounded-xl border border-gray-200 dark:border-gray-700/80 bg-gray-50/50 dark:bg-gray-900/30 hover:border-cyan-400 dark:hover:border-cyan-500 text-xs"
                                  id="side-schedule-item-{{ $visit->id }}"
                                  data-search="{{ strtolower($cleanDoc . ' ' . ($contact?->hospital_clinic_name ?? '') . ' ' . ($rep?->name ?? '') . ' ' . ($contact?->specialty?->name ?? '')) }}">
                                 
@@ -815,7 +815,7 @@
                             $timeStr = $visit->scheduled_at ? $visit->scheduled_at->format('h:i A') : '--:--';
                             $classBadge = $contact?->classification?->code ?? 'C';
                         @endphp
-                        <div class="card p-4 border border-gray-200 dark:border-gray-700/80 hover:border-cyan-400 dark:hover:border-cyan-500 transition-all shadow-xs relative bg-white dark:bg-gray-800 rounded-xl schedule-card"
+                        <div class="card p-4 border border-gray-200 dark:border-gray-700/80 hover:border-cyan-400 dark:hover:border-cyan-500 shadow-xs relative bg-white dark:bg-gray-800 rounded-xl schedule-card"
                              data-doctor="{{ strtolower($contact?->name ?? '') }}"
                              data-rep="{{ strtolower($rep?->name ?? '') }}"
                              data-clinic="{{ strtolower($contact?->hospital_clinic_name ?? '') }}"
@@ -1108,7 +1108,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 @foreach($repsData as $rep)
-                    <div class="card p-5 border border-gray-200 dark:border-gray-700/80 hover:border-indigo-400 transition-all shadow-xs bg-white dark:bg-gray-800 rounded-2xl relative">
+                    <div class="card p-5 border border-gray-200 dark:border-gray-700/80 hover:border-indigo-400 shadow-xs bg-white dark:bg-gray-800 rounded-2xl relative">
                         <!-- Top Rep Header -->
                         <div class="flex items-start justify-between gap-3 mb-4">
                             <div class="flex items-center gap-3">
@@ -1155,7 +1155,7 @@
                                 <span class="text-cyan-600 dark:text-cyan-400 font-extrabold">{{ $rep['today_completed'] }} / {{ $rep['today_total'] }} ({{ $rep['today_pct'] }}%)</span>
                             </div>
                             <div class="w-full bg-gray-100 dark:bg-gray-700 rounded-full h-2 overflow-hidden">
-                                <div class="bg-cyan-500 h-2 rounded-full transition-all duration-500" style="width: {{ $rep['today_pct'] }}%"></div>
+                                <div class="bg-cyan-500 h-2 rounded-full" style="width: {{ $rep['today_pct'] }}%"></div>
                             </div>
                         </div>
 
@@ -1228,7 +1228,7 @@
             <div class="lg:col-span-2 card p-5 bg-white dark:bg-gray-800 shadow-sm rounded-2xl border border-gray-100 dark:border-gray-700">
                 <div class="flex items-center justify-between mb-4 pb-2 border-b border-gray-100 dark:border-gray-700">
                     <div class="flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                         <h3 class="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-1.5">
                             <i class="fa-solid fa-satellite-dish text-emerald-500"></i>
                             <span>{{ app()->getLocale() === 'ar' ? 'آخر تسجيلات الوصول المباشرة في الميدان' : 'Real-Time Field Check-In Feed' }}</span>
@@ -1321,7 +1321,7 @@
                             </div>
                             <!-- Progress Bar -->
                             <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 overflow-hidden">
-                                <div class="bg-gradient-to-r from-cyan-500 to-indigo-600 h-1.5 rounded-full transition-all duration-500" style="width: {{ min(100, $cls->compliance_pct) }}%"></div>
+                                <div class="bg-gradient-to-r from-cyan-500 to-indigo-600 h-1.5 rounded-full" style="width: {{ min(100, $cls->compliance_pct) }}%"></div>
                             </div>
                         </div>
                     @endforeach
@@ -1394,23 +1394,23 @@
     <!-- ==================== MODALS, SLIDE-OVERS & CONTEXT MENUS ==================== -->
 
     <!-- FLOATING TOAST NOTIFICATION -->
-    <div id="mrToast" class="fixed bottom-5 right-5 rtl:right-auto rtl:left-5 z-[100005] hidden transition-all duration-300 transform translate-y-2 opacity-0">
-        <div class="px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-xs font-bold text-white bg-gray-900/95 dark:bg-gray-800/95 border border-cyan-500/40 backdrop-blur-md">
+    <div id="mrToast" class="fixed bottom-5 right-5 rtl:right-auto rtl:left-5 z-[100005] hidden transform translate-y-2 opacity-0">
+        <div class="px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-xs font-bold text-white bg-gray-900/95 dark:bg-gray-800/95 border border-cyan-500/40">
             <i id="mrToastIcon" class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
             <span id="mrToastText">Notification</span>
         </div>
     </div>
 
     <!-- FLOATING RIGHT-CLICK CONTEXT MENU -->
-    <div id="calendarContextMenu" class="fixed hidden z-[100002] min-w-[240px] max-w-[300px] bg-white/95 dark:bg-gray-800/95 backdrop-blur-md rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 py-1.5 text-xs select-none transition-opacity duration-150 ring-1 ring-black/5 divide-y divide-gray-100 dark:divide-gray-700/80">
+    <div id="calendarContextMenu" class="fixed hidden z-[100002] min-w-[240px] max-w-[300px] bg-white/95 dark:bg-gray-800/95 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 py-1.5 text-xs select-none transition-opacity duration-150 ring-1 ring-black/5 divide-y divide-gray-100 dark:divide-gray-700/80">
         <!-- Content dynamically populated by openEventContextMenu or openDateContextMenu -->
     </div>
 
     <!-- CALENDAR EVENT QUICK DETAILS MODAL -->
     <div id="calendarEventModal" data-bz-modal class="fixed inset-0 z-[100000] hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
-        <div class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity cursor-pointer" onclick="closeCalendarEventModal()"></div>
+        <div class="fixed inset-0 bg-slate-950/70 transition-opacity cursor-pointer" onclick="closeCalendarEventModal()"></div>
         <div class="relative z-10 flex min-h-full items-center justify-center p-4 pointer-events-none">
-            <div class="pointer-events-auto bg-white dark:bg-gray-800 rounded-2xl text-start overflow-y-auto max-h-[90vh] shadow-2xl transform transition-all w-full max-w-md border border-gray-200 dark:border-gray-700">
+            <div class="pointer-events-auto bg-white dark:bg-gray-800 rounded-2xl text-start overflow-y-auto max-h-[90vh] shadow-2xl transform w-full max-w-md border border-gray-200 dark:border-gray-700">
                 <div class="p-5 bg-gradient-to-r from-slate-900 via-indigo-950 to-cyan-950 text-white flex items-center justify-between">
                     <div class="flex items-center gap-2.5">
                         <span class="w-8 h-8 rounded-lg bg-cyan-600 text-white flex items-center justify-center font-bold text-sm">
@@ -1505,7 +1505,7 @@
     <!-- SLIDE-OVER DRAWER: MEDICAL REP 360° COMPREHENSIVE DOSSIER -->
     <div id="repDrawer" class="fixed inset-0 overflow-hidden hidden" style="z-index: 99999;" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
         <!-- Backdrop -->
-        <div class="fixed inset-0 bg-gray-900/70 backdrop-blur-sm transition-opacity cursor-pointer" onclick="closeRepDrawer()"></div>
+        <div class="fixed inset-0 bg-gray-900/70 transition-opacity cursor-pointer" onclick="closeRepDrawer()"></div>
 
         <div class="pointer-events-none fixed inset-y-0 right-0 rtl:right-auto rtl:left-0 flex max-w-full pl-6 sm:pl-10 rtl:pl-0 rtl:pr-6 sm:rtl:pr-10" style="z-index: 100000;">
             <div class="pointer-events-auto w-screen max-w-2xl bg-white dark:bg-gray-800 shadow-2xl flex flex-col h-full overflow-hidden border-l rtl:border-l-0 rtl:border-r border-gray-200 dark:border-gray-700">
@@ -1605,9 +1605,9 @@
 
     <!-- MODAL 1: QUICK SCHEDULE VISIT MODAL -->
     <div id="scheduleModal" data-bz-modal class="fixed inset-0 z-[100000] hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
-        <div class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity cursor-pointer" onclick="closeScheduleModal()"></div>
+        <div class="fixed inset-0 bg-slate-950/70 transition-opacity cursor-pointer" onclick="closeScheduleModal()"></div>
         <div class="relative z-10 flex min-h-full items-center justify-center p-4 pointer-events-none">
-            <div class="pointer-events-auto bg-white dark:bg-gray-800 rounded-2xl text-start overflow-y-auto max-h-[90vh] shadow-2xl transform transition-all w-full max-w-lg border border-gray-200 dark:border-gray-700">
+            <div class="pointer-events-auto bg-white dark:bg-gray-800 rounded-2xl text-start overflow-y-auto max-h-[90vh] shadow-2xl transform w-full max-w-lg border border-gray-200 dark:border-gray-700">
                 <form action="{{ route('admin.mr.schedules.quick-create') }}" method="POST" id="quickScheduleForm">
                     @csrf
                     <div class="p-6 bg-gradient-to-r from-cyan-600 to-blue-700 text-white flex items-center justify-between">
@@ -1718,9 +1718,9 @@
 
     <!-- MODAL 2: QUICK RESCHEDULE MODAL -->
     <div id="rescheduleModal" data-bz-modal class="fixed inset-0 z-[100000] hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
-        <div class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity cursor-pointer" onclick="closeRescheduleModal()"></div>
+        <div class="fixed inset-0 bg-slate-950/70 transition-opacity cursor-pointer" onclick="closeRescheduleModal()"></div>
         <div class="relative z-10 flex min-h-full items-center justify-center p-4 pointer-events-none">
-            <div class="pointer-events-auto bg-white dark:bg-gray-800 rounded-2xl text-start overflow-y-auto max-h-[90vh] shadow-2xl transform transition-all w-full max-w-md border border-gray-200 dark:border-gray-700">
+            <div class="pointer-events-auto bg-white dark:bg-gray-800 rounded-2xl text-start overflow-y-auto max-h-[90vh] shadow-2xl transform w-full max-w-md border border-gray-200 dark:border-gray-700">
                 <form id="rescheduleForm" onsubmit="submitReschedule(event)">
                     @csrf
                     <input type="hidden" id="rescheduleVisitId" value="">
@@ -1779,9 +1779,9 @@
 
     <!-- MODAL 3: BULK SCHEDULE DISPATCHER MODAL -->
     <div id="bulkScheduleModal" data-bz-modal class="fixed inset-0 z-[100000] hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
-        <div class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity cursor-pointer" onclick="closeBulkScheduleModal()"></div>
+        <div class="fixed inset-0 bg-slate-950/70 transition-opacity cursor-pointer" onclick="closeBulkScheduleModal()"></div>
         <div class="relative z-10 flex min-h-full items-center justify-center p-4 pointer-events-none">
-            <div class="pointer-events-auto bg-white dark:bg-gray-800 rounded-2xl text-start overflow-y-auto max-h-[90vh] shadow-2xl transform transition-all w-full max-w-2xl border border-gray-200 dark:border-gray-700">
+            <div class="pointer-events-auto bg-white dark:bg-gray-800 rounded-2xl text-start overflow-y-auto max-h-[90vh] shadow-2xl transform w-full max-w-2xl border border-gray-200 dark:border-gray-700">
                 <form action="{{ route('admin.mr.schedules.bulk-create') }}" method="POST">
                     @csrf
                     <div class="p-6 bg-gradient-to-r from-purple-700 via-indigo-700 to-cyan-700 text-white flex items-center justify-between">
@@ -1892,9 +1892,9 @@
 
     <!-- MODAL 4: DIRECT VISIT ENTRY & SCHEDULED VISIT COMPLETION LOGGER -->
     <div id="recordDirectModal" data-bz-modal class="fixed inset-0 z-[100000] hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
-        <div class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity cursor-pointer" onclick="closeRecordDirectModal()"></div>
+        <div class="fixed inset-0 bg-slate-950/70 transition-opacity cursor-pointer" onclick="closeRecordDirectModal()"></div>
         <div class="relative z-10 flex min-h-full items-center justify-center p-4 pointer-events-none">
-            <div class="pointer-events-auto bg-white dark:bg-gray-800 rounded-2xl text-start overflow-y-auto max-h-[90vh] shadow-2xl transform transition-all w-full max-w-lg border border-gray-200 dark:border-gray-700">
+            <div class="pointer-events-auto bg-white dark:bg-gray-800 rounded-2xl text-start overflow-y-auto max-h-[90vh] shadow-2xl transform w-full max-w-lg border border-gray-200 dark:border-gray-700">
                 <form action="{{ route('admin.mr.visits.quick-record') }}" method="POST" id="recordDirectForm">
                     @csrf
                     <input type="hidden" name="scheduled_visit_id" id="directRecordScheduledVisitId" value="">

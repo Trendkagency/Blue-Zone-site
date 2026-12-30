@@ -115,24 +115,24 @@
             <!-- Channel Switcher Tabs -->
             <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
                 <a href="{{ route('admin.sales.orders.index', array_merge(request()->query(), ['channel' => 'all'])) }}" 
-                   class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap {{ ($selectedChannel === 'all' || !$selectedChannel) ? 'bg-sky-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200' }}">
+                   class="px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap {{ ($selectedChannel === 'all' || !$selectedChannel) ? 'bg-sky-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200' }}">
                     <i class="fa-solid fa-globe mr-1.5 ml-1.5"></i> {{ app()->getLocale() == 'ar' ? 'كافة القنوات' : 'All Channels' }}
                 </a>
 
                 <a href="{{ route('admin.sales.orders.index', array_merge(request()->query(), ['channel' => 'online'])) }}" 
-                   class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap {{ $selectedChannel === 'online' ? 'bg-sky-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200' }}">
+                   class="px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap {{ $selectedChannel === 'online' ? 'bg-sky-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200' }}">
                     <i class="fa-solid fa-cart-shopping mr-1.5 ml-1.5"></i> {{ app()->getLocale() == 'ar' ? 'المتجر الإلكتروني' : 'E-Commerce' }} ({{ $onlineCount }})
                 </a>
 
                 @if($offlineCount > 0)
                 <a href="{{ route('admin.sales.orders.index', array_merge(request()->query(), ['channel' => 'offline'])) }}" 
-                   class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap {{ $selectedChannel === 'offline' ? 'bg-slate-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200' }}">
+                   class="px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap {{ $selectedChannel === 'offline' ? 'bg-slate-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200' }}">
                     <i class="fa-solid fa-box-archive mr-1.5 ml-1.5"></i> {{ app()->getLocale() == 'ar' ? 'الأرشيف التاريخي' : 'Historical Archive' }} ({{ $offlineCount }})
                 </a>
                 @endif
 
                 <a href="{{ route('admin.sales.orders.index', array_merge(request()->query(), ['channel' => 'quotation'])) }}" 
-                   class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap {{ $selectedChannel === 'quotation' ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200' }}">
+                   class="px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap {{ $selectedChannel === 'quotation' ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200' }}">
                     <i class="fa-solid fa-file-invoice mr-1.5 ml-1.5"></i> {{ app()->getLocale() == 'ar' ? 'عروض الأسعار المعمدة' : 'B2B Quotes' }} ({{ $quotationCount }})
                 </a>
             </div>

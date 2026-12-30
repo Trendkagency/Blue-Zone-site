@@ -1,7 +1,7 @@
 <!-- ========================================================== -->
 <!-- BZ-OS ENTERPRISE FONTAWESOME ICON SELECTOR STUDIO MODAL     -->
 <!-- ========================================================== -->
-<div id="bzIconPickerModal" data-bz-modal class="fixed inset-0 z-[100000] hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 transition-all duration-200">
+<div id="bzIconPickerModal" data-bz-modal class="fixed inset-0 z-[100000] hidden items-center justify-center bg-slate-950/70 p-4 duration-200">
     <div class="relative w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl bg-white dark:bg-[#031827] border-2 border-slate-200 dark:border-slate-700/80 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
         
         <!-- Header -->
@@ -40,25 +40,25 @@
 
             <!-- Categories Tabs -->
             <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar text-[11px] font-bold" id="bzIconCategoryTabs">
-                <button type="button" onclick="BZIconPicker.setCategory('all')" class="bz-cat-btn px-2.5 py-1 rounded-lg transition-all cursor-pointer bg-teal-600 text-white shadow-sm" data-category="all">
+                <button type="button" onclick="BZIconPicker.setCategory('all')" class="bz-cat-btn px-2.5 py-1 rounded-lg transition-colors duration-150 cursor-pointer bg-teal-600 text-white shadow-sm" data-category="all">
                     {{ $isAr ?? false ? 'الكل (80+)' : 'All (80+)' }}
                 </button>
-                <button type="button" onclick="BZIconPicker.setCategory('science')" class="bz-cat-btn px-2.5 py-1 rounded-lg transition-all cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" data-category="science">
+                <button type="button" onclick="BZIconPicker.setCategory('science')" class="bz-cat-btn px-2.5 py-1 rounded-lg transition-colors duration-150 cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" data-category="science">
                     🔬 {{ $isAr ?? false ? 'علمي ومسارات' : 'Science & Lab' }}
                 </button>
-                <button type="button" onclick="BZIconPicker.setCategory('nature')" class="bz-cat-btn px-2.5 py-1 rounded-lg transition-all cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" data-category="nature">
+                <button type="button" onclick="BZIconPicker.setCategory('nature')" class="bz-cat-btn px-2.5 py-1 rounded-lg transition-colors duration-150 cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" data-category="nature">
                     🌿 {{ $isAr ?? false ? 'نقاء وطبيعي' : 'Nature & Purity' }}
                 </button>
-                <button type="button" onclick="BZIconPicker.setCategory('trust')" class="bz-cat-btn px-2.5 py-1 rounded-lg transition-all cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" data-category="trust">
+                <button type="button" onclick="BZIconPicker.setCategory('trust')" class="bz-cat-btn px-2.5 py-1 rounded-lg transition-colors duration-150 cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" data-category="trust">
                     🛡️ {{ $isAr ?? false ? 'اعتمادات وضمان' : 'Trust & Badges' }}
                 </button>
-                <button type="button" onclick="BZIconPicker.setCategory('energy')" class="bz-cat-btn px-2.5 py-1 rounded-lg transition-all cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" data-category="energy">
+                <button type="button" onclick="BZIconPicker.setCategory('energy')" class="bz-cat-btn px-2.5 py-1 rounded-lg transition-colors duration-150 cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" data-category="energy">
                     ⚡ {{ $isAr ?? false ? 'طاقة وحيوية' : 'Vitality & Power' }}
                 </button>
-                <button type="button" onclick="BZIconPicker.setCategory('protocol')" class="bz-cat-btn px-2.5 py-1 rounded-lg transition-all cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" data-category="protocol">
+                <button type="button" onclick="BZIconPicker.setCategory('protocol')" class="bz-cat-btn px-2.5 py-1 rounded-lg transition-colors duration-150 cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" data-category="protocol">
                     ⏰ {{ $isAr ?? false ? 'بروتوكول وتوقيت' : 'Protocol & Regimen' }}
                 </button>
-                <button type="button" onclick="BZIconPicker.setCategory('commerce')" class="bz-cat-btn px-2.5 py-1 rounded-lg transition-all cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" data-category="commerce">
+                <button type="button" onclick="BZIconPicker.setCategory('commerce')" class="bz-cat-btn px-2.5 py-1 rounded-lg transition-colors duration-150 cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" data-category="commerce">
                     📦 {{ $isAr ?? false ? 'شحن وتسوق' : 'Commerce & Logistics' }}
                 </button>
             </div>
@@ -94,7 +94,7 @@
                            class="w-full px-2.5 py-1 text-xs rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-[#031827] text-slate-900 dark:text-white font-mono">
                 </div>
                 <button type="button" onclick="BZIconPicker.applyCustom()" 
-                        class="px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition-all shadow-sm cursor-pointer">
+                        class="px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm cursor-pointer">
                     {{ $isAr ?? false ? 'تطبيق' : 'Apply' }}
                 </button>
             </div>
@@ -284,9 +284,9 @@
             this.currentCategory = cat;
             document.querySelectorAll('#bzIconCategoryTabs .bz-cat-btn').forEach(btn => {
                 if (btn.dataset.category === cat) {
-                    btn.className = 'bz-cat-btn px-2.5 py-1 rounded-lg transition-all cursor-pointer bg-teal-600 text-white shadow-sm';
+                    btn.className = 'bz-cat-btn px-2.5 py-1 rounded-lg transition-colors duration-150 cursor-pointer bg-teal-600 text-white shadow-sm';
                 } else {
-                    btn.className = 'bz-cat-btn px-2.5 py-1 rounded-lg transition-all cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+                    btn.className = 'bz-cat-btn px-2.5 py-1 rounded-lg transition-colors duration-150 cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
                 }
             });
             this.renderGrid();
@@ -358,7 +358,7 @@
                     <button type="button" 
                             onclick="BZIconPicker.selectIcon('${item.name}')"
                             title="${item.name} (${displayLabel})"
-                            class="group relative flex flex-col items-center justify-center p-3 rounded-xl border-2 transition-all cursor-pointer text-center ${
+                            class="group relative flex flex-col items-center justify-center p-3 rounded-xl border-2  cursor-pointer text-center ${
                                 isSelected 
                                     ? 'border-teal-500 bg-teal-500/10 dark:bg-teal-500/20 text-teal-600 dark:text-teal-400 shadow-md scale-102' 
                                     : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#062B49] hover:border-teal-400 dark:hover:border-teal-500 hover:bg-teal-50/50 dark:hover:bg-teal-950/30 text-slate-700 dark:text-slate-300'
@@ -432,7 +432,7 @@
                     <input type="hidden" name="${name}" id="${fieldId}" value="${clean}" class="bz-icon-input" ${onchange ? `onchange="${onchange}"` : ''}>
                     <button type="button" 
                             onclick="BZIconPicker.open(this)"
-                            class="w-full flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#031827] text-slate-800 dark:text-slate-200 hover:border-teal-500 hover:shadow-sm transition-all text-xs font-mono cursor-pointer group shadow-inner">
+                            class="w-full flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#031827] text-slate-800 dark:text-slate-200 hover:border-teal-500 hover:shadow-sm text-xs font-mono cursor-pointer group shadow-inner">
                         <span class="flex items-center gap-2 truncate">
                             <span class="w-6 h-6 rounded-lg bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center text-xs shrink-0 group-hover:scale-110 transition-transform bz-icon-preview">
                                 <i class="fa-solid ${clean}"></i>

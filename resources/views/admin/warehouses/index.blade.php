@@ -41,7 +41,7 @@
         <!-- Network KPI Summary Row -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             <!-- Total Facilities -->
-            <div class="card p-5 shadow-sm border border-slate-200/80 dark:border-slate-800/80 transition-all hover:shadow-md">
+            <div class="card p-5 shadow-sm border border-slate-200/80 dark:border-slate-800/80 hover:shadow-md">
                 <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
                     <span class="text-xs font-bold uppercase tracking-wider">{{ app()->getLocale() === 'ar' ? 'إجمالي المستودعات' : 'Total Facilities' }}</span>
                     <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-500/20 flex items-center justify-center">
@@ -56,7 +56,7 @@
             </div>
 
             <!-- Total Units Stocked -->
-            <div class="card p-5 shadow-sm border border-slate-200/80 dark:border-slate-800/80 transition-all hover:shadow-md">
+            <div class="card p-5 shadow-sm border border-slate-200/80 dark:border-slate-800/80 hover:shadow-md">
                 <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
                     <span class="text-xs font-bold uppercase tracking-wider">{{ app()->getLocale() === 'ar' ? 'إجمالي وحدات المخزون' : 'Network Units' }}</span>
                     <div class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/20 flex items-center justify-center">
@@ -70,7 +70,7 @@
             </div>
 
             <!-- Total Stock Valuation -->
-            <div class="card p-5 shadow-sm border border-slate-200/80 dark:border-slate-800/80 transition-all hover:shadow-md">
+            <div class="card p-5 shadow-sm border border-slate-200/80 dark:border-slate-800/80 hover:shadow-md">
                 <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
                     <span class="text-xs font-bold uppercase tracking-wider">{{ app()->getLocale() === 'ar' ? 'القيمة التقديرية للمخزون' : 'Stock Valuation' }}</span>
                     <div class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20 flex items-center justify-center">
@@ -84,7 +84,7 @@
             </div>
 
             <!-- Core Hubs -->
-            <div class="card p-5 shadow-sm border border-slate-200/80 dark:border-slate-800/80 transition-all hover:shadow-md">
+            <div class="card p-5 shadow-sm border border-slate-200/80 dark:border-slate-800/80 hover:shadow-md">
                 <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
                     <span class="text-xs font-bold uppercase tracking-wider">{{ app()->getLocale() === 'ar' ? 'المستودعات الأساسية' : 'System Core Hubs' }}</span>
                     <div class="w-8 h-8 rounded-lg bg-cyan-50 dark:bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-200 dark:border-cyan-500/20 flex items-center justify-center">
@@ -98,7 +98,7 @@
             </div>
 
             <!-- Warnings / Alerts -->
-            <div class="card p-5 shadow-sm border border-slate-200/80 dark:border-slate-800/80 transition-all hover:shadow-md">
+            <div class="card p-5 shadow-sm border border-slate-200/80 dark:border-slate-800/80 hover:shadow-md">
                 <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
                     <span class="text-xs font-bold uppercase tracking-wider">{{ app()->getLocale() === 'ar' ? 'مستودعات بها تنبيهات' : 'Facilities w/ Alerts' }}</span>
                     <div class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-500/20 flex items-center justify-center">
@@ -168,7 +168,7 @@
                     $capacity = max(1, $wh->capacity_units ?? 10000);
                     $utilization = min(100, round(($stockUnits / $capacity) * 100, 1));
                 @endphp
-                <div class="card p-6 shadow-sm border border-slate-200/80 dark:border-slate-800/80 flex flex-col justify-between transition-all duration-300 hover:shadow-lg hover:border-indigo-400/50 dark:hover:border-indigo-500/50 group relative overflow-hidden">
+                <div class="card p-6 shadow-sm border border-slate-200/80 dark:border-slate-800/80 flex flex-col justify-between hover:shadow-lg hover:border-indigo-400/50 dark:hover:border-indigo-500/50 group relative overflow-hidden">
                     <!-- Top Gradient Line on Hover -->
                     <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-indigo-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
 
@@ -187,7 +187,7 @@
                                 @endif
 
                                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold {{ $wh->is_active ? 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20' : 'bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-500/20' }}">
-                                    <span class="w-1.5 h-1.5 rounded-full {{ $wh->is_active ? 'bg-emerald-500 animate-pulse' : 'bg-rose-500' }}"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full {{ $wh->is_active ? 'bg-emerald-500 ' : 'bg-rose-500' }}"></span>
                                     {{ $wh->is_active ? (app()->getLocale() === 'ar' ? 'نشط' : 'Active') : (app()->getLocale() === 'ar' ? 'معطل' : 'Inactive') }}
                                 </span>
                             </div>
@@ -235,7 +235,7 @@
                                 </span>
                             </div>
                             <div class="w-full bg-slate-100 dark:bg-slate-950 rounded-full h-2 overflow-hidden border border-slate-200 dark:border-slate-800">
-                                <div class="h-full rounded-full transition-all duration-500 {{ $utilization > 85 ? 'bg-rose-500' : ($utilization > 60 ? 'bg-amber-500' : 'bg-gradient-to-r from-blue-500 to-indigo-500') }}"
+                                <div class="h-full rounded-full {{ $utilization > 85 ? 'bg-rose-500' : ($utilization > 60 ? 'bg-amber-500' : 'bg-gradient-to-r from-blue-500 to-indigo-500') }}"
                                      style="width: {{ $utilization }}%"></div>
                             </div>
                         </div>
@@ -295,7 +295,7 @@
     </div>
 
     <!-- Create Warehouse Modal -->
-    <div id="createWarehouseModal" data-bz-modal class="fixed inset-0 z-[100000] bg-slate-950/75 backdrop-blur-md hidden p-4 sm:p-6 flex items-center justify-center">
+    <div id="createWarehouseModal" data-bz-modal class="fixed inset-0 z-[100000] bg-slate-950/75 hidden p-4 sm:p-6 flex items-center justify-center">
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl space-y-6 relative animate-fadeIn" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
             <!-- Modal Header -->
             <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
@@ -456,7 +456,7 @@
                     <button type="button" onclick="closeCreateWarehouseModal()" class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-semibold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
                         {{ app()->getLocale() === 'ar' ? 'إلغاء' : 'Cancel' }}
                     </button>
-                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-600/20 transition-all flex items-center gap-2">
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-600/20 transition-colors duration-150 flex items-center gap-2">
                         <i class="fa-solid fa-check text-xs"></i>
                         <span>{{ app()->getLocale() === 'ar' ? 'حفظ وإنشاء المستودع' : 'Save & Provision Hub' }}</span>
                     </button>

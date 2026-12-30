@@ -66,7 +66,7 @@
     $productId = data_get($product, 'id', 1);
 @endphp
 
-<article class="medical-product-card bg-white dark:bg-[#062B49] rounded-3xl border border-[#0A4F78]/20 dark:border-[#0A4F78]/35 shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden p-5 sm:p-7 relative group hover:border-[#67B34A]/50">
+<article class="medical-product-card bg-white dark:bg-[#062B49] rounded-3xl border border-[#0A4F78]/20 dark:border-[#0A4F78]/35 shadow-lg hover:shadow-2xl flex flex-col justify-between overflow-hidden p-5 sm:p-7 relative group hover:border-[#67B34A]/50">
     <!-- Top System Badge & Verified Rating -->
     <div class="space-y-4">
         <div class="flex items-center justify-between gap-2">
@@ -81,7 +81,7 @@
         </div>
 
         <!-- Product Image Box -->
-        <a href="{{ route('customer.product.show', $slug) }}" class="block aspect-square sm:aspect-[4/3] rounded-2xl bg-[#031827] relative overflow-hidden group/img transition-all border border-[#0A4F78]/15 dark:border-[#0A4F78]/30 shadow-md">
+        <a href="{{ route('customer.product.show', $slug) }}" class="block aspect-square sm:aspect-[4/3] rounded-2xl bg-[#031827] relative overflow-hidden group/img transition-colors duration-150 border border-[#0A4F78]/15 dark:border-[#0A4F78]/30 shadow-md">
             <img src="{{ $imagePath }}" 
                  alt="{{ $name }}" 
                  width="400" 
@@ -96,18 +96,18 @@
 
             @if($hasDiscount)
                 <div class="absolute top-2.5 end-2.5 z-20 pointer-events-none">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#02131F]/90 dark:bg-[#062B49]/95 text-white shadow-xl backdrop-blur-md border border-white/20 dark:border-[#2A8FC2]/40 transition-transform group-hover/img:scale-105">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#67B34A] animate-pulse"></span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#02131F]/90 dark:bg-[#062B49]/95 text-white shadow-xl border border-white/20 dark:border-[#2A8FC2]/40 transition-transform group-hover/img:scale-105">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#67B34A]"></span>
                         <span class="font-mono text-[#B8D98A] font-black text-xs tracking-tight">{{ $discountBadgeText }}</span>
                     </span>
                 </div>
             @endif
 
             <div class="absolute bottom-2.5 inset-x-2.5 flex items-center justify-between pointer-events-none z-10">
-                <span class="text-[9px] font-mono font-bold px-2 py-0.5 rounded-md bg-white/90 dark:bg-[#031827]/90 text-[#031827] dark:text-[#F6F5EF] border border-white/20 shadow-sm backdrop-blur-md">
+                <span class="text-[9px] font-mono font-bold px-2 py-0.5 rounded-md bg-white/90 dark:bg-[#031827]/90 text-[#031827] dark:text-[#F6F5EF] border border-white/20 shadow-sm">
                     {{ $sku }}
                 </span>
-                <span class="text-[9px] font-bold px-2 py-0.5 rounded-md bg-[#67B34A] text-white border border-[#67B34A]/50 shadow-sm backdrop-blur-md">
+                <span class="text-[9px] font-bold px-2 py-0.5 rounded-md bg-[#67B34A] text-white border border-[#67B34A]/50 shadow-sm">
                     {{ $size }}
                 </span>
             </div>
@@ -221,14 +221,14 @@
     <!-- Action Controls Footer -->
     <div class="pt-4 sm:pt-5 mt-4 border-t border-[#0A4F78]/15 dark:border-[#0A4F78]/30 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5">
         <a href="{{ route('customer.science.product', $slug) }}" 
-           class="w-full sm:flex-1 py-3 px-3 sm:px-4 rounded-xl bg-[#0A4F78]/10 hover:bg-[#0A4F78] dark:bg-[#2A8FC2]/15 dark:hover:bg-[#2A8FC2] text-[#0A4F78] hover:text-white dark:text-[#2A8FC2] dark:hover:text-white border border-[#0A4F78]/25 dark:border-[#2A8FC2]/30 text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 text-center shadow-sm min-w-0">
+           class="w-full sm:flex-1 py-3 px-3 sm:px-4 rounded-xl bg-[#0A4F78]/10 hover:bg-[#0A4F78] dark:bg-[#2A8FC2]/15 dark:hover:bg-[#2A8FC2] text-[#0A4F78] hover:text-white dark:text-[#2A8FC2] dark:hover:text-white border border-[#0A4F78]/25 dark:border-[#2A8FC2]/30 text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 text-center shadow-sm min-w-0">
             <i class="fa-solid fa-flask-vial shrink-0"></i>
             <span class="truncate">{{ $viewDetailsText }}</span>
         </a>
 
         <button type="button" 
                 onclick="if(window.BLUEZONE_CART){ BLUEZONE_CART.add({{ $productId }}, 1); if(window.toast){ window.toast.success('{{ $isRtl ? 'تمت إضافة ' . $name . ' إلى البروتوكول' : 'Added ' . $name . ' to Clinical Protocol' }}'); } } else { window.location.href='{{ route('customer.product.show', $slug) }}'; }"
-                class="w-full sm:w-auto py-3 px-4 sm:px-5 rounded-xl bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs font-black uppercase tracking-wider shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer btn-sheen shrink-0 whitespace-nowrap text-center">
+                class="w-full sm:w-auto py-3 px-4 sm:px-5 rounded-xl bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs font-black uppercase tracking-wider shadow-md hover:shadow-lg transition-colors duration-150 flex items-center justify-center gap-2 cursor-pointer btn-sheen shrink-0 whitespace-nowrap text-center">
             <i class="fa-solid fa-cart-plus shrink-0"></i>
             <span>{{ $quickAddText }}</span>
         </button>

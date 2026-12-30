@@ -32,7 +32,7 @@
             <button
                 type="button"
                 onclick="window.openExpenseCategoryModal && window.openExpenseCategoryModal()"
-                class="btn btn-primary font-bold shadow-lg shadow-blue-500/20 px-5 py-2.5 rounded-xl flex items-center gap-2 transition-all hover:scale-[1.02] cursor-pointer"
+                class="btn btn-primary font-bold shadow-lg shadow-blue-500/20 px-5 py-2.5 rounded-xl flex items-center gap-2 transition-colors duration-150 hover:scale-[1.02] cursor-pointer"
             >
                 <i class="fa-solid fa-plus-circle text-base"></i>
                 <span>{{ __('finance.new_expense_category') }}</span>
@@ -74,7 +74,7 @@
         <!-- KPI Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <!-- 1. Total Categories -->
-            <div class="card p-5 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] shadow-sm transition-all hover:shadow-md">
+            <div class="card p-5 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] shadow-sm hover:shadow-md">
                 <div class="flex items-center justify-between">
                     <div>
                         <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
@@ -91,7 +91,7 @@
             </div>
 
             <!-- 2. Active Categories -->
-            <div class="card p-5 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] shadow-sm transition-all hover:shadow-md">
+            <div class="card p-5 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] shadow-sm hover:shadow-md">
                 <div class="flex items-center justify-between">
                     <div>
                         <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
@@ -108,7 +108,7 @@
             </div>
 
             <!-- 3. Top Spending Category -->
-            <div class="card p-5 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] shadow-sm transition-all hover:shadow-md">
+            <div class="card p-5 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] shadow-sm hover:shadow-md">
                 <div class="flex items-center justify-between gap-2">
                     <div class="min-w-0">
                         <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
@@ -130,7 +130,7 @@
             </div>
 
             <!-- 4. Total Categorized Spend -->
-            <div class="card p-5 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] shadow-sm transition-all hover:shadow-md">
+            <div class="card p-5 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] shadow-sm hover:shadow-md">
                 <div class="flex items-center justify-between">
                     <div>
                         <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
@@ -234,7 +234,7 @@
                                         @method('PATCH')
                                         <button
                                             type="submit"
-                                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border transition-all cursor-pointer {{ $category->is_active
+                                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border  cursor-pointer {{ $category->is_active
                                                 ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60 hover:bg-emerald-100'
                                                 : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700' }}"
                                             title="{{ $isAr ? 'اضغط للتبديل بين نشط ومعطل' : 'Click to toggle active/inactive' }}"

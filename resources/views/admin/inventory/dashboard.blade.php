@@ -46,7 +46,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             
             <!-- Total System Inventory -->
-            <div class="card p-5 bg-white dark:bg-[#062B49] border border-slate-200/90 dark:border-[#0E4A7A] rounded-2xl shadow-xs transition-all hover:shadow-md border-s-4 border-s-indigo-500">
+            <div class="card p-5 bg-white dark:bg-[#062B49] border border-slate-200/90 dark:border-[#0E4A7A] rounded-2xl shadow-xs hover:shadow-md border-s-4 border-s-indigo-500">
                 <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
                     <span class="text-xs font-bold uppercase tracking-wider">{{ app()->getLocale() === 'ar' ? 'إجمالي المخزون بالنظام' : 'Total System Fleet Units' }}</span>
                     <div class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/20 flex items-center justify-center">
@@ -64,7 +64,7 @@
             </div>
 
             <!-- Stock Valuation -->
-            <div class="card p-5 bg-white dark:bg-[#062B49] border border-slate-200/90 dark:border-[#0E4A7A] rounded-2xl shadow-xs transition-all hover:shadow-md border-s-4 border-s-emerald-500">
+            <div class="card p-5 bg-white dark:bg-[#062B49] border border-slate-200/90 dark:border-[#0E4A7A] rounded-2xl shadow-xs hover:shadow-md border-s-4 border-s-emerald-500">
                 <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
                     <span class="text-xs font-bold uppercase tracking-wider">{{ app()->getLocale() === 'ar' ? 'القيمة التقديرية للمخزون' : 'Est. Inventory Valuation' }}</span>
                     <div class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20 flex items-center justify-center">
@@ -80,7 +80,7 @@
             </div>
 
             <!-- Health Score -->
-            <div class="card p-5 bg-white dark:bg-[#062B49] border border-slate-200/90 dark:border-[#0E4A7A] rounded-2xl shadow-xs transition-all hover:shadow-md border-s-4 border-s-sky-500">
+            <div class="card p-5 bg-white dark:bg-[#062B49] border border-slate-200/90 dark:border-[#0E4A7A] rounded-2xl shadow-xs hover:shadow-md border-s-4 border-s-sky-500">
                 <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
                     <span class="text-xs font-bold uppercase tracking-wider">{{ app()->getLocale() === 'ar' ? 'مؤشر سلامة التخزين' : 'Stock Health Rate' }}</span>
                     <div class="w-8 h-8 rounded-lg bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-200 dark:border-sky-500/20 flex items-center justify-center">
@@ -92,12 +92,12 @@
                     <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">({{ $healthyCount }}/{{ $totalProducts }})</span>
                 </div>
                 <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2 mt-2 overflow-hidden">
-                    <div class="bg-sky-500 h-2 rounded-full transition-all duration-500" style="width: {{ $healthRate }}%"></div>
+                    <div class="bg-sky-500 h-2 rounded-full" style="width: {{ $healthRate }}%"></div>
                 </div>
             </div>
 
             <!-- Low Stock Warnings -->
-            <a href="{{ route('admin.inventory.alerts') }}" class="card p-5 bg-white dark:bg-[#062B49] border border-slate-200/90 dark:border-[#0E4A7A] rounded-2xl shadow-xs transition-all hover:shadow-md border-s-4 border-s-amber-500 group block">
+            <a href="{{ route('admin.inventory.alerts') }}" class="card p-5 bg-white dark:bg-[#062B49] border border-slate-200/90 dark:border-[#0E4A7A] rounded-2xl shadow-xs transition-colors duration-150 hover:shadow-md border-s-4 border-s-amber-500 group block">
                 <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
                     <span class="text-xs font-bold uppercase tracking-wider group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">{{ app()->getLocale() === 'ar' ? 'تنبيهات انخفاض المخزون' : 'Low Stock Alerts' }}</span>
                     <div class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-500/20 flex items-center justify-center">
@@ -115,7 +115,7 @@
             </a>
 
             <!-- Out of Stock -->
-            <a href="{{ route('admin.inventory.alerts', ['severity' => 'out_of_stock']) }}" class="card p-5 bg-white dark:bg-[#062B49] border border-slate-200/90 dark:border-[#0E4A7A] rounded-2xl shadow-xs transition-all hover:shadow-md border-s-4 border-s-rose-500 group block">
+            <a href="{{ route('admin.inventory.alerts', ['severity' => 'out_of_stock']) }}" class="card p-5 bg-white dark:bg-[#062B49] border border-slate-200/90 dark:border-[#0E4A7A] rounded-2xl shadow-xs transition-colors duration-150 hover:shadow-md border-s-4 border-s-rose-500 group block">
                 <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
                     <span class="text-xs font-bold uppercase tracking-wider group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">{{ app()->getLocale() === 'ar' ? 'نفد من المخزون (صفر)' : 'Depleted (Out of Stock)' }}</span>
                     <div class="w-8 h-8 rounded-lg bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/20 flex items-center justify-center">
@@ -177,7 +177,7 @@
                             default => 'fa-solid fa-warehouse',
                         };
                     @endphp
-                    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40 hover:border-slate-300 dark:hover:border-slate-700 transition-all">
+                    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40 hover:border-slate-300 dark:hover:border-slate-700">
                         <div class="flex items-center justify-between mb-3">
                             <div class="flex items-center gap-2">
                                 <div class="w-8 h-8 rounded-lg {{ $badgeColor }} border flex items-center justify-center text-sm">
@@ -210,7 +210,7 @@
                             </div>
 
                             <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-1.5 overflow-hidden mt-3">
-                                <div class="{{ $barColor }} h-1.5 rounded-full transition-all duration-500" style="width: {{ $pct }}%"></div>
+                                <div class="{{ $barColor }} h-1.5 rounded-full" style="width: {{ $pct }}%"></div>
                             </div>
                         </div>
                     </div>

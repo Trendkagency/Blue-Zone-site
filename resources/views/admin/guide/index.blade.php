@@ -510,7 +510,7 @@
                 <div class="xl:col-span-7 space-y-4">
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold tracking-wide bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                             BLUEZONE OS • GUIDE &amp; ARCHIFY WORKFLOW HUB
                         </span>
                         <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-slate-900/5 dark:bg-white/10 text-slate-700 dark:text-slate-200">
@@ -562,7 +562,7 @@
                 {{-- Right Column: Live Enterprise Archify Diagram Card (Light/Dark Synced) --}}
                 <div class="xl:col-span-5">
                     <div id="archify-enterprise-map"
-                         class="group relative rounded-2xl overflow-hidden border border-sky-200 dark:border-sky-800/70 bg-white dark:bg-slate-950 shadow-xl cursor-pointer transition-all hover:shadow-2xl"
+                         class="group relative rounded-2xl overflow-hidden border border-sky-200 dark:border-sky-800/70 bg-white dark:bg-slate-950 shadow-xl cursor-pointer hover:shadow-2xl"
                          onclick="openSectionLightbox('overview', 0)">
                         <div class="flex items-center justify-between px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 text-xs">
                             <div class="flex items-center gap-2 font-bold text-slate-700 dark:text-slate-200 truncate">
@@ -609,7 +609,7 @@
         {{-- ======================================================================= --}}
         {{-- 2. SEARCH & SECTION FILTER TOOLBAR --}}
         {{-- ======================================================================= --}}
-        <section class="bz-g-toolbar rounded-2xl p-3.5 sm:p-4 space-y-3 backdrop-blur-md">
+        <section class="bz-g-toolbar rounded-2xl p-3.5 sm:p-4 space-y-3">
             <div class="flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
                 <div class="relative flex-1">
                     <span class="absolute inset-y-0 {{ $isRtl ? 'right-3.5' : 'left-3.5' }} flex items-center text-slate-500 dark:text-slate-300 pointer-events-none">
@@ -661,7 +661,7 @@
                     id="sec-{{ $mod['key'] }}"
                     data-module-key="{{ $mod['key'] }}"
                     data-tags="{{ strtolower($mod['tags'] . ' ' . $mod['title_en'] . ' ' . $mod['title_ar']) }}"
-                    class="bz-accordion-card bz-surface-card rounded-2xl sm:rounded-3xl overflow-hidden transition-all duration-300 scroll-mt-36 {{ $mod['default_open'] ? 'is-open' : '' }}"
+                    class="bz-accordion-card bz-surface-card rounded-2xl sm:rounded-3xl overflow-hidden scroll-mt-36 {{ $mod['default_open'] ? 'is-open' : '' }}"
                 >
                     {{-- Accordion Header --}}
                     <div class="p-4 sm:p-5 lg:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer select-none hover:bg-slate-50/70 dark:hover:bg-white/[0.02] transition-colors"
@@ -827,7 +827,7 @@
                                                         class="w-full h-full max-h-[340px] object-contain mx-auto transition-transform duration-500 group-hover:scale-[1.015]"
                                                         loading="lazy"
                                                     />
-                                                    <div class="absolute bottom-2.5 {{ $isRtl ? 'left-2.5' : 'right-2.5' }} px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[10px] font-bold backdrop-blur-sm">
+                                                    <div class="absolute bottom-2.5 {{ $isRtl ? 'left-2.5' : 'right-2.5' }} px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[10px] font-bold">
                                                         {{ $sub['preview']['type'] === 'screenshot' ? 'Live Admin UI Capture' : 'Archify Interactive Diagram' }}
                                                     </div>
                                                 </div>
@@ -871,7 +871,7 @@
                                             <div
                                                 data-strip-card="{{ $mod['key'] }}-{{ $gIdx }}"
                                                 onclick="openSectionLightbox('{{ $mod['key'] }}', {{ $gIdx }})"
-                                                class="bz-strip-card snap-start shrink-0 w-[265px] sm:w-[310px] bz-surface-card rounded-2xl overflow-hidden cursor-pointer transition-all hover:-translate-y-0.5 hover:border-sky-400 {{ $gIdx === $firstSub['preview']['gallery_index'] ? 'is-highlighted' : '' }}"
+                                                class="bz-strip-card snap-start shrink-0 w-[265px] sm:w-[310px] bz-surface-card rounded-2xl overflow-hidden cursor-pointer hover:-translate-y-0.5 hover:border-sky-400 {{ $gIdx === $firstSub['preview']['gallery_index'] ? 'is-highlighted' : '' }}"
                                             >
                                                 <div class="relative aspect-[16/10] bg-slate-100 dark:bg-slate-950 overflow-hidden">
                                                     <img
@@ -998,7 +998,7 @@
     {{-- 5. STRICT SECTION-SCOPED LIGHTBOX MODAL (WITH THUMBNAIL STRIP & SWIPE) --}}
     {{-- ======================================================================= --}}
     <div id="guideLightbox"
-         class="fixed inset-0 z-[110000] hidden flex-col bg-slate-950/95 backdrop-blur-md text-white p-3 sm:p-5 select-none"
+         class="fixed inset-0 z-[110000] hidden flex-col bg-slate-950/95 text-white p-3 sm:p-5 select-none"
          onclick="if (event.target === this) closeLightbox();">
         {{-- Top Chrome Bar --}}
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/15 shrink-0">
@@ -1049,7 +1049,7 @@
     {{-- ======================================================================= --}}
     <div id="archifyModal"
          data-bz-modal
-         class="fixed inset-0 z-[110000] hidden flex-col bg-slate-950/92 backdrop-blur-md p-2 sm:p-4 lg:p-6"
+         class="fixed inset-0 z-[110000] hidden flex-col bg-slate-950/92 p-2 sm:p-4 lg:p-6"
          onclick="if (event.target === this) closeArchifyModal();">
         <div class="flex-1 flex flex-col bg-white dark:bg-slate-950 rounded-2xl overflow-hidden border border-slate-700 shadow-2xl">
             <div class="flex items-center justify-between gap-3 px-4 py-3 bg-slate-900 text-white border-b border-slate-800 shrink-0">
@@ -1231,7 +1231,7 @@
             slides.forEach((item, i) => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = `shrink-0 relative w-24 h-14 rounded-lg overflow-hidden border-2 transition-all ${
+                btn.className = `shrink-0 relative w-24 h-14 rounded-lg overflow-hidden border-2 transition-colors duration-150 ${
                     i === lbIndex
                         ? 'border-sky-400 ring-2 ring-sky-400/50 scale-105 opacity-100'
                         : 'border-white/15 opacity-55 hover:opacity-90'

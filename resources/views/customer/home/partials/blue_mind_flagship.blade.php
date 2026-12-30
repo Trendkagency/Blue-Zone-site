@@ -106,7 +106,7 @@
 
                     {{-- Product frame --}}
                     <div
-                        class="group relative aspect-square overflow-hidden rounded-[2.5rem] border border-[#0A4F78]/20 bg-[#031827] shadow-2xl transition-all duration-500 hover:shadow-[0_25px_50px_-12px_rgba(10,79,120,0.35)] dark:border-[#2A8FC2]/40">
+                        class="group relative aspect-square overflow-hidden rounded-[2.5rem] border border-[#0A4F78]/20 bg-[#031827] shadow-2xl hover:shadow-[0_25px_50px_-12px_rgba(10,79,120,0.35)] dark:border-[#2A8FC2]/40">
 
                         {{-- Product image edge-to-edge --}}
                         <img src="{{ $mainProductImage }}" alt="{{ $mainProductName }}" width="800"
@@ -133,7 +133,7 @@
 
                         {{-- Top product indicator --}}
                         <div
-                            class="absolute left-5 top-5 z-20 inline-flex items-center gap-2 rounded-xl border border-white/40 bg-white/90 px-3.5 py-2 text-[10px] font-black uppercase tracking-wider text-[#0A4F78] shadow-lg backdrop-blur-md dark:border-[#2A8FC2]/50 dark:bg-[#031827]/90 dark:text-[#2A8FC2] sm:left-6 sm:top-6">
+                            class="absolute left-5 top-5 z-20 inline-flex items-center gap-2 rounded-xl border border-white/40 bg-white/90 px-3.5 py-2 text-[10px] font-black uppercase tracking-wider text-[#0A4F78] shadow-lg dark:border-[#2A8FC2]/50 dark:bg-[#031827]/90 dark:text-[#2A8FC2] sm:left-6 sm:top-6">
                             <i class="fa-solid fa-flask-vial text-xs" aria-hidden="true"></i>
                             <span>
                                 {{ $isRtl ? 'تركيبة متقدمة' : 'Advanced Formula' }}
@@ -142,7 +142,7 @@
 
                         {{-- Bottom product indicator --}}
                         <div
-                            class="absolute bottom-5 right-5 z-20 inline-flex items-center gap-2 rounded-xl border border-[#67B34A]/40 bg-white/95 px-3.5 py-2 text-[10px] font-black uppercase tracking-wider text-[#589c3e] shadow-lg backdrop-blur-md dark:border-[#67B34A]/50 dark:bg-[#031827]/90 dark:text-[#67B34A] sm:bottom-6 sm:right-6">
+                            class="absolute bottom-5 right-5 z-20 inline-flex items-center gap-2 rounded-xl border border-[#67B34A]/40 bg-white/95 px-3.5 py-2 text-[10px] font-black uppercase tracking-wider text-[#589c3e] shadow-lg dark:border-[#67B34A]/50 dark:bg-[#031827]/90 dark:text-[#67B34A] sm:bottom-6 sm:right-6">
                             <i class="fa-solid fa-leaf text-xs" aria-hidden="true"></i>
                             <span>
                                 {{ $isRtl ? 'تركيبة نباتية' : 'Botanical Formula' }}
@@ -339,7 +339,7 @@
                             {{-- Add to cart --}}
                             <button type="button"
                                 onclick="if(window.BLUEZONE_CART){BLUEZONE_CART.add('{{ $cartIdentifier }}', 1);}"
-                                class="btn-sheen inline-flex min-h-[52px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#2A8FC2] px-7 py-4 text-xs font-black uppercase tracking-widest text-white shadow-xl transition-all duration-300 hover:bg-[#0A4F78] hover:shadow-2xl focus:outline-none focus:ring-2 focus:ring-[#2A8FC2] focus:ring-offset-2 dark:focus:ring-offset-[#031827]">
+                                class="btn-sheen inline-flex min-h-[52px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#2A8FC2] px-7 py-4 text-xs font-black uppercase tracking-widest text-white shadow-xl transition-colors duration-150 hover:bg-[#0A4F78] hover:shadow-2xl focus:outline-none focus:ring-2 focus:ring-[#2A8FC2] focus:ring-offset-2 dark:focus:ring-offset-[#031827]">
                                 <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
 
                                 <span>

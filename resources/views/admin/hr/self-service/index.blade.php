@@ -45,7 +45,7 @@
 
         <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div class="flex items-center gap-5">
-                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-2xl sm:text-3xl font-black text-cyan-300 shadow-inner flex-shrink-0">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-2xl sm:text-3xl font-black text-cyan-300 shadow-inner flex-shrink-0">
                     {{ strtoupper(substr($employee->full_name, 0, 2)) }}
                 </div>
                 <div>
@@ -75,7 +75,7 @@
 
         <!-- 4 Grid KPI Cards -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-white/10">
-            <div class="bg-white/5 backdrop-blur-sm rounded-xl p-3.5 border border-white/10">
+            <div class="bg-white/5 rounded-xl p-3.5 border border-white/10">
                 <div class="text-[11px] font-bold uppercase tracking-wider text-slate-300">
                     {{ $isAr ? 'حالة الحضور اليوم' : "Today's Status" }}
                 </div>
@@ -84,7 +84,7 @@
                         <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
                         <span class="text-slate-200">{{ $isAr ? 'انصرف' : 'Checked Out' }}</span>
                     @elseif($isCheckedIn)
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
                         <span class="text-emerald-300">{{ $isAr ? 'حاضر الآن' : 'Present (Clocked In)' }}</span>
                     @else
                         <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
@@ -93,7 +93,7 @@
                 </div>
             </div>
 
-            <div class="bg-white/5 backdrop-blur-sm rounded-xl p-3.5 border border-white/10">
+            <div class="bg-white/5 rounded-xl p-3.5 border border-white/10">
                 <div class="text-[11px] font-bold uppercase tracking-wider text-slate-300">
                     {{ $isAr ? 'ساعات العمل اليوم' : 'Hours Worked Today' }}
                 </div>
@@ -102,7 +102,7 @@
                 </div>
             </div>
 
-            <div class="bg-white/5 backdrop-blur-sm rounded-xl p-3.5 border border-white/10">
+            <div class="bg-white/5 rounded-xl p-3.5 border border-white/10">
                 <div class="text-[11px] font-bold uppercase tracking-wider text-slate-300">
                     {{ $isAr ? 'الرصيد المتاح للإجازات' : 'Available Leave Days' }}
                 </div>
@@ -111,7 +111,7 @@
                 </div>
             </div>
 
-            <div class="bg-white/5 backdrop-blur-sm rounded-xl p-3.5 border border-white/10">
+            <div class="bg-white/5 rounded-xl p-3.5 border border-white/10">
                 <div class="text-[11px] font-bold uppercase tracking-wider text-slate-300">
                     {{ $isAr ? 'طلبات الإجازة المسجلة' : 'Total Leave Requests' }}
                 </div>
@@ -145,7 +145,7 @@
                         </div>
                     </div>
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold {{ $isCheckedIn && !$isCheckedOut ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400' }}">
-                        <span class="w-2 h-2 rounded-full {{ $isCheckedIn && !$isCheckedOut ? 'bg-emerald-500 animate-ping' : 'bg-slate-400' }}"></span>
+                        <span class="w-2 h-2 rounded-full {{ $isCheckedIn && !$isCheckedOut ? 'bg-emerald-500 ' : 'bg-slate-400' }}"></span>
                         {{ $isCheckedIn && !$isCheckedOut ? ($isAr ? 'في الوردية' : 'On Shift') : ($isCheckedOut ? ($isAr ? 'انتهت الوردية' : 'Shift Ended') : ($isAr ? 'غير مسجل' : 'Off Clock')) }}
                     </span>
                 </div>
@@ -168,7 +168,7 @@
                     @if(!$isCheckedIn)
                         <form action="{{ route('admin.attendance.self-checkin') }}" method="POST">
                             @csrf
-                            <button type="submit" class="w-full flex items-center justify-center gap-3 py-3.5 px-6 rounded-xl font-bold text-base bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg hover:shadow-emerald-500/25 transition-all transform hover:-translate-y-0.5 cursor-pointer">
+                            <button type="submit" class="w-full flex items-center justify-center gap-3 py-3.5 px-6 rounded-xl font-bold text-base bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg hover:shadow-emerald-500/25 transition-colors duration-150 transform hover:-translate-y-0.5 cursor-pointer">
                                 <i class="fa-solid fa-right-to-bracket text-xl"></i>
                                 <span>{{ $isAr ? 'تسجيل الحضور الآن' : 'Punch In (Check In)' }}</span>
                             </button>
@@ -186,7 +186,7 @@
 
                         <form action="{{ route('admin.attendance.self-checkout') }}" method="POST">
                             @csrf
-                            <button type="submit" class="w-full flex items-center justify-center gap-3 py-3.5 px-6 rounded-xl font-bold text-base bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white shadow-lg hover:shadow-rose-500/25 transition-all transform hover:-translate-y-0.5 cursor-pointer">
+                            <button type="submit" class="w-full flex items-center justify-center gap-3 py-3.5 px-6 rounded-xl font-bold text-base bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white shadow-lg hover:shadow-rose-500/25 transition-colors duration-150 transform hover:-translate-y-0.5 cursor-pointer">
                                 <i class="fa-solid fa-right-from-bracket text-xl"></i>
                                 <span>{{ $isAr ? 'تسجيل الانصراف' : 'Punch Out (Check Out)' }}</span>
                             </button>
@@ -268,7 +268,7 @@
                                 </span>
                             </div>
                             <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full mt-2 overflow-hidden">
-                                <div class="bg-gradient-to-r from-purple-500 to-indigo-500 h-full rounded-full transition-all duration-500" style="width: {{ $percent }}%"></div>
+                                <div class="bg-gradient-to-r from-purple-500 to-indigo-500 h-full rounded-full" style="width: {{ $percent }}%"></div>
                             </div>
                             <div class="flex items-center justify-between text-[10px] text-slate-400 mt-1.5">
                                 <span>{{ $isAr ? 'مستخدم:' : 'Used:' }} <strong class="text-slate-600 dark:text-slate-300 font-mono">{{ $bal->used_days }}</strong></span>
@@ -373,7 +373,7 @@
 
                     <!-- Submit Button -->
                     <div class="pt-2">
-                        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-bold text-sm bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 text-white shadow-lg hover:shadow-sky-500/25 transition-all cursor-pointer">
+                        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-bold text-sm bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 text-white shadow-lg hover:shadow-sky-500/25 transition-colors duration-150 cursor-pointer">
                             <i class="fa-solid fa-check"></i>
                             <span>{{ $isAr ? 'إرسال طلب الإجازة للاعتماد' : 'Submit Leave Application' }}</span>
                         </button>

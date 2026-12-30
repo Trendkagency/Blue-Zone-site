@@ -682,7 +682,7 @@
                                          alt="Primary Hero Preview" 
                                          class="w-full h-full object-contain filter drop-shadow-lg transition-transform duration-500 group-hover:scale-105"
                                          onerror="this.onerror=null; this.src='/assets/products/blue-mind.jpg';">
-                                    <span class="absolute top-2 start-2 px-2 py-0.5 rounded-md bg-black/60 text-white text-[9px] font-mono font-bold tracking-wider uppercase backdrop-blur-xs flex items-center gap-1">
+                                    <span class="absolute top-2 start-2 px-2 py-0.5 rounded-md bg-black/60 text-white text-[9px] font-mono font-bold tracking-wider uppercase flex items-center gap-1">
                                         <i class="fa-solid fa-magnifying-glass-plus text-sky-400"></i>
                                         <span>{{ app()->getLocale() === 'ar' ? 'فحص عالي الدقة' : 'Studio Inspect' }}</span>
                                     </span>
@@ -694,7 +694,7 @@
 
                             <!-- Right: Dropzone & Fallback Input -->
                             <div class="lg:col-span-8 space-y-4">
-                                <div class="relative border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-[#2A8FC2] dark:hover:border-[#2A8FC2] bg-white dark:bg-slate-950/60 rounded-2xl p-6 text-center cursor-pointer transition-all group"
+                                <div class="relative border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-[#2A8FC2] dark:hover:border-[#2A8FC2] bg-white dark:bg-slate-950/60 rounded-2xl p-6 text-center cursor-pointer group"
                                      onclick="document.getElementById('primary_image_file').click()"
                                      ondragover="event.preventDefault(); this.classList.add('border-[#2A8FC2]')"
                                      ondragleave="this.classList.remove('border-[#2A8FC2]')"
@@ -715,7 +715,7 @@
                                     <p class="text-xs text-slate-400">
                                         {{ app()->getLocale() === 'ar' ? 'يدعم صيغ WebP, PNG, JPG حتى 10 ميغابايت' : 'Supports WebP, PNG, JPG up to 10MB' }}
                                     </p>
-                                    <button type="button" class="mt-3 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#0A4F78] hover:bg-[#2A8FC2] text-white transition-all shadow-xs inline-flex items-center gap-1.5">
+                                    <button type="button" class="mt-3 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#0A4F78] hover:bg-[#2A8FC2] text-white transition-colors duration-150 shadow-xs inline-flex items-center gap-1.5">
                                         <i class="fa-solid fa-folder-open text-[11px]"></i>
                                         {{ app()->getLocale() === 'ar' ? 'استعراض من الجهاز' : 'Browse Local Files' }}
                                     </button>
@@ -762,7 +762,7 @@
                                 </label>
                                 <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3" id="existingGalleryGrid">
                                     @foreach($savedGallery as $gIdx => $gUrl)
-                                        <div class="relative group rounded-xl overflow-hidden aspect-square bg-[#031827] border border-slate-200 dark:border-slate-800 p-1.5 shadow-sm transition-all cursor-pointer" id="saved-gallery-card-{{ $gIdx }}" onclick="openSavedGalleryImage('{{ $gUrl }}')">
+                                        <div class="relative group rounded-xl overflow-hidden aspect-square bg-[#031827] border border-slate-200 dark:border-slate-800 p-1.5 shadow-sm cursor-pointer" id="saved-gallery-card-{{ $gIdx }}" onclick="openSavedGalleryImage('{{ $gUrl }}')">
                                             <img src="{{ $gUrl }}" alt="Gallery #{{ $gIdx + 1 }}" class="w-full h-full object-contain rounded-lg transition-transform duration-300 group-hover:scale-105" onerror="this.onerror=null; this.src='/assets/products/blue-mind.jpg';">
                                             
                                             <!-- Remove Action Overlay -->
@@ -793,7 +793,7 @@
                                 {{ app()->getLocale() === 'ar' ? 'إضافة صور جديدة للمعرض:' : 'Add New Gallery Photos:' }}
                             </label>
 
-                            <div class="relative border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-purple-500 dark:hover:border-purple-400 bg-white dark:bg-slate-950/60 rounded-2xl p-6 text-center cursor-pointer transition-all group"
+                            <div class="relative border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-purple-500 dark:hover:border-purple-400 bg-white dark:bg-slate-950/60 rounded-2xl p-6 text-center cursor-pointer group"
                                  onclick="document.getElementById('gallery_files_input').click()"
                                  ondragover="event.preventDefault(); this.classList.add('border-purple-500')"
                                  ondragleave="this.classList.remove('border-purple-500')"
@@ -815,7 +815,7 @@
                                 <p class="text-xs text-slate-400">
                                     {{ app()->getLocale() === 'ar' ? 'يمكنك اختيار عدة ملفات دفعة واحدة (WebP, PNG, JPG حتى 10 ميغابايت لكل صورة)' : 'You can select multiple files at once (WebP, PNG, JPG up to 10MB each)' }}
                                 </p>
-                                <button type="button" class="mt-3 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-purple-600 hover:bg-purple-700 text-white transition-all shadow-xs inline-flex items-center gap-1.5">
+                                <button type="button" class="mt-3 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-purple-600 hover:bg-purple-700 text-white transition-colors duration-150 shadow-xs inline-flex items-center gap-1.5">
                                     <i class="fa-solid fa-images text-[11px]"></i>
                                     {{ app()->getLocale() === 'ar' ? 'اختيار صور المعرض' : 'Select Gallery Photos' }}
                                 </button>

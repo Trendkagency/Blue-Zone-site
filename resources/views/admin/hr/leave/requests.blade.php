@@ -25,7 +25,7 @@
                 <i class="fa-solid fa-user-clock text-xs"></i>
                 <span>{{ $isAr ? 'بوابة الخدمة الذاتية' : 'Self-Service Hub' }}</span>
             </a>
-            <button type="button" onclick="openCreateLeaveModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 text-white transition-all shadow-md hover:shadow-sky-500/25 cursor-pointer">
+            <button type="button" onclick="openCreateLeaveModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 text-white transition-colors duration-150 shadow-md hover:shadow-sky-500/25 cursor-pointer">
                 <i class="fa-solid fa-plus text-xs"></i>
                 <span>{{ $isAr ? 'تقديم طلب إجازة' : 'New Leave Request' }}</span>
             </button>
@@ -216,7 +216,7 @@
     </div>
 
     <!-- Apply Leave Modal (for Admin / HR on behalf of any employee) -->
-    <div id="adminCreateLeaveModal" data-bz-modal class="hidden fixed inset-0 z-[100000] items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div id="adminCreateLeaveModal" data-bz-modal class="hidden fixed inset-0 z-[100000] items-center justify-center bg-slate-950/70 p-4">
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl animate-scale-up">
             <div class="flex items-center justify-between p-5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
                 <div class="flex items-center gap-2.5">
@@ -288,7 +288,7 @@
                     <button type="button" onclick="closeCreateLeaveModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer">
                         {{ $isAr ? 'إلغاء' : 'Cancel' }}
                     </button>
-                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 text-white shadow-md transition-all cursor-pointer">
+                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 text-white shadow-md transition-colors duration-150 cursor-pointer">
                         {{ $isAr ? 'حفظ وإرسال' : 'Submit Application' }}
                     </button>
                 </div>
@@ -297,7 +297,7 @@
     </div>
 
     <!-- Reject Reason Modal -->
-    <div id="adminRejectLeaveModal" data-bz-modal class="hidden fixed inset-0 z-[100000] items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div id="adminRejectLeaveModal" data-bz-modal class="hidden fixed inset-0 z-[100000] items-center justify-center bg-slate-950/70 p-4">
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl animate-scale-up">
             <div class="flex items-center justify-between p-5 border-b border-slate-100 dark:border-slate-800 bg-rose-50/50 dark:bg-rose-950/20">
                 <div class="flex items-center gap-2.5">
@@ -331,7 +331,7 @@
                     <button type="button" onclick="closeRejectModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer">
                         {{ $isAr ? 'تراجع' : 'Cancel' }}
                     </button>
-                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white shadow-md transition-all cursor-pointer">
+                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white shadow-md transition-colors duration-150 cursor-pointer">
                         {{ $isAr ? 'تأكيد الرفض' : 'Confirm Rejection' }}
                     </button>
                 </div>

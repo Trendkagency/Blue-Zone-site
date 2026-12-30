@@ -208,7 +208,7 @@
     </div>
 
     <!-- Register New Product Batch Modal -->
-    <div id="registerBatchModal" data-bz-modal class="hidden fixed inset-0 z-[100000] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="registerBatchModal" data-bz-modal class="hidden fixed inset-0 z-[100000] bg-slate-950/70 flex items-center justify-center p-4">
         <div class="card max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 pb-3">
                 <h3 class="text-base font-bold text-slate-800 dark:text-white">
@@ -270,7 +270,7 @@
     </div>
 
     <!-- Edit Batch Expiry Modal -->
-    <div id="editProductBatchModal" data-bz-modal class="hidden fixed inset-0 z-[100000] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="editProductBatchModal" data-bz-modal class="hidden fixed inset-0 z-[100000] bg-slate-950/70 flex items-center justify-center p-4">
         <div class="card max-w-md w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 pb-3">
                 <h3 class="text-base font-bold text-slate-800 dark:text-white">

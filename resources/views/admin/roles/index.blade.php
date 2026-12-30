@@ -18,20 +18,20 @@
     <div class="mb-6 space-y-4">
         <div class="flex items-center gap-2 border-b border-slate-200 dark:border-[#15456E] pb-3 flex-wrap">
             <a href="{{ route('admin.roles.index') }}" 
-               class="px-4 py-2 rounded-xl text-sm font-bold transition-all {{ !$isTrashed ? 'bg-[#0A4F78] text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#062B49]' }}">
+               class="px-4 py-2 rounded-xl text-sm font-bold {{ !$isTrashed ? 'bg-[#0A4F78] text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#062B49]' }}">
                 <i class="fa-solid fa-shield-halved mr-1.5 ml-1.5"></i>
                 {{ app()->getLocale() === 'ar' ? 'الأدوار النشطة' : 'Active Roles' }}
                 <span class="ml-1.5 mr-1.5 px-2 py-0.5 text-xs rounded-full {{ !$isTrashed ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-[#031827] text-slate-700 dark:text-slate-300' }}">{{ $activeCount }}</span>
             </a>
 
             <a href="{{ route('admin.roles.matrix') }}" 
-               class="px-4 py-2 rounded-xl text-sm font-bold transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#062B49] flex items-center gap-1.5">
+               class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#062B49] flex items-center gap-1.5">
                 <i class="fa-solid fa-table-cells text-sky-500"></i>
                 <span>{{ app()->getLocale() === 'ar' ? 'مصفوفة الصلاحيات المتقدمة' : 'Granular Permission Matrix' }}</span>
             </a>
 
             <a href="{{ route('admin.roles.index', ['status' => 'trashed']) }}" 
-               class="px-4 py-2 rounded-xl text-sm font-bold transition-all {{ $isTrashed ? 'bg-rose-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-rose-50 dark:hover:bg-rose-950/20' }}">
+               class="px-4 py-2 rounded-xl text-sm font-bold {{ $isTrashed ? 'bg-rose-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-rose-50 dark:hover:bg-rose-950/20' }}">
                 <i class="fa-solid fa-trash-can mr-1.5 ml-1.5"></i>
                 {{ app()->getLocale() === 'ar' ? 'سلة المحذوفات' : 'Trash Archive' }}
                 <span class="ml-1.5 mr-1.5 px-2 py-0.5 text-xs rounded-full {{ $isTrashed ? 'bg-white/20 text-white' : 'bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300' }}">{{ $trashedCount }}</span>

@@ -56,7 +56,7 @@
                 <span>{{ app()->getLocale() === 'ar' ? 'المناطق الجغرافية (Areas)' : 'Geographic Areas' }}</span>
                 <span class="px-2 py-0.5 rounded-full bg-white/20 text-xs text-white">{{ $stats['total_areas'] }}</span>
             </a>
-            <a href="{{ route('admin.mr.breaks.index') }}" class="px-4 py-2 text-sm font-bold rounded-xl transition-all text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center gap-2">
+            <a href="{{ route('admin.mr.breaks.index') }}" class="px-4 py-2 text-sm font-bold rounded-xl transition-colors duration-150 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center gap-2">
                 <i class="fa-solid fa-network-wired"></i>
                 <span>{{ app()->getLocale() === 'ar' ? 'البريكات والقطاعات الفرعية (Breaks)' : 'Territory Breaks' }}</span>
                 <span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-xs text-slate-600 dark:text-slate-400">{{ $stats['total_breaks'] ?? 0 }}</span>
@@ -252,7 +252,7 @@
                                 <td class="px-4 py-3.5 text-center">
                                     <form method="POST" action="{{ route('admin.mr.areas.toggle-status', $area->id) }}" class="inline-block">
                                         @csrf
-                                        <button type="submit" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold transition-all {{ $area->is_active ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300 hover:bg-emerald-200' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 hover:bg-slate-200' }}">
+                                        <button type="submit" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold transition-colors duration-150 {{ $area->is_active ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300 hover:bg-emerald-200' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 hover:bg-slate-200' }}">
                                             <span class="w-1.5 h-1.5 rounded-full {{ $area->is_active ? 'bg-emerald-500' : 'bg-slate-400' }}"></span>
                                             {{ $area->is_active ? (app()->getLocale() === 'ar' ? 'نشط' : 'Active') : (app()->getLocale() === 'ar' ? 'معطل' : 'Inactive') }}
                                         </button>
@@ -301,7 +301,7 @@
 
         <!-- CREATE AREA MODAL -->
         <div x-show="showCreateModal" data-bz-modal x-cloak style="display: none;" 
-            class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/75 backdrop-blur-md p-3 sm:p-6 flex items-center justify-center transition-all duration-300"
+            class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/75 p-3 sm:p-6 flex items-center justify-center"
             @click.self="showCreateModal = false"
             @keydown.escape.window="showCreateModal = false"
             x-transition:enter="ease-out duration-300"
@@ -311,7 +311,7 @@
             x-transition:leave-start="opacity-100"
             x-transition:leave-end="opacity-0">
             
-            <div class="max-w-xl w-full shadow-2xl relative flex flex-col max-h-[92vh] border rounded-3xl overflow-hidden transition-all transform bg-white dark:bg-[#071F33] border-slate-200/90 dark:border-[#133957]"
+            <div class="max-w-xl w-full shadow-2xl relative flex flex-col max-h-[92vh] border rounded-3xl overflow-hidden transform bg-white dark:bg-[#071F33] border-slate-200/90 dark:border-[#133957]"
                 x-transition:enter="ease-out duration-300"
                 x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
                 x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
@@ -334,7 +334,7 @@
                             </p>
                         </div>
                     </div>
-                    <button type="button" @click="showCreateModal = false" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-[#0B2942] dark:hover:bg-[#133957] border border-transparent dark:border-[#1E4E73] flex items-center justify-center text-slate-400 hover:text-slate-700 dark:text-slate-400 dark:hover:text-white transition-all cursor-pointer">
+                    <button type="button" @click="showCreateModal = false" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-[#0B2942] dark:hover:bg-[#133957] border border-transparent dark:border-[#1E4E73] flex items-center justify-center text-slate-400 hover:text-slate-700 dark:text-slate-400 dark:hover:text-white transition-colors duration-150 cursor-pointer">
                         <i class="fa-solid fa-xmark text-sm"></i>
                     </button>
                 </div>
@@ -465,7 +465,7 @@
 
         <!-- EDIT AREA MODAL -->
         <div x-show="showEditModal" data-bz-modal x-cloak style="display: none;" 
-            class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/75 backdrop-blur-md p-3 sm:p-6 flex items-center justify-center transition-all duration-300"
+            class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/75 p-3 sm:p-6 flex items-center justify-center"
             @click.self="showEditModal = false"
             @keydown.escape.window="showEditModal = false"
             x-transition:enter="ease-out duration-300"
@@ -475,7 +475,7 @@
             x-transition:leave-start="opacity-100"
             x-transition:leave-end="opacity-0">
             
-            <div class="max-w-xl w-full shadow-2xl relative flex flex-col max-h-[92vh] border rounded-3xl overflow-hidden transition-all transform bg-white dark:bg-[#071F33] border-slate-200/90 dark:border-[#133957]"
+            <div class="max-w-xl w-full shadow-2xl relative flex flex-col max-h-[92vh] border rounded-3xl overflow-hidden transform bg-white dark:bg-[#071F33] border-slate-200/90 dark:border-[#133957]"
                 x-transition:enter="ease-out duration-300"
                 x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
                 x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
@@ -498,7 +498,7 @@
                             </p>
                         </div>
                     </div>
-                    <button type="button" @click="showEditModal = false" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-[#0B2942] dark:hover:bg-[#133957] border border-transparent dark:border-[#1E4E73] flex items-center justify-center text-slate-400 hover:text-slate-700 dark:text-slate-400 dark:hover:text-white transition-all cursor-pointer">
+                    <button type="button" @click="showEditModal = false" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-[#0B2942] dark:hover:bg-[#133957] border border-transparent dark:border-[#1E4E73] flex items-center justify-center text-slate-400 hover:text-slate-700 dark:text-slate-400 dark:hover:text-white transition-colors duration-150 cursor-pointer">
                         <i class="fa-solid fa-xmark text-sm"></i>
                     </button>
                 </div>
@@ -617,7 +617,7 @@
                         <button type="button" @click="showEditModal = false" class="btn btn-cancel text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl cursor-pointer">
                             {{ app()->getLocale() === 'ar' ? 'إلغاء' : 'Cancel' }}
                         </button>
-                        <button type="submit" style="background: linear-gradient(135deg, #4338CA 0%, #6366F1 100%) !important;" class="btn text-xs sm:text-sm font-black px-6 py-2.5 rounded-xl text-white shadow-lg shadow-indigo-900/30 hover:shadow-indigo-800/50 hover:brightness-110 active:scale-95 transition-all flex items-center gap-2 cursor-pointer border-0">
+                        <button type="submit" style="background: linear-gradient(135deg, #4338CA 0%, #6366F1 100%) !important;" class="btn text-xs sm:text-sm font-black px-6 py-2.5 rounded-xl text-white shadow-lg shadow-indigo-900/30 hover:shadow-indigo-800/50 hover:brightness-110 active:scale-95 transition-colors duration-150 flex items-center gap-2 cursor-pointer border-0">
                             <i class="fa-solid fa-floppy-disk text-white"></i>
                             <span class="text-white">{{ app()->getLocale() === 'ar' ? 'تحديث المنطقة' : 'Update Area' }}</span>
                         </button>
@@ -628,7 +628,7 @@
 
         <!-- DELETE CONFIRMATION MODAL -->
         <div x-show="showDeleteModal" data-bz-modal x-cloak style="display: none;" 
-            class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/75 backdrop-blur-md p-3 sm:p-6 flex items-center justify-center transition-all duration-300"
+            class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/75 p-3 sm:p-6 flex items-center justify-center"
             @click.self="showDeleteModal = false"
             @keydown.escape.window="showDeleteModal = false"
             x-transition:enter="ease-out duration-300"
@@ -638,7 +638,7 @@
             x-transition:leave-start="opacity-100"
             x-transition:leave-end="opacity-0">
             
-            <div class="max-w-md w-full shadow-2xl relative p-6 sm:p-8 border rounded-3xl text-center transition-all transform bg-white dark:bg-[#071F33] border-rose-200/90 dark:border-rose-900/50"
+            <div class="max-w-md w-full shadow-2xl relative p-6 sm:p-8 border rounded-3xl text-center transform bg-white dark:bg-[#071F33] border-rose-200/90 dark:border-rose-900/50"
                 x-transition:enter="ease-out duration-300"
                 x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
                 x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"

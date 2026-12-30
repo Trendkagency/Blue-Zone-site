@@ -1,5 +1,5 @@
 <x-layouts.auth title="Recover Password — Blue Zone">
-    <div class="card p-6 sm:p-10 rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/15 dark:border-[#0A4F78]/30 shadow-2xl transition-all">
+    <div class="card p-6 sm:p-10 rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/15 dark:border-[#0A4F78]/30 shadow-2xl">
         <div class="text-center space-y-2 mb-8">
             <span class="text-[10px] font-black uppercase tracking-[0.25em] text-[#0A4F78] dark:text-[#2A8FC2]">
                 ACCOUNT RECOVERY
@@ -44,13 +44,13 @@
                     placeholder="name@example.com" 
                     value="{{ old('email') }}" 
                     required 
-                    class="w-full px-4 py-3.5 rounded-xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/20 focus:border-[#2A8FC2] text-[#031827] dark:text-[#F6F5EF] placeholder-[#031827]/40 dark:placeholder-[#F6F5EF]/40 text-sm focus:outline-none transition-all"
+                    class="w-full px-4 py-3.5 rounded-xl bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/20 focus:border-[#2A8FC2] text-[#031827] dark:text-[#F6F5EF] placeholder-[#031827]/40 dark:placeholder-[#F6F5EF]/40 text-sm focus:outline-none"
                 />
             </div>
 
             <x-captcha context="forgot-password" />
 
-            <button type="submit" class="w-full py-4 bg-[#0A4F78] hover:bg-[#083f61] dark:bg-[#2A8FC2] dark:hover:bg-[#1f79a8] text-white text-xs font-black uppercase tracking-widest rounded-xl transition-all shadow-xl btn-sheen cursor-pointer">
+            <button type="submit" class="w-full py-4 bg-[#0A4F78] hover:bg-[#083f61] dark:bg-[#2A8FC2] dark:hover:bg-[#1f79a8] text-white text-xs font-black uppercase tracking-widest rounded-xl transition-colors duration-150 shadow-xl btn-sheen cursor-pointer">
                 Send Recovery Link <i class="fa-solid fa-arrow-right rtl:rotate-180 ml-1.5"></i>
             </button>
         </form>

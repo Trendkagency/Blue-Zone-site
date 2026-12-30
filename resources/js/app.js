@@ -85,6 +85,17 @@ document.addEventListener('DOMContentLoaded', () => {
             window.dispatchEvent(new CustomEvent('bz:tab-activated', {
                 detail: { groupName, targetId },
             }));
+
+            // Lazily enhance any newly revealed selects/form-info inside this tab
+            const activePanel = document.getElementById(targetId);
+            if (activePanel) {
+                if (window.BZSelect && typeof window.BZSelect.init === 'function') {
+                    window.BZSelect.init(activePanel);
+                }
+                if (window.BZ_FORM_INFO && typeof window.BZ_FORM_INFO.scan === 'function') {
+                    window.BZ_FORM_INFO.scan(activePanel);
+                }
+            }
         };
 
         if (typeof window.requestAnimationFrame === 'function') {
@@ -178,6 +189,14 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
         syncModalBodyLock();
+        requestAnimationFrame(() => {
+            if (window.BZSelect && typeof window.BZSelect.init === 'function') {
+                window.BZSelect.init(modal);
+            }
+            if (window.BZ_FORM_INFO && typeof window.BZ_FORM_INFO.scan === 'function') {
+                window.BZ_FORM_INFO.scan(modal);
+            }
+        });
     };
 
     window.closeModal = (modalId) => {
@@ -192,6 +211,14 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
         syncModalBodyLock();
+        requestAnimationFrame(() => {
+            if (window.BZSelect && typeof window.BZSelect.init === 'function') {
+                window.BZSelect.init(modal);
+            }
+            if (window.BZ_FORM_INFO && typeof window.BZ_FORM_INFO.scan === 'function') {
+                window.BZ_FORM_INFO.scan(modal);
+            }
+        });
     };
 
     // Enhance all native <dialog> elements: click outside backdrop to close + body scroll lock

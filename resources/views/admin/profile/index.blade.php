@@ -4,7 +4,7 @@
     :breadcrumbs="[__('admin.menu.users') => route('admin.users.index'), (app()->getLocale() === 'ar' ? 'الملف الشخصي' : 'My Profile') => route('admin.profile.index')]"
 >
     <!-- Profile Banner Card -->
-    <div class="card shadow-md border border-gray-100 dark:border-gray-800 mb-8 overflow-hidden rounded-2xl transition-all duration-300 hover:shadow-lg">
+    <div class="card shadow-md border border-gray-100 dark:border-gray-800 mb-8 overflow-hidden rounded-2xl hover:shadow-lg">
         <!-- Hero Cover Header with Luxury Gradient & Subtle Bioceutical Pattern -->
         <div class="h-44 sm:h-52 bg-gradient-to-r from-[#031827] via-[#0A4F78] to-[#1a6b9a] relative overflow-hidden">
             <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#2A8FC2_1px,transparent_1px)] [background-size:16px_16px]"></div>
@@ -20,7 +20,7 @@
                 <div class="flex flex-col sm:flex-row items-center sm:items-end gap-6 text-center sm:text-start w-full lg:w-auto">
                     <!-- Avatar Frame -->
                     <div class="relative flex-shrink-0 group">
-                        <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl bg-white dark:bg-[#062B49] p-1.5 shadow-2xl ring-4 ring-white dark:ring-[#0c2438] overflow-hidden flex items-center justify-center font-black text-4xl text-primary transition-all duration-300 group-hover:scale-105 group-hover:shadow-primary/30">
+                        <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl bg-white dark:bg-[#062B49] p-1.5 shadow-2xl ring-4 ring-white dark:ring-[#0c2438] overflow-hidden flex items-center justify-center font-black text-4xl text-primary group-hover:scale-105 group-hover:shadow-primary/30">
                             @if($user->avatar_url)
                                 <img src="{{ $user->avatar_url }}" alt="{{ $user->name }}" class="w-full h-full object-cover rounded-xl" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                 <div style="display: none;" class="w-full h-full bg-gradient-to-br from-[#0A4F78] to-[#031827] text-white items-center justify-center rounded-xl text-3xl font-black">
@@ -34,7 +34,7 @@
                         </div>
                         <!-- Online Status Dot -->
                         <span class="absolute bottom-2 end-2 flex h-4 w-4">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                             <span class="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 border-2 border-white dark:border-[#062B49]"></span>
                         </span>
                     </div>
@@ -72,7 +72,7 @@
 
                 <!-- Action Button in Header -->
                 <div class="flex items-center justify-center sm:justify-end gap-3 pb-2 w-full lg:w-auto">
-                    <a href="#security" class="btn btn-secondary btn-sm font-bold shadow-xs hover:shadow-sm transition-all hover:-translate-y-0.5">
+                    <a href="#security" class="btn btn-secondary btn-sm font-bold shadow-xs hover:shadow-sm transition-colors duration-150 hover:-translate-y-0.5">
                         <i class="fa-solid fa-key mr-1.5 ml-1.5"></i> {{ app()->getLocale() === 'ar' ? 'تغيير كلمة المرور' : 'Change Password' }}
                     </a>
                 </div>
@@ -162,7 +162,7 @@
                     </div>
 
                     <div class="flex justify-end pt-4 mt-6 border-t border-gray-100 dark:border-gray-800">
-                        <button type="submit" class="btn btn-primary font-bold shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all px-6 py-2.5">
+                        <button type="submit" class="btn btn-primary font-bold shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-colors duration-150 px-6 py-2.5">
                             <i class="fa-solid fa-floppy-disk mr-2 ml-2"></i>
                             {{ app()->getLocale() === 'ar' ? 'حفظ التعديلات الشخصية' : 'Save Profile Changes' }}
                         </button>
@@ -219,7 +219,7 @@
                     </div>
 
                     <div class="flex justify-end pt-4 mt-6 border-t border-gray-100 dark:border-gray-800">
-                        <button type="submit" class="btn btn-primary font-bold shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all px-6 py-2.5">
+                        <button type="submit" class="btn btn-primary font-bold shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-colors duration-150 px-6 py-2.5">
                             <i class="fa-solid fa-lock mr-2 ml-2"></i>
                             {{ app()->getLocale() === 'ar' ? 'تحديث وتأمين كلمة المرور' : 'Update Password' }}
                         </button>
@@ -268,16 +268,16 @@
                                 <i class="fa-solid fa-headphones mr-1.5 ml-1.5"></i> {{ app()->getLocale() === 'ar' ? 'اختبار النغمات الصوتية:' : 'Live Audio Tester:' }}
                             </span>
                             <div class="grid grid-cols-2 gap-2">
-                                <button type="button" onclick="window.toast.testSound('success')" class="btn btn-sm bg-white dark:bg-gray-800 border border-emerald-200 dark:border-emerald-900/50 hover:border-emerald-400 dark:hover:border-emerald-500 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold transition-all shadow-sm">
+                                <button type="button" onclick="window.toast.testSound('success')" class="btn btn-sm bg-white dark:bg-gray-800 border border-emerald-200 dark:border-emerald-900/50 hover:border-emerald-400 dark:hover:border-emerald-500 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold transition-colors duration-150 shadow-sm">
                                     <i class="fa-solid fa-circle-check mr-1.5 ml-1.5"></i> {{ app()->getLocale() === 'ar' ? 'نجاح' : 'Success' }}
                                 </button>
-                                <button type="button" onclick="window.toast.testSound('error')" class="btn btn-sm bg-white dark:bg-gray-800 border border-red-200 dark:border-red-900/50 hover:border-red-400 dark:hover:border-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 text-red-700 dark:text-red-400 text-xs font-bold transition-all shadow-sm">
+                                <button type="button" onclick="window.toast.testSound('error')" class="btn btn-sm bg-white dark:bg-gray-800 border border-red-200 dark:border-red-900/50 hover:border-red-400 dark:hover:border-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 text-red-700 dark:text-red-400 text-xs font-bold transition-colors duration-150 shadow-sm">
                                     <i class="fa-solid fa-circle-xmark mr-1.5 ml-1.5"></i> {{ app()->getLocale() === 'ar' ? 'خطأ' : 'Error' }}
                                 </button>
-                                <button type="button" onclick="window.toast.testSound('warning')" class="btn btn-sm bg-white dark:bg-gray-800 border border-amber-200 dark:border-amber-900/50 hover:border-amber-400 dark:hover:border-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/20 text-amber-700 dark:text-amber-400 text-xs font-bold transition-all shadow-sm">
+                                <button type="button" onclick="window.toast.testSound('warning')" class="btn btn-sm bg-white dark:bg-gray-800 border border-amber-200 dark:border-amber-900/50 hover:border-amber-400 dark:hover:border-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/20 text-amber-700 dark:text-amber-400 text-xs font-bold transition-colors duration-150 shadow-sm">
                                     <i class="fa-solid fa-triangle-exclamation mr-1.5 ml-1.5"></i> {{ app()->getLocale() === 'ar' ? 'تحذير' : 'Warning' }}
                                 </button>
-                                <button type="button" onclick="window.toast.testSound('info')" class="btn btn-sm bg-white dark:bg-gray-800 border border-blue-200 dark:border-blue-900/50 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 text-blue-700 dark:text-blue-400 text-xs font-bold transition-all shadow-sm">
+                                <button type="button" onclick="window.toast.testSound('info')" class="btn btn-sm bg-white dark:bg-gray-800 border border-blue-200 dark:border-blue-900/50 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 text-blue-700 dark:text-blue-400 text-xs font-bold transition-colors duration-150 shadow-sm">
                                     <i class="fa-solid fa-circle-info mr-1.5 ml-1.5"></i> {{ app()->getLocale() === 'ar' ? 'معلومة' : 'Info' }}
                                 </button>
                             </div>
@@ -287,14 +287,14 @@
                             <label class="form-label font-bold text-sm mb-2 block text-gray-700 dark:text-gray-300">
                                 <i class="fa-solid fa-language mr-1.5 ml-1.5 text-primary opacity-80"></i> {{ __('app.language') }}
                             </label>
-                            <select name="language" class="form-select w-full rounded-xl border-gray-200 dark:border-gray-700 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 transition-all">
+                            <select name="language" class="form-select w-full rounded-xl border-gray-200 dark:border-gray-700 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 transition-colors duration-150">
                                 <option value="ar" {{ app()->getLocale() === 'ar' ? 'selected' : '' }}>العربية (Arabic)</option>
                                 <option value="en" {{ app()->getLocale() === 'en' ? 'selected' : '' }}>English (US)</option>
                             </select>
                         </div>
                     </div>
 
-                    <button type="submit" class="w-full btn btn-primary font-bold shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all mt-6 py-2.5">
+                    <button type="submit" class="w-full btn btn-primary font-bold shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-colors duration-150 mt-6 py-2.5">
                         <i class="fa-solid fa-check mr-2 ml-2"></i>
                         {{ app()->getLocale() === 'ar' ? 'حفظ تفضيلات النظام' : 'Apply Preferences' }}
                     </button>

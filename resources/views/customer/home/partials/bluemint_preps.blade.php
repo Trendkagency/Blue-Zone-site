@@ -7,7 +7,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
         <!-- Section Header -->
         <div class="text-center max-w-3xl mx-auto space-y-4">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#2A8FC2]/15 dark:bg-[#2A8FC2]/20 text-[#0A4F78] dark:text-[#2A8FC2] text-xs font-black uppercase tracking-[0.25em] border border-[#2A8FC2]/30 backdrop-blur-md">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#2A8FC2]/15 dark:bg-[#2A8FC2]/20 text-[#0A4F78] dark:text-[#2A8FC2] text-xs font-black uppercase tracking-[0.25em] border border-[#2A8FC2]/30">
             {{ app()->getLocale() === 'ar' ? 'المستحضرات والبروتوكولات السريرية المستقلة' : 'CLINICAL PREPARATIONS & PROTOCOLS' }}
           </div>
           <h2 class="text-3xl sm:text-6xl font-black tracking-tight leading-tight text-[#031827] dark:text-white">
@@ -24,7 +24,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           
           <!-- Brep 1: Bluemint Focus Prep (Blue Mind) -->
-          <div class="bg-white dark:bg-[#062B49]/70 backdrop-blur-md rounded-3xl border border-[#0A4F78]/15 dark:border-[#2A8FC2]/30 p-6 flex flex-col justify-between hover:border-[#2A8FC2] transition-all duration-300 group hover:-translate-y-2 shadow-lg dark:shadow-xl">
+          <div class="bg-white dark:bg-[#062B49]/70 rounded-3xl border border-[#0A4F78]/15 dark:border-[#2A8FC2]/30 p-6 flex flex-col justify-between hover:border-[#2A8FC2] group hover:-translate-y-2 shadow-lg dark:shadow-xl">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
                 <span class="text-[9px] font-mono font-black uppercase tracking-widest px-2.5 py-1 rounded-full bg-[#2A8FC2]/15 dark:bg-[#2A8FC2]/20 text-[#0A4F78] dark:text-[#2A8FC2] border border-[#2A8FC2]/30">
@@ -77,7 +77,7 @@
                 <a href="{{ route('customer.product.show', 'blue-mind') }}" class="py-2.5 text-center text-xs font-bold rounded-xl border border-[#0A4F78]/20 dark:border-white/20 hover:border-[#0A4F78] dark:hover:border-white text-[#0A4F78] dark:text-white transition-colors">
                   {{ app()->getLocale() === 'ar' ? 'الملف' : 'Monograph' }}
                 </a>
-                <button onclick="if(window.BLUEZONE_CART){window.BLUEZONE_CART.addItem(1, 'BLUE MIND', 58.00, '{{ asset('assets/products/blue-mind.webp') }}', 1);}" class="py-2.5 text-center text-xs font-black uppercase rounded-xl bg-[#2A8FC2] hover:bg-[#0A4F78] text-white transition-all shadow-md cursor-pointer">
+                <button onclick="if(window.BLUEZONE_CART){window.BLUEZONE_CART.addItem(1, 'BLUE MIND', 58.00, '{{ asset('assets/products/blue-mind.webp') }}', 1);}" class="py-2.5 text-center text-xs font-black uppercase rounded-xl bg-[#2A8FC2] hover:bg-[#0A4F78] text-white transition-colors duration-150 shadow-md cursor-pointer">
                   {{ app()->getLocale() === 'ar' ? 'أضف' : 'Add Prep' }}
                 </button>
               </div>
@@ -85,7 +85,7 @@
           </div>
 
           <!-- Brep 2: Bluemint Cell Prep (Blue Cell) -->
-          <div class="bg-white dark:bg-[#062B49]/70 backdrop-blur-md rounded-3xl border border-[#67B34A]/25 dark:border-[#67B34A]/30 p-6 flex flex-col justify-between hover:border-[#67B34A] transition-all duration-300 group hover:-translate-y-2 shadow-lg dark:shadow-xl">
+          <div class="bg-white dark:bg-[#062B49]/70 rounded-3xl border border-[#67B34A]/25 dark:border-[#67B34A]/30 p-6 flex flex-col justify-between hover:border-[#67B34A] group hover:-translate-y-2 shadow-lg dark:shadow-xl">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
                 <span class="text-[9px] font-mono font-black uppercase tracking-widest px-2.5 py-1 rounded-full bg-[#67B34A]/20 text-[#589c3e] dark:text-[#67B34A] border border-[#67B34A]/30">
@@ -138,7 +138,7 @@
                 <a href="{{ route('customer.product.show', 'blue-cell') }}" class="py-2.5 text-center text-xs font-bold rounded-xl border border-[#0A4F78]/20 dark:border-white/20 hover:border-[#0A4F78] dark:hover:border-white text-[#0A4F78] dark:text-white transition-colors">
                   {{ app()->getLocale() === 'ar' ? 'الملف' : 'Monograph' }}
                 </a>
-                <button onclick="if(window.BLUEZONE_CART){window.BLUEZONE_CART.addItem(2, 'BLUE CELL', 64.00, '{{ asset('assets/products/blue-cell.webp') }}', 1);}" class="py-2.5 text-center text-xs font-black uppercase rounded-xl bg-[#67B34A] hover:bg-[#589c3e] text-white transition-all shadow-md cursor-pointer">
+                <button onclick="if(window.BLUEZONE_CART){window.BLUEZONE_CART.addItem(2, 'BLUE CELL', 64.00, '{{ asset('assets/products/blue-cell.webp') }}', 1);}" class="py-2.5 text-center text-xs font-black uppercase rounded-xl bg-[#67B34A] hover:bg-[#589c3e] text-white transition-colors duration-150 shadow-md cursor-pointer">
                   {{ app()->getLocale() === 'ar' ? 'أضف' : 'Add Prep' }}
                 </button>
               </div>
@@ -146,7 +146,7 @@
           </div>
 
           <!-- Brep 3: Bluemint Rest Prep (Blue Sleep) -->
-          <div class="bg-white dark:bg-[#062B49]/70 backdrop-blur-md rounded-3xl border border-indigo-400/25 dark:border-indigo-400/30 p-6 flex flex-col justify-between hover:border-indigo-400 transition-all duration-300 group hover:-translate-y-2 shadow-lg dark:shadow-xl">
+          <div class="bg-white dark:bg-[#062B49]/70 rounded-3xl border border-indigo-400/25 dark:border-indigo-400/30 p-6 flex flex-col justify-between hover:border-indigo-400 group hover:-translate-y-2 shadow-lg dark:shadow-xl">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
                 <span class="text-[9px] font-mono font-black uppercase tracking-widest px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30">
@@ -199,7 +199,7 @@
                 <a href="{{ route('customer.product.show', 'blue-sleep') }}" class="py-2.5 text-center text-xs font-bold rounded-xl border border-[#0A4F78]/20 dark:border-white/20 hover:border-[#0A4F78] dark:hover:border-white text-[#0A4F78] dark:text-white transition-colors">
                   {{ app()->getLocale() === 'ar' ? 'الملف' : 'Monograph' }}
                 </a>
-                <button onclick="if(window.BLUEZONE_CART){window.BLUEZONE_CART.addItem(5, 'BLUE SLEEP', 42.00, '{{ asset('assets/products/blue-sleep.webp') }}', 1);}" class="py-2.5 text-center text-xs font-black uppercase rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white transition-all shadow-md cursor-pointer">
+                <button onclick="if(window.BLUEZONE_CART){window.BLUEZONE_CART.addItem(5, 'BLUE SLEEP', 42.00, '{{ asset('assets/products/blue-sleep.webp') }}', 1);}" class="py-2.5 text-center text-xs font-black uppercase rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white transition-colors duration-150 shadow-md cursor-pointer">
                   {{ app()->getLocale() === 'ar' ? 'أضف' : 'Add Prep' }}
                 </button>
               </div>
@@ -207,7 +207,7 @@
           </div>
 
           <!-- Brep 4: Bluemint Metabolic Prep (Blue Metabolic) -->
-          <div class="bg-white dark:bg-[#062B49]/70 backdrop-blur-md rounded-3xl border border-amber-500/25 dark:border-amber-400/30 p-6 flex flex-col justify-between hover:border-amber-400 transition-all duration-300 group hover:-translate-y-2 shadow-lg dark:shadow-xl">
+          <div class="bg-white dark:bg-[#062B49]/70 rounded-3xl border border-amber-500/25 dark:border-amber-400/30 p-6 flex flex-col justify-between hover:border-amber-400 group hover:-translate-y-2 shadow-lg dark:shadow-xl">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
                 <span class="text-[9px] font-mono font-black uppercase tracking-widest px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30">
@@ -260,7 +260,7 @@
                 <a href="{{ route('customer.product.show', 'blue-metabolic') }}" class="py-2.5 text-center text-xs font-bold rounded-xl border border-[#0A4F78]/20 dark:border-white/20 hover:border-[#0A4F78] dark:hover:border-white text-[#0A4F78] dark:text-white transition-colors">
                   {{ app()->getLocale() === 'ar' ? 'الملف' : 'Monograph' }}
                 </a>
-                <button onclick="if(window.BLUEZONE_CART){window.BLUEZONE_CART.addItem(4, 'BLUE METABOLIC', 52.00, '{{ asset('assets/products/blue-metabolic.webp') }}', 1);}" class="py-2.5 text-center text-xs font-black uppercase rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-900 font-black transition-all shadow-md cursor-pointer dark:text-slate-50">
+                <button onclick="if(window.BLUEZONE_CART){window.BLUEZONE_CART.addItem(4, 'BLUE METABOLIC', 52.00, '{{ asset('assets/products/blue-metabolic.webp') }}', 1);}" class="py-2.5 text-center text-xs font-black uppercase rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-900 font-black transition-colors duration-150 shadow-md cursor-pointer dark:text-slate-50">
                   {{ app()->getLocale() === 'ar' ? 'أضف' : 'Add Prep' }}
                 </button>
               </div>

@@ -274,7 +274,7 @@
                 </div>
             </div>
             <button type="button" onclick="addTrustBadgeRow()" 
-                    class="px-3 py-1.5 rounded-xl bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs font-black transition-all flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
+                    class="px-3 py-1.5 rounded-xl bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs font-black flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
                 <i class="fa-solid fa-plus text-[10px]"></i>
                 <span>{{ $isAr ? 'إضافة شارة ثقة' : 'Add Trust Badge' }}</span>
             </button>

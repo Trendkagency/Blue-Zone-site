@@ -115,7 +115,7 @@
 
         <!-- Quick Help Overlay Pill -->
         <div class="absolute bottom-3 left-3 right-3 sm:right-auto z-20 pointer-events-none">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/90 backdrop-blur-md text-white text-[11px] font-medium shadow-lg border border-white/15">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/90 text-white text-[11px] font-medium shadow-lg border border-white/15">
                 <i class="fa-solid fa-hand-pointer text-amber-400 animate-bounce"></i>
                 <span>{{ app()->getLocale() === 'ar' ? 'انقر في أي مكان بالخريطة أو اسحب المؤشر لتعديل مدخل العيادة بدقة' : 'Click map or drag the pin to pinpoint the exact clinic entrance' }}</span>
             </div>
@@ -123,7 +123,7 @@
 
         <!-- Live Google Map Link on top right of map -->
         <div class="absolute top-3 right-3 rtl:right-auto rtl:left-3 z-20">
-            <a href="#" id="btn-external-google-maps" target="_blank" rel="noopener noreferrer" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold bg-white/95 dark:bg-slate-900/95 text-slate-800 dark:text-white border border-slate-300 dark:border-slate-700 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-300 transition shadow-md backdrop-blur-sm flex items-center gap-1.5">
+            <a href="#" id="btn-external-google-maps" target="_blank" rel="noopener noreferrer" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold bg-white/95 dark:bg-slate-900/95 text-slate-800 dark:text-white border border-slate-300 dark:border-slate-700 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-300 transition shadow-md flex items-center gap-1.5">
                 <i class="fa-brands fa-google text-amber-500 text-sm"></i>
                 <span>{{ app()->getLocale() === 'ar' ? 'معاينة في خرائط Google' : 'View on Google Maps' }}</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>

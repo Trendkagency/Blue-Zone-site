@@ -23,7 +23,7 @@
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
       <div class="space-y-3">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#67B34A]/15 text-[#67B34A] text-xs font-black uppercase tracking-widest border border-[#67B34A]/30">
-          <span class="w-2 h-2 rounded-full bg-[#67B34A] animate-ping"></span>
+          <span class="w-2 h-2 rounded-full bg-[#67B34A]"></span>
           {{ app()->getLocale() === 'ar' ? 'وصل حديثاً' : 'NEW ARRIVALS' }}
         </div>
         <h2 class="text-3xl sm:text-5xl font-black text-[#031827] dark:text-[#F6F5EF] tracking-tight">
@@ -35,10 +35,10 @@
       </div>
       
       <div class="flex items-center gap-3">
-        <button id="new-arrivals-prev" onclick="if(window.BLUEZONE_NEW_ARRIVALS){window.BLUEZONE_NEW_ARRIVALS.prev();}" aria-label="Previous new arrivals" class="p-3.5 rounded-full bg-white dark:bg-[#062B49] hover:bg-[#67B34A] hover:text-white text-[#0A4F78] dark:text-[#2A8FC2] shadow-md border border-[#0A4F78]/15 transition-all cursor-pointer hover:scale-105 flex items-center justify-center w-11 h-11 active:scale-95">
+        <button id="new-arrivals-prev" onclick="if(window.BLUEZONE_NEW_ARRIVALS){window.BLUEZONE_NEW_ARRIVALS.prev();}" aria-label="Previous new arrivals" class="p-3.5 rounded-full bg-white dark:bg-[#062B49] hover:bg-[#67B34A] hover:text-white text-[#0A4F78] dark:text-[#2A8FC2] shadow-md border border-[#0A4F78]/15 transition-colors duration-150 cursor-pointer hover:scale-105 flex items-center justify-center w-11 h-11 active:scale-95">
           <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
         </button>
-        <button id="new-arrivals-next" onclick="if(window.BLUEZONE_NEW_ARRIVALS){window.BLUEZONE_NEW_ARRIVALS.next();}" aria-label="Next new arrivals" class="p-3.5 rounded-full bg-white dark:bg-[#062B49] hover:bg-[#67B34A] hover:text-white text-[#0A4F78] dark:text-[#2A8FC2] shadow-md border border-[#0A4F78]/15 transition-all cursor-pointer hover:scale-105 flex items-center justify-center w-11 h-11 active:scale-95">
+        <button id="new-arrivals-next" onclick="if(window.BLUEZONE_NEW_ARRIVALS){window.BLUEZONE_NEW_ARRIVALS.next();}" aria-label="Next new arrivals" class="p-3.5 rounded-full bg-white dark:bg-[#062B49] hover:bg-[#67B34A] hover:text-white text-[#0A4F78] dark:text-[#2A8FC2] shadow-md border border-[#0A4F78]/15 transition-colors duration-150 cursor-pointer hover:scale-105 flex items-center justify-center w-11 h-11 active:scale-95">
           <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
@@ -68,7 +68,7 @@
             $pIngredients = $product['ingredients'] ?? ($product->ingredients ?? []);
           @endphp
           <div class="swiper-slide h-auto group">
-            <div class="w-full h-full bg-white dark:bg-[#062B49] rounded-3xl border border-[#0A4F78]/15 dark:border-[#0A4F78]/30 shadow-sm hover:shadow-2xl transition-all duration-300 p-6 flex flex-col justify-between card-hover-lift select-none">
+            <div class="w-full h-full bg-white dark:bg-[#062B49] rounded-3xl border border-[#0A4F78]/15 dark:border-[#0A4F78]/30 shadow-sm hover:shadow-2xl p-6 flex flex-col justify-between card-hover-lift select-none">
               <div class="space-y-4">
                 <!-- Top badges -->
                 <div class="flex items-center justify-between">
@@ -82,7 +82,7 @@
                 </div>
 
                 <!-- Image with link -->
-                <a href="{{ route('customer.product.show', $pSlug) }}" class="block aspect-square rounded-2xl relative overflow-hidden bg-[#031827] border border-[#0A4F78]/10 group-hover:border-[#67B34A]/50 transition-all duration-500 shadow-sm">
+                <a href="{{ route('customer.product.show', $pSlug) }}" class="block aspect-square rounded-2xl relative overflow-hidden bg-[#031827] border border-[#0A4F78]/10 group-hover:border-[#67B34A]/50 transition-colors duration-150 shadow-sm">
                   <img
                     src="{{ asset('assets/products/' . $pSlug . '.webp') }}"
                     alt="{{ $pNameEn }}"
@@ -96,8 +96,8 @@
 
                   @if($hasDiscount)
                     <div class="absolute top-2.5 right-2.5 rtl:right-auto rtl:left-2.5 z-10 pointer-events-none">
-                      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#02131F]/90 dark:bg-[#062B49]/95 text-white shadow-xl backdrop-blur-md border border-white/20 dark:border-[#2A8FC2]/40">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#67B34A] animate-pulse"></span>
+                      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#02131F]/90 dark:bg-[#062B49]/95 text-white shadow-xl border border-white/20 dark:border-[#2A8FC2]/40">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#67B34A]"></span>
                         <span class="font-mono text-[#B8D98A] font-black text-xs tracking-tight">{{ $discLabel }}</span>
                       </span>
                     </div>
@@ -161,7 +161,7 @@
                   <button
                     type="button"
                     onclick="if(window.BLUEZONE_CART){window.BLUEZONE_CART.addItem({{ $pId }}, '{{ addslashes($pNameEn) }}', {{ $effectivePrice }}, '{{ asset('assets/products/' . $pSlug . '.jpg') }}', 1);}"
-                    class="px-3 py-2.5 text-center text-xs font-black uppercase tracking-wider rounded-xl bg-[#67B34A] hover:bg-[#589c3e] text-white transition-all shadow-md hover:scale-102 flex items-center justify-center gap-1 cursor-pointer active:scale-95">
+                    class="px-3 py-2.5 text-center text-xs font-black uppercase tracking-wider rounded-xl bg-[#67B34A] hover:bg-[#589c3e] text-white shadow-md hover:scale-102 flex items-center justify-center gap-1 cursor-pointer active:scale-95">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
                     <span>{{ app()->getLocale() === 'ar' ? 'أضف' : 'Add' }}</span>
                   </button>

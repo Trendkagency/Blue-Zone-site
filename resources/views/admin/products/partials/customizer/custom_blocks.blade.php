@@ -44,7 +44,7 @@
             </div>
 
             <button type="button" 
-                    class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 flex items-center justify-center transition-all cursor-pointer shrink-0 mt-0.5"
+                    class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 flex items-center justify-center cursor-pointer shrink-0 mt-0.5"
                     onclick="event.stopPropagation(); toggleSectionCardDrawer('custom_blocks')">
                 <i class="fa-solid fa-chevron-down text-xs transition-transform duration-300" 
                    id="chevron-icon-custom_blocks"></i>
@@ -68,17 +68,17 @@
             </div>
             <div class="flex items-center gap-2 flex-wrap">
                 <button type="button" onclick="addCustomBlockRow('faq')" 
-                        class="px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-black transition-all flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
+                        class="px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-black flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
                     <i class="fa-solid fa-plus text-[10px]"></i>
                     <span>{{ $isAr ? 'إضافة أسئلة شائعة (FAQ)' : 'Add FAQ Block' }}</span>
                 </button>
                 <button type="button" onclick="addCustomBlockRow('rich_text')" 
-                        class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-black transition-all flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
+                        class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-black flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
                     <i class="fa-solid fa-align-left text-[10px]"></i>
                     <span>{{ $isAr ? 'إضافة محتوى نصي' : 'Add Rich Text' }}</span>
                 </button>
                 <button type="button" onclick="addCustomBlockRow('features_grid')" 
-                        class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black transition-all flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
+                        class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
                     <i class="fa-solid fa-grid-2 text-[10px]"></i>
                     <span>{{ $isAr ? 'إضافة بطاقات مميزات' : 'Add Features Grid' }}</span>
                 </button>
@@ -250,7 +250,7 @@
         <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end">
             <button type="button" 
                     onclick="toggleSectionCardDrawer('custom_blocks')" 
-                    class="px-4 py-2 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-bold transition-all flex items-center gap-2 cursor-pointer border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95">
+                    class="px-4 py-2 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-bold flex items-center gap-2 cursor-pointer border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95">
                 <i class="fa-solid fa-chevron-up text-xs text-slate-400"></i>
                 <span>{{ $isAr ? 'إغلاق نافذة التعديل' : 'Close Section Editor' }}</span>
             </button>

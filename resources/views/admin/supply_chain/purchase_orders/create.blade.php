@@ -109,7 +109,7 @@
 
                         <!-- Selected Supplier Preview Pill -->
                         <template x-if="getSelectedSupplierInfo()">
-                            <div class="mt-2.5 p-2.5 rounded-xl border text-xs flex flex-wrap items-center justify-between gap-2 shadow-xs transition-all"
+                            <div class="mt-2.5 p-2.5 rounded-xl border text-xs flex flex-wrap items-center justify-between gap-2 shadow-xs"
                                  :class="getSelectedSupplierInfo().is_expired ? 'bg-rose-50/80 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900/50 text-rose-900 dark:text-rose-200' : (getSelectedSupplierInfo().is_expiring ? 'bg-amber-50/80 dark:bg-amber-950/30 border-amber-200 dark:border-amber-900/50 text-amber-900 dark:text-amber-200' : 'bg-sky-50/60 dark:bg-sky-950/30 border-sky-100 dark:border-sky-900/40 text-sky-900 dark:text-sky-300')">
                                 <div class="flex items-center gap-2">
                                     <i class="fa-solid" :class="getSelectedSupplierInfo().is_expired ? 'fa-triangle-exclamation text-rose-600' : (getSelectedSupplierInfo().is_expiring ? 'fa-clock text-amber-600' : 'fa-building-circle-check text-sky-600')"></i>

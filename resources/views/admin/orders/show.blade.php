@@ -87,7 +87,7 @@
             </div>
 
             <div class="flex items-center gap-2.5 flex-wrap w-full md:w-auto justify-end">
-                <a href="{{ route('admin.invoices.show', $orderKey) }}" class="btn btn-secondary btn-sm bg-white/10 hover:bg-white/20 text-white border-white/20 backdrop-blur-sm font-bold shadow-sm">
+                <a href="{{ route('admin.invoices.show', $orderKey) }}" class="btn btn-secondary btn-sm bg-white/10 hover:bg-white/20 text-white border-white/20 font-bold shadow-sm">
                     <i class="fa-solid fa-eye mr-1.5 ml-1.5 text-sky-300"></i>
                     {{ app()->getLocale() == 'ar' ? 'معاينة الفاتورة' : 'View Invoice' }}
                 </a>
@@ -285,7 +285,7 @@
                             <option value="cancelled" {{ strtolower($status) === 'cancelled' ? 'selected' : '' }}>{{ app()->getLocale() == 'ar' ? 'ملغي وإرجاع للمخزون (Cancelled)' : 'Cancelled' }}</option>
                         </select>
                     </div>
-                    <button type="submit" class="btn btn-primary w-full font-bold py-2.5 shadow-md hover:shadow-lg transition-all">
+                    <button type="submit" class="btn btn-primary w-full font-bold py-2.5 shadow-md hover:shadow-lg transition-colors duration-150">
                         <i class="fa-solid fa-arrows-rotate mr-1.5 ml-1.5"></i>
                         {{ __('admin.orders.sync_button') }}
                     </button>

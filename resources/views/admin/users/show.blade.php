@@ -78,7 +78,7 @@
                         <!-- Activation Badge -->
                         @if(($user['status'] ?? 'active') === 'active')
                             <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                 {{ app()->getLocale() === 'ar' ? 'حساب مفعّل نشط' : 'Active (Activated)' }}
                             </span>
                         @else
@@ -232,7 +232,7 @@
     <!-- 2. Modern Tab Navigation Bar (Blue Zone Theme Adaptive) -->
     <div class="flex items-center gap-2 border-b border-slate-200 dark:border-[#15456E] mb-6 overflow-x-auto pb-1">
         <button type="button" onclick="switchStaffTab('role')" id="tab-btn-role" 
-            class="staff-tab-btn inline-flex items-center gap-2 px-4 py-2.5 font-bold text-sm border-b-2 border-[#0A4F78] text-[#0A4F78] dark:border-sky-400 dark:text-sky-300 transition-all cursor-pointer">
+            class="staff-tab-btn inline-flex items-center gap-2 px-4 py-2.5 font-bold text-sm border-b-2 border-[#0A4F78] text-[#0A4F78] dark:border-sky-400 dark:text-sky-300 transition-colors duration-150 cursor-pointer">
             @if($roleType === 'mr')
                 <i class="fa-solid fa-user-doctor"></i>
                 <span>{{ app()->getLocale() === 'ar' ? 'عمليات المندوب الطبي (MR)' : 'Medical Rep Portfolio & Visits' }}</span>
@@ -249,7 +249,7 @@
         </button>
 
         <button type="button" onclick="switchStaffTab('attendance')" id="tab-btn-attendance" 
-            class="staff-tab-btn inline-flex items-center gap-2 px-4 py-2.5 font-bold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition-all cursor-pointer">
+            class="staff-tab-btn inline-flex items-center gap-2 px-4 py-2.5 font-bold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition-colors duration-150 cursor-pointer">
             <i class="fa-solid fa-clipboard-user"></i>
             <span>{{ app()->getLocale() === 'ar' ? 'سجل الحضور والانصراف (Attendance)' : 'Attendance & Time Clock' }}</span>
             <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
@@ -258,7 +258,7 @@
         </button>
 
         <button type="button" onclick="switchStaffTab('hr')" id="tab-btn-hr" 
-            class="staff-tab-btn inline-flex items-center gap-2 px-4 py-2.5 font-bold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition-all cursor-pointer">
+            class="staff-tab-btn inline-flex items-center gap-2 px-4 py-2.5 font-bold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition-colors duration-150 cursor-pointer">
             <i class="fa-solid fa-id-card-clip"></i>
             <span>{{ app()->getLocale() === 'ar' ? 'الملف الوظيفي (HR Dossier)' : 'HR Employee Dossier' }}</span>
             @if(!empty($employee))
@@ -269,7 +269,7 @@
         </button>
 
         <button type="button" onclick="switchStaffTab('security')" id="tab-btn-security" 
-            class="staff-tab-btn inline-flex items-center gap-2 px-4 py-2.5 font-bold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition-all cursor-pointer">
+            class="staff-tab-btn inline-flex items-center gap-2 px-4 py-2.5 font-bold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition-colors duration-150 cursor-pointer">
             <i class="fa-solid fa-key"></i>
             <span>{{ app()->getLocale() === 'ar' ? 'الصلاحيات والأمان (Permissions)' : 'Security & Permissions' }}</span>
         </button>
@@ -429,7 +429,7 @@
                                         $achieved = (int)($roleData['achieved_points'] ?? 0);
                                         $pct = min(100, round(($achieved / $target) * 100));
                                     @endphp
-                                    <div class="bg-gradient-to-r from-[#0A4F78] to-[#2A8FC2] h-2 rounded-full transition-all" style="width: {{ $pct }}%"></div>
+                                    <div class="bg-gradient-to-r from-[#0A4F78] to-[#2A8FC2] h-2 rounded-full" style="width: {{ $pct }}%"></div>
                                 </div>
                             </div>
 
@@ -450,7 +450,7 @@
                     <div class="card p-4 shadow-sm border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] rounded-2xl transition-colors space-y-2">
                         <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-2">{{ app()->getLocale() === 'ar' ? 'روابط عمليات المندوب السريعة' : 'Quick Operations Shortcuts' }}</span>
                         
-                        <a href="{{ route('admin.mr.dashboard') }}" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 dark:bg-[#031827]/70 dark:hover:bg-[#031827] text-xs font-bold text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-[#15456E] transition-all">
+                        <a href="{{ route('admin.mr.dashboard') }}" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 dark:bg-[#031827]/70 dark:hover:bg-[#031827] text-xs font-bold text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-[#15456E] transition-colors duration-150">
                             <span class="flex items-center gap-2">
                                 <i class="fa-solid fa-calendar-days text-[#0A4F78] dark:text-sky-400"></i>
                                 <span>{{ app()->getLocale() === 'ar' ? 'فتح تقويم جدول المندوب' : 'Open CRM Rep Calendar' }}</span>
@@ -458,7 +458,7 @@
                             <i class="fa-solid fa-arrow-right rtl:rotate-180 text-slate-400"></i>
                         </a>
 
-                        <a href="{{ route('admin.mr.assignments.index', ['mr_id' => $user['id']]) }}" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 dark:bg-[#031827]/70 dark:hover:bg-[#031827] text-xs font-bold text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-[#15456E] transition-all">
+                        <a href="{{ route('admin.mr.assignments.index', ['mr_id' => $user['id']]) }}" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 dark:bg-[#031827]/70 dark:hover:bg-[#031827] text-xs font-bold text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-[#15456E] transition-colors duration-150">
                             <span class="flex items-center gap-2">
                                 <i class="fa-solid fa-user-check text-teal-600 dark:text-teal-400"></i>
                                 <span>{{ app()->getLocale() === 'ar' ? 'إدارة وتعيين أطباء المحفظة' : 'Manage Doctor Assignments' }}</span>
@@ -466,7 +466,7 @@
                             <i class="fa-solid fa-arrow-right rtl:rotate-180 text-slate-400"></i>
                         </a>
 
-                        <a href="{{ route('admin.mr.live-map') }}" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 dark:bg-[#031827]/70 dark:hover:bg-[#031827] text-xs font-bold text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-[#15456E] transition-all">
+                        <a href="{{ route('admin.mr.live-map') }}" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 dark:bg-[#031827]/70 dark:hover:bg-[#031827] text-xs font-bold text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-[#15456E] transition-colors duration-150">
                             <span class="flex items-center gap-2">
                                 <i class="fa-solid fa-earth-americas text-emerald-600 dark:text-emerald-400"></i>
                                 <span>{{ app()->getLocale() === 'ar' ? 'خريطة العمليات المباشرة (GPS)' : 'Live Field GPS Map' }}</span>
@@ -1215,7 +1215,7 @@
     <!-- MANUAL ATTENDANCE LOGGING MODAL -->
     <!-- ========================================== -->
     @if(!empty($employee))
-        <div id="attendance-modal" data-bz-modal class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/70 p-3 sm:p-4 hidden backdrop-blur-sm" onclick="if(event.target === this) closeAttendanceModal()">
+        <div id="attendance-modal" data-bz-modal class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/70 p-3 sm:p-4 hidden" onclick="if(event.target === this) closeAttendanceModal()">
             <div class="min-h-full flex items-center justify-center p-0" onclick="if(event.target === this) closeAttendanceModal()">
                 <div class="card max-w-lg w-full p-0 shadow-2xl relative flex flex-col max-h-[88vh] border border-slate-200 dark:border-[#15456E] rounded-2xl overflow-hidden bg-white dark:bg-[#062B49] transition-colors">
                     <div class="flex items-center justify-between border-b border-slate-100 dark:border-[#15456E] px-6 py-4 flex-shrink-0 bg-slate-50/70 dark:bg-[#031827]/70">

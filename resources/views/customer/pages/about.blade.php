@@ -16,13 +16,13 @@
 
                         <!-- Floating Overlay Stats Card -->
                         <div
-                            class="absolute bottom-6 left-6 right-6 p-6 rounded-2xl bg-[#031827]/85 backdrop-blur-md border border-[#2A8FC2]/40 text-white space-y-3">
+                            class="absolute bottom-6 left-6 right-6 p-6 rounded-2xl bg-[#031827]/85 border border-[#2A8FC2]/40 text-white space-y-3">
                             <div class="flex justify-between items-center">
                                 <span class="text-[10px] font-black uppercase tracking-[0.25em] text-[#2A8FC2]">
                                     {{ __('app.research_dossier') }}
                                 </span>
 
-                                <span class="w-2 h-2 rounded-full bg-[#67B34A] animate-pulse"></span>
+                                <span class="w-2 h-2 rounded-full bg-[#67B34A]"></span>
                             </div>
 
                             <p class="text-sm font-bold text-[#E8DCC4] leading-relaxed">
@@ -113,7 +113,7 @@
                     <div class="pt-4 flex flex-wrap gap-4">
 
                         <a href="#philosophy"
-                            class="px-7 py-3.5 bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs font-black uppercase tracking-widest rounded-xl transition-all shadow-md btn-sheen">
+                            class="px-7 py-3.5 bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs font-black uppercase tracking-widest rounded-xl transition-colors duration-150 shadow-md btn-sheen">
                             {{ __('app.our_philosophy') }}
                             <i class="fa-solid fa-arrow-right rtl:rotate-180 ml-1.5"></i>
                         </a>
@@ -192,7 +192,7 @@
         $activeTheme = $accentThemes[$pillarsAccent] ?? $accentThemes['green'];
 
         $cardSurfaceClass = match($pillarsCardStyle) {
-            'glassmorphism' => 'bg-white/80 dark:bg-[#031827]/80 backdrop-blur-md border border-white/20 shadow-xl',
+            'glassmorphism' => 'bg-white/80 dark:bg-[#031827]/80  border border-white/20 shadow-xl',
             'elevated_card' => 'bg-white dark:bg-[#0a2238] shadow-2xl border border-[#0A4F78]/10',
             default => 'bg-[#F6F5EF] dark:bg-[#031827] border border-[#0A4F78]/20 shadow-xl',
         };
@@ -320,7 +320,7 @@
                         <div class="lg:hidden flex overflow-x-auto gap-2 pb-2 scrollbar-none border-b border-[#0A4F78]/15">
                             @foreach ($bluezonePillars as $i => $pillar)
                                 <button onclick="BLUEZONE_PILLARS.select({{ $i }})"
-                                    class="pillar-nav-btn shrink-0 px-3 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-bold transition-all"
+                                    class="pillar-nav-btn shrink-0 px-3 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-bold transition-colors duration-150"
                                     style="{{ $i === 0 ? 'background: ' . $activeTheme['hex'] . '; color: #fff;' : 'background: rgba(10, 79, 120, 0.08); color: var(--color-text);' }}"
                                     data-index="{{ $i }}">
                                     @if($showNumbers)<span class="font-mono">{{ $pillar['num'] }}</span>@endif
@@ -334,7 +334,7 @@
                             @foreach ($bluezonePillars as $i => $pillar)
                                 <button onclick="BLUEZONE_PILLARS.select({{ $i }})"
                                     onmouseenter="BLUEZONE_PILLARS.select({{ $i }})"
-                                    class="pillar-desktop-btn w-full py-4 px-3 flex items-center gap-4 text-start transition-all duration-300 group cursor-pointer border-l-4 rtl:border-r-4 rtl:border-l-0"
+                                    class="pillar-desktop-btn w-full py-4 px-3 flex items-center gap-4 text-start transition-colors duration-150 group cursor-pointer border-l-4 rtl:border-r-4 rtl:border-l-0"
                                     style="{{ $i === 0 ? 'border-color: ' . $activeTheme['hex'] . '; background: ' . $activeTheme['rgba_bg'] . ';' : 'border-color: transparent;' }}"
                                     data-index="{{ $i }}">
                                     @if($showNumbers)
@@ -395,7 +395,7 @@
                                             fill="{{ $k === 0 ? $activeTheme['hex'] : '#0A4F78' }}"
                                             stroke="{{ $k === 0 ? '#FFFFFF' : '#2A8FC2' }}" 
                                             stroke-width="{{ $k === 0 ? 2 : 1.5 }}" 
-                                            class="transition-all duration-300 cursor-pointer"
+                                            class="cursor-pointer"
                                             onclick="BLUEZONE_PILLARS.select({{ $k }})" />
                                     @endforeach
                                 </svg>
@@ -415,7 +415,7 @@
                     @endif
 
                     <!-- Column 3: Active Pillar Content Display Panel (Text Only - Controlled By Admin) -->
-                    <div class="{{ $showOrbital ? 'lg:col-span-4' : 'lg:col-span-7' }} p-5 sm:p-6 lg:p-7 rounded-2xl sm:rounded-3xl {{ $cardSurfaceClass }} transition-all duration-500 relative min-h-[460px] lg:min-h-[500px] flex flex-col justify-between"
+                    <div class="{{ $showOrbital ? 'lg:col-span-4' : 'lg:col-span-7' }} p-5 sm:p-6 lg:p-7 rounded-2xl sm:rounded-3xl {{ $cardSurfaceClass }} relative min-h-[460px] lg:min-h-[500px] flex flex-col justify-between"
                         id="pillar-content-panel">
                         <div class="space-y-4">
                             <div class="flex justify-between items-center pb-3 border-b border-[#0A4F78]/15 dark:border-[#0A4F78]/30">
@@ -475,7 +475,7 @@
             @elseif ($pillarsFormat === 'showcase_grid')
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
                     @foreach ($bluezonePillars as $pillar)
-                        <div class="rounded-2xl sm:rounded-3xl {{ $cardSurfaceClass }} p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl border-t-4"
+                        <div class="rounded-2xl sm:rounded-3xl {{ $cardSurfaceClass }} p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-1.5 hover:shadow-2xl border-t-4"
                             style="border-top-color: {{ $activeTheme['hex'] }};">
                             <div>
                                 <div class="flex justify-between items-center mb-4 pb-3 border-b border-[#0A4F78]/15 dark:border-[#0A4F78]/30">
@@ -525,7 +525,7 @@
             @elseif ($pillarsFormat === 'interactive_accordion')
                 <div class="max-w-4xl mx-auto space-y-4">
                     @foreach ($bluezonePillars as $i => $pillar)
-                        <div class="rounded-2xl {{ $cardSurfaceClass }} overflow-hidden transition-all duration-300">
+                        <div class="rounded-2xl {{ $cardSurfaceClass }} overflow-hidden">
                             <!-- Accordion Header -->
                             <button type="button" onclick="toggleStorefrontPillar({{ $i }})"
                                 class="w-full p-4 sm:p-5 flex justify-between items-center text-start cursor-pointer group select-none transition-colors border-l-4 rtl:border-r-4 rtl:border-l-0"
@@ -729,7 +729,7 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 <!-- Main Featured Whitepaper Card -->
-                <div class="lg:col-span-7 bg-white dark:bg-[#062B49] rounded-3xl border border-[#0A4F78]/15 overflow-hidden shadow-sm hover:shadow-2xl transition-all card-hover-lift flex flex-col justify-between group">
+                <div class="lg:col-span-7 bg-white dark:bg-[#062B49] rounded-3xl border border-[#0A4F78]/15 overflow-hidden shadow-sm hover:shadow-2xl card-hover-lift flex flex-col justify-between group">
                     <div class="space-y-6 p-6 sm:p-8">
                         <div class="aspect-video rounded-2xl overflow-hidden relative bg-[#031827]">
                             <img src="{{ asset('assets/images/blog-1.webp') }}" alt="{{ $isArabic ? 'ورقة بحثية مميزة' : 'Featured Article' }}" onerror="this.onerror=null; this.src='{{ asset('assets/images/blog-1.jpg') }}';" width="700" height="394" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
@@ -826,7 +826,7 @@
 
             <div class="text-center pt-4">
                 <a href="{{ route('customer.pages.blog') }}"
-                   class="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs font-black uppercase tracking-widest transition-all shadow-md hover:shadow-xl btn-sheen cursor-pointer">
+                   class="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs font-black uppercase tracking-widest transition-colors duration-150 shadow-md hover:shadow-xl btn-sheen cursor-pointer">
                     <span>{{ $isArabic ? 'استكشف جميع مقالات مجلة طول العمر' : 'EXPLORE ALL JOURNAL ARTICLES' }}</span>
                     <i class="fa-solid fa-arrow-right rtl:rotate-180 text-xs"></i>
                 </a>
@@ -880,7 +880,7 @@
                     class="absolute top-1/2 left-[12%]
                        h-0.5 bg-[#67B34A]
                        -translate-y-1/2 z-0
-                       transition-all duration-500"
+                       "
                     style="width: 0%;" aria-hidden="true"></div>
 
                 <div class="grid grid-cols-4 gap-4 relative z-10 text-center">
@@ -903,7 +903,7 @@
                                font-mono text-xs font-black
                                shadow-[0_0_15px_rgba(103,179,74,0.4)]
                                scale-110 border-2 border-[#67B34A]
-                               transition-all">
+                               ">
                             01
                         </div>
 
@@ -1230,7 +1230,7 @@
                                    text-[#67B34A]
                                    text-[10px] font-mono font-bold
                                    border border-[#67B34A]/40
-                                   backdrop-blur-sm">
+                                   ">
 
                                 {{ __('app.stage') }}
 
@@ -1444,7 +1444,7 @@
                                 'bg-[#67B34A] text-white flex items-center justify-center ' +
                                 'font-mono text-xs font-black ' +
                                 'shadow-[0_0_15px_rgba(103,179,74,0.4)] ' +
-                                'scale-110 border-2 border-[#67B34A] transition-all';
+                                'scale-110 border-2 border-[#67B34A] ';
                         }
 
                         if (title) {
@@ -1463,7 +1463,7 @@
                                 'flex items-center justify-center ' +
                                 'font-mono text-xs font-bold ' +
                                 'text-[#031827]/50 dark:text-[#F6F5EF]/50 ' +
-                                'transition-all group-hover:border-[#67B34A]';
+                                ' group-hover:border-[#67B34A]';
                         }
 
                         if (title) {

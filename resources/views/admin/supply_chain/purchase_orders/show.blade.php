@@ -297,7 +297,7 @@
                                         {{ number_format($rec, 2) }}
                                     </span>
                                     <div class="w-20 bg-gray-200 dark:bg-gray-700 h-1.5 rounded-full overflow-hidden">
-                                        <div class="bg-emerald-500 h-full transition-all" style="width: {{ $pct }}%;"></div>
+                                        <div class="bg-emerald-500 h-full" style="width: {{ $pct }}%;"></div>
                                     </div>
                                     <span class="text-[10px] font-mono text-gray-400">{{ $pct }}%</span>
                                     @if((float) ($item->returned_qty ?? 0) > 0)

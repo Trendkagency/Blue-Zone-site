@@ -12,7 +12,7 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div class="lg:col-span-7 bg-[#F6F5EF] dark:bg-[#031827] rounded-3xl border border-[#0A4F78]/15 overflow-hidden shadow-sm hover:shadow-2xl transition-all card-hover-lift flex flex-col justify-between">
+          <div class="lg:col-span-7 bg-[#F6F5EF] dark:bg-[#031827] rounded-3xl border border-[#0A4F78]/15 overflow-hidden shadow-sm hover:shadow-2xl card-hover-lift flex flex-col justify-between">
             <div class="space-y-6 p-8">
               <div class="aspect-video rounded-2xl overflow-hidden relative">
                 <img src="{{ asset('assets/images/blog-1.webp') }}" alt="Featured Article" onerror="this.onerror=null; this.src='{{ asset('assets/images/blog-1.jpg') }}';" width="700" height="394" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />

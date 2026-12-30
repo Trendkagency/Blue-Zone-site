@@ -196,10 +196,10 @@
     <!-- ===================================================================== -->
     <div id="doctorImportModal" data-bz-modal class="fixed inset-0 z-[100000] hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
         <!-- Backdrop -->
-        <div class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity" onclick="closeDoctorImportModal()"></div>
+        <div class="fixed inset-0 bg-slate-950/70 transition-opacity" onclick="closeDoctorImportModal()"></div>
 
         <div class="flex min-h-full items-center justify-center p-4 text-center">
-            <div class="relative transform overflow-y-auto max-h-[90vh] rounded-3xl bg-white dark:bg-[#071F33] text-start shadow-2xl transition-all w-full max-w-2xl border border-slate-200/90 dark:border-[#133957]">
+            <div class="relative transform overflow-y-auto max-h-[90vh] rounded-3xl bg-white dark:bg-[#071F33] text-start shadow-2xl w-full max-w-2xl border border-slate-200/90 dark:border-[#133957]">
                 
                 <!-- Modal Header -->
                 <div class="p-6 bg-gradient-to-r from-slate-50 to-sky-50/50 dark:from-[#071F33] dark:to-[#0A2942] border-b border-slate-200/80 dark:border-[#133957] flex items-start justify-between gap-4">
@@ -257,7 +257,7 @@
                         </label>
 
                         <div id="modalDropzoneBox" 
-                            class="border-2 border-dashed border-slate-300 dark:border-[#1E4E73] rounded-2xl p-6 text-center bg-slate-50/50 dark:bg-[#031827]/60 hover:border-emerald-500 dark:hover:border-emerald-500 transition-all cursor-pointer"
+                            class="border-2 border-dashed border-slate-300 dark:border-[#1E4E73] rounded-2xl p-6 text-center bg-slate-50/50 dark:bg-[#031827]/60 hover:border-emerald-500 dark:hover:border-emerald-500 cursor-pointer"
                             onclick="document.getElementById('modalDoctorFileInput').click()"
                             ondragover="event.preventDefault(); this.classList.add('border-emerald-500', 'bg-emerald-50/20');"
                             ondragleave="this.classList.remove('border-emerald-500', 'bg-emerald-50/20');"

@@ -118,7 +118,7 @@
                         </span>
                         @if($item->status === 'pending_clearance')
                             <span class="text-[10px] font-black text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 px-1.5 py-0.5 rounded border border-amber-300/80 dark:border-amber-700 flex items-center gap-1" title="{{ app()->getLocale() === 'ar' ? 'شيك تحت التحصيل ولم يخصم بعد' : 'Cheque Pending Clearance' }}">
-                                <i class="fa-solid fa-clock-rotate-left text-[9px] animate-pulse"></i>
+                                <i class="fa-solid fa-clock-rotate-left text-[9px]"></i>
                                 <span>{{ app()->getLocale() === 'ar' ? 'معلق' : 'Uncleared' }}</span>
                             </span>
                         @else

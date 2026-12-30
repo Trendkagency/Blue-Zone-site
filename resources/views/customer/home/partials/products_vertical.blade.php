@@ -15,12 +15,12 @@
         <!-- Vertical Products List -->
         <div class="space-y-6">
           @foreach($products ?? [] as $product)
-            <div class="bg-white dark:bg-[#062B49] rounded-3xl border border-[#0A4F78]/15 dark:border-[#0A4F78]/30 p-6 sm:p-8 hover:shadow-2xl transition-all duration-300 card-hover-lift group">
+            <div class="bg-white dark:bg-[#062B49] rounded-3xl border border-[#0A4F78]/15 dark:border-[#0A4F78]/30 p-6 sm:p-8 hover:shadow-2xl card-hover-lift group">
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
                   
                 <!-- Left: Product Image & Badges (Col 1-3) -->
                 <div class="lg:col-span-3 flex flex-col items-center">
-                  <div class="w-full aspect-square max-w-[220px] rounded-2xl border border-[#0A4F78]/15 relative overflow-hidden bg-[#031827] shadow-md group-hover:border-[#67B34A]/50 transition-all duration-500">
+                  <div class="w-full aspect-square max-w-[220px] rounded-2xl border border-[#0A4F78]/15 relative overflow-hidden bg-[#031827] shadow-md group-hover:border-[#67B34A]/50">
                     <img
                       src="{{ asset('assets/products/' . ($product['slug'] ?? ($product->slug ?? 'blue-mind')) . '.webp') }}"
                       alt="{{ $product['name_en'] ?? ($product->name_en ?? '') }}"
@@ -40,8 +40,8 @@
                     @endphp
                     @if($vHasDiscount)
                       <div class="absolute top-2.5 right-2.5 rtl:right-auto rtl:left-2.5 z-10 pointer-events-none">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#02131F]/90 dark:bg-[#062B49]/95 text-white shadow-xl backdrop-blur-md border border-white/20 dark:border-[#2A8FC2]/40">
-                          <span class="w-1.5 h-1.5 rounded-full bg-[#67B34A] animate-pulse"></span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#02131F]/90 dark:bg-[#062B49]/95 text-white shadow-xl border border-white/20 dark:border-[#2A8FC2]/40">
+                          <span class="w-1.5 h-1.5 rounded-full bg-[#67B34A]"></span>
                           <span class="font-mono text-[#B8D98A] font-black text-xs tracking-tight">{{ $vDiscLabel }}</span>
                         </span>
                       </div>
@@ -147,7 +147,7 @@
                   <div class="space-y-2 pt-2 border-t border-[#0A4F78]/10 dark:border-[#0A4F78]/30">
                     <button
                       onclick="if(window.BLUEZONE_CART){window.BLUEZONE_CART.addItem({{ $product['id'] }}, '{{ addslashes($product['name_en']) }}', {{ $product['sale_price'] ?? $product['price'] }}, '{{ asset('assets/products/' . $product['slug'] . '.jpg') }}', 1);}"
-                      class="w-full py-3 px-4 bg-[#67B34A] hover:bg-[#589c3e] text-white text-xs font-black uppercase tracking-widest rounded-xl transition-all shadow-md hover:scale-102 flex items-center justify-center gap-2 cursor-pointer btn-sheen">
+                      class="w-full py-3 px-4 bg-[#67B34A] hover:bg-[#589c3e] text-white text-xs font-black uppercase tracking-widest rounded-xl transition-colors duration-150 shadow-md hover:scale-102 flex items-center justify-center gap-2 cursor-pointer btn-sheen">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
                       <span>{{ app()->getLocale() === 'ar' ? 'أضف للسلة' : 'ADD TO CART' }}</span>
                     </button>

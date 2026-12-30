@@ -216,7 +216,7 @@
                     <i class="fa-solid fa-arrow-left mr-1.5 ml-1.5 {{ app()->getLocale() === 'ar' ? 'fa-flip-horizontal' : '' }}"></i>
                     {{ app()->getLocale() === 'ar' ? 'إلغاء والعودة' : 'Cancel & Return' }}
                 </a>
-                <button type="submit" class="btn btn-primary text-sm font-bold shadow-md hover:shadow-lg transition-all px-6 py-2.5">
+                <button type="submit" class="btn btn-primary text-sm font-bold shadow-md hover:shadow-lg transition-colors duration-150 px-6 py-2.5">
                     <i class="fa-solid fa-check-circle mr-1.5 ml-1.5"></i> 
                     {{ app()->getLocale() === 'ar' ? 'حفظ وتأهيل المورد الجديد' : 'Save & Onboard Supplier' }}
                 </button>

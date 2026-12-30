@@ -161,7 +161,7 @@
 
                         <div class="space-y-3">
                             @if(isset($activeGateways['stripe']))
-                                <label class="flex items-center gap-4 p-4 rounded-2xl border-2 border-[#0A4F78] bg-[#F6F5EF]/40 dark:bg-[#031827]/40 cursor-pointer transition-all hover:bg-[#F6F5EF]">
+                                <label class="flex items-center gap-4 p-4 rounded-2xl border-2 border-[#0A4F78] bg-[#F6F5EF]/40 dark:bg-[#031827]/40 cursor-pointer transition-colors duration-150 hover:bg-[#F6F5EF]">
                                     <input type="radio" 
                                            name="payment_method" 
                                            value="stripe" 
@@ -187,7 +187,7 @@
                             @endif
 
                             @if(isset($activeGateways['cod']))
-                                <label class="flex items-center gap-4 p-4 rounded-2xl border border-[#0A4F78]/20 bg-white dark:bg-[#062B49] cursor-pointer transition-all hover:border-[#0A4F78] hover:bg-[#F6F5EF]/30">
+                                <label class="flex items-center gap-4 p-4 rounded-2xl border border-[#0A4F78]/20 bg-white dark:bg-[#062B49] cursor-pointer transition-colors duration-150 hover:border-[#0A4F78] hover:bg-[#F6F5EF]/30">
                                     <input type="radio" 
                                            name="payment_method" 
                                            value="cod" 
@@ -296,7 +296,7 @@
 
                         <!-- Submit Order Button -->
                         <div class="pt-2">
-                            <button type="submit" class="w-full py-4 rounded-2xl bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs font-black uppercase tracking-widest shadow-xl transition-all cursor-pointer btn-sheen flex items-center justify-center gap-2">
+                            <button type="submit" class="w-full py-4 rounded-2xl bg-[#0A4F78] hover:bg-[#062B49] text-white text-xs font-black uppercase tracking-widest shadow-xl transition-colors duration-150 cursor-pointer btn-sheen flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-lock text-xs"></i>
                                 <span>{{ __('shop.checkout.place_order') }}</span>
                             </button>

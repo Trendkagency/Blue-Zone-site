@@ -306,7 +306,7 @@
                     <span>{{ $isAr ? 'تصدير الجدول' : 'Export Grid' }}</span>
                 </button>
 
-                <button type="button" onclick="saveManualGridToCrm()" id="btn-save-manual-grid" class="px-5 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-sky-600 via-cyan-600 to-sky-700 hover:from-sky-500 hover:to-cyan-500 text-white shadow-md shadow-sky-600/25 transition-all flex items-center gap-2">
+                <button type="button" onclick="saveManualGridToCrm()" id="btn-save-manual-grid" class="px-5 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-sky-600 via-cyan-600 to-sky-700 hover:from-sky-500 hover:to-cyan-500 text-white shadow-md shadow-sky-600/25 transition-colors duration-150 flex items-center gap-2">
                     <i class="fa-solid fa-cloud-arrow-up"></i>
                     <span>{{ $isAr ? 'حفظ الكل في CRM' : 'Save All to CRM' }}</span>
                 </button>
@@ -586,7 +586,7 @@
 
                         <!-- Submit Button -->
                         <div class="pt-4">
-                            <button type="submit" class="w-full py-3 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-600/25 transition-all flex items-center justify-center gap-2">
+                            <button type="submit" class="w-full py-3 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-600/25 transition-colors duration-150 flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-cloud-arrow-up"></i>
                                 <span>{{ $isAr ? 'بدء معالجة واستيراد الملف إلى CRM' : 'Execute Batch Excel Import' }}</span>
                             </button>
@@ -743,7 +743,7 @@
 
             <!-- Export Trigger Button -->
             <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end">
-                <button type="submit" class="px-6 py-3 rounded-xl text-xs font-black bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 hover:from-amber-500 hover:to-orange-500 text-white shadow-lg shadow-amber-600/25 transition-all flex items-center gap-2">
+                <button type="submit" class="px-6 py-3 rounded-xl text-xs font-black bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 hover:from-amber-500 hover:to-orange-500 text-white shadow-lg shadow-amber-600/25 transition-colors duration-150 flex items-center gap-2">
                     <i class="fa-solid fa-file-arrow-down text-sm"></i>
                     <span>{{ $isAr ? 'تصدير وتحميل تقرير الإكسل الآن' : 'Generate & Download Excel Report' }}</span>
                 </button>
@@ -756,7 +756,7 @@
     <!-- ========================================== -->
     <!-- MODAL: PASTE FROM EXCEL CLIPBOARD          -->
     <!-- ========================================== -->
-    <div id="paste-modal" data-bz-modal class="fixed inset-0 z-[100000] flex items-center justify-center bg-slate-950/70 backdrop-blur-sm hidden p-4">
+    <div id="paste-modal" data-bz-modal class="fixed inset-0 z-[100000] flex items-center justify-center bg-slate-950/70 hidden p-4">
         <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white dark:bg-[#071F33] rounded-3xl border border-slate-200 dark:border-[#133957] p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
                 <div class="flex items-center gap-2.5">
@@ -780,7 +780,7 @@
                 <button type="button" onclick="closePasteModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                     {{ $isAr ? 'إلغاء' : 'Cancel' }}
                 </button>
-                <button type="button" onclick="applyPastedData()" class="px-5 py-2 rounded-xl text-xs font-black bg-sky-600 hover:bg-sky-500 text-white shadow-md transition-all">
+                <button type="button" onclick="applyPastedData()" class="px-5 py-2 rounded-xl text-xs font-black bg-sky-600 hover:bg-sky-500 text-white shadow-md transition-colors duration-150">
                     {{ $isAr ? 'إدراج الصفوف بالجدول' : 'Import Cells into Grid' }}
                 </button>
             </div>

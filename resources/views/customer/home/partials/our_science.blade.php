@@ -4,7 +4,7 @@
     class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4 border-b border-[#0A4F78]/15 dark:border-[#0A4F78]/30">
     <div class="space-y-2 max-w-2xl">
       <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-[#67B34A] animate-pulse"></span>
+        <span class="w-2 h-2 rounded-full bg-[#67B34A]"></span>
         <span class="text-[10px] font-extrabold uppercase tracking-[0.25em] text-[#0A4F78] dark:text-[#2A8FC2]">
           {{ app()->getLocale() === 'ar' ? 'علم الصيدلة الإكلينيكية والتركيبات' : 'CLINICAL PHARMACOLOGY & FORMULATIONS' }}
         </span>
@@ -24,13 +24,13 @@
       <!-- View Mode Switcher -->
       <div class="inline-flex p-1 rounded-xl bg-[#0A4F78]/10 dark:bg-[#062B49] border border-[#0A4F78]/20">
         <button type="button" id="bz-view-slider-btn" onclick="BLUEZONE_MED_SWAPPER.setView('slider')"
-          class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 bg-[#0A4F78] text-white shadow-sm"
+          class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer flex items-center gap-1.5 bg-[#0A4F78] text-white shadow-sm"
           title="{{ app()->getLocale() === 'ar' ? 'سلايدر العرض التفاعلي' : 'Slider Swapper View' }}">
           <i class="fa-solid fa-sliders"></i>
           <span class="hidden sm:inline">{{ app()->getLocale() === 'ar' ? 'سلايدر تفاعلي' : 'Slider Swapper' }}</span>
         </button>
         <button type="button" id="bz-view-grid-btn" onclick="BLUEZONE_MED_SWAPPER.setView('grid')"
-          class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 text-[#031827]/70 dark:text-[#F6F5EF]/70 hover:text-[#0A4F78] dark:hover:text-[#2A8FC2]"
+          class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer flex items-center gap-1.5 text-[#031827]/70 dark:text-[#F6F5EF]/70 hover:text-[#0A4F78] dark:hover:text-[#2A8FC2]"
           title="{{ app()->getLocale() === 'ar' ? 'شبكة البطاقات' : 'Card Grade View' }}">
           <i class="fa-solid fa-table-cells-large"></i>
           <span class="hidden sm:inline">{{ app()->getLocale() === 'ar' ? 'شبكة البطاقات' : 'Card Grade' }}</span>
@@ -41,12 +41,12 @@
       <div id="bz-swapper-arrows" class="flex items-center gap-2">
         <button type="button" onclick="BLUEZONE_MED_SWAPPER.prev()"
           aria-label="{{ app()->getLocale() === 'ar' ? 'السابق' : 'Previous' }}"
-          class="w-10 h-10 rounded-xl bg-white dark:bg-[#062B49] hover:bg-[#0A4F78] hover:text-white dark:hover:bg-[#2A8FC2] dark:hover:text-[#031827] text-[#031827] dark:text-white border border-[#0A4F78]/25 dark:border-[#0A4F78]/40 shadow-sm transition-all flex items-center justify-center cursor-pointer hover:scale-105 active:scale-95">
+          class="w-10 h-10 rounded-xl bg-white dark:bg-[#062B49] hover:bg-[#0A4F78] hover:text-white dark:hover:bg-[#2A8FC2] dark:hover:text-[#031827] text-[#031827] dark:text-white border border-[#0A4F78]/25 dark:border-[#0A4F78]/40 shadow-sm flex items-center justify-center cursor-pointer hover:scale-105 active:scale-95">
           <i class="fa-solid {{ app()->getLocale() === 'ar' ? 'fa-chevron-right' : 'fa-chevron-left' }} text-sm"></i>
         </button>
         <button type="button" onclick="BLUEZONE_MED_SWAPPER.next()"
           aria-label="{{ app()->getLocale() === 'ar' ? 'التالي' : 'Next' }}"
-          class="w-10 h-10 rounded-xl bg-white dark:bg-[#062B49] hover:bg-[#0A4F78] hover:text-white dark:hover:bg-[#2A8FC2] dark:hover:text-[#031827] text-[#031827] dark:text-white border border-[#0A4F78]/25 dark:border-[#0A4F78]/40 shadow-sm transition-all flex items-center justify-center cursor-pointer hover:scale-105 active:scale-95">
+          class="w-10 h-10 rounded-xl bg-white dark:bg-[#062B49] hover:bg-[#0A4F78] hover:text-white dark:hover:bg-[#2A8FC2] dark:hover:text-[#031827] text-[#031827] dark:text-white border border-[#0A4F78]/25 dark:border-[#0A4F78]/40 shadow-sm flex items-center justify-center cursor-pointer hover:scale-105 active:scale-95">
           <i class="fa-solid {{ app()->getLocale() === 'ar' ? 'fa-chevron-left' : 'fa-chevron-right' }} text-sm"></i>
         </button>
       </div>
@@ -74,7 +74,7 @@
     <div id="bz-swapper-dots" class="flex items-center justify-center gap-2 pt-2">
       @foreach($scienceList as $idx => $p)
         <button type="button" onclick="BLUEZONE_MED_SWAPPER.goTo({{ $idx }})" aria-label="Go to product {{ $idx + 1 }}"
-          class="bz-dot-indicator h-2.5 rounded-full transition-all duration-300 cursor-pointer {{ $idx === 0 ? 'w-8 bg-[#67B34A]' : 'w-2.5 bg-[#0A4F78]/20 dark:bg-white/20' }}"
+          class="bz-dot-indicator h-2.5 rounded-full cursor-pointer {{ $idx === 0 ? 'w-8 bg-[#67B34A]' : 'w-2.5 bg-[#0A4F78]/20 dark:bg-white/20' }}"
           data-index="{{ $idx }}">
         </button>
       @endforeach
@@ -153,10 +153,10 @@
         const circle = node.querySelector('.node-circle');
         const title = node.querySelector('.node-title');
         if (i === idx) {
-          if (circle) circle.className = 'node-circle w-11 h-11 rounded-full bg-[#67B34A] text-white flex items-center justify-center font-mono text-xs font-black shadow-[0_0_15px_rgba(103,179,74,0.4)] scale-110 border-2 border-[#67B34A] transition-all';
+          if (circle) circle.className = 'node-circle w-11 h-11 rounded-full bg-[#67B34A] text-white flex items-center justify-center font-mono text-xs font-black shadow-[0_0_15px_rgba(103,179,74,0.4)] scale-110 border-2 border-[#67B34A] ';
           if (title) title.className = 'node-title text-xs font-extrabold uppercase tracking-widest text-[#67B34A]';
         } else {
-          if (circle) circle.className = 'node-circle w-9 h-9 rounded-full bg-[#F6F5EF] dark:bg-[#031827] border-2 border-[#0A4F78]/30 flex items-center justify-center font-mono text-xs font-bold text-[#031827]/50 dark:text-[#F6F5EF]/50 transition-all group-hover:border-[#67B34A]';
+          if (circle) circle.className = 'node-circle w-9 h-9 rounded-full bg-[#F6F5EF] dark:bg-[#031827] border-2 border-[#0A4F78]/30 flex items-center justify-center font-mono text-xs font-bold text-[#031827]/50 dark:text-[#F6F5EF]/50  group-hover:border-[#67B34A]';
           if (title) title.className = 'node-title text-xs font-semibold uppercase tracking-widest text-[#031827]/50 dark:text-[#F6F5EF]/50 group-hover:text-[#67B34A] transition-colors';
         }
       });
@@ -256,9 +256,9 @@
 
       dots.forEach((dot, i) => {
         if (i === currentIdx) {
-          dot.className = 'bz-dot-indicator h-2.5 rounded-full transition-all duration-300 cursor-pointer w-8 bg-[#67B34A]';
+          dot.className = 'bz-dot-indicator h-2.5 rounded-full  cursor-pointer w-8 bg-[#67B34A]';
         } else {
-          dot.className = 'bz-dot-indicator h-2.5 rounded-full transition-all duration-300 cursor-pointer w-2.5 bg-[#0A4F78]/20 dark:bg-white/20';
+          dot.className = 'bz-dot-indicator h-2.5 rounded-full  cursor-pointer w-2.5 bg-[#0A4F78]/20 dark:bg-white/20';
         }
       });
     }
@@ -303,10 +303,10 @@
         if (arrows) arrows.classList.add('hidden');
 
         if (gridBtn) {
-          gridBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 bg-[#0A4F78] text-white shadow-sm';
+          gridBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold  cursor-pointer flex items-center gap-1.5 bg-[#0A4F78] text-white shadow-sm';
         }
         if (sliderBtn) {
-          sliderBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 text-[#031827]/70 dark:text-[#F6F5EF]/70 hover:text-[#0A4F78] dark:hover:text-[#2A8FC2]';
+          sliderBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold  cursor-pointer flex items-center gap-1.5 text-[#031827]/70 dark:text-[#F6F5EF]/70 hover:text-[#0A4F78] dark:hover:text-[#2A8FC2]';
         }
       } else {
         if (swapperContainer) swapperContainer.classList.remove('hidden');
@@ -314,10 +314,10 @@
         if (arrows) arrows.classList.remove('hidden');
 
         if (sliderBtn) {
-          sliderBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 bg-[#0A4F78] text-white shadow-sm';
+          sliderBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold  cursor-pointer flex items-center gap-1.5 bg-[#0A4F78] text-white shadow-sm';
         }
         if (gridBtn) {
-          gridBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 text-[#031827]/70 dark:text-[#F6F5EF]/70 hover:text-[#0A4F78] dark:hover:text-[#2A8FC2]';
+          gridBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold  cursor-pointer flex items-center gap-1.5 text-[#031827]/70 dark:text-[#F6F5EF]/70 hover:text-[#0A4F78] dark:hover:text-[#2A8FC2]';
         }
         updateSwapper(false);
       }

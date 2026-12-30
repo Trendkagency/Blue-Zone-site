@@ -80,21 +80,21 @@
     <div class="mb-4 sm:mb-6">
         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 border-b border-slate-200 dark:border-[#15456E] pb-3">
             <a href="{{ route('admin.roles.index') }}" 
-               class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#062B49] inline-flex items-center gap-1.5">
+               class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#062B49] inline-flex items-center gap-1.5">
                 <i class="fa-solid fa-shield-halved"></i>
                 <span>{{ $isAr ? 'الأدوار النشطة' : 'Active Roles' }}</span>
                 <span class="px-2 py-0.5 text-[11px] rounded-full bg-slate-200 dark:bg-[#031827] text-slate-700 dark:text-slate-300 font-mono">{{ $totalRolesCount }}</span>
             </a>
 
             <a href="{{ route('admin.roles.matrix') }}" 
-               class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-black transition-all bg-[#0A4F78] text-white shadow-sm inline-flex items-center gap-1.5">
+               class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-black bg-[#0A4F78] text-white shadow-sm inline-flex items-center gap-1.5">
                 <i class="fa-solid fa-table-cells"></i>
                 <span>{{ $isAr ? 'مصفوفة الصلاحيات' : 'Permission Matrix' }}</span>
                 <span class="px-2 py-0.5 text-[11px] rounded-full bg-white/20 text-white font-mono">{{ $totalModulesCount }}</span>
             </a>
 
             <a href="{{ route('admin.roles.index', ['status' => 'trashed']) }}" 
-               class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 dark:text-slate-300 hover:bg-rose-50 dark:hover:bg-rose-950/20 inline-flex items-center gap-1.5">
+               class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-rose-50 dark:hover:bg-rose-950/20 inline-flex items-center gap-1.5">
                 <i class="fa-solid fa-trash-can"></i>
                 <span>{{ $isAr ? 'سلة المحذوفات' : 'Trash Archive' }}</span>
             </a>
@@ -175,7 +175,7 @@
 
         <div class="hidden md:flex flex-wrap items-center gap-2">
             <button type="button" onclick="filterMatrixDomain('all')" id="domain-pill-all"
-                class="domain-filter-pill px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-[#0A4F78] text-white shadow-xs cursor-pointer inline-flex items-center gap-1.5">
+                class="domain-filter-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0A4F78] text-white shadow-xs cursor-pointer inline-flex items-center gap-1.5">
                 <i class="fa-solid fa-layer-group"></i>
                 <span>{{ $isAr ? 'كافة الأقسام والمجالات' : 'All Sections' }}</span>
                 <span class="text-[10px] opacity-80 font-mono">({{ $totalModulesCount }})</span>
@@ -183,7 +183,7 @@
 
             @foreach($categorizedModules as $domainKey => $domainMeta)
                 <button type="button" onclick="filterMatrixDomain('{{ $domainKey }}')" id="domain-pill-{{ $domainKey }}"
-                    class="domain-filter-pill px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-[#062B49] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#15456E] hover:border-[#0A4F78] dark:hover:border-sky-400 cursor-pointer inline-flex items-center gap-1.5">
+                    class="domain-filter-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#062B49] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#15456E] hover:border-[#0A4F78] dark:hover:border-sky-400 cursor-pointer inline-flex items-center gap-1.5">
                     <i class="fa-solid {{ $domainMeta['icon'] }} text-sky-500"></i>
                     <span>{{ $isAr ? $domainMeta['label']['ar'] : $domainMeta['label']['en'] }}</span>
                     <span class="text-[10px] opacity-70 font-mono">({{ count($domainMeta['modules']) }})</span>
@@ -295,7 +295,7 @@
                             onclick="selectMobileRole({{ $role->id }})"
                             id="mobile-role-btn-{{ $role->id }}"
                             data-role-id="{{ $role->id }}"
-                            class="mobile-role-pill px-2.5 py-1.5 rounded-lg border text-[11px] font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 max-w-full {{ $isFirst ? 'bg-[#0A4F78] text-white border-[#0A4F78] shadow-sm' : 'bg-slate-50 dark:bg-[#031827] text-slate-700 dark:text-slate-200 border-slate-200 dark:border-[#15456E]' }}">
+                            class="mobile-role-pill px-2.5 py-1.5 rounded-lg border text-[11px] font-bold cursor-pointer inline-flex items-center gap-1.5 max-w-full {{ $isFirst ? 'bg-[#0A4F78] text-white border-[#0A4F78] shadow-sm' : 'bg-slate-50 dark:bg-[#031827] text-slate-700 dark:text-slate-200 border-slate-200 dark:border-[#15456E]' }}">
                             @if($isSuper)
                                 <i class="fa-solid fa-crown text-amber-400 text-[10px] shrink-0"></i>
                             @endif
@@ -345,7 +345,7 @@
                         </div>
                     </div>
                     <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-[#062B49] overflow-hidden">
-                        <div id="mobileActiveRoleBar" class="h-full rounded-full bg-gradient-to-r from-[#0A4F78] to-emerald-500 transition-all duration-300" style="width: {{ $firstPct }}%"></div>
+                        <div id="mobileActiveRoleBar" class="h-full rounded-full bg-gradient-to-r from-[#0A4F78] to-emerald-500" style="width: {{ $firstPct }}%"></div>
                     </div>
                 </div>
             @endif
@@ -552,7 +552,7 @@
     </div>
 
     <!-- 5. Quick Role Configuration Modal (Fully Responsive Sheet on Mobile) -->
-    <div id="quick-matrix-modal" data-bz-modal class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/70 p-2 sm:p-4 hidden backdrop-blur-sm" onclick="if(event.target === this) closeQuickMatrixModal()">
+    <div id="quick-matrix-modal" data-bz-modal class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/70 p-2 sm:p-4 hidden" onclick="if(event.target === this) closeQuickMatrixModal()">
         <div class="min-h-full flex items-center justify-center p-0" onclick="if(event.target === this) closeQuickMatrixModal()">
             <div class="card max-w-2xl w-full p-0 shadow-2xl relative flex flex-col max-h-[92vh] border border-slate-200 dark:border-[#15456E] rounded-2xl overflow-hidden bg-white dark:bg-[#062B49] transition-colors">
                 <div class="flex items-center justify-between border-b border-slate-100 dark:border-[#15456E] px-4 sm:px-6 py-3.5 flex-shrink-0 bg-slate-50/70 dark:bg-[#031827]/70">
@@ -585,7 +585,7 @@
                             </span>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                                 @foreach($templates as $tmplKey => $tmpl)
-                                    <button type="button" onclick="applyTemplateToModal('{{ $tmplKey }}')" class="p-2.5 rounded-lg text-start border border-slate-200 dark:border-[#15456E] hover:border-[#0A4F78] hover:bg-sky-50 dark:hover:bg-[#062B49] transition-all cursor-pointer">
+                                    <button type="button" onclick="applyTemplateToModal('{{ $tmplKey }}')" class="p-2.5 rounded-lg text-start border border-slate-200 dark:border-[#15456E] hover:border-[#0A4F78] hover:bg-sky-50 dark:hover:bg-[#062B49] transition-colors duration-150 cursor-pointer">
                                         <span class="font-bold text-xs text-slate-900 dark:text-white block">{{ $isAr ? $tmpl['name_ar'] : $tmpl['name'] }}</span>
                                         <span class="text-[10px] text-slate-400 line-clamp-1">{{ $tmpl['description'] }}</span>
                                     </button>

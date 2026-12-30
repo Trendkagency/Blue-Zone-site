@@ -251,7 +251,7 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-[#062B49]/30 cursor-pointer hover:bg-slate-100 dark:hover:bg-[#062B49] transition-all">
+            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-[#062B49]/30 cursor-pointer hover:bg-slate-100 dark:hover:bg-[#062B49] transition-colors duration-150">
                 <input type="hidden" name="section_settings[footer][show_social_links]" value="0">
                 <input type="checkbox" name="section_settings[footer][show_social_links]" value="1" {{ $showSocialLinks ? 'checked' : '' }} class="w-4 h-4 rounded text-[#0A4F78] dark:text-[#38BDF8]">
                 <div class="text-xs">
@@ -260,7 +260,7 @@
                 </div>
             </label>
 
-            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-[#062B49]/30 cursor-pointer hover:bg-slate-100 dark:hover:bg-[#062B49] transition-all">
+            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-[#062B49]/30 cursor-pointer hover:bg-slate-100 dark:hover:bg-[#062B49] transition-colors duration-150">
                 <input type="hidden" name="section_settings[footer][show_explore_links]" value="0">
                 <input type="checkbox" name="section_settings[footer][show_explore_links]" value="1" {{ $showExploreLinks ? 'checked' : '' }} class="w-4 h-4 rounded text-[#0A4F78] dark:text-[#38BDF8]">
                 <div class="text-xs">
@@ -269,7 +269,7 @@
                 </div>
             </label>
 
-            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-[#062B49]/30 cursor-pointer hover:bg-slate-100 dark:hover:bg-[#062B49] transition-all">
+            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-[#062B49]/30 cursor-pointer hover:bg-slate-100 dark:hover:bg-[#062B49] transition-colors duration-150">
                 <input type="hidden" name="section_settings[footer][show_support_links]" value="0">
                 <input type="checkbox" name="section_settings[footer][show_support_links]" value="1" {{ $showSupportLinks ? 'checked' : '' }} class="w-4 h-4 rounded text-[#0A4F78] dark:text-[#38BDF8]">
                 <div class="text-xs">
@@ -278,7 +278,7 @@
                 </div>
             </label>
 
-            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-[#062B49]/30 cursor-pointer hover:bg-slate-100 dark:hover:bg-[#062B49] transition-all">
+            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-[#062B49]/30 cursor-pointer hover:bg-slate-100 dark:hover:bg-[#062B49] transition-colors duration-150">
                 <input type="hidden" name="section_settings[footer][show_map_replay]" value="0">
                 <input type="checkbox" name="section_settings[footer][show_map_replay]" value="1" {{ $showMapReplay ? 'checked' : '' }} class="w-4 h-4 rounded text-[#0A4F78] dark:text-[#38BDF8]">
                 <div class="text-xs">
@@ -315,7 +315,7 @@
             <button type="button"
                     onclick="event.stopPropagation(); toggleSectionMasterVisibility('footer')"
                     id="drawerFooterToggleBtn-footer"
-                    class="px-3.5 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-2 border shadow-xs bg-rose-50 text-rose-700 border-rose-300 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800">
+                    class="px-3.5 py-2 rounded-xl text-xs font-black flex items-center gap-2 border shadow-xs bg-rose-50 text-rose-700 border-rose-300 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800">
                 <i class="fa-solid fa-eye-slash"></i>
                 <span>{{ $isAr ? 'إخفاء الفوتر من المتجر بالكامل' : 'Hide Footer Everywhere' }}</span>
             </button>
@@ -323,7 +323,7 @@
 
         <button type="button"
                 onclick="event.stopPropagation(); toggleSectionCardDrawer('footer')"
-                class="px-5 py-2 rounded-xl text-xs font-black bg-[#0A4F78] hover:bg-[#073856] text-white shadow-sm hover:shadow transition-all flex items-center gap-2 cursor-pointer">
+                class="px-5 py-2 rounded-xl text-xs font-black bg-[#0A4F78] hover:bg-[#073856] text-white shadow-sm hover:shadow flex items-center gap-2 cursor-pointer">
             <i class="fa-solid fa-check"></i>
             <span>{{ $isAr ? 'إغلاق محرر الفوتر' : 'Close Footer Editor' }}</span>
         </button>

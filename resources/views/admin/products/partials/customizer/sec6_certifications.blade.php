@@ -31,7 +31,7 @@
                 </div>
             </div>
             <button type="button" onclick="addCertificateRow()" 
-                    class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black transition-all flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
+                    class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
                 <i class="fa-solid fa-plus text-[10px]"></i>
                 <span>{{ $isAr ? 'إضافة شهادة اعتماد' : 'Add Certificate' }}</span>
             </button>

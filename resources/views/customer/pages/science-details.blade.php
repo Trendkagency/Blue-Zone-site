@@ -128,10 +128,10 @@
                   class="w-4/5 h-4/5 object-contain relative z-10 group-hover:scale-108 transition-transform duration-700 filter drop-shadow-2xl"
                 />
 
-                <div class="absolute top-4 left-4 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-[#031827]/90 border border-[#0A4F78]/20 dark:border-[#2A8FC2]/40 text-[10px] font-black uppercase tracking-wider text-[#0A4F78] dark:text-[#2A8FC2] backdrop-blur-md shadow-sm">
+                <div class="absolute top-4 left-4 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-[#031827]/90 border border-[#0A4F78]/20 dark:border-[#2A8FC2]/40 text-[10px] font-black uppercase tracking-wider text-[#0A4F78] dark:text-[#2A8FC2] shadow-sm">
                   HPLC Verified <i class="fa-solid fa-check ml-1"></i>
                 </div>
-                <div class="absolute bottom-4 right-4 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-[#031827]/90 border border-[#67B34A]/30 dark:border-[#67B34A]/50 text-[10px] font-black uppercase tracking-wider text-[#589c3e] dark:text-[#67B34A] backdrop-blur-md shadow-sm">
+                <div class="absolute bottom-4 right-4 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-[#031827]/90 border border-[#67B34A]/30 dark:border-[#67B34A]/50 text-[10px] font-black uppercase tracking-wider text-[#589c3e] dark:text-[#67B34A] shadow-sm">
                   100% Bio-Identical
                 </div>
               </div>
@@ -188,7 +188,7 @@
                     <span class="block text-[10px] font-mono uppercase text-[#031827]/60 dark:text-[#F6F5EF]/60">{{ $isRtl ? 'السعر السريري' : 'CLINICAL PRICE' }}</span>
                     <span class="text-2xl sm:text-3xl font-black text-[#0A4F78] dark:text-[#2A8FC2]">@currency($price)</span>
                   </div>
-                  <button onclick="if(window.BLUEZONE_CART){BLUEZONE_CART.add('{{ $slug }}', 1);}" class="px-8 py-3.5 bg-[#2A8FC2] hover:bg-[#0A4F78] text-white text-xs font-black uppercase tracking-widest rounded-xl transition-all shadow-xl btn-sheen cursor-pointer flex items-center gap-2">
+                  <button onclick="if(window.BLUEZONE_CART){BLUEZONE_CART.add('{{ $slug }}', 1);}" class="px-8 py-3.5 bg-[#2A8FC2] hover:bg-[#0A4F78] text-white text-xs font-black uppercase tracking-widest rounded-xl transition-colors duration-150 shadow-xl btn-sheen cursor-pointer flex items-center gap-2">
                     <i class="fa-solid fa-cart-shopping"></i>
                     <span>{{ $isRtl ? 'أضف للبروتوكول' : 'ADD TO PROTOCOL' }}</span>
                   </button>
@@ -428,7 +428,7 @@
                 $relCat = data_get($rel, 'category');
                 $relCatName = $relCat ? ($isRtl ? data_get($relCat, 'name_ar') : data_get($relCat, 'name_en')) : (data_get($rel, 'category_en') ?: 'Science');
               @endphp
-              <div class="p-5 rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/15 dark:border-[#0A4F78]/30 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1">
+              <div class="p-5 rounded-3xl bg-white dark:bg-[#062B49] border border-[#0A4F78]/15 dark:border-[#0A4F78]/30 shadow-md hover:shadow-xl flex flex-col justify-between group hover:-translate-y-1">
                 <div class="space-y-3">
                   <div class="aspect-square bg-[#F6F5EF] dark:bg-[#031827]/60 rounded-2xl p-4 flex items-center justify-center overflow-hidden border border-[#0A4F78]/10 dark:border-white/10">
                     <img
@@ -447,7 +447,7 @@
                 </div>
 
                 <div class="pt-4 mt-3 border-t border-[#0A4F78]/10 dark:border-white/10">
-                  <a href="{{ route('customer.science.product', $relSlug) }}" class="w-full py-2.5 rounded-xl bg-[#0A4F78]/10 dark:bg-[#0A4F78]/30 hover:bg-[#0A4F78] dark:hover:bg-[#2A8FC2] text-[#0A4F78] dark:text-white hover:text-white text-center text-xs font-black uppercase tracking-wider transition-all block">
+                  <a href="{{ route('customer.science.product', $relSlug) }}" class="w-full py-2.5 rounded-xl bg-[#0A4F78]/10 dark:bg-[#0A4F78]/30 hover:bg-[#0A4F78] dark:hover:bg-[#2A8FC2] text-[#0A4F78] dark:text-white hover:text-white text-center text-xs font-black uppercase tracking-wider transition-colors duration-150 block">
                     {{ $isRtl ? 'ملف العلوم السريرية' : 'Our Science Details' }} <i class="fa-solid fa-arrow-right rtl:rotate-180 ml-1.5"></i>
                   </a>
                 </div>

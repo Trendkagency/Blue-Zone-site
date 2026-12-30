@@ -3787,7 +3787,7 @@
                 <div id="subtab-inv-preview" data-tab-content="invoice-studio" style="display: none;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.75rem;">
                         <div style="display: flex; align-items: center; gap: 0.5rem;">
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
                             <span style="font-size: 0.85rem; font-weight: 800; color: var(--color-text);">
                                 {{ app()->getLocale() === 'ar' ? 'معاينة حية ومطابقة بنسبة 100% للطباعة الرسمية:' : 'Live Synchronized Print Preview:' }}
                             </span>
@@ -4029,7 +4029,7 @@
                 <div id="subtab-pur-preview" data-tab-content="purchase-invoice-studio" style="display: none;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.75rem;">
                         <div style="display: flex; align-items: center; gap: 0.5rem;">
-                            <span class="w-2.5 h-2.5 rounded-full bg-sky-500 animate-pulse"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
                             <span style="font-size: 0.85rem; font-weight: 800; color: var(--color-text);">
                                 {{ app()->getLocale() === 'ar' ? 'معاينة حية ومطابقة بنسبة 100% لطباعة فاتورة المشتريات A4:' : 'Live Synchronized Purchase Print Preview:' }}
                             </span>

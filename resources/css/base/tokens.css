@@ -138,31 +138,44 @@ html.dark {
 }
 
 /* =========================================================================
-   Ultra-Fast Scoped Theme Transitions (Core Shell Surfaces Only — INP < 50ms)
+   Atomic 1-Frame Theme Swap (< 16ms) & Unified Linear/Vercel GPU Motion System
    ========================================================================= */
-body,
-.admin-header,
-.admin-sidebar,
-.card,
-.page-header {
-  transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out;
+:root {
+  --bz-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --bz-dur-fast: 120ms;
+  --bz-dur-normal: 180ms;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  body,
-  .admin-header,
-  .admin-sidebar,
-  .card,
-  .page-header {
-    transition: none;
-  }
-}
-
-/* Theme Toggle Icon Polish */
+/* Theme Toggle Icon Micro-Interaction (GPU transform only) */
 [data-theme-toggle] i.fa-circle-half-stroke {
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform var(--bz-dur-normal) var(--bz-ease);
 }
 
 html.dark [data-theme-toggle] i.fa-circle-half-stroke {
   transform: rotate(180deg);
+}
+
+/* 60fps CSS Grid Smooth Collapsible Panel Utility */
+.bz-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--bz-dur-normal) var(--bz-ease), opacity var(--bz-dur-fast) ease-out;
+}
+
+.bz-collapse.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.bz-collapse > .bz-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bz-collapse,
+  [data-theme-toggle] i.fa-circle-half-stroke {
+    transition: none !important;
+  }
 }

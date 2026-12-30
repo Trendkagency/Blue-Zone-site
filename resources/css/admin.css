@@ -9,6 +9,7 @@
 @source "../../resources/views/auth";
 @source "../../resources/js";
 @source "../../public/js";
+@source not "../../public/js/filament";
 
 @custom-variant dark (&:where(.dark, .dark *));
 

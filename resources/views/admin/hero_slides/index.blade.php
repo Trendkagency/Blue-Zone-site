@@ -124,7 +124,7 @@
     <!-- METRIC OVERVIEW CARDS (RESPONSIVE & LUXURY STYLING) -->
     <!-- ========================================================================= -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-        <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#031827] border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center gap-4 transition-all hover:shadow-md">
+        <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#031827] border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center gap-4 hover:shadow-md">
             <div class="w-12 h-12 rounded-2xl bg-[#0A4F78]/10 text-[#0A4F78] dark:text-[#2A8FC2] flex items-center justify-center text-xl flex-shrink-0">
                 <i class="fa-solid fa-layer-group"></i>
             </div>
@@ -134,7 +134,7 @@
             </div>
         </div>
 
-        <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#031827] border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center gap-4 transition-all hover:shadow-md">
+        <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#031827] border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center gap-4 hover:shadow-md">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl flex-shrink-0">
                 <i class="fa-solid fa-play"></i>
             </div>
@@ -144,7 +144,7 @@
             </div>
         </div>
 
-        <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#031827] border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center gap-4 transition-all hover:shadow-md">
+        <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#031827] border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center gap-4 hover:shadow-md">
             <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 text-[#2A8FC2] flex items-center justify-center text-xl flex-shrink-0">
                 <i class="fa-solid fa-capsules"></i>
             </div>
@@ -225,7 +225,7 @@
 
             <!-- Submit Button (Equalized Height) -->
             <div class="flex items-stretch">
-                <button type="submit" class="btn btn-primary text-xs font-bold w-full min-h-[58px] rounded-2xl shadow-md shadow-[#0A4F78]/20 flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.01]">
+                <button type="submit" class="btn btn-primary text-xs font-bold w-full min-h-[58px] rounded-2xl shadow-md shadow-[#0A4F78]/20 flex items-center justify-center gap-2 cursor-pointer transition-colors duration-150 hover:scale-[1.01]">
                     <i class="fa-solid fa-floppy-disk text-sm"></i>
                     <span>{{ app()->getLocale() === 'ar' ? 'حفظ إعدادات السلايدر' : 'Save Carousel Settings' }}</span>
                 </button>
@@ -254,7 +254,7 @@
                 $sCardImg = $slide->display_card_image_url;
             @endphp
 
-            <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#031827] border border-slate-200/90 dark:border-slate-800 shadow-sm transition-all hover:shadow-md hover:border-[#2A8FC2]/40 flex flex-col gap-4" id="slide-card-{{ $sId }}">
+            <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#031827] border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-[#2A8FC2]/40 flex flex-col gap-4" id="slide-card-{{ $sId }}">
                 <!-- Row 1: Slide Identity & Quick Controls -->
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
                     <!-- Left: Order, Thumbnail, & Headline Info -->
@@ -309,7 +309,7 @@
                         <button type="button" 
                                 onclick="toggleSlideStatus(this, {{ $sId }})"
                                 data-active="{{ $sActive ? '1' : '0' }}"
-                                class="slide-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all shadow-xs border cursor-pointer {{ $sActive ? 'bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800' : 'bg-slate-100 text-slate-500 border-slate-200 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700' }}"
+                                class="slide-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-colors duration-150 shadow-xs border cursor-pointer {{ $sActive ? 'bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800' : 'bg-slate-100 text-slate-500 border-slate-200 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700' }}"
                                 title="{{ app()->getLocale() === 'ar' ? 'تبديل حالة العرض' : 'Toggle display in carousel' }}">
                             <span class="w-2 h-2 rounded-full {{ $sActive ? 'bg-emerald-500 ring-2 ring-emerald-300/50' : 'bg-slate-400' }} indicator-dot"></span>
                             <span class="indicator-text">{{ $sActive ? (app()->getLocale() === 'ar' ? 'معروض' : 'Active') : (app()->getLocale() === 'ar' ? 'مخفي' : 'Hidden') }}</span>
@@ -405,7 +405,7 @@
     <!-- ========================================================================= -->
     <!-- SLIDE CREATE / EDIT MODAL (LUXURY EXECUTIVE DESIGN & SEAMLESS DARK/LIGHT) -->
     <!-- ========================================================================= -->
-    <div id="slideModal" data-bz-modal class="fixed inset-0 z-[100000] flex items-center justify-center p-3 sm:p-5 bg-slate-950/70 backdrop-blur-md hidden transition-all duration-300">
+    <div id="slideModal" data-bz-modal class="fixed inset-0 z-[100000] flex items-center justify-center p-3 sm:p-5 bg-slate-950/70 hidden">
         <div class="bg-white dark:bg-[#031827] rounded-3xl shadow-[0_25px_70px_-15px_rgba(0,0,0,0.4)] border border-slate-200/90 dark:border-slate-800 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             
             <!-- Modal Header -->
@@ -527,7 +527,7 @@
                         <div class="relative overflow-hidden rounded-2xl preview-simulation-canvas p-4 sm:p-5 border shadow-xl" id="cardPreviewContainer" style="background: radial-gradient(circle at 50% 20%, #062b49 0%, #02121E 100%) !important; border: 1px solid rgba(42, 143, 194, 0.45) !important;">
                             <div class="flex items-center justify-between mb-3 text-xs">
                                 <span class="preview-simulation-badge flex items-center gap-1.5" style="color: #38bdf8 !important;">
-                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                                     {{ app()->getLocale() === 'ar' ? 'معاينة حية لشكل البطاقة في المتجر' : 'STOREFRONT LIVE SIMULATION' }}
                                 </span>
 
@@ -539,7 +539,7 @@
                             </div>
 
                             <!-- The Actual Glassmorphic Floating Card Replica -->
-                            <div class="p-3 sm:p-3.5 rounded-2xl bg-white/10 dark:bg-black/30 backdrop-blur-md border border-white/20 shadow-2xl flex items-center gap-3.5 max-w-sm transition-all" id="glassmorphicCardWidget">
+                            <div class="p-3 sm:p-3.5 rounded-2xl bg-white/10 dark:bg-black/30 border border-white/20 shadow-2xl flex items-center gap-3.5 max-w-sm" id="glassmorphicCardWidget">
                                 <div class="w-12 h-12 rounded-xl overflow-hidden bg-white/10 p-1 flex-shrink-0 flex items-center justify-center border border-white/15 shadow-inner">
                                     <img src="/assets/products/blue-mind.webp" id="preview_card_img" alt="Card Preview" class="w-full h-full object-contain" onerror="this.onerror=null; this.src='/assets/products/blue-mind.webp';">
                                 </div>
@@ -775,7 +775,7 @@
                     <div class="p-4 sm:p-5 rounded-2xl preview-simulation-canvas border shadow-xl space-y-3" style="background: radial-gradient(circle at 50% 20%, #062b49 0%, #02121E 100%) !important; border: 1px solid rgba(42, 143, 194, 0.45) !important;">
                         <div class="flex items-center justify-between text-xs">
                             <span class="preview-simulation-badge flex items-center gap-1.5" style="color: #38bdf8 !important;">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                                 {{ app()->getLocale() === 'ar' ? 'محاكاة حية لأزرار الشريحة في المتجر' : 'STOREFRONT LIVE BUTTON SIMULATION' }}
                             </span>
 
@@ -786,13 +786,13 @@
                         </div>
 
                         <!-- Button Stage Preview -->
-                        <div class="py-6 px-4 rounded-xl preview-simulation-stage flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 transition-all" id="ctaPreviewStage" style="background: rgba(0, 0, 0, 0.5) !important; border: 1px solid rgba(255, 255, 255, 0.12) !important;">
-                            <a href="javascript:void(0)" id="previewBtn1" class="w-full sm:w-auto px-7 py-3 rounded-full text-xs font-black uppercase tracking-widest text-center shadow-lg transition-all flex items-center justify-center gap-2 bg-[#67B34A] text-white">
+                        <div class="py-6 px-4 rounded-xl preview-simulation-stage flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4" id="ctaPreviewStage" style="background: rgba(0, 0, 0, 0.5) !important; border: 1px solid rgba(255, 255, 255, 0.12) !important;">
+                            <a href="javascript:void(0)" id="previewBtn1" class="w-full sm:w-auto px-7 py-3 rounded-full text-xs font-black uppercase tracking-widest text-center shadow-lg transition-colors duration-150 flex items-center justify-center gap-2 bg-[#67B34A] text-white">
                                 <span id="previewBtn1Text">DISCOVER OUR STORY</span>
                                 <i class="fa-solid fa-arrow-right text-[10px]"></i>
                             </a>
 
-                            <a href="javascript:void(0)" id="previewBtn2" class="w-full sm:w-auto px-7 py-3 rounded-full text-xs font-black uppercase tracking-widest text-center transition-all flex items-center justify-center gap-2 bg-white/10 text-white border border-white/30 backdrop-blur-md">
+                            <a href="javascript:void(0)" id="previewBtn2" class="w-full sm:w-auto px-7 py-3 rounded-full text-xs font-black uppercase tracking-widest text-center transition-colors duration-150 flex items-center justify-center gap-2 bg-white/10 text-white border border-white/30">
                                 <span id="previewBtn2Text">EXPLORE PRODUCTS</span>
                                 <i class="fa-solid fa-arrow-right text-[10px]"></i>
                             </a>
@@ -1043,10 +1043,10 @@
                         <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
                             @foreach([1, 2, 3, 4, 5] as $presetNum)
                                 @php $presetPath = "assets/images/hero/hero-0{$presetNum}.webp"; @endphp
-                                <label class="cursor-pointer border-2 rounded-2xl overflow-hidden block relative border-transparent hover:border-[#2A8FC2] transition-all has-[:checked]:border-[#2A8FC2] has-[:checked]:ring-2 has-[:checked]:ring-[#2A8FC2] shadow-xs group">
+                                <label class="cursor-pointer border-2 rounded-2xl overflow-hidden block relative border-transparent hover:border-[#2A8FC2] transition-colors duration-150 has-[:checked]:border-[#2A8FC2] has-[:checked]:ring-2 has-[:checked]:ring-[#2A8FC2] shadow-xs group">
                                     <input type="radio" name="bg_image_preset" value="{{ $presetPath }}" class="sr-only">
                                     <img src="{{ asset($presetPath) }}" alt="Hero {{ $presetNum }}" class="w-full h-20 object-cover filter brightness-90 group-hover:scale-105 transition-transform" onerror="this.onerror=null; this.src='{{ asset('assets/images/hero/hero-01.webp') }}';">
-                                    <span class="absolute bottom-1.5 start-1.5 px-2 py-0.5 rounded-md bg-black/70 backdrop-blur-xs text-[10px] font-black text-white">Preset #{{ $presetNum }}</span>
+                                    <span class="absolute bottom-1.5 start-1.5 px-2 py-0.5 rounded-md bg-black/70 text-[10px] font-black text-white">Preset #{{ $presetNum }}</span>
                                 </label>
                             @endforeach
                         </div>
@@ -1084,7 +1084,7 @@
                     <!-- /End Scrollable Body Content -->
 
                     <!-- Fixed Modal Footer (Never overlaps content, perfectly accessible) -->
-                    <div class="flex-shrink-0 px-5 py-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/95 dark:bg-[#02121E]/95 backdrop-blur-md">
+                    <div class="flex-shrink-0 px-5 py-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/95 dark:bg-[#02121E]/95">
                         <span class="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline-flex items-center gap-1.5 font-medium">
                             <i class="fa-solid fa-sparkles text-amber-500"></i>
                             {{ app()->getLocale() === 'ar' ? 'التغييرات تنعكس مباشرة على الواجهة' : 'All updates sync directly to customer storefront' }}
@@ -1424,7 +1424,7 @@
                     btn1.style.display = 'none';
                 } else {
                     btn1.style.display = 'inline-flex';
-                    btn1.className = "w-full sm:w-auto px-7 py-3 rounded-full text-xs font-black uppercase tracking-widest text-center shadow-lg transition-all flex items-center justify-center gap-2 " + getBtnClassFromStyle(style1);
+                    btn1.className = "w-full sm:w-auto px-7 py-3 rounded-full text-xs font-black uppercase tracking-widest text-center shadow-lg  flex items-center justify-center gap-2 " + getBtnClassFromStyle(style1);
                 }
             }
 
@@ -1453,7 +1453,7 @@
                     btn2.style.display = 'none';
                 } else {
                     btn2.style.display = 'inline-flex';
-                    btn2.className = "w-full sm:w-auto px-7 py-3 rounded-full text-xs font-black uppercase tracking-widest text-center transition-all flex items-center justify-center gap-2 " + getBtnClassFromStyle(style2);
+                    btn2.className = "w-full sm:w-auto px-7 py-3 rounded-full text-xs font-black uppercase tracking-widest text-center  flex items-center justify-center gap-2 " + getBtnClassFromStyle(style2);
                 }
             }
 
@@ -1482,7 +1482,7 @@
                 case 'white':
                     return 'bg-white hover:bg-slate-100 text-[#031827] shadow-white/30';
                 case 'glass':
-                    return 'bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur-md';
+                    return 'bg-white/10 hover:bg-white/20 text-white border border-white/30 ';
                 default:
                     return 'bg-[#67B34A] hover:bg-[#589c3e] text-white shadow-[#67B34A]/40';
             }
@@ -1549,13 +1549,13 @@
                     const label = newActive ? (isAr ? 'معروض' : 'Active') : (isAr ? 'مخفي' : 'Hidden');
 
                     if (newActive) {
-                        button.className = "slide-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all shadow-xs border cursor-pointer bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800";
+                        button.className = "slide-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-colors duration-150 shadow-xs border cursor-pointer bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800";
                         button.innerHTML = `
                             <span class="w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-emerald-300/50 indicator-dot"></span>
                             <span class="indicator-text">${label}</span>
                         `;
                     } else {
-                        button.className = "slide-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all shadow-xs border cursor-pointer bg-slate-100 text-slate-500 border-slate-200 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700";
+                        button.className = "slide-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-colors duration-150 shadow-xs border cursor-pointer bg-slate-100 text-slate-500 border-slate-200 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700";
                         button.innerHTML = `
                             <span class="w-2 h-2 rounded-full bg-slate-400 indicator-dot"></span>
                             <span class="indicator-text">${label}</span>

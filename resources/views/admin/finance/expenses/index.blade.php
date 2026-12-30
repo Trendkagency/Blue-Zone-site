@@ -20,7 +20,7 @@
                 type="button" 
                 onclick="window.openExpenseModal && window.openExpenseModal()" 
                 @click="$dispatch('open-expense-modal')" 
-                class="btn btn-primary font-bold shadow-lg shadow-blue-500/20 px-5 py-2.5 rounded-xl flex items-center gap-2 transition-all hover:scale-[1.02] cursor-pointer"
+                class="btn btn-primary font-bold shadow-lg shadow-blue-500/20 px-5 py-2.5 rounded-xl flex items-center gap-2 transition-colors duration-150 hover:scale-[1.02] cursor-pointer"
             >
                 <i class="fa-solid fa-plus-circle text-base"></i>
                 <span>{{ __('finance.create_expense') }}</span>
@@ -51,7 +51,7 @@
         <!-- Metric Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <!-- 1. Total Operating Expenses -->
-            <div class="card p-5 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] shadow-sm relative overflow-hidden transition-all hover:shadow-md">
+            <div class="card p-5 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] shadow-sm relative overflow-hidden hover:shadow-md">
                 <div class="flex items-center justify-between">
                     <div>
                         <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
@@ -68,7 +68,7 @@
             </div>
 
             <!-- 2. VAT Tax Amount -->
-            <div class="card p-5 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] shadow-sm relative overflow-hidden transition-all hover:shadow-md">
+            <div class="card p-5 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] shadow-sm relative overflow-hidden hover:shadow-md">
                 <div class="flex items-center justify-between">
                     <div>
                         <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
@@ -85,7 +85,7 @@
             </div>
 
             <!-- 3. Active Categories -->
-            <a href="{{ route('admin.finance.expense-categories.index') }}" class="card p-5 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] shadow-sm relative overflow-hidden transition-all hover:shadow-md hover:border-blue-400/60 dark:hover:border-sky-500/60 block">
+            <a href="{{ route('admin.finance.expense-categories.index') }}" class="card p-5 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] shadow-sm relative overflow-hidden transition-colors duration-150 hover:shadow-md hover:border-blue-400/60 dark:hover:border-sky-500/60 block">
                 <div class="flex items-center justify-between">
                     <div>
                         <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
@@ -106,7 +106,7 @@
             </a>
 
             <!-- 4. Total Records -->
-            <div class="card p-5 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] shadow-sm relative overflow-hidden transition-all hover:shadow-md">
+            <div class="card p-5 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#062B49] shadow-sm relative overflow-hidden hover:shadow-md">
                 <div class="flex items-center justify-between">
                     <div>
                         <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">

@@ -167,7 +167,7 @@
          QA 21-12: this used to be a native <dialog>, so the option list of the
          account/order <select> was painted behind the dialog backdrop and could not be
          read. It now uses the same fixed-overlay pattern as the rest of finance. -->
-    <div id="modal-new-payment" data-bz-modal class="fixed inset-0 z-[100000] bg-slate-950/75 backdrop-blur-sm items-center justify-center p-3 sm:p-4" style="display: none;">
+    <div id="modal-new-payment" data-bz-modal class="fixed inset-0 z-[100000] bg-slate-950/75 items-center justify-center p-3 sm:p-4" style="display: none;">
         <div class="rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto bg-white dark:bg-[#062B49] text-slate-900 dark:text-white p-6 shadow-2xl">
             <h3 class="font-black text-base flex items-center gap-2 mb-4">
                 <i class="fa-solid fa-hand-holding-dollar text-emerald-500"></i>

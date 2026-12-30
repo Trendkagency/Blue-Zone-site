@@ -190,7 +190,7 @@
     </div>
 
     <!-- Assignment Modal -->
-    <div id="assign-modal" data-bz-modal class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/70 p-3 sm:p-4 hidden backdrop-blur-sm" onclick="if(event.target === this) closeAssignModal()">
+    <div id="assign-modal" data-bz-modal class="fixed inset-0 z-[100000] overflow-y-auto bg-slate-950/70 p-3 sm:p-4 hidden" onclick="if(event.target === this) closeAssignModal()">
         <div class="min-h-full flex items-center justify-center p-0" onclick="if(event.target === this) closeAssignModal()">
             <div class="card max-w-2xl w-full p-0 shadow-2xl relative flex flex-col max-h-[88vh] border border-gray-100 dark:border-gray-800 rounded-2xl overflow-hidden bg-white dark:bg-gray-850">
                 <div class="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 px-6 py-3.5 flex-shrink-0 bg-white dark:bg-gray-800">
@@ -268,7 +268,7 @@
                             <!-- Scrollable Doctor Cards List -->
                             <div id="doctors-list-wrapper" class="flex-1 overflow-y-auto max-h-40 sm:max-h-44 rounded-lg border border-gray-200 dark:border-gray-700/80 bg-gray-50/40 dark:bg-gray-900/40 p-2 space-y-1.5">
                                 @forelse($availableDoctors as $doc)
-                                    <div class="doctor-card group flex items-center justify-between gap-3 p-2 rounded-lg cursor-pointer transition-all duration-150 border border-gray-200/80 dark:border-gray-700/80 bg-white dark:bg-gray-800/90 hover:border-sky-400 dark:hover:border-sky-500 hover:shadow-xs select-none"
+                                    <div class="doctor-card group flex items-center justify-between gap-3 p-2 rounded-lg cursor-pointer duration-150 border border-gray-200/80 dark:border-gray-700/80 bg-white dark:bg-gray-800/90 hover:border-sky-400 dark:hover:border-sky-500 hover:shadow-xs select-none"
                                         data-id="{{ $doc->id }}"
                                         data-name="{{ $doc->name }}"
                                         data-code="{{ $doc->code }}"
@@ -369,7 +369,7 @@
                                         {{ app()->getLocale() === 'ar' ? 'نمط التكرار والجدولة *' : 'Visit Cadence / Frequency *' }}
                                     </label>
                                     <div class="grid grid-cols-3 gap-2">
-                                        <label class="cadence-option flex flex-col p-2.5 rounded-lg border cursor-pointer transition-all border-indigo-500 bg-white dark:bg-gray-800 shadow-xs ring-1 ring-indigo-500/20">
+                                        <label class="cadence-option flex flex-col p-2.5 rounded-lg border cursor-pointer transition-colors duration-150 border-indigo-500 bg-white dark:bg-gray-800 shadow-xs ring-1 ring-indigo-500/20">
                                             <input type="radio" name="schedule_cadence" value="weekly" checked class="sr-only cadence-radio">
                                             <div class="flex items-center justify-between mb-1">
                                                 <span class="text-xs font-bold text-gray-900 dark:text-white flex items-center gap-1.5">
@@ -383,7 +383,7 @@
                                             </span>
                                         </label>
 
-                                        <label class="cadence-option flex flex-col p-2.5 rounded-lg border cursor-pointer transition-all border-gray-200 dark:border-gray-700 bg-white/70 dark:bg-gray-800/70 hover:border-indigo-300">
+                                        <label class="cadence-option flex flex-col p-2.5 rounded-lg border cursor-pointer transition-colors duration-150 border-gray-200 dark:border-gray-700 bg-white/70 dark:bg-gray-800/70 hover:border-indigo-300">
                                             <input type="radio" name="schedule_cadence" value="monthly" class="sr-only cadence-radio">
                                             <div class="flex items-center justify-between mb-1">
                                                 <span class="text-xs font-bold text-gray-900 dark:text-white flex items-center gap-1.5">
@@ -397,7 +397,7 @@
                                             </span>
                                         </label>
 
-                                        <label class="cadence-option flex flex-col p-2.5 rounded-lg border cursor-pointer transition-all border-gray-200 dark:border-gray-700 bg-white/70 dark:bg-gray-800/70 hover:border-indigo-300">
+                                        <label class="cadence-option flex flex-col p-2.5 rounded-lg border cursor-pointer transition-colors duration-150 border-gray-200 dark:border-gray-700 bg-white/70 dark:bg-gray-800/70 hover:border-indigo-300">
                                             <input type="radio" name="schedule_cadence" value="daily" class="sr-only cadence-radio">
                                             <div class="flex items-center justify-between mb-1">
                                                 <span class="text-xs font-bold text-gray-900 dark:text-white flex items-center gap-1.5">

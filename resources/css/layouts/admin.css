@@ -1679,7 +1679,6 @@ table.table th:hover .sort-indicator {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   contain: layout style;
-  transition: background-color 140ms ease-out, border-color 140ms ease-out;
 }
 
 .dark .admin-header {
@@ -1909,6 +1908,11 @@ table.table th:hover .sort-indicator {
   contain: layout style;
   content-visibility: auto;
   contain-intrinsic-size: auto 360px;
+}
+
+.admin-content-body .table-responsive {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
 }
 
 /* ---- 3. Content shell + page header ------------------------------------ */
