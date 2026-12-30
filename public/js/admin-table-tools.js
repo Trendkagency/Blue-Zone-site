@@ -11,6 +11,9 @@
          * Initialize all sortable tables and export buttons on the page
          */
         init: function () {
+            if (!document.querySelector('table, [data-table-filter], [data-export-excel], [data-export-csv], [data-print-table], [data-live-results]')) {
+                return;
+            }
             this.initSorting();
             this.initSearchFilters();
             this.initPageSearchForms();
@@ -792,10 +795,17 @@
         }
     };
 
-    // Auto-initialize when DOM is ready
+    // Auto-initialize when DOM is ready (deferred to idle to keep first paint fast)
+    const scheduleTableInit = () => {
+        if (typeof window.requestIdleCallback === 'function') {
+            window.requestIdleCallback(() => window.BlueZoneTableEngine.init(), { timeout: 500 });
+        } else {
+            setTimeout(() => window.BlueZoneTableEngine.init(), 30);
+        }
+    };
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => window.BlueZoneTableEngine.init());
+        document.addEventListener('DOMContentLoaded', scheduleTableInit);
     } else {
-        window.BlueZoneTableEngine.init();
+        scheduleTableInit();
     }
 })();

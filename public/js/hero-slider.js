@@ -21,10 +21,35 @@
     }
 
     if (heroContainer) {
-      heroContainer.addEventListener('mouseenter', stopAutoplay);
-      heroContainer.addEventListener('mouseleave', () => {
-        if (AUTOPLAY_ENABLED) startAutoplay();
+      let isHovered = false;
+      let isVisibleInViewport = true;
+
+      const syncAutoplay = () => {
+        if (AUTOPLAY_ENABLED && isVisibleInViewport && !isHovered && !document.hidden) {
+          startAutoplay();
+        } else {
+          stopAutoplay();
+        }
+      };
+
+      heroContainer.addEventListener('mouseenter', () => {
+        isHovered = true;
+        syncAutoplay();
       });
+      heroContainer.addEventListener('mouseleave', () => {
+        isHovered = false;
+        syncAutoplay();
+      });
+
+      if ('IntersectionObserver' in window) {
+        const visObserver = new IntersectionObserver((entries) => {
+          isVisibleInViewport = entries[0] ? entries[0].isIntersecting : true;
+          syncAutoplay();
+        }, { threshold: 0.1 });
+        visObserver.observe(heroContainer);
+      }
+
+      document.addEventListener('visibilitychange', syncAutoplay);
 
       // Touch swipe support for mobile
       let touchStartX = 0;

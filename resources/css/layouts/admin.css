@@ -108,7 +108,7 @@
   color: #94A3B8;
   font-size: 0.8125rem;
   font-weight: 600;
-  transition: all 0.2s ease-in-out;
+  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out, transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
   text-decoration: none;
   position: relative;
 }
@@ -280,11 +280,10 @@
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(3, 24, 39, 0.6);
-  backdrop-filter: blur(4px);
+  background: rgba(3, 24, 39, 0.65);
   z-index: 95;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.22s ease;
 }
 
 .admin-sidebar-backdrop.active {
@@ -310,7 +309,7 @@
   color: var(--color-text-secondary, #4A5568);
   border: 1px solid transparent;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
 }
 
 .admin-notification-btn:hover {
@@ -471,7 +470,7 @@
   background: transparent;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
   box-sizing: border-box;
   text-decoration: none;
   line-height: normal;
@@ -521,7 +520,7 @@
   font-size: 0.875rem;
   font-weight: 500;
   text-decoration: none;
-  transition: all 0.15s ease-in-out;
+  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, color 0.15s ease-in-out, transform 0.15s ease-in-out, opacity 0.15s ease-in-out;
   cursor: pointer;
   width: 100%;
   border: none;
@@ -673,7 +672,7 @@ html.dark .page-subtitle,
   font-size: 0.8125rem;
   font-weight: 700;
   border-radius: 0.625rem;
-  transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 0.18s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.18s cubic-bezier(0.4, 0, 0.2, 1), color 0.18s cubic-bezier(0.4, 0, 0.2, 1), transform 0.18s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.18s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
   text-decoration: none;
   white-space: nowrap;
@@ -1017,7 +1016,7 @@ html.dark .admin-tabs-nav .tab-btn.active {
   align-items: center !important;
   gap: 0.5rem !important;
   box-shadow: 0 4px 12px rgba(103, 179, 74, 0.3) !important;
-  transition: all 0.2s ease !important;
+  transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease !important;
   text-decoration: none !important;
 }
 
@@ -1029,9 +1028,9 @@ html.dark .admin-tabs-nav .tab-btn.active {
 }
 
 .bz-hero-btn-secondary {
-  background: rgba(10, 79, 120, 0.07) !important;
+  background: rgba(10, 79, 120, 0.08) !important;
   color: #0A4F78 !important;
-  border: 1px solid rgba(10, 79, 120, 0.22) !important;
+  border: 1px solid rgba(10, 79, 120, 0.24) !important;
   font-weight: 700 !important;
   border-radius: 0.75rem !important;
   padding: 0.55rem 1rem !important;
@@ -1039,26 +1038,28 @@ html.dark .admin-tabs-nav .tab-btn.active {
   display: inline-flex !important;
   align-items: center !important;
   gap: 0.5rem !important;
-  backdrop-filter: blur(8px) !important;
-  transition: all 0.2s ease !important;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease !important;
   text-decoration: none !important;
 }
 
-.dark .bz-hero-btn-secondary {
-  background: rgba(255, 255, 255, 0.15) !important;
+.bz-hero-btn-secondary:hover {
+  background: rgba(10, 79, 120, 0.15) !important;
+  border-color: rgba(10, 79, 120, 0.4) !important;
+  transform: translateY(-1px) !important;
+  color: #062B49 !important;
+}
+
+.dark .bz-hero-btn-secondary,
+html.dark .bz-hero-btn-secondary {
+  background: rgba(255, 255, 255, 0.14) !important;
   color: #FFFFFF !important;
   border-color: rgba(255, 255, 255, 0.25) !important;
 }
 
-.dark .bz-hero-btn-secondary:hover {
+.dark .bz-hero-btn-secondary:hover,
+html.dark .bz-hero-btn-secondary:hover {
   background: rgba(255, 255, 255, 0.22) !important;
-  color: #FFFFFF !important;
-}
-
-.bz-hero-btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.25) !important;
   border-color: rgba(255, 255, 255, 0.4) !important;
-  transform: translateY(-1px) !important;
   color: #FFFFFF !important;
 }
 
@@ -1074,7 +1075,7 @@ html.dark .admin-tabs-nav .tab-btn.active {
   align-items: center !important;
   gap: 0.5rem !important;
   box-shadow: 0 4px 12px rgba(42, 143, 194, 0.3) !important;
-  transition: all 0.2s ease !important;
+  transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease !important;
   text-decoration: none !important;
 }
 
@@ -1086,16 +1087,22 @@ html.dark .admin-tabs-nav .tab-btn.active {
 }
 
 .bz-hero-chip {
-  background: rgba(0, 0, 0, 0.28) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: rgba(10, 79, 120, 0.1) !important;
+  border: 1px solid rgba(10, 79, 120, 0.22) !important;
   border-radius: 0.75rem !important;
   padding: 0.35rem 0.75rem !important;
   font-size: 0.75rem !important;
-  color: #FFFFFF !important;
+  color: #062B49 !important;
   display: inline-flex !important;
   align-items: center !important;
   gap: 0.5rem !important;
-  backdrop-filter: blur(6px) !important;
+}
+
+.dark .bz-hero-chip,
+html.dark .bz-hero-chip {
+  background: rgba(0, 0, 0, 0.32) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #FFFFFF !important;
 }
 
 .bz-progress-track {
@@ -1239,7 +1246,7 @@ html.dark .table td {
 .sidebar-dropdown-group {
   margin-bottom: 0.25rem;
   border-radius: 0.625rem;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
 }
 
 .sidebar-dropdown-btn {
@@ -1255,7 +1262,7 @@ html.dark .table td {
   background: transparent;
   border: none;
   cursor: pointer;
-  transition: all 0.2s ease-in-out;
+  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out, transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
   text-align: start;
   user-select: none;
 }
@@ -1336,7 +1343,7 @@ html.dark .table td {
   font-size: 0.8125rem;
   font-weight: 500;
   text-decoration: none;
-  transition: all 0.15s ease;  /* QA 05: hold each row at its natural height while the submenu's
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;  /* QA 05: hold each row at its natural height while the submenu's
      max-height animates; otherwise flex shrinks all rows and their text
      overlaps its neighbours mid-open. */
   flex: 0 0 auto;
@@ -1424,9 +1431,7 @@ html.dark .table td {
 .bz-fcm-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(10, 25, 45, 0.78);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(10, 25, 45, 0.72);
   z-index: 100000;
   display: none;
   align-items: center;
@@ -1491,7 +1496,7 @@ html.dark .table td {
   border-radius: 1rem;
   padding: 0.875rem 1rem;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
@@ -1648,7 +1653,7 @@ table.table th:hover .sort-indicator {
 }
 
 .bz-table-toolbar {
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
 }
 
 .btn-table-action {

@@ -27,8 +27,17 @@
     "file": "assets/instrument-sans-600-normal-B9e8oLYv.woff",
     "src": "_instrument-sans-600-normal-B9e8oLYv.woff"
   },
+  "resources/css/admin.css": {
+    "file": "assets/admin-B07Po8BR.css",
+    "name": "admin",
+    "names": [
+      "admin.css"
+    ],
+    "src": "resources/css/admin.css",
+    "isEntry": true
+  },
   "resources/css/app.css": {
-    "file": "assets/app-D1ELMvV9.css",
+    "file": "assets/app-DcUo4c_c.css",
     "name": "app",
     "names": [
       "app.css"
@@ -45,8 +54,17 @@
     "src": "resources/css/coming-soon.css",
     "isEntry": true
   },
+  "resources/css/storefront.css": {
+    "file": "assets/storefront-Ck71B7C3.css",
+    "name": "storefront",
+    "names": [
+      "storefront.css"
+    ],
+    "src": "resources/css/storefront.css",
+    "isEntry": true
+  },
   "resources/js/app.js": {
-    "file": "assets/app-BE8ze3S1.js",
+    "file": "assets/app-CseoNhQ6.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true

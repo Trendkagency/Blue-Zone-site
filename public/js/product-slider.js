@@ -1423,9 +1423,27 @@
     bindEvents();
 
     /*
-     * Start autoplay.
+     * Start autoplay (paused automatically when scrolled off-screen or tab hidden).
      */
-    startAutoplay();
+    let isSliderInView = true;
+    const syncSliderAutoplay = function () {
+      if (isSliderInView && !document.hidden) {
+        startAutoplay();
+      } else {
+        stopAutoplay();
+      }
+    };
+
+    if ('IntersectionObserver' in window && container) {
+      const sliderObserver = new IntersectionObserver(function (entries) {
+        isSliderInView = entries[0] ? entries[0].isIntersecting : true;
+        syncSliderAutoplay();
+      }, { threshold: 0.1 });
+      sliderObserver.observe(container);
+    }
+
+    document.addEventListener('visibilitychange', syncSliderAutoplay);
+    syncSliderAutoplay();
   }
 
 

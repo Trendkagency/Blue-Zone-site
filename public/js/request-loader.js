@@ -37,9 +37,7 @@
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                background-color: rgba(3, 24, 39, 0.45);
-                backdrop-filter: blur(6px);
-                -webkit-backdrop-filter: blur(6px);
+                background-color: rgba(3, 24, 39, 0.5);
                 opacity: 0;
                 visibility: hidden;
                 pointer-events: none;

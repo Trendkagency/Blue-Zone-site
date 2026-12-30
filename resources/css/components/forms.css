@@ -122,7 +122,7 @@ html.dark .form-select option {
   cursor: pointer;
   display: grid;
   place-content: center;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), opacity var(--transition-fast);
 }
 
 .form-check-input:checked {

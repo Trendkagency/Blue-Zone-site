@@ -419,22 +419,51 @@
         document.querySelectorAll('.bz-info-btn').forEach(bindExistingButton);
 
         // 2. Discover raw inputs without tooltips
+        if (!document.querySelector('form, [data-field-info]')) return;
         document.querySelectorAll('form input, form select, form textarea').forEach(processInput);
     }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', scanAll);
-    } else {
-        scanAll();
+    function bootFormInfo() {
+        if (document.querySelector('form, [data-field-info]')) {
+            scanAll();
+        }
+        if (!document.querySelector('form, dialog, [data-bz-modal]')) return;
+
+        let observerTimer = null;
+        const observer = new MutationObserver((mutations) => {
+            let hasFormNode = false;
+            for (const m of mutations) {
+                for (const node of m.addedNodes) {
+                    if (node.nodeType === 1) {
+                        const tag = node.tagName;
+                        if (tag === 'FORM' || tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || (node.querySelector && node.querySelector('form, input, select, textarea, [data-field-info]'))) {
+                            hasFormNode = true;
+                            break;
+                        }
+                    }
+                }
+                if (hasFormNode) break;
+            }
+            if (!hasFormNode) return;
+            if (observerTimer) clearTimeout(observerTimer);
+            observerTimer = setTimeout(scanAll, 250);
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
     }
 
-    // Debounced observer for dynamic elements
-    let observerTimer = null;
-    const observer = new MutationObserver(() => {
-        if (observerTimer) clearTimeout(observerTimer);
-        observerTimer = setTimeout(scanAll, 100);
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
+    const scheduleFormInfoBoot = () => {
+        if (typeof window.requestIdleCallback === 'function') {
+            window.requestIdleCallback(bootFormInfo, { timeout: 800 });
+        } else {
+            setTimeout(bootFormInfo, 60);
+        }
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', scheduleFormInfoBoot);
+    } else {
+        scheduleFormInfoBoot();
+    }
 
     window.BZ_FORM_INFO = {
         scan: scanAll,

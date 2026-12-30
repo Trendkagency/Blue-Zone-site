@@ -860,7 +860,7 @@
             @if(session()->has('impersonated_by'))
                 <div class="bg-[#062B49] dark:bg-[#031827] text-white px-4 py-2.5 text-xs sm:text-sm font-medium flex items-center justify-between shadow-lg relative z-[99999] border-b border-[#0A4F78]/60 dark:border-[#15456E] transition-colors">
                     <div class="flex items-center gap-3">
-                        <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center justify-center text-sm shadow-xs flex-shrink-0 animate-pulse">
+                        <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center justify-center text-sm shadow-xs flex-shrink-0">
                             <i class="fa-solid fa-user-secret"></i>
                         </span>
                         <div class="flex items-center gap-2 flex-wrap">
@@ -937,7 +937,13 @@
                     @php
                         $authUser = auth()->user();
                         $headerEmployee = $authUser ? ($authUser->relationLoaded('employee') ? $authUser->employee : $authUser->employee) : null;
-                        $headerTodayAtt = $headerEmployee ? \App\Models\AttendanceRecord::where('employee_id', $headerEmployee->id)->where('attendance_date', now()->toDateString())->first() : null;
+                        $headerTodayAtt = $headerEmployee
+                            ? \Illuminate\Support\Facades\Cache::remember(
+                                'bz_hdr_att_' . $headerEmployee->id . '_' . now()->toDateString(),
+                                60,
+                                fn () => \App\Models\AttendanceRecord::where('employee_id', $headerEmployee->id)->where('attendance_date', now()->toDateString())->first()
+                            )
+                            : null;
                         $headerCheckedIn = !empty($headerTodayAtt?->check_in);
                         $headerCheckedOut = !empty($headerTodayAtt?->check_out);
                     @endphp
@@ -959,8 +965,18 @@
 
                     <!-- Notifications Bell & Dropdown -->
                     @php
-                        $adminNotifications = $authUser ? $authUser->notifications()->latest()->limit(8)->get() : collect();
-                        $adminUnreadCount = $authUser ? $authUser->unreadNotifications()->count() : 0;
+                        $bzHeaderNotifData = $authUser
+                            ? \Illuminate\Support\Facades\Cache::remember(
+                                'bz_hdr_notifs_' . $authUser->id,
+                                30,
+                                fn () => [
+                                    'items' => $authUser->notifications()->latest()->limit(8)->get(),
+                                    'unread' => $authUser->unreadNotifications()->count(),
+                                ]
+                            )
+                            : ['items' => collect(), 'unread' => 0];
+                        $adminNotifications = $bzHeaderNotifData['items'];
+                        $adminUnreadCount = $bzHeaderNotifData['unread'];
                     @endphp
                     <div class="admin-notification-wrapper" id="adminNotificationWrapper">
                         <button type="button" id="adminNotificationBtn" class="admin-notification-btn"
@@ -1098,8 +1114,11 @@
                             } elseif (method_exists($authUser, 'role') && $authUser->role) {
                                 $userRole = is_object($authUser->role) ? ($authUser->role->name ?? 'Admin') : (string) $authUser->role;
                             } elseif (!empty($authUser->role_id)) {
-                                $roleObj = \App\Models\Role::find($authUser->role_id);
-                                $userRole = $roleObj ? $roleObj->name : 'Admin';
+                                $userRole = \Illuminate\Support\Facades\Cache::remember(
+                                    'bz_role_name_' . $authUser->role_id,
+                                    300,
+                                    fn () => \App\Models\Role::whereKey($authUser->role_id)->value('name') ?: 'Admin'
+                                );
                             } elseif (!empty($authUser->role) && is_string($authUser->role)) {
                                 $userRole = ucfirst($authUser->role);
                             }
@@ -1734,9 +1753,7 @@
         style="position: fixed; top: 1.25rem; right: 1.25rem; z-index: 999999; display: flex; flex-direction: column; gap: 0.75rem; pointer-events: none; max-width: 400px; width: calc(100% - 2.5rem);"
         dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}"></div>
 
-    <!-- Firebase App & Messaging SDKs (v9 Compat, Deferred to prevent parser blocking) -->
-    <script defer src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-    <script defer src="https://www.gstatic.com/firebasejs/9.23.0/firebase-messaging-compat.js"></script>
+    <!-- Firebase SDKs are dynamically lazy-loaded on idle/demand only when FCM is configured -->
 
     <script>
         /* =========================================================================
@@ -2448,18 +2465,68 @@
             });
         };
 
+        // Dynamic Lazy Loader for Firebase Web SDKs (avoids 200KB network/parse cost on page load)
+        window.__bzFirebaseSdkPromise = null;
+        window.__bzLoadFirebaseSdk = function () {
+            if (typeof window.firebase !== 'undefined') {
+                return Promise.resolve(window.firebase);
+            }
+            if (window.__bzFirebaseSdkPromise) {
+                return window.__bzFirebaseSdkPromise;
+            }
+            const loadScript = (src) => new Promise((resolve, reject) => {
+                const s = document.createElement('script');
+                s.src = src;
+                s.async = true;
+                s.onload = resolve;
+                s.onerror = reject;
+                document.head.appendChild(s);
+            });
+            window.__bzFirebaseSdkPromise = loadScript('https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js')
+                .then(() => loadScript('https://www.gstatic.com/firebasejs/9.23.0/firebase-messaging-compat.js'))
+                .then(() => window.firebase)
+                .catch(() => {
+                    window.__bzFirebaseSdkPromise = null;
+                    return null;
+                });
+            return window.__bzFirebaseSdkPromise;
+        };
+
+        @php
+            $bzFcmClientCfg = \Illuminate\Support\Facades\Cache::remember('bz_fcm_client_config', 300, function () {
+                return [
+                    'apiKey' => \App\Models\Setting::get('fcm_api_key') ?: config('fcm.api_key') ?: config('services.firebase.api_key'),
+                    'authDomain' => \App\Models\Setting::get('fcm_auth_domain') ?: config('fcm.auth_domain') ?: config('services.firebase.auth_domain'),
+                    'projectId' => \App\Models\Setting::get('fcm_project_id') ?: config('fcm.project_id') ?: config('services.firebase.project_id'),
+                    'storageBucket' => \App\Models\Setting::get('fcm_storage_bucket') ?: config('fcm.storage_bucket') ?: config('services.firebase.storage_bucket'),
+                    'messagingSenderId' => \App\Models\Setting::get('fcm_messaging_sender_id') ?: config('fcm.messaging_sender_id') ?: config('services.firebase.messaging_sender_id'),
+                    'appId' => \App\Models\Setting::get('fcm_app_id') ?: config('fcm.app_id') ?: config('services.firebase.app_id'),
+                    'measurementId' => \App\Models\Setting::get('fcm_measurement_id') ?: config('fcm.measurement_id') ?: config('services.firebase.measurement_id'),
+                    'vapidKey' => \App\Models\Setting::get('fcm_vapid_key') ?: config('fcm.vapid_key') ?: config('services.firebase.vapid_key'),
+                ];
+            });
+        @endphp
+
         // Firebase Web SDK Client & Real-time Engine
         window.initializeBluezoneFcm = function (callback) {
-            const firebaseConfig = {
-                apiKey: "{{ \App\Models\Setting::get('fcm_api_key') ?: config('fcm.api_key') ?: config('services.firebase.api_key') }}",
-                authDomain: "{{ \App\Models\Setting::get('fcm_auth_domain') ?: config('fcm.auth_domain') ?: config('services.firebase.auth_domain') }}",
-                projectId: "{{ \App\Models\Setting::get('fcm_project_id') ?: config('fcm.project_id') ?: config('services.firebase.project_id') }}",
-                storageBucket: "{{ \App\Models\Setting::get('fcm_storage_bucket') ?: config('fcm.storage_bucket') ?: config('services.firebase.storage_bucket') }}",
-                messagingSenderId: "{{ \App\Models\Setting::get('fcm_messaging_sender_id') ?: config('fcm.messaging_sender_id') ?: config('services.firebase.messaging_sender_id') }}",
-                appId: "{{ \App\Models\Setting::get('fcm_app_id') ?: config('fcm.app_id') ?: config('services.firebase.app_id') }}",
-                measurementId: "{{ \App\Models\Setting::get('fcm_measurement_id') ?: config('fcm.measurement_id') ?: config('services.firebase.measurement_id') }}"
-            };
-            const vapidKey = "{{ \App\Models\Setting::get('fcm_vapid_key') ?: config('fcm.vapid_key') ?: config('services.firebase.vapid_key') }}";
+            const firebaseConfig = @json(collect($bzFcmClientCfg)->except('vapidKey')->all());
+            const vapidKey = @json($bzFcmClientCfg['vapidKey'] ?? '');
+
+            if (!firebaseConfig.projectId || !('serviceWorker' in navigator)) {
+                if (typeof callback === 'function') callback({ success: false, error: 'FCM not configured' });
+                return;
+            }
+
+            if (typeof firebase === 'undefined') {
+                window.__bzLoadFirebaseSdk().then((fb) => {
+                    if (fb) {
+                        window.initializeBluezoneFcm(callback);
+                    } else if (typeof callback === 'function') {
+                        callback({ success: false, error: 'Failed to load Firebase SDK' });
+                    }
+                });
+                return;
+            }
 
             if (firebaseConfig.projectId && typeof firebase !== 'undefined' && 'serviceWorker' in navigator) {
                 try {
@@ -2572,8 +2639,17 @@
         };
 
         document.addEventListener('DOMContentLoaded', function () {
-            // Initialize Firebase client
-            window.initializeBluezoneFcm();
+            // Lazy-initialize Firebase client after browser is idle
+            const startFcm = function () {
+                if (typeof window.initializeBluezoneFcm === 'function') {
+                    window.initializeBluezoneFcm();
+                }
+            };
+            if (typeof window.requestIdleCallback === 'function') {
+                window.requestIdleCallback(startFcm, { timeout: 3000 });
+            } else {
+                setTimeout(startFcm, 1500);
+            }
 
             // Auto-prompt permission modal if default and not dismissed recently
             if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
@@ -2587,9 +2663,12 @@
                 }
             }
 
-            // Real-time Heartbeat Polling (Active sync fallback every 40s)
+            // Visibility-Aware Real-time Heartbeat Polling (pauses completely when tab is hidden)
             let lastCheckedCount = parseInt(document.getElementById('adminNotificationBadge')?.textContent.trim()) || 0;
-            setInterval(function () {
+            let lastPollAt = Date.now();
+            const pollAdminNotifications = function () {
+                if (document.hidden) return;
+                lastPollAt = Date.now();
                 fetch('/admin/notifications?ajax=1', {
                     headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }
                 })
@@ -2611,7 +2690,14 @@
                         }
                     })
                     .catch(() => { });
-            }, 40000);
+            };
+
+            setInterval(pollAdminNotifications, 40000);
+            document.addEventListener('visibilitychange', function () {
+                if (!document.hidden && (Date.now() - lastPollAt) >= 40000) {
+                    pollAdminNotifications();
+                }
+            });
         });
     </script>
 

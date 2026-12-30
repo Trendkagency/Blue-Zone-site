@@ -46,10 +46,8 @@ dialog.modal[open] {
 }
 
 dialog.modal::backdrop {
-  background-color: rgba(3, 24, 39, 0.72);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  animation: bzBackdropFade 0.2s ease;
+  background-color: rgba(3, 24, 39, 0.68);
+  animation: bzBackdropFade 0.18s ease;
 }
 
 @keyframes bzBackdropFade {
@@ -115,9 +113,7 @@ html.dark dialog.modal .modal-box {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(3, 24, 39, 0.72);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background-color: rgba(3, 24, 39, 0.68);
   z-index: 100000;
   display: flex;
   align-items: center;
@@ -226,9 +222,7 @@ html.dark .modal-footer {
   position: fixed !important;
   inset: 0 !important;
   z-index: 100000 !important;
-  background: rgba(3, 24, 39, 0.72) !important;
-  backdrop-filter: blur(6px) !important;
-  -webkit-backdrop-filter: blur(6px) !important;
+  background: rgba(3, 24, 39, 0.68) !important;
   align-items: center !important;
   justify-content: center !important;
   padding: 1rem !important;
@@ -244,9 +238,7 @@ html.dark .modal-footer {
   position: fixed !important;
   inset: 0 !important;
   z-index: 100000 !important;
-  background: rgba(3, 24, 39, 0.72) !important;
-  backdrop-filter: blur(6px) !important;
-  -webkit-backdrop-filter: blur(6px) !important;
+  background: rgba(3, 24, 39, 0.68) !important;
   align-items: center !important;
   justify-content: center !important;
   padding: 1rem !important;
@@ -278,8 +270,7 @@ html.dark .bz-inline-modal > div label {
 .drawer-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(3, 24, 39, 0.6);
-  backdrop-filter: blur(3px);
+  background-color: rgba(3, 24, 39, 0.62);
   z-index: 998;
   opacity: 0;
   visibility: hidden;

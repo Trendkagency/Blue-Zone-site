@@ -32,22 +32,24 @@
     <!-- FontAwesome 6 Local Asset -->
     <link rel="stylesheet" href="{{ asset('vendor/fontawesome/css/all.min.css') }}">
 
-    <!-- Custom CSS (Cache-Busted) -->
-    <link rel="stylesheet" href="{{ asset('css/custom.css') }}?v={{ file_exists(public_path('css/custom.css')) ? filemtime(public_path('css/custom.css')) : time() }}">
-    @if(!request()->is('admin*'))
+    @if(request()->routeIs('customer.home') || request()->is('/'))
     <link rel="stylesheet" href="{{ asset('css/map-loader.css') }}?v={{ file_exists(public_path('css/map-loader.css')) ? filemtime(public_path('css/map-loader.css')) : time() }}">
     @endif
     <link rel="stylesheet" href="{{ asset('css/bz-select.css') }}?v={{ file_exists(public_path('css/bz-select.css')) ? filemtime(public_path('css/bz-select.css')) : time() }}">
     <link rel="stylesheet" href="{{ asset('css/bz-form-info.css') }}?v={{ file_exists(public_path('css/bz-form-info.css')) ? filemtime(public_path('css/bz-form-info.css')) : time() }}">
 
-    <!-- Vite CSS & JS -->
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <!-- Vite Dedicated Split CSS & JS (Admin vs Storefront — Zero Bloat) -->
+    @if(request()->is('admin*'))
+        @vite(['resources/css/admin.css', 'resources/js/app.js'])
+    @else
+        @vite(['resources/css/storefront.css', 'resources/js/app.js'])
+    @endif
 
     <!-- Global Dynamic Typography Engine -->
     @include('partials.fonts')
 
-    @if(!request()->is('admin*'))
-    <!-- Swiper CSS (Storefront Only) -->
+    @if(request()->routeIs('customer.home') || request()->is('/'))
+    <!-- Swiper CSS (Homepage Only) -->
     <link rel="stylesheet" href="{{ asset('vendor/swiper/swiper-bundle.min.css') }}">
     @endif
     <!-- Global Cloak for Reactive Components -->
@@ -59,13 +61,16 @@
 <body class="bg-[#F6F5EF] text-[#031827] dark:bg-[#031827] dark:text-[#F6F5EF] antialiased selection:bg-[#0A4F78] selection:text-white {{ $bodyClass ?? '' }}">
     {{ $slot }}
 
-        <!-- Global Dynamic Currency Engine -->
+    <!-- Global Dynamic Currency & Cart Stub Engine (Unified — Zero Duplication) -->
+    @php $bzCurrencyJsConfig = \App\Services\CurrencyService::jsConfig(); @endphp
     <script>
+        window.BLUEZONE_CURRENCY_CONFIG = @json($bzCurrencyJsConfig);
         window.BLUEZONE_CURRENCY = {
-            code: @json(\App\Services\CurrencyService::code()),
-            symbol: @json(\App\Services\CurrencyService::symbol()),
-            position: @json(\App\Services\CurrencyService::position()),
-            decimals: {{ \App\Services\CurrencyService::decimals() }},
+            config: window.BLUEZONE_CURRENCY_CONFIG,
+            code: window.BLUEZONE_CURRENCY_CONFIG.code,
+            symbol: window.BLUEZONE_CURRENCY_CONFIG.symbol,
+            position: window.BLUEZONE_CURRENCY_CONFIG.position,
+            decimals: window.BLUEZONE_CURRENCY_CONFIG.decimals || 2,
             format: function(amount) {
                 var num = (amount === null || amount === undefined || isNaN(amount)) ? 0 : parseFloat(amount);
                 var formatted = num.toLocaleString(undefined, {
@@ -73,22 +78,10 @@
                     maximumFractionDigits: this.decimals
                 });
                 if (this.position === 'before') {
-                    var separator = (this.symbol.length > 1 && !/^[\$\€\£\¥]$/.test(this.symbol)) ? ' ' : '';
+                    var separator = (this.symbol && this.symbol.length > 1 && !/^[\$\€\£\¥]$/.test(this.symbol)) ? ' ' : '';
                     return this.symbol + separator + formatted;
                 }
                 return formatted + ' ' + this.symbol;
-            }
-        };
-    </script>
-
-    <!-- Early Global Cart Interface Stub & Currency Provider -->
-    <script>
-        window.BLUEZONE_CURRENCY_CONFIG = @json(\App\Services\CurrencyService::jsConfig());
-        window.BLUEZONE_CURRENCY = {
-            config: window.BLUEZONE_CURRENCY_CONFIG,
-            format: function(amount) {
-                var num = parseFloat(amount || 0).toFixed(this.config.decimals || 2);
-                return this.config.position === 'before' ? (this.config.symbol + ' ' + num) : (num + ' ' + this.config.symbol);
             }
         };
 
@@ -118,23 +111,26 @@
     <script defer src="{{ asset('js/theme.js') }}?v={{ file_exists(public_path('js/theme.js')) ? filemtime(public_path('js/theme.js')) : time() }}"></script>
 
     @if(!request()->is('admin*'))
-    <!-- Storefront Modules (Deferred, Storefront Only) -->
+    <!-- Storefront Core Modules (Deferred) -->
     <script defer src="{{ asset('js/cart.js') }}?v={{ file_exists(public_path('js/cart.js')) ? filemtime(public_path('js/cart.js')) : 1 }}"></script>
     <script defer src="{{ asset('js/wishlist.js') }}?v={{ file_exists(public_path('js/wishlist.js')) ? filemtime(public_path('js/wishlist.js')) : 1 }}"></script>
     <script defer src="{{ asset('js/search.js') }}"></script>
+    <script defer src="{{ asset('js/app.js') }}"></script>
+
+    @if(request()->routeIs('customer.home') || request()->is('/'))
+    <!-- Storefront Homepage Sliders & Map Intro (Homepage Only) -->
     <script defer src="{{ asset('js/hero-slider.js') }}"></script>
     <script defer src="{{ asset('js/map.js') }}"></script>
     <script defer src="{{ asset('js/product-slider.js') }}"></script>
+    <script defer src="{{ asset('vendor/swiper/swiper-bundle.min.js') }}"></script>
+    @endif
+
+    @if(request()->routeIs('customer.home') || request()->is('/') || request()->routeIs('customer.products*') || request()->routeIs('customer.shop*'))
     <script defer src="{{ asset('js/products.js') }}?v={{ file_exists(public_path('js/products.js')) ? filemtime(public_path('js/products.js')) : 1 }}"></script>
-    <script defer src="{{ asset('js/app.js') }}"></script>
+    @endif
     @endif
 
     <x-toast />
-
-    @if(!request()->is('admin*'))
-    <!-- Swiper JS (Storefront Only) -->
-    <script defer src="{{ asset('vendor/swiper/swiper-bundle.min.js') }}"></script>
-    @endif
 
     <!-- Enterprise Searchable Select Component (BZ-Select) -->
     <script defer src="{{ asset('js/bz-select.js') }}?v={{ file_exists(public_path('js/bz-select.js')) ? filemtime(public_path('js/bz-select.js')) : time() }}"></script>

@@ -287,31 +287,11 @@ document.addEventListener('DOMContentLoaded', () => {
         syncModalBodyLock();
     });
 
-    // Observe modal class/style changes to keep body scroll lock accurate
-    let lockSyncScheduled = false;
-    const modalObserver = new MutationObserver((mutations) => {
-        if (lockSyncScheduled) return;
-        const relevant = mutations.some((m) => {
-            const t = m.target;
-            if (!(t instanceof HTMLElement) || t === document.body) return false;
-            return t.tagName === 'DIALOG'
-                || t.hasAttribute('data-bz-modal')
-                || t.classList.contains('modal-backdrop')
-                || t.classList.contains('pos-modal-backdrop')
-                || t.classList.contains('drawer-backdrop')
-                || t.classList.contains('bz-modal-overlay');
-        });
-        if (!relevant) return;
-        lockSyncScheduled = true;
-        requestAnimationFrame(() => {
-            lockSyncScheduled = false;
-            syncModalBodyLock();
-        });
-    });
-    modalObserver.observe(document.body, {
-        attributes: true,
-        attributeFilter: ['class', 'style', 'open'],
-        subtree: true,
+    // Lightweight Escape sync only when a modal is actually open (zero global MutationObserver overhead)
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && document.body.classList.contains('bz-modal-open')) {
+            requestAnimationFrame(syncModalBodyLock);
+        }
     });
 
     // 4. Quantity Adjuster

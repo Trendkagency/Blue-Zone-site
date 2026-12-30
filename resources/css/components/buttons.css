@@ -47,13 +47,14 @@
 
 /* Secondary Button */
 .btn-secondary {
-  background-color: var(--color-bg-subtle);
-  color: var(--color-text-primary);
-  border-color: var(--color-border);
+  background-color: #F1F5F9;
+  color: #0F172A;
+  border-color: #CBD5E1;
 }
 
 .btn-secondary:hover {
-  background-color: var(--color-border);
+  background-color: #E2E8F0;
+  color: #031827;
 }
 
 html.dark .btn-secondary {

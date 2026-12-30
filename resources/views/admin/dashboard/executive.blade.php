@@ -13,43 +13,43 @@
         <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
             <!-- Left Info -->
             <div class="flex items-start sm:items-center gap-4">
-                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-3xl font-black text-amber-300 shadow-inner">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#0A4F78]/10 dark:bg-white/10 border border-[#0A4F78]/20 dark:border-white/20 flex items-center justify-center text-3xl font-black text-amber-600 dark:text-amber-300 shadow-inner">
                     <i class="fa-solid fa-crown"></i>
                 </div>
 
                 <div>
                     <div class="flex items-center gap-2.5 flex-wrap">
-                        <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white mb-0">
+                        <h2 class="text-xl sm:text-2xl font-black tracking-tight text-[#062B49] dark:text-white mb-0">
                             {{ auth()->user()->name }}
                         </h2>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-black bg-amber-400/20 text-amber-200 border border-amber-300/30">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-black bg-amber-500/15 dark:bg-amber-400/20 text-amber-800 dark:text-amber-200 border border-amber-500/30 dark:border-amber-300/30">
                             <i class="fa-solid fa-shield-halved text-[11px]"></i>
                             {{ auth()->user()->role?->name ?? 'Super Admin' }}
                         </span>
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/10 text-white border border-white/15">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0A4F78]/10 dark:bg-white/10 text-[#062B49] dark:text-white border border-[#0A4F78]/20 dark:border-white/15">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400"></span>
                             {{ app()->getLocale() === 'ar' ? 'كافة القطاعات تعمل بكفاءة' : 'All Systems Operational' }}
                         </span>
                     </div>
 
-                    <p class="text-xs sm:text-sm text-cyan-100/90 mt-1.5 mb-0 flex items-center gap-2 flex-wrap">
+                    <p class="text-xs sm:text-sm text-[#0A4F78] dark:text-cyan-100/90 mt-1.5 mb-0 flex items-center gap-2 flex-wrap">
                         <span class="inline-flex items-center gap-1">
-                            <i class="fa-solid fa-network-wired text-cyan-300"></i>
+                            <i class="fa-solid fa-network-wired text-[#0A4F78] dark:text-cyan-300"></i>
                             {{ app()->getLocale() === 'ar' ? 'الإدارة المركزية العامة — الرياض' : 'Central Enterprise Headquarters — Riyadh' }}
                         </span>
                         <span>•</span>
-                        <span class="inline-flex items-center gap-1 text-white/80">
-                            <i class="fa-regular fa-calendar text-cyan-300"></i>
+                        <span class="inline-flex items-center gap-1 text-slate-700 dark:text-white/80">
+                            <i class="fa-regular fa-calendar text-[#0A4F78] dark:text-cyan-300"></i>
                             {{ now()->translatedFormat('l, d F Y') }}
                         </span>
                     </p>
 
                     <!-- Shift Attendance Chip -->
                     <div class="mt-3 bz-hero-chip">
-                        <i class="fa-solid fa-clock text-amber-300"></i>
+                        <i class="fa-solid fa-clock text-amber-600 dark:text-amber-300"></i>
                         <span>{{ app()->getLocale() === 'ar' ? 'حالة دوامك اليوم:' : 'Attendance Today:' }}</span>
                         @if($todayAttendance && $todayAttendance->check_in)
-                            <span class="font-bold text-emerald-300 flex items-center gap-1">
+                            <span class="font-bold text-emerald-700 dark:text-emerald-300 flex items-center gap-1">
                                 <i class="fa-solid fa-circle-check text-[10px]"></i>
                                 {{ app()->getLocale() === 'ar' ? 'تم الحضور' : 'Clocked In' }} ({{ \Carbon\Carbon::parse($todayAttendance->check_in)->format('h:i A') }})
                             </span>
@@ -62,14 +62,14 @@
                                     </button>
                                 </form>
                             @else
-                                <span class="font-bold text-cyan-200">
+                                <span class="font-bold text-cyan-700 dark:text-cyan-200">
                                     — {{ app()->getLocale() === 'ar' ? 'انصرف' : 'Out' }} ({{ \Carbon\Carbon::parse($todayAttendance->check_out)->format('h:i A') }})
                                 </span>
                             @endif
                         @else
                             <form method="POST" action="{{ route('admin.attendance.self-checkin') }}" class="inline m-0">
                                 @csrf
-                                <button type="submit" class="btn btn-xs bg-cyan-500 hover:bg-cyan-600 text-white rounded-lg text-[10px] px-2.5 py-0.5 border-0 font-bold shadow-xs">
+                                <button type="submit" class="btn btn-xs bg-cyan-600 hover:bg-cyan-700 text-white rounded-lg text-[10px] px-2.5 py-0.5 border-0 font-bold shadow-xs">
                                     <i class="fa-solid fa-fingerprint mr-1 ml-1"></i>
                                     {{ app()->getLocale() === 'ar' ? 'تسجيل الحضور الآن' : 'Clock In Now' }}
                                 </button>
@@ -87,12 +87,12 @@
                 </a>
 
                 <a href="{{ route('admin.dashboard', ['view' => 'operations']) }}" class="bz-hero-btn-secondary">
-                    <i class="fa-solid fa-boxes-stacked text-emerald-300"></i>
+                    <i class="fa-solid fa-boxes-stacked text-emerald-600 dark:text-emerald-300"></i>
                     <span>{{ app()->getLocale() === 'ar' ? 'لوحة العمليات' : 'Operations' }}</span>
                 </a>
 
                 <a href="{{ route('admin.dashboard', ['view' => 'hr']) }}" class="bz-hero-btn-secondary">
-                    <i class="fa-solid fa-users-gear text-purple-300"></i>
+                    <i class="fa-solid fa-users-gear text-purple-600 dark:text-purple-300"></i>
                     <span>{{ app()->getLocale() === 'ar' ? 'الموارد البشرية' : 'HR' }}</span>
                 </a>
             </div>
@@ -102,7 +102,7 @@
     <!-- 2. TOP 4 VIBRANT EXECUTIVE ENTERPRISE KPI CARDS -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <!-- 1. Total Enterprise Revenue -->
-        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden transition-all hover:shadow-md hover:border-amber-400">
+        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden transition-shadow transition-colors hover:shadow-md hover:border-amber-400">
             <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {{ app()->getLocale() === 'ar' ? 'إجمالي المبيعات والإيرادات' : 'Total Revenue' }}
@@ -121,7 +121,7 @@
         </div>
 
         <!-- 2. Field MR Execution Today -->
-        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden transition-all hover:shadow-md hover:border-cyan-400">
+        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden transition-shadow transition-colors hover:shadow-md hover:border-cyan-400">
             <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {{ app()->getLocale() === 'ar' ? 'نشاط المناديب الميدانيين اليوم' : 'Field MR Ops Today' }}
@@ -145,7 +145,7 @@
         </div>
 
         <!-- 3. Operations & Warehouse Logistics -->
-        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden transition-all hover:shadow-md hover:border-emerald-400">
+        <div class="card p-5 rounded-2xl border border-slate-200/80 dark:border-[#15456E] bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden transition-shadow transition-colors hover:shadow-md hover:border-emerald-400">
             <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {{ app()->getLocale() === 'ar' ? 'العمليات وطلبات الشحن' : 'Operations & Logistics' }}
@@ -176,7 +176,7 @@
             $attIconBg = $attIsZero ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400' : ($attIsLow ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400' : 'bg-purple-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400');
             $attHoverBorder = $attIsZero ? 'hover:border-rose-400' : ($attIsLow ? 'hover:border-amber-400' : 'hover:border-purple-400');
         @endphp
-        <div class="card p-5 rounded-2xl border {{ $attIsZero ? 'border-rose-300/80 dark:border-rose-900/50' : 'border-slate-200/80 dark:border-[#15456E]' }} bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden transition-all hover:shadow-md {{ $attHoverBorder }}">
+        <div class="card p-5 rounded-2xl border {{ $attIsZero ? 'border-rose-300/80 dark:border-rose-900/50' : 'border-slate-200/80 dark:border-[#15456E]' }} bg-white dark:bg-[#062B49] shadow-xs relative overflow-hidden transition-shadow transition-colors hover:shadow-md {{ $attHoverBorder }}">
             <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {{ app()->getLocale() === 'ar' ? 'نسبة انضباط دوام الموظفين' : 'Workforce Attendance' }}

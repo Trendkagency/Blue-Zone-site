@@ -92,17 +92,22 @@
     }
   });
 
-  window.addEventListener('resize', function () {
-    if (activeDropdown) activeDropdown.updatePosition();
-  });
+  let bzRepositionRaf = null;
+  function scheduleDropdownReposition() {
+    if (!activeDropdown || bzRepositionRaf) return;
+    bzRepositionRaf = requestAnimationFrame(function () {
+      bzRepositionRaf = null;
+      if (activeDropdown) activeDropdown.updatePosition();
+    });
+  }
+
+  window.addEventListener('resize', scheduleDropdownReposition, { passive: true });
 
   window.addEventListener('scroll', function (e) {
-    if (activeDropdown) {
-      // Don't close if scrolling inside the options list itself
-      if (activeDropdown.dropdownEl.contains(e.target)) return;
-      activeDropdown.updatePosition();
-    }
-  }, true);
+    if (!activeDropdown) return;
+    if (activeDropdown.dropdownEl.contains(e.target)) return;
+    scheduleDropdownReposition();
+  }, { capture: true, passive: true });
 
   document.addEventListener('keydown', function (e) {
     if (activeDropdown) {
@@ -667,26 +672,40 @@
     }
   };
 
-  // Auto-init on DOMContentLoaded
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () {
+  // Auto-init on idle when selects exist
+  function bootBZSelect() {
+    if (document.querySelector('select:not([data-bz-ignore])')) {
       window.BZSelect.init();
-      observeDynamicSelects();
-    });
-  } else {
-    window.BZSelect.init();
+    }
     observeDynamicSelects();
   }
 
-  // Dynamic MutationObserver to catch dynamically added select elements (like new rows, modals, ajax)
+  const scheduleBZSelectBoot = () => {
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(bootBZSelect, { timeout: 600 });
+    } else {
+      setTimeout(bootBZSelect, 40);
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scheduleBZSelectBoot);
+  } else {
+    scheduleBZSelectBoot();
+  }
+
+  // Dynamic MutationObserver to catch dynamically added select elements (debounced)
   function observeDynamicSelects() {
+    if (!document.querySelector('form, select, [data-bz-modal], dialog')) return;
+
+    let scanTimer = null;
     const observer = new MutationObserver((mutations) => {
       let shouldScan = false;
       for (const m of mutations) {
         if (m.addedNodes && m.addedNodes.length > 0) {
           for (const node of m.addedNodes) {
-            if (node.nodeType === 1) { // ELEMENT_NODE
-              if (node.tagName === 'SELECT' || node.querySelector('select')) {
+            if (node.nodeType === 1) {
+              if (node.tagName === 'SELECT' || (node.querySelector && node.querySelector('select'))) {
                 shouldScan = true;
                 break;
               }
@@ -697,7 +716,11 @@
       }
 
       if (shouldScan) {
-        window.BZSelect.init();
+        if (scanTimer) clearTimeout(scanTimer);
+        scanTimer = setTimeout(() => {
+          scanTimer = null;
+          window.BZSelect.init();
+        }, 150);
       }
     });
 

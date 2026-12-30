@@ -68,21 +68,24 @@
     });
   }
 
-  // Header Scroll Behavior
+  // Header Scroll Behavior (mutates DOM only when crossing 20px threshold)
   function initHeaderScroll() {
     const header = document.querySelector('header');
     if (!header) return;
 
+    let isScrolled = window.scrollY > 20;
+    header.classList.toggle('header-scrolled', isScrolled);
+
     window.addEventListener('scroll', () => {
-      if (window.scrollY > 20) {
-        header.classList.add('header-scrolled');
-      } else {
-        header.classList.remove('header-scrolled');
+      const next = window.scrollY > 20;
+      if (next !== isScrolled) {
+        isScrolled = next;
+        header.classList.toggle('header-scrolled', isScrolled);
       }
     }, { passive: true });
   }
 
-  // IntersectionObserver Scroll Reveal Animations
+  // IntersectionObserver Scroll Reveal Animations (unobserves once visible)
   function initScrollReveal() {
     if (!('IntersectionObserver' in window)) {
       document.querySelectorAll('.reveal-on-scroll').forEach(el => el.classList.add('is-visible'));
@@ -95,10 +98,11 @@
       threshold: 0.08
     };
 
-    const observer = new IntersectionObserver((entries) => {
+    const observer = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
         }
       });
     }, observerOptions);
